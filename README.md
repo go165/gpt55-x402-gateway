@@ -17,6 +17,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
+- GitHub examples: [examples/wallet-signing-risk-kit/](examples/wallet-signing-risk-kit/)
 - Wallet signing safety example pack: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json`
 - MCP wallet safety router: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts`
 - x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`
