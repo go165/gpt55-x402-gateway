@@ -7,6 +7,7 @@ This repository points to live x402 endpoints for agents, wallets, and x402 sell
 - Wallet signing risk kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
 - Wallet signing safety example pack: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json
 - MCP wallet safety router TypeScript: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts
+- GitHub release package: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
 - x402 prepay trust check: https://gpt55.558686.xyz/x402/prepay-trust-check
 - EVM transaction risk decoder: https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder
 - EIP-712 signature risk decoder: https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder
