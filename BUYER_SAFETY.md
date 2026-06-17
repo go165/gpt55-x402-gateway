@@ -22,6 +22,24 @@ curl -i "https://gpt55.558686.xyz/v1/tools/x402-prepay-trust-check?url=https%3A%
 
 These checks do not ask for private keys and do not broadcast transactions.
 
+## Copy-Paste Quote Probes
+
+Use these to verify live pricing before any agent spends USDC. They intentionally omit `X-PAYMENT`.
+
+```bash
+curl -i https://gpt55.558686.xyz/v1/chat/completions \
+  -H 'content-type: application/json' \
+  -d '{"model":"gpt-5.5","messages":[{"role":"user","content":"Say hi"}],"max_tokens":8}'
+
+curl -i https://gpt55.558686.xyz/v1/chat/completions/long \
+  -H 'content-type: application/json' \
+  -d '{"model":"gpt-5.5","messages":[{"role":"user","content":"Summarize x402 in one paragraph"}],"max_tokens":256}'
+
+curl -i "https://gpt55.558686.xyz/v1/paid/x402-seller-intel?url=https%3A%2F%2Fgpt55.558686.xyz&query=gpt-5.5%20x402"
+
+curl -i "https://gpt55.558686.xyz/v1/paid/x402-growth-plan?url=https%3A%2F%2Fgpt55.558686.xyz&goal=increase%20paid%20x402%20buyer%20conversions"
+```
+
 ## Merchant Readiness
 
 - Merchant readiness overview: https://gpt55.558686.xyz/x402/merchant-readiness

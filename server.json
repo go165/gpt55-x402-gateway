@@ -1,1 +1,57 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"xyz.558686.gpt55/token-gateway","title":"GPT-5.5 x402 Merchant-Readiness Gateway","description":"Remote MCP and GPT-5.5 gateway with x402 Base USDC settlement, paid seller-intelligence, merchant-readiness checks, and buyer-ready API audit tools for agents.","version":"1.0.0","websiteUrl":"https://gpt55.558686.xyz","repository":{"url":"https://github.com/go165/gpt55-x402-gateway","source":"github"},"remotes":[{"type":"streamable-http","url":"https://gpt55.558686.xyz/mcp"},{"type":"sse","url":"https://gpt55.558686.xyz/mcp/sse"}],"_meta":{"io.modelcontextprotocol.registry/publisher-provided":{"protocol":"x402","network":"eip155:8453","asset":"USDC","payTo":"0x1f0130669ca6fd02e025a984cc038f139df19a2f","mcpConfig":"https://gpt55.558686.xyz/mcp/config","publicRepository":"https://github.com/go165/gpt55-x402-gateway","openapi":"https://gpt55.558686.xyz/openapi.json","pricing":"https://gpt55.558686.xyz/pricing.json","buyerGuide":"https://gpt55.558686.xyz/buyer-guide.json","x402":"https://gpt55.558686.xyz/.well-known/x402","toolCount":100,"execution":"direct_x402_http"}}}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.558686.gpt55/token-gateway",
+  "title": "GPT-5.5 x402 Wallet Safety and Merchant Readiness",
+  "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, exact live quotes, wallet signing safety checks, prepay trust checks, merchant-readiness reports, and buyer-ready API audit tools for agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://gpt55.558686.xyz",
+  "repository": {
+    "url": "https://github.com/go165/gpt55-x402-gateway",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gpt55.558686.xyz/mcp"
+    },
+    {
+      "type": "sse",
+      "url": "https://gpt55.558686.xyz/mcp/sse"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "mcpConfig": "https://gpt55.558686.xyz/mcp/config",
+      "publicRepository": "https://github.com/go165/gpt55-x402-gateway",
+      "openapi": "https://gpt55.558686.xyz/openapi.json",
+      "pricing": "https://gpt55.558686.xyz/pricing.json",
+      "buyerGuide": "https://gpt55.558686.xyz/buyer-guide.json",
+      "buyerSafetyGuide": "https://github.com/go165/gpt55-x402-gateway/blob/main/BUYER_SAFETY.md",
+      "buyerSafetyGuideRaw": "https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/BUYER_SAFETY.md",
+      "x402": "https://gpt55.558686.xyz/.well-known/x402",
+      "walletSigningRiskKit": "https://gpt55.558686.xyz/x402/wallet-signing-risk-kit",
+      "prepayTrustCheck": "https://gpt55.558686.xyz/x402/prepay-trust-check",
+      "merchantReadiness": "https://gpt55.558686.xyz/x402/merchant-readiness",
+      "sellerIntelligence": "https://gpt55.558686.xyz/v1/paid/x402-seller-intel",
+      "sellerActionPlan": "https://gpt55.558686.xyz/v1/paid/x402-growth-plan",
+      "evmTransactionRiskDecoder": "https://gpt55.558686.xyz/v1/paid/evm-transaction-risk-decoder",
+      "eip712SignatureRiskDecoder": "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder",
+      "liveQuoteRule": "Fetch without payment first; use the HTTP 402 payment-required header as the live x402 price before paying.",
+      "primaryTags": [
+        "x402",
+        "gpt-5.5",
+        "wallet-security",
+        "signing-safety",
+        "merchant-readiness",
+        "buyer-ready-api-audit",
+        "mcp"
+      ],
+      "toolCount": 100,
+      "execution": "direct_x402_http"
+    }
+  }
+}
