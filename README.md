@@ -19,6 +19,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
 - GitHub examples: [examples/wallet-signing-risk-kit/](examples/wallet-signing-risk-kit/)
 - GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
+- GitHub Pages docs: https://go165.github.io/gpt55-x402-gateway/
 - Wallet signing safety example pack: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json`
 - MCP wallet safety router: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts`
 - x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`

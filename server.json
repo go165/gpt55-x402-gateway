@@ -56,7 +56,8 @@
         "mcp"
       ],
       "toolCount": 100,
-      "execution": "direct_x402_http"
+      "execution": "direct_x402_http",
+      "walletSigningRiskKitPages": "https://go165.github.io/gpt55-x402-gateway/"
     }
   }
 }

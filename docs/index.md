@@ -1,0 +1,39 @@
+---
+title: x402 Wallet Signing Safety Router
+description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools, and Flowise builders.
+---
+
+# x402 Wallet Signing Safety Router
+
+Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automations that need to choose the right x402 paid safety check before paying, signing calldata, signing EIP-712 typed data, or reviewing standing approvals.
+
+## Live Links
+
+- Public kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
+- Example pack JSON: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json
+- Example pack Markdown: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.md
+- MCP router TypeScript: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts
+- GitHub examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit
+- GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
+- Buyer safety guide: https://github.com/go165/gpt55-x402-gateway/blob/main/BUYER_SAFETY.md
+
+## What It Routes
+
+- Before payment: use the x402 prepay trust check.
+- Before calldata signing: use the EVM transaction risk decoder.
+- Before typed-data signing: use the EIP-712 signature risk decoder.
+- Before revoke or treasury actions: use the approval risk auditor.
+
+## Quote-Only Checks
+
+```bash
+curl -i "https://gpt55.558686.xyz/v1/tools/x402-prepay-trust-check?url=https%3A%2F%2Fgpt55.558686.xyz%2Fv1%2Fx402-ping&method=GET&expected_network=eip155%3A8453&expected_asset=USDC&max_price_usd=0.01"
+curl -i "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder?typed_data=%7B%22domain%22%3A%7B%22chainId%22%3A8453%7D%2C%22primaryType%22%3A%22Permit%22%2C%22message%22%3A%7B%22spender%22%3A%220x1111111111111111111111111111111111111111%22%7D%2C%22types%22%3A%7B%22Permit%22%3A%5B%7B%22name%22%3A%22spender%22%2C%22type%22%3A%22address%22%7D%5D%7D%7D&chain=base"
+```
+
+## Buyer Checklist
+
+- Quote without X-PAYMENT first.
+- Compare amount, network, asset, and payTo before paying.
+- Do not send private keys or seed phrases.
+- Do not treat calldata risk and typed-data risk as interchangeable.
