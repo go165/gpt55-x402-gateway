@@ -36,7 +36,7 @@ GPT-5.5 x402 Gateway provides OpenAI-compatible GPT-5.5 calls plus buyer-ready w
 
 ## Long Copy
 
-GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic text/web/JSON utilities, wallet signing safety, EVM calldata risk decoding, EIP-712 / Permit2 typed-data risk decoding, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The wallet-safety assets include copy-paste JSON, Markdown, and TypeScript examples for agents, wallets, Flowise builders, and MCP tools. The service does not require buyers to send private keys, seed phrases, or custody credentials; callers quote first, verify amount/network/asset/payTo/facilitator, and then pay exact Base USDC x402 quotes when they choose a paid check.
+GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic text/web/JSON utilities, wallet signing safety, EVM calldata risk decoding, EIP-712 / Permit2 typed-data risk decoding, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The wallet-safety assets include copy-paste JSON, Markdown, and TypeScript examples for agents, wallets, Flowise builders, and MCP tools. The service does not require buyers to send private keys, seed phrases, or custody credentials; callers quote first, verify amount/network/asset/payTo/facilitator, and then pay exact or upto Base USDC x402 quotes when they choose a paid check.
 
 ## Tags
 

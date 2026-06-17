@@ -199,15 +199,15 @@ max_chat_price: $0.066667 per max-output chat completion request, max 128000 out
 tool_price: $0.0001 per tool request
 probe_price: $0.0001 per payment probe
 facilitator: PayAI x402 (https://facilitator.payai.network), fallback xpay.sh; dedicated CDP/Bazaar route remains /v1/paid/chat-cdp
-schemes: exact
-upto_status: disabled on the public production gateway; exact live quotes are authoritative
+schemes: exact, upto on supported paid routes; /v1/x402-ping remains exact-only for lightweight proof checks
+upto_status: enabled on the public production gateway; live HTTP 402 quotes remain authoritative
 ```
 
 The lowest-cost x402 proof endpoint is available as both `GET /v1/x402-ping` and `POST /v1/x402-ping`.
 It does not call the upstream model.
 The CDP/Bazaar-compatible paid chat endpoint is `GET /v1/paid/chat-cdp?q=...&max_tokens=...`; it returns a live HTTP `402` x402 quote at `$0.001` before payment and pays to the public Base USDC address above after settlement.
 
-The public production gateway currently advertises exact x402 quotes only. Fetch the target endpoint without payment and use the HTTP `402` `payment-required` header as the authoritative amount immediately before paying. Historical marketplace listings or directory caches can lag behind live quotes.
+The public production gateway now advertises exact and upto x402 quotes on supported paid resources. Fetch the target endpoint without payment and use the HTTP `402` `payment-required` header as the authoritative amount immediately before paying. Historical marketplace listings or directory caches can lag behind live quotes.
 
 Check the payment requirement:
 

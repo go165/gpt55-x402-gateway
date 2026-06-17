@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.558686.gpt55/token-gateway",
   "title": "GPT-5.5 x402 Wallet Safety and Merchant Readiness",
-  "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, exact live quotes, wallet signing safety checks, prepay trust checks, merchant-readiness reports, and buyer-ready API audit tools for agents.",
+  "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, exact and upto live quotes, wallet signing safety checks, prepay trust checks, merchant-readiness reports, and buyer-ready API audit tools for agents.",
   "version": "1.0.0",
   "websiteUrl": "https://gpt55.558686.xyz",
   "repository": {
