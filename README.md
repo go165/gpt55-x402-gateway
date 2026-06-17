@@ -17,6 +17,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
+- Wallet signing safety example pack: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json`
+- MCP wallet safety router: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts`
 - x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`
 - EIP-712 signing risk decoder: `https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder`
 - EVM transaction risk decoder: `https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder`
@@ -29,6 +31,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - True max-output GPT-5.5 request: `$0.066667`, up to 128000 output tokens.
 - Utility tools: from `$0.0001`.
 - Wallet and payment safety tools: paid deterministic EIP-712, EVM transaction, approval-risk, and x402 prepay trust checks for agents and wallets that need pre-signing or pre-payment review.
+- Wallet signing safety router: public copy-paste JSON, Markdown, and TypeScript assets route buyers to the right paid safety check before x402 payment, EVM calldata signing, EIP-712 typed-data signing, or approval review.
 - x402/MCP/Bazaar integration kits: paid deterministic endpoints for buyers and sellers that need copy-paste-ready integration payloads.
 - Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits.
 - Public x402 API listings commonly use per-call pricing around `$0.001-$0.01`; lead with the `$0.0001` compact endpoint for trials, then route larger buyers to `/v1/chat/completions/long` and `/v1/chat/completions/max`.

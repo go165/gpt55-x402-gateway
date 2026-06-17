@@ -5,6 +5,8 @@ This repository points to live x402 endpoints for agents, wallets, and x402 sell
 ## Buyer Safety Entry Points
 
 - Wallet signing risk kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
+- Wallet signing safety example pack: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json
+- MCP wallet safety router TypeScript: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts
 - x402 prepay trust check: https://gpt55.558686.xyz/x402/prepay-trust-check
 - EVM transaction risk decoder: https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder
 - EIP-712 signature risk decoder: https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder
@@ -25,6 +27,17 @@ These checks do not ask for private keys and do not broadcast transactions.
 ## Copy-Paste Quote Probes
 
 Use these to verify live pricing before any agent spends USDC. They intentionally omit `X-PAYMENT`.
+
+## Wallet Safety Routing
+
+Use the wallet signing safety example pack when an agent needs to decide which paid check to buy:
+
+- About to pay an x402 endpoint: use the prepay trust check.
+- About to sign EVM calldata: use the EVM transaction risk decoder.
+- About to sign EIP-712 / Permit2 typed data: use the EIP-712 signature risk decoder.
+- Reviewing existing approvals: use the approval risk auditor.
+
+The example pack and TypeScript router are public copy-paste assets. They do not sign, broadcast, custody funds, or send private keys.
 
 ```bash
 curl -i https://gpt55.558686.xyz/v1/chat/completions \
