@@ -37,6 +37,7 @@
       "walletSigningRiskKitExamplePack": "https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json",
       "walletSigningRiskKitExamplePackMarkdown": "https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.md",
       "walletSigningRiskKitMcpRouter": "https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts",
+      "walletSigningRiskKitGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit",
       "walletSigningRiskKitRelease": "https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router",
       "prepayTrustCheck": "https://gpt55.558686.xyz/x402/prepay-trust-check",
       "merchantReadiness": "https://gpt55.558686.xyz/x402/merchant-readiness",
