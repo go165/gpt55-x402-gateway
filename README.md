@@ -15,6 +15,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
 - x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`
 - EIP-712 signing risk decoder: `https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder`
