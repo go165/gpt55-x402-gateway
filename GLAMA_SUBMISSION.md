@@ -90,7 +90,7 @@ https://glama.ai/mcp/servers/go165/gpt55-x402-gateway
 Then update `punkpeye/awesome-mcp-servers#7782` by adding the score badge immediately after the repository link:
 
 ```markdown
-[go165/gpt55-x402-gateway](https://github.com/go165/gpt55-x402-gateway) [![go165/gpt55-x402-gateway MCP server](https://glama.ai/mcp/servers/go165/gpt55-x402-gateway/badges/score.svg)](https://glama.ai/mcp/servers/go165/gpt55-x402-gateway) 📇 ☁️ - Remote Streamable HTTP MCP gateway for OpenAI-compatible GPT-5.5 chat and 92 text, web, JSON, and x402 discovery tools. Pay-per-call via x402 Base USDC, with public endpoint at `https://gpt55.558686.xyz/mcp`.
+[go165/gpt55-x402-gateway](https://github.com/go165/gpt55-x402-gateway) [![go165/gpt55-x402-gateway MCP server](https://glama.ai/mcp/servers/go165/gpt55-x402-gateway/badges/score.svg)](https://glama.ai/mcp/servers/go165/gpt55-x402-gateway) 📇 ☁️ - Remote Streamable HTTP MCP gateway for OpenAI-compatible GPT-5.5 chat and 100 text, web, JSON, merchant-readiness, and x402 discovery tools. Pay-per-call via x402 Base USDC, with public endpoint at `https://gpt55.558686.xyz/mcp`.
 ```
 
 ## Safety Boundary

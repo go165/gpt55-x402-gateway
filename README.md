@@ -1,6 +1,6 @@
 # GPT-5.5 x402 Gateway
 
-Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 USDC settlement on Base.
+Remote MCP and GPT-5.5 gateway with x402 Base USDC settlement, paid seller-intelligence, merchant-readiness checks, and buyer-ready API audit tools for agents.
 
 The service is built for agent buyers that need low-cost GPT-5.5 calls, deterministic utility tools, wallet signing safety checks, x402 prepayment risk checks, and ready-to-use x402/MCP/Bazaar integration resources.
 
@@ -39,13 +39,14 @@ Live quotes from `https://gpt55.558686.xyz/pricing.json` and unauthenticated HTT
 
 ## Tool Surface
 
-The service exposes 92 MCP tools that route to direct x402-paid HTTP endpoints. Tool calls through the MCP facade return the direct endpoint, pricing, x402 discovery links, and example payload. Paid execution happens on the HTTP endpoint with x402 Base USDC or a private Bearer key; the MCP facade does not bypass payment.
+The service exposes 100 MCP tools that route to direct x402-paid HTTP endpoints. Tool calls through the MCP facade return the direct endpoint, pricing, x402 discovery links, and example payload. Paid execution happens on the HTTP endpoint with x402 Base USDC or a private Bearer key; the MCP facade does not bypass payment.
 
 Core endpoints include:
 
 - `POST /v1/chat/completions`
 - `POST /v1/chat/completions/long`
 - `POST /v1/chat/completions/max`
+- `GET /v1/paid/chat-cdp`
 - `POST /v1/tools/summarize`
 - `POST /v1/tools/translate`
 - `POST /v1/tools/rewrite`
@@ -196,6 +197,7 @@ upto_status: disabled on the public production gateway until a compatible facili
 
 The lowest-cost x402 proof endpoint is available as both `GET /v1/x402-ping` and `POST /v1/x402-ping`.
 It does not call the upstream model.
+The CDP/Bazaar-compatible paid chat endpoint is `GET /v1/paid/chat-cdp?q=...&max_tokens=...`; it returns a live HTTP `402` x402 quote at `$0.001` before payment and pays to the public Base USDC address above after settlement.
 
 The public production gateway currently advertises exact x402 quotes only. Fetch the target endpoint without payment and use the HTTP `402` `payment-required` header as the authoritative amount immediately before paying. Historical marketplace listings or directory caches can lag behind live quotes.
 
