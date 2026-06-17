@@ -37,6 +37,8 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 - GitHub examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit
 - GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
 - Buyer safety guide: https://github.com/go165/gpt55-x402-gateway/blob/main/BUYER_SAFETY.md
+- Live x402 status: https://gpt55.558686.xyz/x402/status
+- Default x402 facilitator: https://facilitator.payai.network
 
 ## What It Routes
 

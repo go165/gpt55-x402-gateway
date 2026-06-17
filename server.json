@@ -57,7 +57,12 @@
       ],
       "toolCount": 100,
       "execution": "direct_x402_http",
-      "walletSigningRiskKitPages": "https://go165.github.io/gpt55-x402-gateway/"
+      "walletSigningRiskKitPages": "https://go165.github.io/gpt55-x402-gateway/",
+      "facilitator": "https://facilitator.payai.network",
+      "fallbackFacilitators": [
+        "https://facilitator.xpay.sh"
+      ],
+      "cdpCompatibleRoute": "https://gpt55.558686.xyz/v1/paid/chat-cdp"
     }
   }
 }

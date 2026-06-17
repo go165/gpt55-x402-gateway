@@ -198,9 +198,9 @@ long_chat_price: $0.002134 per long chat completion request, max 4096 output tok
 max_chat_price: $0.066667 per max-output chat completion request, max 128000 output tokens
 tool_price: $0.0001 per tool request
 probe_price: $0.0001 per payment probe
-facilitator: CDP x402
+facilitator: PayAI x402 (https://facilitator.payai.network), fallback xpay.sh; dedicated CDP/Bazaar route remains /v1/paid/chat-cdp
 schemes: exact
-upto_status: disabled on the public production gateway until a compatible facilitator route is active
+upto_status: disabled on the public production gateway; exact live quotes are authoritative
 ```
 
 The lowest-cost x402 proof endpoint is available as both `GET /v1/x402-ping` and `POST /v1/x402-ping`.
@@ -237,8 +237,8 @@ The monitor writes `logs\monitor.jsonl` and checks:
 
 - public health and discovery endpoints
 - x402 402 quote shape and Bazaar extension
-- OpenX402 facilitator whitelist status
-- OpenX402 and CDP Bazaar discovery indexing
+- configured facilitator support and candidate facilitator availability
+- facilitator and CDP Bazaar discovery indexing
 - Base USDC receiver balance
 - local quote/settle/completion funnel
 
@@ -259,7 +259,7 @@ npm run indexnow:submit
 
 The gateway serves the IndexNow key at `/<key>.txt`. Set `INDEXNOW_KEY` only if you need a custom stable key; otherwise a deterministic public key is generated from the site URL and pay-to address.
 
-OpenX402 discovery is not only a website crawl. The pay-to address must be accepted by the facilitator, and Bazaar-style discovery normally appears after a successful x402 settlement has carried the resource metadata.
+Facilitator and directory discovery are not only website crawls. The pay-to address and configured facilitator must accept the payment requirements, and Bazaar-style discovery can lag until a successful settlement carries the resource metadata.
 
 ## Logs
 
