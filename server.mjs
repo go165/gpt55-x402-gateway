@@ -30,6 +30,19 @@ async function readJsonFile(path) {
   return JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
 }
 
+async function remoteJson(path, fallback) {
+  try {
+    const response = await fetch(`${REMOTE_BASE_URL}${path}`, {
+      headers: { accept: "application/json", "user-agent": "gpt55-x402-gateway-glama-wrapper/1.0" },
+    });
+    if (response.ok) return await response.json();
+  } catch {
+    // Directory crawlers should still get usable public discovery metadata if
+    // the remote gateway is briefly unavailable from the wrapper environment.
+  }
+  return fallback;
+}
+
 async function readBody(req) {
   const chunks = [];
   for await (const chunk of req) {
@@ -105,6 +118,76 @@ function localToolCall(id, params = {}) {
       },
     ],
   });
+}
+
+function localBuyerGuide() {
+  return {
+    schemaVersion: "2026-06-10",
+    title: "GPT-5.5 x402 Buyer Guide",
+    service: {
+      name: "GPT-5.5 x402 API Gateway",
+      baseUrl: REMOTE_BASE_URL,
+      openaiCompatible: true,
+      accountRequired: false,
+      subscriptionRequired: false,
+    },
+    payment: {
+      protocol: "x402",
+      network: "eip155:8453",
+      asset: { symbol: "USDC", chain: "Base", address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },
+      payTo: "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      schemes: ["exact"],
+      exact: { description: "Pay the fixed quoted amount for the selected endpoint." },
+      upto: { enabled: false, description: "Disabled on the public production gateway; live 402 quotes advertise exact x402 only." },
+    },
+    quickstart: {
+      lowestCostProofUrl: `${REMOTE_BASE_URL}/v1/x402-ping`,
+      recommendedFirstPaidUrl: `${REMOTE_BASE_URL}/v1/paid/chat`,
+      spendCapUsd: 0.0001,
+    },
+    featuredBuyerSafety: {
+      walletSigningRiskKit: `${REMOTE_BASE_URL}/x402/wallet-signing-risk-kit`,
+      prepayTrustCheck: `${REMOTE_BASE_URL}/x402/prepay-trust-check`,
+      evmTransactionRiskDecoder: `${REMOTE_BASE_URL}/v1/paid/evm-transaction-risk-decoder`,
+      eip712SignatureRiskDecoder: `${REMOTE_BASE_URL}/v1/paid/eip712-signature-risk-decoder`,
+      approvalRiskAuditor: `${REMOTE_BASE_URL}/approval-risk-auditor/entrypoints/audit_approvals/invoke`,
+    },
+    merchantReadiness: {
+      overview: `${REMOTE_BASE_URL}/x402/merchant-readiness`,
+      sellerIntelligence: `${REMOTE_BASE_URL}/v1/paid/x402-seller-intel`,
+      sellerActionPlan: `${REMOTE_BASE_URL}/v1/paid/x402-growth-plan`,
+    },
+    livePrices: {
+      pricing: `${REMOTE_BASE_URL}/pricing.json`,
+      x402Discovery: `${REMOTE_BASE_URL}/.well-known/x402`,
+      rule: "Fetch the target endpoint without payment and use the HTTP 402 payment-required header as the authoritative amount immediately before paying.",
+    },
+  };
+}
+
+function localPricing() {
+  return {
+    service: "GPT-5.5 x402 API Gateway",
+    currency: "USD",
+    settlement: {
+      protocol: "x402",
+      network: "eip155:8453",
+      assetSymbol: "USDC",
+      payTo: "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      schemes: ["exact"],
+    },
+    endpoints: [
+      { id: "x402-ping", method: "GET or POST", path: "/v1/x402-ping", price: "$0.0001", amountAtomic: "100" },
+      { id: "compact-chat", method: "GET or POST", path: "/v1/paid/chat", price: "$0.0001", amountAtomic: "100" },
+      { id: "long-chat", method: "POST", path: "/v1/chat/completions/long", price: "$0.002134", amountAtomic: "2134" },
+      { id: "max-output-chat", method: "POST", path: "/v1/chat/completions/max", price: "$0.066667", amountAtomic: "66667" },
+      { id: "prepay-trust-check", method: "GET", path: "/v1/tools/x402-prepay-trust-check", price: "$0.004", amountAtomic: "4000" },
+      { id: "evm-transaction-risk-decoder", method: "GET", path: "/v1/paid/evm-transaction-risk-decoder", price: "$0.01", amountAtomic: "10000" },
+      { id: "eip712-signature-risk-decoder", method: "GET", path: "/v1/paid/eip712-signature-risk-decoder", price: "$0.01", amountAtomic: "10000" },
+      { id: "seller-intelligence", method: "GET", path: "/v1/paid/x402-seller-intel", price: "$0.01", amountAtomic: "10000" },
+      { id: "seller-action-plan", method: "GET", path: "/v1/paid/x402-growth-plan", price: "$0.009", amountAtomic: "9000" },
+    ],
+  };
 }
 
 function localRpc(payload) {
@@ -192,6 +275,12 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === "/server.json") {
       return jsonResponse(res, 200, await readJsonFile("./server.json"));
+    }
+    if (url.pathname === "/buyer-guide.json") {
+      return jsonResponse(res, 200, await remoteJson("/buyer-guide.json", localBuyerGuide()));
+    }
+    if (url.pathname === "/pricing.json") {
+      return jsonResponse(res, 200, await remoteJson("/pricing.json", localPricing()));
     }
     if (url.pathname === "/mcp" || url.pathname === "/mcp/sse") {
       return handleMcp(req, res);

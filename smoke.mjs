@@ -84,6 +84,17 @@ await assertOk("server_json", async () => {
   if (payload.name !== "xyz.558686.gpt55/token-gateway") throw new Error("server.json name mismatch");
 });
 
+await assertOk("buyer_guide", async () => {
+  const response = await fetch(`${baseUrl}/buyer-guide.json`);
+  if (!response.ok) throw new Error(`buyer-guide status ${response.status}`);
+  const payload = await response.json();
+  if (payload?.payment?.schemes && Array.isArray(payload.payment.schemes) && payload.payment.schemes.includes("upto")) {
+    throw new Error("buyer guide still advertises upto on the public production gateway");
+  }
+  const exactOnly = payload?.payment?.schemes;
+  if (!Array.isArray(exactOnly) || !exactOnly.includes("exact")) throw new Error("buyer guide missing exact payment scheme");
+});
+
 await assertOk("mcp_initialize", async () => {
   const response = await fetch(`${baseUrl}/mcp`, {
     method: "POST",

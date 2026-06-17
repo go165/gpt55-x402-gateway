@@ -2,7 +2,7 @@
 
 Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 USDC settlement on Base.
 
-The service is built for agent buyers that need low-cost GPT-5.5 calls, deterministic utility tools, and ready-to-use x402/MCP/Bazaar integration resources.
+The service is built for agent buyers that need low-cost GPT-5.5 calls, deterministic utility tools, wallet signing safety checks, x402 prepayment risk checks, and ready-to-use x402/MCP/Bazaar integration resources.
 
 ## Public Endpoints
 
@@ -15,6 +15,11 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
+- x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`
+- EIP-712 signing risk decoder: `https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder`
+- EVM transaction risk decoder: `https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder`
+- Merchant readiness: `https://gpt55.558686.xyz/x402/merchant-readiness`
 
 ## Market Positioning
 
@@ -22,11 +27,12 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Long GPT-5.5 request: `$0.002134`, up to 4096 output tokens.
 - True max-output GPT-5.5 request: `$0.066667`, up to 128000 output tokens.
 - Utility tools: from `$0.0001`.
+- Wallet and payment safety tools: paid deterministic EIP-712, EVM transaction, approval-risk, and x402 prepay trust checks for agents and wallets that need pre-signing or pre-payment review.
 - x402/MCP/Bazaar integration kits: paid deterministic endpoints for buyers and sellers that need copy-paste-ready integration payloads.
+- Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits.
 - Public x402 API listings commonly use per-call pricing around `$0.001-$0.01`; lead with the `$0.0001` compact endpoint for trials, then route larger buyers to `/v1/chat/completions/long` and `/v1/chat/completions/max`.
 - Gross revenue per 1M output tokens is about `$0.521` across the proportional chat tiers.
-- Upto-capable x402 clients can use token-metered settlement based on actual GPT-5.5 response usage, with a `$0.0001` minimum and the selected tier price as the cap.
-- Token-metered target prices at 70%+ gross margin: input about `$0.0557 / 1M tokens`, cached input about `$0.0056 / 1M tokens`, output about `$0.334 / 1M tokens`.
+- Public production quotes currently advertise exact x402 only. Fetch the endpoint without payment and use the returned `payment-required` header as the live price before paying.
 
 Live quotes from `https://gpt55.558686.xyz/pricing.json` and unauthenticated HTTP `402` responses are authoritative. Directory pages can lag behind live x402 quote metadata.
 
@@ -47,6 +53,12 @@ Core endpoints include:
 - `POST /v1/tools/extract-json`
 - `POST /v1/tools/x402-mcp-integration-kit`
 - `POST /v1/tools/x402-agentcore-integration-kit`
+- `GET /v1/tools/x402-prepay-trust-check`
+- `GET /v1/paid/evm-transaction-risk-decoder`
+- `GET /v1/paid/eip712-signature-risk-decoder`
+- `POST /approval-risk-auditor/entrypoints/audit_approvals/invoke`
+- `GET /v1/paid/x402-seller-intel`
+- `GET /v1/paid/x402-growth-plan`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
 
 ## Buyer Smoke Tests
@@ -177,15 +189,14 @@ max_chat_price: $0.066667 per max-output chat completion request, max 128000 out
 tool_price: $0.0001 per tool request
 probe_price: $0.0001 per payment probe
 facilitator: CDP x402
-schemes: exact, upto
-upto_margin: 3.34
-upto_minimum: $0.0001
+schemes: exact
+upto_status: disabled on the public production gateway until a compatible facilitator route is active
 ```
 
 The lowest-cost x402 proof endpoint is available as both `GET /v1/x402-ping` and `POST /v1/x402-ping`.
 It does not call the upstream model.
 
-For callers that support the `upto` payment scheme, chat endpoints settle by actual token usage after the upstream response reports `usage`, with the selected fixed tier price as the maximum charge. Callers that only support `exact` continue to pay the fixed tier price.
+The public production gateway currently advertises exact x402 quotes only. Fetch the target endpoint without payment and use the HTTP `402` `payment-required` header as the authoritative amount immediately before paying. Historical marketplace listings or directory caches can lag behind live quotes.
 
 Check the payment requirement:
 
