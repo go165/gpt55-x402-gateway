@@ -10,6 +10,9 @@ Use this packet to submit `go165/gpt55-x402-gateway` to Glama for the pending aw
 - Local MCP endpoint after container start: `http://localhost:3000/mcp`
 - Public remote MCP endpoint: `https://gpt55.558686.xyz/mcp`
 - Public server metadata: `https://gpt55.558686.xyz/server.json`
+- GitHub Pages docs: `https://go165.github.io/gpt55-x402-gateway/`
+- Wallet safety release: `https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router`
+- Wallet safety examples: `https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit`
 - x402 discovery: `https://gpt55.558686.xyz/.well-known/x402`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 
@@ -24,7 +27,7 @@ GPT-5.5 x402 Gateway
 Short description:
 
 ```text
-Remote Streamable HTTP MCP gateway for OpenAI-compatible GPT-5.5 chat, deterministic utility tools, and x402 Base USDC payment discovery.
+Remote Streamable HTTP MCP gateway for OpenAI-compatible GPT-5.5 chat, wallet signing safety, merchant-readiness tools, and x402 Base USDC payment discovery.
 ```
 
 Long description:

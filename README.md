@@ -16,6 +16,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
+- Manual submission pack: [`SUBMISSION_PACK.md`](SUBMISSION_PACK.md)
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
 - GitHub examples: [examples/wallet-signing-risk-kit/](examples/wallet-signing-risk-kit/)
 - GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
