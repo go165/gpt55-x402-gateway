@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://go165.github.io/gpt55-x402-gateway/sitemap.xml

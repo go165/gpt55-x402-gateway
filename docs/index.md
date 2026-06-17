@@ -3,6 +3,27 @@ title: x402 Wallet Signing Safety Router
 description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools, and Flowise builders.
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "x402 Wallet Signing Safety Router",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "Copy-paste wallet safety router for x402 agents, wallets, MCP tools, and Flowise builders that need quote-first payment checks, EVM calldata risk decoding, EIP-712 typed-data risk decoding, and approval risk review.",
+  "url": "https://go165.github.io/gpt55-x402-gateway/",
+  "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
+  "downloadUrl": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit",
+  "releaseNotes": "https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router",
+  "offers": [
+    { "@type": "Offer", "name": "x402 prepay trust check", "price": "0.004", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/tools/x402-prepay-trust-check" },
+    { "@type": "Offer", "name": "EVM transaction risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/evm-transaction-risk-decoder" },
+    { "@type": "Offer", "name": "EIP-712 signature risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder" }
+  ],
+  "keywords": "x402, wallet security, signing safety, EIP-712, Permit2, MCP, Flowise, Base USDC, agent payment safety"
+}
+</script>
+
 # x402 Wallet Signing Safety Router
 
 Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automations that need to choose the right x402 paid safety check before paying, signing calldata, signing EIP-712 typed data, or reviewing standing approvals.
