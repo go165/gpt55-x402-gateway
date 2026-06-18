@@ -1,8 +1,15 @@
 # GPT-5.5 x402 Gateway
 
-Remote MCP and GPT-5.5 gateway with x402 Base USDC settlement, paid seller-intelligence, merchant-readiness checks, and buyer-ready API audit tools for agents.
+Remote MCP and GPT-5.5 gateway with x402 Base USDC settlement, wallet signing safety, approval-risk auditing, paid seller-intelligence, merchant-readiness checks, and buyer-ready API audit tools for agents.
 
 The service is built for agent buyers that need low-cost GPT-5.5 calls, deterministic utility tools, wallet signing safety checks, x402 prepayment risk checks, and ready-to-use x402/MCP/Bazaar integration resources.
+
+## Start Here
+
+- Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
+- Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
+- Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
+- Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, then use `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` or `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`.
 
 ## Public Endpoints
 
@@ -25,9 +32,12 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet signing safety example pack: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/example-pack.json`
 - MCP wallet safety router: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit/mcp-wallet-safety-router.ts`
 - x402 prepay trust check: `https://gpt55.558686.xyz/x402/prepay-trust-check`
+- Approval risk auditor: `https://gpt55.558686.xyz/x402/approval-risk-auditor`
 - EIP-712 signing risk decoder: `https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder`
 - EVM transaction risk decoder: `https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder`
 - Merchant readiness: `https://gpt55.558686.xyz/x402/merchant-readiness`
+- Seller intelligence: `https://gpt55.558686.xyz/v1/paid/x402-seller-intel`
+- Seller action plan: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
 
 ## Market Positioning
 
@@ -41,7 +51,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits.
 - Public x402 API listings commonly use per-call pricing around `$0.001-$0.01`; lead with the `$0.0001` compact endpoint for trials, then route larger buyers to `/v1/chat/completions/long` and `/v1/chat/completions/max`.
 - Gross revenue per 1M output tokens is about `$0.521` across the proportional chat tiers.
-- Public production quotes currently advertise exact x402 only. Fetch the endpoint without payment and use the returned `payment-required` header as the live price before paying.
+- Public production quotes advertise exact and upto x402 on supported paid routes; `/v1/x402-ping` remains exact-only for lightweight proof checks. Fetch the endpoint without payment and use the returned `payment-required` header as the live price before paying.
 
 Live quotes from `https://gpt55.558686.xyz/pricing.json` and unauthenticated HTTP `402` responses are authoritative. Directory pages can lag behind live x402 quote metadata.
 

@@ -28,6 +28,12 @@ description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools
 
 Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automations that need to choose the right x402 paid safety check before paying, signing calldata, signing EIP-712 typed data, or reviewing standing approvals.
 
+## Start Here
+
+- About to pay or sign: use the wallet signing risk kit first.
+- About to revoke, approve, or move treasury funds: use the approval risk auditor.
+- Selling an x402 or paid MCP API: use the merchant readiness page, then the seller intelligence or seller action plan endpoint.
+
 ## Live Links
 
 - Public kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
