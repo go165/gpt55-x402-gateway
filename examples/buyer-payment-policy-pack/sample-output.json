@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "policyUrl": "https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json",
+  "quoteUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score",
+  "safeToConsiderPayment": true,
+  "checks": {
+    "statusIs402": true,
+    "amountMatches": true,
+    "networkMatches": true,
+    "payToMatches": true
+  },
+  "amountAtomic": "6000",
+  "priceUsd": 0.006,
+  "network": "eip155:8453",
+  "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+  "nextStep": "A wallet-capable buyer can decide whether to create a real x402 payment."
+}
