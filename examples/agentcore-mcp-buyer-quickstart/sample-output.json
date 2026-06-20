@@ -1,0 +1,22 @@
+{
+  "safeToConsiderPayment": true,
+  "policyChecks": {
+    "statusIs402": true,
+    "hasAccepts": true,
+    "payToMatches": true,
+    "networkMatches": true,
+    "amountWithinBudget": true
+  },
+  "quote": {
+    "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score",
+    "quotedResource": "https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score?url=https%3A%2F%2Fgpt55.558686.xyz%2Fv1%2Fx402-ping&method=GET&expected_pay_to=0x1f0130669ca6fd02e025a984cc038f139df19a2f&expected_network=eip155%3A8453&max_price_usd=0.001&include_site_audit=true",
+    "amountAtomic": "6000",
+    "priceUsd": 0.006,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "maxTimeoutSeconds": 300
+  },
+  "nextAction": "If safeToConsiderPayment is true, hand this quote to your own x402 wallet/client. This script does not pay."
+}
