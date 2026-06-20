@@ -14,6 +14,7 @@ description: Buyer-ready x402 merchant-readiness path for paid API sellers, paid
   "url": "https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html",
   "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
   "offers": [
+    { "@type": "Offer", "name": "x402 Seller Mini Check", "price": "0.006", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check" },
     { "@type": "Offer", "name": "x402 Merchant Readiness Growth Plan", "price": "0.019", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/x402-growth-plan" },
     { "@type": "Offer", "name": "x402 Seller Intelligence Bundle", "price": "0.029", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/x402-seller-intel" },
     { "@type": "Offer", "name": "x402 Directory Rank Tracker", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/tools/x402-directory-rank-tracker" },
@@ -31,12 +32,14 @@ Buyer-ready path for x402 API sellers, paid MCP publishers, and agent-commerce b
 
 1. Read the live merchant-readiness page: https://gpt55.558686.xyz/x402/merchant-readiness
 2. Fetch the paid endpoint once without payment to read the live HTTP 402 quote.
-3. Buy the short growth plan when you need one prioritized checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
-4. Buy the seller-intelligence bundle when you need market benchmark, listing SEO, directory rank, buyer shortlist, and MCP integration evidence: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
+3. Buy the $0.006 seller mini-check when you need the lowest-friction first paid benchmark: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
+4. Buy the short growth plan when you need one prioritized checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
+5. Buy the seller-intelligence bundle when you need market benchmark, listing SEO, directory rank, buyer shortlist, and MCP integration evidence: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 
 ## Copy-Paste Quote Checks
 
 ```bash
+curl -i "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check"
 curl -i "https://gpt55.558686.xyz/v1/paid/x402-growth-plan"
 curl -i "https://gpt55.558686.xyz/v1/paid/x402-seller-intel"
 curl -s "https://gpt55.558686.xyz/x402/merchant-readiness.json"
@@ -45,6 +48,7 @@ curl -s "https://gpt55.558686.xyz/.well-known/x402"
 
 ## What Buyers Get
 
+- Seller mini-check: quick market benchmark and directory-positioning snapshot for a first paid x402 seller check.
 - Growth plan: prioritized metadata, pricing, directory, quote, and buyer-onboarding fixes.
 - Seller intelligence: market benchmark, listing SEO audit, opportunity scan, directory rank tracker, buyer shortlist, and MCP integration kit in one deterministic report.
 - Directory rank tracker: repeatable visibility check after marketplace or metadata changes.
@@ -54,6 +58,7 @@ curl -s "https://gpt55.558686.xyz/.well-known/x402"
 
 - Merchant readiness HTML: https://gpt55.558686.xyz/x402/merchant-readiness
 - Merchant readiness JSON: https://gpt55.558686.xyz/x402/merchant-readiness.json
+- Seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
 - Seller tools JSON: https://gpt55.558686.xyz/x402/seller-tools.json
 - Live x402 discovery: https://gpt55.558686.xyz/.well-known/x402
 - Live pricing: https://gpt55.558686.xyz/x402/live-prices.json
@@ -69,4 +74,4 @@ curl -s "https://gpt55.558686.xyz/.well-known/x402"
 
 ## Directory Listing Copy
 
-GPT-5.5 x402 Gateway provides buyer-ready x402 merchant-readiness, seller-intelligence, paid MCP listing audit, directory-rank tracking, and listing SEO audit tools over Base USDC. Sellers can quote the growth-plan endpoint for a short execution checklist or the seller-intelligence endpoint for a full deterministic go-to-market report.
+GPT-5.5 x402 Gateway provides buyer-ready x402 merchant-readiness, seller-intelligence, paid MCP listing audit, directory-rank tracking, and listing SEO audit tools over Base USDC. Sellers can quote the $0.006 seller mini-check for a first paid benchmark, the growth-plan endpoint for a short execution checklist, or the seller-intelligence endpoint for a full deterministic go-to-market report.
