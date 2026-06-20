@@ -55,6 +55,13 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 Live quotes from `https://gpt55.558686.xyz/pricing.json` and unauthenticated HTTP `402` responses are authoritative. Directory pages can lag behind live x402 quote metadata.
 
+## Live Quote and Chain Verification
+
+- Always fetch the target endpoint without a payment header first. The live HTTP `402` `payment-required` header is the authoritative quote for amount, network, asset, and `payTo`.
+- Settlement address: `0x1f0130669ca6fd02e025a984cc038f139df19a2f` on Base USDC.
+- Chain verification: check Base USDC `Transfer` events to that address on a Base explorer or RPC before treating a payment as settled.
+- Status endpoint: `https://gpt55.558686.xyz/x402/status`. If local log retention has gaps, prefer live `402` quotes and chain receipts over cached status summaries.
+
 ## Tool Surface
 
 The service exposes 100 MCP tools that route to direct x402-paid HTTP endpoints. Tool calls through the MCP facade return the direct endpoint, pricing, x402 discovery links, and example payload. Paid execution happens on the HTTP endpoint with x402 Base USDC or a private Bearer key; the MCP facade does not bypass payment.
