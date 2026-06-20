@@ -1,0 +1,40 @@
+# x402 Buyer Payment Policy Pack
+
+This example shows how an agent, MCP client, wallet policy engine, or Flowise node can fetch the public buyer policy and inspect the first paid x402 quote without paying, signing, registering, using KYC, or handling a private key.
+
+Primary assets:
+
+- Policy page: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack`
+- Policy JSON: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`
+- First paid decision endpoint: `https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score`
+- Expected network: `eip155:8453`
+- Expected payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+- Expected first quote amount: `6000` atomic USDC (`$0.006`)
+
+Run:
+
+```bash
+node examples/buyer-payment-policy-pack/check-first-quote.mjs
+```
+
+What it does:
+
+1. Downloads the policy JSON.
+2. Requests the first paid decision endpoint without an `X-PAYMENT` header.
+3. Parses the HTTP `402` quote body/header.
+4. Checks `amount`, `network`, and `payTo` against the policy.
+5. Prints a buyer decision object.
+
+Expected output shape:
+
+```json
+{
+  "ok": true,
+  "safeToConsiderPayment": true,
+  "amountAtomic": "6000",
+  "network": "eip155:8453",
+  "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+}
+```
+
+This is a quote-only readiness check. It is not revenue, settlement, signing, or payment.
