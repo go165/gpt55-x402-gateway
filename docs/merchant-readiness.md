@@ -59,6 +59,7 @@ curl -s "https://gpt55.558686.xyz/.well-known/x402"
 - Merchant readiness HTML: https://gpt55.558686.xyz/x402/merchant-readiness
 - Merchant readiness JSON: https://gpt55.558686.xyz/x402/merchant-readiness.json
 - Seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
+- Seller mini-check example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-mini-check
 - Seller tools JSON: https://gpt55.558686.xyz/x402/seller-tools.json
 - Live x402 discovery: https://gpt55.558686.xyz/.well-known/x402
 - Live pricing: https://gpt55.558686.xyz/x402/live-prices.json
