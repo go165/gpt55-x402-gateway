@@ -9,7 +9,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
-- Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, then use `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` or `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`.
+- Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the short execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full seller-intelligence bundle.
+- Directory or marketplace reviewer: use the GitHub Pages merchant-readiness brief at `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html` for copy-paste listing text and live quote steps.
 
 ## Public Endpoints
 
@@ -38,6 +39,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Merchant readiness: `https://gpt55.558686.xyz/x402/merchant-readiness`
 - Seller intelligence: `https://gpt55.558686.xyz/v1/paid/x402-seller-intel`
 - Seller action plan: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
+- Pages merchant-readiness brief: `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html`
 
 ## Market Positioning
 
