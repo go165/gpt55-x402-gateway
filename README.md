@@ -6,7 +6,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
-- Agent or wallet buyer evaluating paid x402 endpoints: start with the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, then use [examples/agent-commerce-suite/](examples/agent-commerce-suite/) or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
+- Agent or wallet buyer evaluating paid x402 endpoints: start with the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
@@ -26,6 +26,9 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
 - Agent Commerce Suite JSON: `https://gpt55.558686.xyz/x402/agent-commerce-suite.json`
+- Buyer payment policy pack: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack`
+- Buyer payment policy JSON: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`
+- Buyer payment policy example: [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/)
 - Agent Commerce Suite examples: [examples/agent-commerce-suite/](examples/agent-commerce-suite/)
 - AgentCore/MCP buyer quickstart: [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/)
 - Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
