@@ -18,6 +18,7 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
 - Merchant-readiness live page: https://gpt55.558686.xyz/x402/merchant-readiness
 - Seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
+- Seller mini-check example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-mini-check
 - Seller growth plan: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
 - Seller intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
