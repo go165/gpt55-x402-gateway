@@ -46,6 +46,13 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 - Live x402 status: https://gpt55.558686.xyz/x402/status
 - Default x402 facilitator: https://facilitator.payai.network
 
+## Live Quote and Chain Verification
+
+- Fetch the target endpoint without a payment header before paying.
+- Use the HTTP `402` `payment-required` header as the live quote for amount, network, asset, and payTo.
+- Settlement address: `0x1f0130669ca6fd02e025a984cc038f139df19a2f` on Base USDC.
+- If a status summary is stale or missing log history, verify settlement with Base USDC `Transfer` events to the settlement address.
+
 ## What It Routes
 
 - Before payment: use the x402 prepay trust check.
