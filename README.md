@@ -38,6 +38,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - EVM transaction risk decoder: `https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder`
 - Merchant readiness: `https://gpt55.558686.xyz/x402/merchant-readiness`
 - Seller mini-check: `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check`
+- Seller mini-check example pack: [examples/seller-mini-check/](examples/seller-mini-check/)
 - Seller intelligence: `https://gpt55.558686.xyz/v1/paid/x402-seller-intel`
 - Seller action plan: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
 - Pages merchant-readiness brief: `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html`
@@ -91,6 +92,8 @@ Core endpoints include:
 - `GET /v1/paid/x402-seller-intel`
 - `GET /v1/paid/x402-growth-plan`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
+
+Seller mini-check example: [examples/seller-mini-check/](examples/seller-mini-check/) shows how to fetch and decode the live HTTP 402 quote without paying, signing, registering, or using a private key.
 
 ## Buyer Smoke Tests
 
