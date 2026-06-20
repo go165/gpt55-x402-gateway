@@ -15,9 +15,13 @@ Use this pack for marketplaces and directories that require a human login, brows
 - OpenAPI: https://gpt55.558686.xyz/openapi.json
 - Pricing: https://gpt55.558686.xyz/pricing.json
 - Buyer guide: https://gpt55.558686.xyz/buyer-guide.json
+- Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
+- Merchant-readiness live page: https://gpt55.558686.xyz/x402/merchant-readiness
+- Seller growth plan: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
+- Seller intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
 - Network: Base USDC, eip155:8453
-- Default x402 facilitator: https://facilitator.payai.network
+- Default x402 facilitator: https://facilitator.openx402.ai
 - Fallback facilitator: https://facilitator.xpay.sh
 - CDP/Bazaar-compatible route: https://gpt55.558686.xyz/v1/paid/chat-cdp
 
@@ -49,8 +53,10 @@ x402, mcp, wallet-security, signing-safety, eip712, permit2, base-usdc, agentic-
 - EVM transaction risk decoder: $0.01
 - EIP-712 signature risk decoder: $0.01
 - Approval risk auditor: $0.01
-- Seller intelligence bundle: $0.01
-- Seller action plan: $0.009
+- Seller growth plan: $0.019
+- Seller intelligence bundle: $0.029
+- Directory rank tracker: $0.01
+- Listing SEO audit: $0.008
 
 ## Manual Channel Targets
 
