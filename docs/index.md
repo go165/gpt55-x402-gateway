@@ -48,6 +48,7 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 - Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
 - Live merchant-readiness page: https://gpt55.558686.xyz/x402/merchant-readiness
 - First paid seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
+- Seller mini-check example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-mini-check
 - Seller growth checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
 - Full seller-intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 - Default x402 facilitator: https://facilitator.openx402.ai
