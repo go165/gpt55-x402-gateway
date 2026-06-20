@@ -9,7 +9,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
-- Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the short execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full seller-intelligence bundle.
+- Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, quote `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check` for the lowest-friction $0.006 first paid check, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full bundle.
 - Directory or marketplace reviewer: use the GitHub Pages merchant-readiness brief at `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html` for copy-paste listing text and live quote steps.
 
 ## Public Endpoints
@@ -37,6 +37,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - EIP-712 signing risk decoder: `https://gpt55.558686.xyz/x402/eip712-signature-risk-decoder`
 - EVM transaction risk decoder: `https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder`
 - Merchant readiness: `https://gpt55.558686.xyz/x402/merchant-readiness`
+- Seller mini-check: `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check`
 - Seller intelligence: `https://gpt55.558686.xyz/v1/paid/x402-seller-intel`
 - Seller action plan: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
 - Pages merchant-readiness brief: `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html`
@@ -50,7 +51,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet and payment safety tools: paid deterministic EIP-712, EVM transaction, approval-risk, and x402 prepay trust checks for agents and wallets that need pre-signing or pre-payment review.
 - Wallet signing safety router: public copy-paste JSON, Markdown, and TypeScript assets route buyers to the right paid safety check before x402 payment, EVM calldata signing, EIP-712 typed-data signing, or approval review.
 - x402/MCP/Bazaar integration kits: paid deterministic endpoints for buyers and sellers that need copy-paste-ready integration payloads.
-- Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits.
+- Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits. Start with the $0.006 seller mini-check, then upgrade to the $0.019 growth plan or $0.029 seller-intelligence bundle.
 - Public x402 API listings commonly use per-call pricing around `$0.001-$0.01`; lead with the `$0.0001` compact endpoint for trials, then route larger buyers to `/v1/chat/completions/long` and `/v1/chat/completions/max`.
 - Gross revenue per 1M output tokens is about `$0.521` across the proportional chat tiers.
 - Public production quotes advertise exact and upto x402 on supported paid routes; `/v1/x402-ping` remains exact-only for lightweight proof checks. Fetch the endpoint without payment and use the returned `payment-required` header as the live price before paying.
@@ -86,6 +87,7 @@ Core endpoints include:
 - `GET /v1/paid/evm-transaction-risk-decoder`
 - `GET /v1/paid/eip712-signature-risk-decoder`
 - `POST /approval-risk-auditor/entrypoints/audit_approvals/invoke`
+- `GET /v1/paid/x402-seller-mini-check`
 - `GET /v1/paid/x402-seller-intel`
 - `GET /v1/paid/x402-growth-plan`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
