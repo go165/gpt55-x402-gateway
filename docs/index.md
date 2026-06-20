@@ -30,7 +30,7 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 
 ## Start Here
 
-- Agent or wallet buyer evaluating paid x402 endpoints: open the Agent Commerce Suite, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
+- Agent or wallet buyer evaluating paid x402 endpoints: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
 - About to pay or sign: use the wallet signing risk kit first.
 - About to revoke, approve, or move treasury funds: use the approval risk auditor.
 - Selling an x402 or paid MCP API: use the merchant readiness page, quote the $0.006 seller mini-check first, then buy the growth plan or seller intelligence when you need the deeper report.
@@ -40,6 +40,9 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 
 - Agent Commerce Suite: https://gpt55.558686.xyz/x402/agent-commerce-suite
 - Agent Commerce Suite JSON: https://gpt55.558686.xyz/x402/agent-commerce-suite.json
+- Buyer Payment Policy Pack: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack
+- Buyer Payment Policy JSON: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json
+- Buyer Payment Policy example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-payment-policy-pack
 - Agent Commerce Suite examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-commerce-suite
 - AgentCore/MCP buyer quickstart: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agentcore-mcp-buyer-quickstart
 - Public kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
