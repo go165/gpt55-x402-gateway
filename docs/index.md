@@ -32,7 +32,7 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 
 - About to pay or sign: use the wallet signing risk kit first.
 - About to revoke, approve, or move treasury funds: use the approval risk auditor.
-- Selling an x402 or paid MCP API: use the merchant readiness page, then buy the seller growth plan for a short checklist or seller intelligence for the full bundle.
+- Selling an x402 or paid MCP API: use the merchant readiness page, quote the $0.006 seller mini-check first, then buy the growth plan or seller intelligence when you need the deeper report.
 - Directory or marketplace reviewer: open the merchant-readiness brief for copy-paste listing text and live quote steps.
 
 ## Live Links
@@ -47,7 +47,8 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 - Live x402 status: https://gpt55.558686.xyz/x402/status
 - Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
 - Live merchant-readiness page: https://gpt55.558686.xyz/x402/merchant-readiness
-- First paid seller checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
+- First paid seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
+- Seller growth checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
 - Full seller-intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 - Default x402 facilitator: https://facilitator.openx402.ai
 
