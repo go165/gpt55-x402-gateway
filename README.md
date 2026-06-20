@@ -6,6 +6,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
+- Agent or wallet buyer evaluating paid x402 endpoints: start with the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, then use [examples/agent-commerce-suite/](examples/agent-commerce-suite/) to decode the first live quote without paying.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
@@ -23,6 +24,9 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
+- Agent Commerce Suite JSON: `https://gpt55.558686.xyz/x402/agent-commerce-suite.json`
+- Agent Commerce Suite examples: [examples/agent-commerce-suite/](examples/agent-commerce-suite/)
 - Buyer safety guide: [`BUYER_SAFETY.md`](BUYER_SAFETY.md)
 - Manual submission pack: [`SUBMISSION_PACK.md`](SUBMISSION_PACK.md)
 - Wallet signing risk kit: `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`
@@ -85,6 +89,7 @@ Core endpoints include:
 - `POST /v1/tools/x402-mcp-integration-kit`
 - `POST /v1/tools/x402-agentcore-integration-kit`
 - `GET /v1/tools/x402-prepay-trust-check`
+- `GET /v1/tools/x402-buyer-prepay-risk-score`
 - `GET /v1/paid/evm-transaction-risk-decoder`
 - `GET /v1/paid/eip712-signature-risk-decoder`
 - `POST /approval-risk-auditor/entrypoints/audit_approvals/invoke`
