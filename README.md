@@ -59,6 +59,10 @@ Expected paid result shapes:
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Agent Payment Launchpad examples: [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/)
 - Agent Payment Launchpad Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html`
+- Payment Evidence Center: `https://gpt55.558686.xyz/x402/payment-evidence-center`
+- Payment Evidence Center JSON: `https://gpt55.558686.xyz/x402/payment-evidence-center.json`
+- Payment Evidence Center examples: [examples/payment-evidence-center/](examples/payment-evidence-center/)
+- Payment Evidence Center Pages brief: `https://go165.github.io/gpt55-x402-gateway/payment-evidence-center.html`
 - Agent Payment Control Plane: `https://gpt55.558686.xyz/x402/agent-payment-control-plane`
 - Agent Payment Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-control-plane.json`
 - Agent Payment Control Plane examples: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/)
@@ -185,6 +189,8 @@ First purchase router example: [examples/first-purchase-router/](examples/first-
 Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) shows how to quote buyer prepay risk, EIP-712 signing risk, EVM transaction risk, and approval-risk routes without paying, signing, registering, or using a private key.
 
 x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/) shows how a real buyer can move from quote-only checks to an opt-in wallet-owned x402 payment and capture receipt headers. It defaults to quote-only and refuses to pay unless `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY` are provided by the buyer.
+
+Payment evidence center example: [examples/payment-evidence-center/](examples/payment-evidence-center/) shows how a buyer-side agent can verify live quote amount, Base network, `payTo`, spend cap, receipt headers, and paid JSON evidence before deciding whether a buyer-owned wallet should pay.
 
 Agent payment safety control plane example: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) shows how a buyer-side agent can load the safety control plane, quote the wallet-signing-safety first-purchase route, verify amount/network/payTo/spend cap, and stop before payment.
 
