@@ -105,6 +105,26 @@ async function fetchQuote(route) {
 }
 
 function paidRequest(route) {
+  if (route.id === 'seller-mini-check') {
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('url', 'https://gpt55.558686.xyz');
+    url.searchParams.set('query', 'x402 seller readiness');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
+  if (route.id === 'wallet-signing-risk') {
+    const typedData = {
+      domain: { chainId: 8453 },
+      primaryType: 'Permit',
+      message: { spender: '0x1111111111111111111111111111111111111111' },
+      types: { Permit: [{ name: 'spender', type: 'address' }] },
+    };
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('typed_data', JSON.stringify(typedData));
+    url.searchParams.set('chain', 'base');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
   if (route.id === 'mcp-integration-kit') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('base_url', 'https://gpt55.558686.xyz');
@@ -148,13 +168,20 @@ function paidRequest(route) {
 }
 
 function selectRoute(center, id) {
-  const routes = Array.isArray(center.firstPurchaseRoutes) ? center.firstPurchaseRoutes : [];
+  const routes = Array.isArray(center.firstPurchaseRoutes)
+    ? center.firstPurchaseRoutes
+    : Array.isArray(center.routes)
+      ? center.routes
+      : [];
   const route = routes.find((item) => item.id === id);
   if (!route) throw new Error(`Unknown ROUTE_ID=${id}. Available: ${routes.map((item) => item.id).join(', ')}`);
   return route;
 }
 
 function defaultCenterUrl(id) {
+  if (['mcp-integration-kit', 'wallet-signing-risk', 'seller-mini-check'].includes(id)) {
+    return 'https://gpt55.558686.xyz/x402/first-purchase-router.json';
+  }
   if (id === 'mcp-integration-kit') {
     return 'https://gpt55.558686.xyz/x402/agent-payment-readiness-lab.json';
   }

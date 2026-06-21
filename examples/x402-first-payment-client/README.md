@@ -43,4 +43,13 @@ MCP first-purchase route:
 ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ```
 
+Router-supported first-purchase routes:
+
+```bash
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
+ROUTE_ID=buyer-prepay-risk-score node first-payment-client.mjs
+ROUTE_ID=wallet-signing-risk node first-payment-client.mjs
+ROUTE_ID=seller-mini-check node first-payment-client.mjs
+```
+
 Quote-only runs are not revenue. Only a non-self buyer's settled x402 payment counts as external revenue.
