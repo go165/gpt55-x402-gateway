@@ -20,7 +20,7 @@ description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools
     { "@type": "Offer", "name": "EVM transaction risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/evm-transaction-risk-decoder" },
     { "@type": "Offer", "name": "EIP-712 signature risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder" }
   ],
-  "keywords": "x402, buyer conversion, quote to settle, wallet security, signing safety, EIP-712, Permit2, MCP, Flowise, Base USDC, agent payment safety"
+  "keywords": "x402, agent payments, buyer conversion, quote to settle, wallet security, signing safety, AI crawler monetization, pay-per-crawl, MCP, Base USDC, agent payment safety"
 }
 </script>
 
@@ -30,6 +30,8 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Start Here
 
+- Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Control Plane, then run the GitHub control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
+- Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, and an edge-worker checklist.
 - Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
 - Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
@@ -40,6 +42,14 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Live Links
 
+- Agent Payment Control Plane: https://gpt55.558686.xyz/x402/agent-payment-control-plane
+- Agent Payment Control Plane JSON: https://gpt55.558686.xyz/x402/agent-payment-control-plane.json
+- Agent Payment Control Plane Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html
+- Agent Payment Control Plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane
+- AI Crawler Monetization Kit: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit
+- AI Crawler Monetization Kit JSON: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json
+- AI Crawler Monetization Kit Pages brief: https://go165.github.io/gpt55-x402-gateway/ai-crawler-monetization-kit.html
+- AI Crawler Monetization Kit examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/ai-crawler-monetization-kit
 - First Purchase Router: https://gpt55.558686.xyz/x402/first-purchase-router
 - First Purchase Router JSON: https://gpt55.558686.xyz/x402/first-purchase-router.json
 - First Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/first-purchase-router.html

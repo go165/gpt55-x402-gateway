@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "paymentSent": false,
+  "controlPlaneUrl": "https://gpt55.558686.xyz/x402/agent-payment-control-plane.json",
+  "routeId": "wallet-signing-safety-pack",
+  "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+  "quote": {
+    "status": 402,
+    "amountAtomic": "18000",
+    "amountUsd": 0.018,
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "decision": {
+    "safeToConsiderPayment": true,
+    "expectedNetwork": "eip155:8453",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  }
+}

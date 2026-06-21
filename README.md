@@ -6,6 +6,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
+- Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
+- Content site, docs site, API publisher, or MCP service trying to monetize AI crawler/agent traffic: start with the AI Crawler Monetization Kit at `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`, then run [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) to generate protected routes, x402 discovery copy, `robots.txt`, `llms.txt`, edge-worker notes, and a launch checklist.
 - Buyer unsure which x402 route to buy first: start with the First Purchase Router at `https://gpt55.558686.xyz/x402/first-purchase-router`, then run [examples/first-purchase-router/](examples/first-purchase-router/) to verify the live quote without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: start with the Buyer Conversion Suite at `https://gpt55.558686.xyz/x402/buyer-conversion-suite`, then use [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/) to choose the safest first paid URL without paying.
 - Agent payment integrator: use the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
@@ -30,6 +32,14 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- Agent Payment Control Plane: `https://gpt55.558686.xyz/x402/agent-payment-control-plane`
+- Agent Payment Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-control-plane.json`
+- Agent Payment Control Plane examples: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/)
+- Agent Payment Control Plane Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html`
+- AI Crawler Monetization Kit: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`
+- AI Crawler Monetization Kit JSON: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json`
+- AI Crawler Monetization Kit examples: [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/)
+- AI Crawler Monetization Kit Pages brief: `https://go165.github.io/gpt55-x402-gateway/ai-crawler-monetization-kit.html`
 - First Purchase Router: `https://gpt55.558686.xyz/x402/first-purchase-router`
 - First Purchase Router JSON: `https://gpt55.558686.xyz/x402/first-purchase-router.json`
 - First Purchase Router examples: [examples/first-purchase-router/](examples/first-purchase-router/)
@@ -86,6 +96,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - True max-output GPT-5.5 request: `$0.066667`, up to 128000 output tokens.
 - Utility tools: from `$0.0001`.
 - Wallet and payment safety tools: paid deterministic EIP-712, EVM transaction, approval-risk, and x402 prepay trust checks for agents and wallets that need pre-signing or pre-payment review.
+- Agent payment control plane: a quote-to-settle control pack for agent wallets that need route selection, spend caps, `payTo` verification, wallet signing safety, MCP integration, and receipt evidence before a real x402 payment.
+- AI crawler monetization kit: a deterministic pay-per-crawl packaging tool for content sites, documentation sites, API publishers, and MCP services that want free discovery plus paid premium routes for AI crawlers and buyer agents.
 - Wallet signing safety router: public copy-paste JSON, Markdown, and TypeScript assets route buyers to the right paid safety check before x402 payment, EVM calldata signing, EIP-712 typed-data signing, or approval review.
 - x402/MCP/Bazaar integration kits: paid deterministic endpoints for buyers and sellers that need copy-paste-ready integration payloads.
 - Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits. Start with the $0.006 seller mini-check, then upgrade to the $0.019 growth plan or $0.029 seller-intelligence bundle.
@@ -137,6 +149,10 @@ First purchase router example: [examples/first-purchase-router/](examples/first-
 Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) shows how to quote buyer prepay risk, EIP-712 signing risk, EVM transaction risk, and approval-risk routes without paying, signing, registering, or using a private key.
 
 x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/) shows how a real buyer can move from quote-only checks to an opt-in wallet-owned x402 payment and capture receipt headers. It defaults to quote-only and refuses to pay unless `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY` are provided by the buyer.
+
+Agent payment control plane example: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) shows how a buyer-side agent can load the control plane JSON, choose a route, verify live quote amount/network/payTo against policy, and stop before payment unless the buyer opts in from their own wallet environment.
+
+AI crawler monetization example: [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) shows how a content/API/MCP seller can quote the paid crawler monetization kit and inspect the expected result shape before paying.
 
 Recommended quote-only checkout for the bundled wallet and prepay decision:
 

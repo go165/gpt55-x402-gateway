@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "paymentSent": false,
+  "endpoint": "https://gpt55.558686.xyz/v1/paid/x402-crawler-monetization-kit",
+  "quote": {
+    "status": 402,
+    "amountAtomic": "19000",
+    "amountUsd": 0.019,
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "safeToConsiderPayment": true,
+  "expectedPaidResult": [
+    "protectedRoutes",
+    "x402DiscoveryDraft",
+    "robotsTxt",
+    "llmsTxt",
+    "edgeWorkerSkeleton",
+    "mcpPaymentPolicy",
+    "launchChecklist"
+  ]
+}
