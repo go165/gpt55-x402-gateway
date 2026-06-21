@@ -11,6 +11,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Agent payment integrator: use the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
 - Agent/MCP buyer trying to move from quote to first payment: start with the Agent Payment Readiness Lab at `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`, then run [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/) to quote first-purchase routes without paying.
 - Wallet or agent buyer choosing the first safety purchase: start with `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase`, then run [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) to quote wallet/prepay routes without paying.
+- Agent or MCP buyer ready for checkout: start with `https://gpt55.558686.xyz/x402/agent-checkout-kit`, then run [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode for either `wallet-signing-safety-pack` or `mcp-integration-kit`.
 - Buyer ready to move from quote to a real first payment: use [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode first. Recommended route is `wallet-signing-safety-pack` with `MAX_USDC=0.02`; real payment mode must run only from a buyer-owned wallet environment.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
@@ -47,6 +48,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet and Prepay First Purchase JSON: `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json`
 - Wallet and Prepay First Purchase examples: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/)
 - Wallet and Prepay First Purchase Pages brief: `https://go165.github.io/gpt55-x402-gateway/wallet-prepay-first-purchase.html`
+- Agent Checkout Kit: `https://gpt55.558686.xyz/x402/agent-checkout-kit`
+- Agent Checkout Kit JSON: `https://gpt55.558686.xyz/x402/agent-checkout-kit.json`
 - x402 First Payment Client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/)
 - x402 First Payment Client Pages brief: `https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html`
 - Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
