@@ -8,6 +8,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 - Agent or wallet buyer evaluating paid x402 endpoints: start with the Buyer Conversion Suite at `https://gpt55.558686.xyz/x402/buyer-conversion-suite`, then use [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/) to choose the safest first paid URL without paying.
 - Agent payment integrator: use the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
+- Agent/MCP buyer trying to move from quote to first payment: start with the Agent Payment Readiness Lab at `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`, then run [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/) to quote first-purchase routes without paying.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
@@ -31,6 +32,10 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - MCP First Purchase Kit: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit`
 - MCP First Purchase Kit JSON: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json`
 - MCP First Purchase examples: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/)
+- Agent Payment Readiness Lab: `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`
+- Agent Payment Readiness Lab JSON: `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab.json`
+- Agent Payment Readiness examples: [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/)
+- Agent Payment Readiness Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-readiness.html`
 - Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
 - Agent Commerce Suite JSON: `https://gpt55.558686.xyz/x402/agent-commerce-suite.json`
 - Buyer payment policy pack: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack`
