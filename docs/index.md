@@ -31,6 +31,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Start Here
 
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Control Plane, then run the GitHub control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
+- Agent or MCP client that needs a local payment allowlist before spending: open the Agent Payment Policy Manifest, then run the GitHub policy checker to verify live 402 amount, asset, network, and payTo without paying.
 - Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, and an edge-worker checklist.
 - Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
@@ -46,6 +47,10 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Agent Payment Control Plane JSON: https://gpt55.558686.xyz/x402/agent-payment-control-plane.json
 - Agent Payment Control Plane Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html
 - Agent Payment Control Plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane
+- Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
+- Agent Payment Policy Manifest JSON: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest.json
+- Agent Payment Policy Manifest Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-manifest.html
+- Agent Payment Policy Manifest examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-policy-manifest
 - AI Crawler Monetization Kit: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit
 - AI Crawler Monetization Kit JSON: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json
 - AI Crawler Monetization Kit Pages brief: https://go165.github.io/gpt55-x402-gateway/ai-crawler-monetization-kit.html

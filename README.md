@@ -59,6 +59,7 @@ Expected paid result shapes:
 - Agent Payment Control Plane examples: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/)
 - Agent Payment Policy Manifest: [examples/agent-payment-policy-manifest/agent-payment-policy.json](examples/agent-payment-policy-manifest/agent-payment-policy.json)
 - Agent Payment Policy checker: [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/)
+- Agent Payment Policy Manifest Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-manifest.html`
 - Agent Payment Control Plane Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html`
 - AI Crawler Monetization Kit: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`
 - AI Crawler Monetization Kit JSON: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json`
