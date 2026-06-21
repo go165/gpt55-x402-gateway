@@ -1,0 +1,50 @@
+---
+title: x402 First Payment Client
+description: Buyer-owned x402 first payment client with quote-only default mode and opt-in real payment mode.
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "x402 First Payment Client",
+  "description": "Buyer-owned x402 first payment client for moving from quote-only checks to a real x402 payment and receipt capture. Default mode does not sign or pay.",
+  "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
+  "programmingLanguage": "JavaScript",
+  "runtimePlatform": "Node.js",
+  "url": "https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html"
+}
+</script>
+
+# x402 First Payment Client
+
+This is the bridge from quote to settlement for a real external buyer.
+
+Default mode is safe: it only fetches the live HTTP 402 quote and checks `amount`, `network`, and `payTo`.
+
+## Run Quote-only
+
+```bash
+node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+## Real Payment Mode
+
+Only the buyer should run this with a buyer-owned wallet.
+
+```bash
+PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+The script refuses to pay unless all quote checks pass and `PAY_REAL_X402=1` is explicitly set.
+
+## First Route
+
+- route: `buyer-prepay-risk-score`
+- paid URL: `https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score`
+- amount: `6000` atomic USDC
+- price: `$0.006`
+- network: `eip155:8453`
+- payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+
+Quote-only runs are not revenue. Only a non-self buyer's settled x402 payment counts as external revenue.

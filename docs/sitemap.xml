@@ -21,6 +21,10 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://go165.github.io/gpt55-x402-gateway/2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753.txt</loc>
     <priority>0.1</priority>
   </url>

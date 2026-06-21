@@ -50,6 +50,8 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Wallet and Prepay First Purchase JSON: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json
 - Wallet and Prepay First Purchase examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-prepay-first-purchase
 - Wallet and Prepay First Purchase Pages brief: https://go165.github.io/gpt55-x402-gateway/wallet-prepay-first-purchase.html
+- x402 First Payment Client examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-first-payment-client
+- x402 First Payment Client Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html
 - MCP First Purchase Kit: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit
 - MCP First Purchase Kit JSON: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json
 - MCP First Purchase examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit

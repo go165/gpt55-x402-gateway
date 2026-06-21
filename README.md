@@ -10,6 +10,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Agent payment integrator: use the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
 - Agent/MCP buyer trying to move from quote to first payment: start with the Agent Payment Readiness Lab at `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`, then run [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/) to quote first-purchase routes without paying.
 - Wallet or agent buyer choosing the first safety purchase: start with `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase`, then run [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) to quote wallet/prepay routes without paying.
+- Buyer ready to move from quote to a real first payment: use [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode first, then run the opt-in real payment mode only from a buyer-owned wallet environment.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
@@ -41,6 +42,8 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet and Prepay First Purchase JSON: `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json`
 - Wallet and Prepay First Purchase examples: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/)
 - Wallet and Prepay First Purchase Pages brief: `https://go165.github.io/gpt55-x402-gateway/wallet-prepay-first-purchase.html`
+- x402 First Payment Client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/)
+- x402 First Payment Client Pages brief: `https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html`
 - Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
 - Agent Commerce Suite JSON: `https://gpt55.558686.xyz/x402/agent-commerce-suite.json`
 - Buyer payment policy pack: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack`
@@ -122,6 +125,8 @@ Core endpoints include:
 MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the highest-signal MCP integration endpoint, check amount/network/payTo, and stop before payment.
 
 Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) shows how to quote buyer prepay risk, EIP-712 signing risk, EVM transaction risk, and approval-risk routes without paying, signing, registering, or using a private key.
+
+x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/) shows how a real buyer can move from quote-only checks to an opt-in wallet-owned x402 payment and capture receipt headers. It defaults to quote-only and refuses to pay unless `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY` are provided by the buyer.
 
 Seller mini-check example: [examples/seller-mini-check/](examples/seller-mini-check/) shows how to fetch and decode the live HTTP 402 quote without paying, signing, registering, or using a private key.
 

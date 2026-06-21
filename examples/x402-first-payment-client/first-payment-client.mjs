@@ -1,0 +1,187 @@
+const centerUrl = process.env.CENTER_URL || 'https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json';
+const routeId = process.env.ROUTE_ID || 'buyer-prepay-risk-score';
+const maxUsdc = Number(process.env.MAX_USDC || '0.01');
+const payReal = process.env.PAY_REAL_X402 === '1';
+const privateKey = process.env.EVM_PRIVATE_KEY || '';
+
+const center = await fetchJson(centerUrl);
+const route = selectRoute(center, routeId);
+const quote = await fetchQuote(route);
+const decision = evaluateQuote({ center, route, quote, maxUsdc });
+
+if (!payReal) {
+  print({
+    ok: true,
+    mode: 'quote-only',
+    paymentSent: false,
+    centerUrl,
+    routeId: route.id,
+    paidUrl: route.paidUrl,
+    quote,
+    decision,
+    nextAction: decision.safeToPay
+      ? 'Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment.'
+      : 'Do not pay. Fix quote mismatches first.',
+  });
+  process.exit(0);
+}
+
+if (!privateKey) {
+  throw new Error('PAY_REAL_X402=1 requires EVM_PRIVATE_KEY from a buyer-owned wallet.');
+}
+
+if (!decision.safeToPay) {
+  throw new Error(`Refusing to pay because quote checks failed: ${JSON.stringify(decision.checks)}`);
+}
+
+const paid = await payWithBuyerWallet({ route, privateKey });
+print({
+  ok: true,
+  mode: 'real-payment',
+  paymentSent: true,
+  centerUrl,
+  routeId: route.id,
+  paidUrl: route.paidUrl,
+  quote,
+  decision,
+  paid,
+  evidence: {
+    responseStatus: paid.status,
+    receiptId: paid.headers['x-x402-receipt-id'] || null,
+    receiptUrl: paid.headers['x-x402-receipt-url'] || null,
+  },
+});
+
+async function payWithBuyerWallet({ route, privateKey }) {
+  const [{ wrapFetchWithPayment }, { privateKeyToAccount }] = await Promise.all([
+    import('@x402/fetch'),
+    import('viem/accounts'),
+  ]);
+  const account = privateKeyToAccount(privateKey);
+  const x402Fetch = wrapFetchWithPayment(fetch, account);
+  const request = paidRequest(route);
+  const response = await x402Fetch(request.url, request.options);
+  const text = await response.text();
+  return {
+    status: response.status,
+    headers: Object.fromEntries(response.headers.entries()),
+    json: parseJson(text),
+    text: parseJson(text) ? undefined : text.slice(0, 2000),
+  };
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error(`GET ${url} failed: HTTP ${response.status}`);
+  return response.json();
+}
+
+async function fetchQuote(route) {
+  const request = paidRequest(route);
+  const response = await fetch(request.url, {
+    ...request.options,
+    headers: {
+      ...(request.options.headers || {}),
+      accept: 'application/json',
+    },
+  });
+  const header = response.headers.get('payment-required') || response.headers.get('x-payment-required');
+  const text = await response.text();
+  const decoded = decodePaymentRequired(header) || parseJson(text) || {};
+  const accepts = Array.isArray(decoded.accepts) ? decoded.accepts : [];
+  const exact = accepts.find((item) => item.scheme === 'exact') || accepts[0] || decoded;
+  const amountAtomic = String(exact.amount || exact.maxAmountRequired || '');
+  return {
+    status: response.status,
+    url: request.url,
+    method: request.options.method || 'GET',
+    amountAtomic,
+    amountUsd: amountAtomic ? Number(amountAtomic) / 1_000_000 : null,
+    scheme: exact.scheme || null,
+    network: exact.network || null,
+    asset: exact.asset || null,
+    payTo: exact.payTo || exact.pay_to || null,
+  };
+}
+
+function paidRequest(route) {
+  if (route.id === 'buyer-prepay-risk-score') {
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('url', 'https://gpt55.558686.xyz/v1/x402-ping');
+    url.searchParams.set('method', 'GET');
+    url.searchParams.set('expected_pay_to', route.expectedPayTo);
+    url.searchParams.set('expected_network', route.expectedNetwork);
+    url.searchParams.set('max_price_usd', '0.01');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
+  if (route.id === 'eip712-signature-risk-decoder') {
+    const typedData = {
+      domain: { chainId: 8453 },
+      primaryType: 'Permit',
+      message: { spender: '0x1111111111111111111111111111111111111111' },
+      types: { Permit: [{ name: 'spender', type: 'address' }] },
+    };
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('typed_data', JSON.stringify(typedData));
+    url.searchParams.set('chain', 'base');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
+  if (route.id === 'evm-transaction-risk-decoder') {
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('to', '0x0000000000000000000000000000000000000000');
+    url.searchParams.set('data', '0x');
+    url.searchParams.set('chain', 'base');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
+  return { url: route.paidUrl, options: { method: route.method === 'POST' ? 'POST' : 'GET' } };
+}
+
+function selectRoute(center, id) {
+  const routes = Array.isArray(center.firstPurchaseRoutes) ? center.firstPurchaseRoutes : [];
+  const route = routes.find((item) => item.id === id);
+  if (!route) throw new Error(`Unknown ROUTE_ID=${id}. Available: ${routes.map((item) => item.id).join(', ')}`);
+  return route;
+}
+
+function evaluateQuote({ center, route, quote, maxUsdc }) {
+  const policy = center.paymentPolicy || {};
+  const checks = {
+    statusIs402: quote.status === 402,
+    networkMatches: quote.network === (route.expectedNetwork || policy.expectedNetwork),
+    payToMatches: String(quote.payTo || '').toLowerCase() === String(route.expectedPayTo || policy.expectedPayTo || '').toLowerCase(),
+    amountMatchesRoute: String(quote.amountAtomic || '') === String(route.amountAtomic || ''),
+    withinSpendCap: typeof quote.amountUsd === 'number' && quote.amountUsd <= maxUsdc,
+  };
+  return {
+    safeToPay: Object.values(checks).every(Boolean),
+    checks,
+    maxUsdc,
+    expectedAmountAtomic: route.amountAtomic,
+    expectedNetwork: route.expectedNetwork || policy.expectedNetwork,
+    expectedPayTo: route.expectedPayTo || policy.expectedPayTo,
+  };
+}
+
+function decodePaymentRequired(value) {
+  if (!value) return null;
+  try {
+    return JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+  } catch {
+    return parseJson(value);
+  }
+}
+
+function parseJson(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+
+function print(value) {
+  console.log(JSON.stringify(value, null, 2));
+}

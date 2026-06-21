@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "mode": "quote-only",
+  "paymentSent": false,
+  "centerUrl": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json",
+  "routeId": "buyer-prepay-risk-score",
+  "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score",
+  "quote": {
+    "status": 402,
+    "amountAtomic": "6000",
+    "amountUsd": 0.006,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "decision": {
+    "safeToPay": true,
+    "checks": {
+      "statusIs402": true,
+      "networkMatches": true,
+      "payToMatches": true,
+      "amountMatchesRoute": true,
+      "withinSpendCap": true
+    }
+  },
+  "nextAction": "Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment."
+}
