@@ -18,6 +18,7 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Agent payment control plane: https://gpt55.558686.xyz/x402/agent-payment-control-plane
 - Agent payment control plane JSON: https://gpt55.558686.xyz/x402/agent-payment-control-plane.json
 - Agent payment control plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane
+- Agent payment policy manifest: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-policy-manifest
 - First-payment client: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-first-payment-client
 - Wallet safety first-purchase center: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase
 - Wallet safety paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json
@@ -48,11 +49,11 @@ Use this pack for marketplaces and directories that require a human login, brows
 
 ## Short Copy
 
-GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x402 payments: quote-first wallet safety, MCP first purchase examples, AI crawler monetization kits, and buyer-ready API audit tools over Base USDC.
+GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x402 payments: quote-first wallet safety, a machine-readable agent payment policy manifest, MCP first purchase examples, AI crawler monetization kits, and buyer-ready API audit tools over Base USDC.
 
 ## Long Copy
 
-GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
+GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with a local payment policy manifest, spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
 
 ## Buyer First-Purchase Commands
 

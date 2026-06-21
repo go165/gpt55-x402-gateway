@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "2026.06.21",
+  "name": "GPT-5.5 x402 Agent Payment Policy Manifest",
+  "purpose": "Buyer-owned policy for agents and MCP clients before they send any real x402 payment.",
+  "service": {
+    "baseUrl": "https://gpt55.558686.xyz",
+    "x402Discovery": "https://gpt55.558686.xyz/.well-known/x402",
+    "controlPlane": "https://gpt55.558686.xyz/x402/agent-payment-control-plane.json",
+    "firstPurchaseRouter": "https://gpt55.558686.xyz/x402/first-purchase-router.json",
+    "receiptMetadata": "https://gpt55.558686.xyz/.well-known/x402-receipts"
+  },
+  "paymentPolicy": {
+    "protocol": "x402",
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "maxUsdcPerFirstPurchase": 0.02,
+    "quoteBeforePay": true,
+    "privateKeyRequiredForQuote": false,
+    "realPaymentOptInOnly": true
+  },
+  "allowedFirstPurchaseRoutes": [
+    {
+      "id": "wallet-signing-safety-pack",
+      "intent": "Check one wallet, calldata, approval, and x402 prepay decision before an agent signs or pays.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "expectedMaxUsdc": 0.02,
+      "recommended": true
+    },
+    {
+      "id": "mcp-integration-kit",
+      "intent": "Prepare an MCP or agent runtime to call paid x402 tools with spending guardrails.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "expectedMaxUsdc": 0.02,
+      "recommended": true
+    },
+    {
+      "id": "seller-mini-check",
+      "intent": "Run the smallest seller-readiness check before buying a deeper seller intelligence report.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check",
+      "expectedMaxUsdc": 0.02,
+      "recommended": false
+    }
+  ],
+  "mustVerifyBeforePayment": [
+    "The live HTTP 402 quote is fetched immediately before payment.",
+    "The quoted network equals eip155:8453.",
+    "The quoted asset is USDC.",
+    "The quoted payTo equals 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+    "The quoted amount is less than or equal to maxUsdcPerFirstPurchase.",
+    "The buyer stores the paid JSON response and x-x402 receipt headers after settlement."
+  ],
+  "neverCountAsRevenue": [
+    "quote-only checks",
+    "self-payments",
+    "internal smoke tests",
+    "signature-only workbench activity"
+  ]
+}
