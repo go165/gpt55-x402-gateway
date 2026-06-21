@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "centerUrl": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json",
+  "policy": {
+    "paymentSent": false,
+    "expectedNetwork": "eip155:8453",
+    "expectedAsset": "USDC",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "firstPurchaseCapUsd": 0.01,
+    "noPrivateKeys": true,
+    "noBroadcast": true
+  },
+  "results": [
+    {
+      "id": "buyer-prepay-risk-score",
+      "advertisedPrice": "$0.006",
+      "advertisedAmountAtomic": "6000",
+      "quote": {
+        "status": 402,
+        "amountAtomic": "6000",
+        "amountUsd": 0.006,
+        "network": "eip155:8453",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      },
+      "safeToConsiderPayment": true
+    }
+  ],
+  "nextAction": "A wallet-capable buyer can choose one safe route and create a real x402 payment with their own client."
+}

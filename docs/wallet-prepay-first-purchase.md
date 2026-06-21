@@ -1,0 +1,57 @@
+---
+title: x402 Wallet and Prepay First Purchase Center
+description: Quote-only first-purchase path for x402 wallet safety, agent prepay risk, EIP-712, EVM calldata, and approval-risk buyers.
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "x402 Wallet and Prepay First Purchase Center",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "Buyer-ready x402 first-purchase center for wallet safety and prepay risk: quote-only curl commands, exact Base USDC amount/payTo/network policy, EIP-712/Permit2 risk decoder, EVM calldata risk decoder, approval-risk auditor, and agent prepay decision route.",
+  "url": "https://go165.github.io/gpt55-x402-gateway/wallet-prepay-first-purchase.html",
+  "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
+  "downloadUrl": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-prepay-first-purchase",
+  "keywords": "x402, wallet security, prepay risk, agent payments, MCP, Flowise, EIP-712, Permit2, EVM calldata, approval risk, Base USDC"
+}
+</script>
+
+# x402 Wallet and Prepay First Purchase Center
+
+Use this page when a wallet, agent runtime, MCP client, or Flowise node needs to choose the first low-cost paid safety check before paying or signing.
+
+## Live Assets
+
+- First-purchase center: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase
+- First-purchase JSON: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json
+- GitHub example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-prepay-first-purchase
+- x402 discovery: https://gpt55.558686.xyz/.well-known/x402
+- Live prices: https://gpt55.558686.xyz/x402/live-prices.json
+- Wallet signing kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
+
+## Quote-only Check
+
+```bash
+node examples/wallet-prepay-first-purchase/check-wallet-prepay-first-purchase.mjs
+```
+
+The example fetches public JSON and unauthenticated HTTP 402 quotes. It does not use private keys, sign, pay, broadcast, register, or do KYC.
+
+Expected policy values:
+
+- network: `eip155:8453`
+- asset: `USDC`
+- payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+- first-purchase cap: `0.01` USDC
+- payment sent by this check: `false`
+
+## Which Paid Route To Quote
+
+- Use `buyer-prepay-risk-score` when the question is: should my agent pay this x402 quote?
+- Use `eip712-signature-risk-decoder` when the question is: should this wallet sign typed data?
+- Use `evm-transaction-risk-decoder` when the question is: should this wallet sign transaction calldata?
+- Use `approval-risk-auditor` when the question is: which existing approvals need review?
+
+Only externally settled x402 payments from non-self buyers count as revenue. Quote-only runs are not revenue.
