@@ -1,5 +1,5 @@
-const centerUrl = process.env.CENTER_URL || 'https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json';
 const routeId = process.env.ROUTE_ID || 'buyer-prepay-risk-score';
+const centerUrl = process.env.CENTER_URL || defaultCenterUrl(routeId);
 const maxUsdc = Number(process.env.MAX_USDC || '0.01');
 const payReal = process.env.PAY_REAL_X402 === '1';
 const privateKey = process.env.EVM_PRIVATE_KEY || '';
@@ -105,6 +105,14 @@ async function fetchQuote(route) {
 }
 
 function paidRequest(route) {
+  if (route.id === 'mcp-integration-kit') {
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('base_url', 'https://gpt55.558686.xyz');
+    url.searchParams.set('service_name', 'GPT55 x402 Gateway');
+    url.searchParams.set('max_usdc_per_call', '0.01');
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
   if (route.id === 'buyer-prepay-risk-score') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('url', 'https://gpt55.558686.xyz/v1/x402-ping');
@@ -144,6 +152,13 @@ function selectRoute(center, id) {
   const route = routes.find((item) => item.id === id);
   if (!route) throw new Error(`Unknown ROUTE_ID=${id}. Available: ${routes.map((item) => item.id).join(', ')}`);
   return route;
+}
+
+function defaultCenterUrl(id) {
+  if (id === 'mcp-integration-kit') {
+    return 'https://gpt55.558686.xyz/x402/agent-payment-readiness-lab.json';
+  }
+  return 'https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json';
 }
 
 function evaluateQuote({ center, route, quote, maxUsdc }) {

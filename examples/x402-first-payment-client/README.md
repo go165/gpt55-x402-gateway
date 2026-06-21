@@ -37,4 +37,10 @@ Recommended first route:
 - network: `eip155:8453`
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 
+MCP first-purchase route:
+
+```bash
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
+```
+
 Quote-only runs are not revenue. Only a non-self buyer's settled x402 payment counts as external revenue.
