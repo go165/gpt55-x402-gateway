@@ -1,0 +1,44 @@
+{
+  "text": "Translated text.",
+  "id": "chatcmpl_sample",
+  "model": "gpt-5.5",
+  "usage": {
+    "prompt_tokens": 12,
+    "completion_tokens": 4,
+    "total_tokens": 16
+  },
+  "x402NextPurchase": {
+    "reason": "You completed a low-cost x402 tool payment. The next highest-intent purchase path is a buyer-side safety or MCP setup pack before a larger agent payment.",
+    "primary": {
+      "id": "wallet-signing-safety-pack",
+      "title": "Wallet signing safety pack",
+      "price": "$0.018",
+      "method": "GET or POST",
+      "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "quoteOnlyUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack?max_usdc_per_call=0.02",
+      "publicGuide": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane",
+      "useWhen": "Use before an agent or wallet signs EIP-712, Permit2, calldata, approval, or x402 prepay actions."
+    },
+    "secondary": {
+      "id": "x402-mcp-integration-kit",
+      "title": "x402 MCP integration kit",
+      "price": "$0.006",
+      "method": "POST",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "publicGuide": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
+      "useWhen": "Use when the buyer needs a copyable MCP or agent client setup with quote checks and spend caps."
+    },
+    "buyerPolicy": {
+      "network": "eip155:8453",
+      "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "firstPurchaseMaxUsd": 0.02,
+      "checkQuoteBeforePayment": true,
+      "verifyAmountPayToAndNetwork": true
+    },
+    "receipt": {
+      "id": null,
+      "header": "x-x402-receipt-url",
+      "note": "After a settled x402 payment, the response headers include a receipt URL that can be stored as proof of purchase."
+    }
+  }
+}

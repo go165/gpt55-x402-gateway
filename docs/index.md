@@ -31,6 +31,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Start Here
 
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Safety Control Plane, then run the GitHub safety-control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
+- Buyer agent that already received `x402NextPurchase`: open the x402 Next Purchase Router, then run the GitHub example to choose the next wallet-safety or MCP route without paying.
 - Buyer that needs the broader discovery and checkout map: open the Agent Payment Control Plane, then run the GitHub control-plane example to inspect route selection and quote policy without paying.
 - Agent or MCP client that needs a local payment allowlist before spending: open the Agent Payment Policy Manifest, then run the GitHub policy checker to verify live 402 amount, asset, network, and payTo without paying.
 - Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, and an edge-worker checklist.
@@ -52,6 +53,8 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Agent Payment Safety Control Plane JSON: https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json
 - Agent Payment Safety Control Plane Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html
 - Agent Payment Safety Control Plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-safety-control-plane
+- x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
+- x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
 - Agent Payment Policy Manifest JSON: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest.json
 - Agent Payment Policy Manifest Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-manifest.html

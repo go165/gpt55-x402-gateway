@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "paymentSent": false,
+  "selectedRoute": {
+    "id": "wallet-signing-safety-pack",
+    "title": "Wallet signing safety pack",
+    "price": "$0.018",
+    "method": "GET or POST",
+    "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+    "quoteOnlyUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack?max_usdc_per_call=0.02",
+    "publicGuide": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane",
+    "useWhen": "Use before an agent or wallet signs EIP-712, Permit2, calldata, approval, or x402 prepay actions."
+  },
+  "selectedPriceUsd": 0.018,
+  "maxFirstPurchaseUsd": 0.02,
+  "expectedNetwork": "eip155:8453",
+  "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+  "checks": {
+    "networkMatches": true,
+    "payToMatches": true,
+    "quoteBeforePayment": true,
+    "verifyQuoteFields": true,
+    "routeWithinLocalCap": true,
+    "routeWithinResponseCap": true
+  },
+  "nextStep": "Fetch https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack without X-PAYMENT first and verify the live 402 quote before any buyer-owned wallet pays."
+}

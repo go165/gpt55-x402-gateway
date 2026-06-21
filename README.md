@@ -7,6 +7,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 ## Start Here
 
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
+- Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
 - Buyer that needs the broader discovery and checkout map: use the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to inspect route selection and quote policy without paying.
 - Agent buyer that needs a machine-readable payment allowlist before any real spend: run [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/) to check live 402 quotes against route, budget, `payTo`, and network policy without signing or paying.
 - Content site, docs site, API publisher, or MCP service trying to monetize AI crawler/agent traffic: start with the AI Crawler Monetization Kit at `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`, then run [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) to generate protected routes, x402 discovery copy, `robots.txt`, `llms.txt`, edge-worker notes, and a launch checklist.
@@ -62,6 +63,8 @@ Expected paid result shapes:
 - Agent Payment Safety Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json`
 - Agent Payment Safety Control Plane examples: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/)
 - Agent Payment Safety Control Plane Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html`
+- x402 Next Purchase Router examples: [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/)
+- x402 Next Purchase Router Pages brief: `https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html`
 - Agent Payment Policy Manifest: [examples/agent-payment-policy-manifest/agent-payment-policy.json](examples/agent-payment-policy-manifest/agent-payment-policy.json)
 - Agent Payment Policy checker: [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/)
 - Agent Payment Policy Manifest Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-manifest.html`
@@ -181,6 +184,8 @@ Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](e
 x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/) shows how a real buyer can move from quote-only checks to an opt-in wallet-owned x402 payment and capture receipt headers. It defaults to quote-only and refuses to pay unless `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY` are provided by the buyer.
 
 Agent payment safety control plane example: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) shows how a buyer-side agent can load the safety control plane, quote the wallet-signing-safety first-purchase route, verify amount/network/payTo/spend cap, and stop before payment.
+
+x402 next purchase router example: [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) shows how a buyer-side agent can read `x402NextPurchase` from a paid tool response, choose the wallet-safety or MCP next route, enforce amount/network/payTo policy, and stop before payment.
 
 Agent payment control plane example: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) shows how a buyer-side agent can load the broader control plane JSON, choose a route, verify live quote amount/network/payTo against policy, and stop before payment unless the buyer opts in from their own wallet environment.
 
