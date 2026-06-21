@@ -1,0 +1,21 @@
+{
+  "suite": "https://gpt55.558686.xyz/x402/buyer-conversion-suite.json",
+  "policy": {
+    "maxUsdc": 0.01,
+    "expectedNetwork": "eip155:8453",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "paymentSent": false
+  },
+  "results": [
+    {
+      "id": "seller-mini-check",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check",
+      "advertisedPrice": "$0.006",
+      "quoteStatus": 402,
+      "quoteAmountAtomic": "6000",
+      "quoteNetwork": "eip155:8453",
+      "withinSpendCap": true,
+      "recommendation": "payable-first-choice-for-sellers"
+    }
+  ]
+}
