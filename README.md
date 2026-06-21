@@ -6,6 +6,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
+- Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
 - Buyer that needs the broader discovery and checkout map: use the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to inspect route selection and quote policy without paying.
@@ -56,6 +57,8 @@ Expected paid result shapes:
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- Agent Payment Launchpad examples: [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/)
+- Agent Payment Launchpad Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html`
 - Agent Payment Control Plane: `https://gpt55.558686.xyz/x402/agent-payment-control-plane`
 - Agent Payment Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-control-plane.json`
 - Agent Payment Control Plane examples: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/)
@@ -196,6 +199,7 @@ AI crawler monetization example: [examples/ai-crawler-monetization-kit/](example
 Recommended quote-only checkout for the bundled wallet and prepay decision:
 
 ```bash
+npm run launchpad:quote
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 

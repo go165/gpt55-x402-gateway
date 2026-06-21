@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "paymentSent": false,
+  "generatedAt": "2026-06-21T13:15:00.000Z",
+  "launchpad": {
+    "name": "Agent Payment Launchpad",
+    "purpose": "Turn x402 discovery and quote probes into a safe first-purchase decision for agent wallets, MCP clients, and x402 sellers.",
+    "safetyControlPlaneUrl": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json",
+    "controlPlaneUrl": "https://gpt55.558686.xyz/x402/agent-payment-control-plane.json",
+    "expectedNetwork": "eip155:8453",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "maxFirstPurchaseUsd": 0.02
+  },
+  "routes": [
+    {
+      "id": "wallet-signing-safety-pack",
+      "audience": "agent wallet or wallet UI",
+      "intent": "Check signing, approval, calldata, and x402 prepay risk before a real payment or signature.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "quoteOnlyUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack?typed_data=...",
+      "expectedAmountAtomic": "18000",
+      "quote": {
+        "status": 402,
+        "amountAtomic": "18000",
+        "amountUsd": 0.018,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      },
+      "checks": {
+        "safeToConsiderPayment": true
+      }
+    },
+    {
+      "id": "x402-mcp-integration-kit",
+      "audience": "MCP tool builder or agent payment integrator",
+      "intent": "Generate copy-paste MCP/x402 integration payloads and buyer-ready route metadata.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "quoteOnlyUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit?base_url=https%3A%2F%2Fgpt55.558686.xyz&service_name=GPT55+x402+Gateway&max_usdc_per_call=0.02",
+      "expectedAmountAtomic": "6000",
+      "quote": {
+        "status": 402,
+        "amountAtomic": "6000",
+        "amountUsd": 0.006,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      },
+      "checks": {
+        "safeToConsiderPayment": true
+      }
+    },
+    {
+      "id": "x402-seller-mini-check",
+      "audience": "x402 seller, paid API publisher, or marketplace reviewer",
+      "intent": "Run the lowest-friction paid seller-readiness check before buying larger seller intelligence.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check",
+      "quoteOnlyUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check?url=https%3A%2F%2Fgpt55.558686.xyz%2F.well-known%2Fx402&seller_url=https%3A%2F%2Fgpt55.558686.xyz&market=x402",
+      "expectedAmountAtomic": "6000",
+      "quote": {
+        "status": 402,
+        "amountAtomic": "6000",
+        "amountUsd": 0.006,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      },
+      "checks": {
+        "safeToConsiderPayment": true
+      }
+    }
+  ],
+  "buyerChecklist": [
+    "quote the paid URL without X-PAYMENT first",
+    "verify status, amount, network, asset, and payTo",
+    "stay under the buyer-owned spend cap",
+    "only then let a buyer-owned x402 wallet decide whether to pay"
+  ],
+  "receiptEvidence": {
+    "afterPayment": "A real buyer should capture the paid JSON response plus receipt headers and verify settlement externally.",
+    "headers": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ],
+    "metadata": "https://gpt55.558686.xyz/.well-known/x402-receipts"
+  },
+  "nextAction": "If all checks pass, route a real buyer to examples/x402-first-payment-client in buyer-owned wallet mode. This launchpad itself remains quote-only."
+}

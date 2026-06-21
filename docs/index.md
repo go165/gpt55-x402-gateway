@@ -20,7 +20,7 @@ description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools
     { "@type": "Offer", "name": "EVM transaction risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/evm-transaction-risk-decoder" },
     { "@type": "Offer", "name": "EIP-712 signature risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder" }
   ],
-  "keywords": "x402, agent payments, buyer conversion, quote to settle, wallet security, signing safety, AI crawler monetization, pay-per-crawl, MCP, Base USDC, agent payment safety"
+  "keywords": "x402, agent payments, buyer conversion, quote to settle, wallet security, signing safety, AI crawler monetization, pay-per-crawl, MCP, Base USDC, agent payment safety, agent payment launchpad"
 }
 </script>
 
@@ -30,6 +30,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Start Here
 
+- Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Safety Control Plane, then run the GitHub safety-control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
 - Buyer agent that already received `x402NextPurchase`: open the x402 Next Purchase Router, then run the GitHub example to choose the next wallet-safety or MCP route without paying.
 - Buyer that needs the broader discovery and checkout map: open the Agent Payment Control Plane, then run the GitHub control-plane example to inspect route selection and quote policy without paying.
@@ -45,6 +46,8 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Live Links
 
+- Agent Payment Launchpad Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html
+- Agent Payment Launchpad examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-launchpad
 - Agent Payment Control Plane: https://gpt55.558686.xyz/x402/agent-payment-control-plane
 - Agent Payment Control Plane JSON: https://gpt55.558686.xyz/x402/agent-payment-control-plane.json
 - Agent Payment Control Plane Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html
@@ -132,6 +135,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Quote-Only Checks
 
 ```bash
+npm run launchpad:quote
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
 curl -i "https://gpt55.558686.xyz/v1/tools/x402-prepay-trust-check?url=https%3A%2F%2Fgpt55.558686.xyz%2Fv1%2Fx402-ping&method=GET&expected_network=eip155%3A8453&expected_asset=USDC&max_price_usd=0.01"
