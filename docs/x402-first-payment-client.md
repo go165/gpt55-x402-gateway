@@ -40,11 +40,15 @@ The script refuses to pay unless all quote checks pass and `PAY_REAL_X402=1` is 
 
 ## First Route
 
-- route: `buyer-prepay-risk-score`
-- paid URL: `https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score`
-- amount: `6000` atomic USDC
-- price: `$0.006`
+- route: `wallet-signing-safety-pack`
+- paid URL: `https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack`
+- amount: `18000` atomic USDC
+- price: `$0.018`
 - network: `eip155:8453`
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+
+```bash
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+```
 
 Quote-only runs are not revenue. Only a non-self buyer's settled x402 payment counts as external revenue.

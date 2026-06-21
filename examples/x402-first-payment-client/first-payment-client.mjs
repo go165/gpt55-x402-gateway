@@ -1,6 +1,6 @@
-const routeId = process.env.ROUTE_ID || 'buyer-prepay-risk-score';
+const routeId = process.env.ROUTE_ID || 'wallet-signing-safety-pack';
 const centerUrl = process.env.CENTER_URL || defaultCenterUrl(routeId);
-const maxUsdc = Number(process.env.MAX_USDC || '0.01');
+const maxUsdc = Number(process.env.MAX_USDC || (routeId === 'wallet-signing-safety-pack' ? '0.02' : '0.01'));
 const payReal = process.env.PAY_REAL_X402 === '1';
 const privateKey = process.env.EVM_PRIVATE_KEY || '';
 
@@ -125,6 +125,25 @@ function paidRequest(route) {
     return { url: url.toString(), options: { method: 'GET' } };
   }
 
+  if (route.id === 'wallet-signing-safety-pack') {
+    const typedData = {
+      domain: { chainId: 8453 },
+      primaryType: 'Permit',
+      message: {
+        spender: '0x1111111111111111111111111111111111111111',
+        value: '115792089237316195423570985008687907853269984665640564039457584007913129639935',
+      },
+      types: { Permit: [{ name: 'spender', type: 'address' }] },
+    };
+    const url = new URL(route.paidUrl);
+    url.searchParams.set('typed_data', JSON.stringify(typedData));
+    url.searchParams.set('data', '0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff');
+    url.searchParams.set('chain', 'base');
+    url.searchParams.set('expected_chain_id', '8453');
+    url.searchParams.set('max_usdc_per_call', String(Math.max(maxUsdc, 0.02)));
+    return { url: url.toString(), options: { method: 'GET' } };
+  }
+
   if (route.id === 'mcp-integration-kit') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('base_url', 'https://gpt55.558686.xyz');
@@ -181,9 +200,6 @@ function selectRoute(center, id) {
 function defaultCenterUrl(id) {
   if (['mcp-integration-kit', 'wallet-signing-risk', 'seller-mini-check'].includes(id)) {
     return 'https://gpt55.558686.xyz/x402/first-purchase-router.json';
-  }
-  if (id === 'mcp-integration-kit') {
-    return 'https://gpt55.558686.xyz/x402/agent-payment-readiness-lab.json';
   }
   return 'https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json';
 }

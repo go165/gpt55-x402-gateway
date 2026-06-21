@@ -31,11 +31,17 @@ The script refuses to pay unless:
 
 Recommended first route:
 
-- `buyer-prepay-risk-score`
-- price: `$0.006`
-- amount: `6000` atomic USDC
+- `wallet-signing-safety-pack`
+- price: `$0.018`
+- amount: `18000` atomic USDC
 - network: `eip155:8453`
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+
+Wallet signing safety pack route:
+
+```bash
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+```
 
 MCP first-purchase route:
 
@@ -47,6 +53,7 @@ Router-supported first-purchase routes:
 
 ```bash
 ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ROUTE_ID=buyer-prepay-risk-score node first-payment-client.mjs
 ROUTE_ID=wallet-signing-risk node first-payment-client.mjs
 ROUTE_ID=seller-mini-check node first-payment-client.mjs

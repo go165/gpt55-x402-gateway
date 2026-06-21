@@ -45,7 +45,7 @@ Expected policy values:
 - network: `eip155:8453`
 - asset: `USDC`
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
-- first-purchase cap: `0.01` USDC
+- first-purchase cap: `0.02` USDC for `wallet-signing-safety-pack`; `0.01` USDC for lower-cost single checks
 - payment sent by this check: `false`
 
 ## Which Paid Route To Quote
@@ -62,6 +62,7 @@ Only externally settled x402 payments from non-self buyers count as revenue. Quo
 
 ```bash
 node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
 This checks the live 402 quote for `/v1/paid/wallet-signing-safety-pack`. The advertised price is `$0.018`; the expected amount is `18000` atomic USDC on `eip155:8453`.

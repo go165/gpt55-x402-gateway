@@ -3,12 +3,12 @@
   "mode": "quote-only",
   "paymentSent": false,
   "centerUrl": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json",
-  "routeId": "buyer-prepay-risk-score",
-  "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score",
+  "routeId": "wallet-signing-safety-pack",
+  "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
   "quote": {
     "status": 402,
-    "amountAtomic": "6000",
-    "amountUsd": 0.006,
+    "amountAtomic": "18000",
+    "amountUsd": 0.018,
     "scheme": "exact",
     "network": "eip155:8453",
     "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
