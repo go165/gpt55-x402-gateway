@@ -49,6 +49,7 @@ console.log(JSON.stringify({
     payTo: exact.payTo || null,
     maxTimeoutSeconds: exact.maxTimeoutSeconds || null,
   },
+  paidResultShapeUrl: 'https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json',
   nextAction: 'If safeToConsiderPayment is true, hand this quote to your own x402 wallet/client. This script does not pay.',
 }, null, 2));
 

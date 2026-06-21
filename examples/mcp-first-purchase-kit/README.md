@@ -25,4 +25,30 @@ The script only fetches public JSON and an unauthenticated HTTP 402 quote. It do
 - `network: "eip155:8453"`
 - `payTo: "0x1f0130669ca6fd02e025a984cc038f139df19a2f"`
 
+## What A Paid Buyer Gets
+
+The paid MCP integration kit is meant to be copied into an agent or MCP client setup. A successful paid response is expected to include:
+
+- remote MCP URL and service metadata
+- x402 discovery, pricing, and OpenAPI links
+- quote test commands for buyer-owned clients
+- spend cap and payTo verification guidance
+- integration checklist for MCP clients, Flowise builders, and agent runtimes
+
+See [`paid-result-shape.json`](paid-result-shape.json) for the fields a buyer can expect before deciding whether to pay.
+
+## Buyer-owned Payment Path
+
+After this quote-only check passes, a buyer can use the shared first-payment client in quote-only mode:
+
+```bash
+ROUTE_ID=mcp-integration-kit node ../x402-first-payment-client/first-payment-client.mjs
+```
+
+Real payment remains opt-in and must run only from a buyer-owned wallet environment:
+
+```bash
+PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node ../x402-first-payment-client/first-payment-client.mjs
+```
+
 Only an externally settled x402 payment from a non-self buyer counts as revenue. Running this quote-only example is not revenue.

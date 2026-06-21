@@ -165,6 +165,23 @@ function localBuyerGuide() {
   };
 }
 
+function normalizeBuyerGuideForWrapper(guide) {
+  const normalized = structuredClone(guide || localBuyerGuide());
+  normalized.payment = normalized.payment || {};
+  normalized.payment.schemes = ["exact"];
+  normalized.payment.exact = normalized.payment.exact || {
+    description: "Pay the fixed quoted amount for the selected endpoint.",
+  };
+  normalized.payment.upto = {
+    ...(normalized.payment.upto || {}),
+    enabled: false,
+    description: "Disabled in the public directory wrapper; fetch the live 402 quote and pay the exact amount.",
+  };
+  normalized.livePrices = normalized.livePrices || {};
+  normalized.livePrices.rule = "Fetch the target endpoint without payment and use the HTTP 402 payment-required header as the authoritative exact amount immediately before paying.";
+  return normalized;
+}
+
 function localPricing() {
   return {
     service: "GPT-5.5 x402 API Gateway",
@@ -277,7 +294,7 @@ const server = createServer(async (req, res) => {
       return jsonResponse(res, 200, await readJsonFile("./server.json"));
     }
     if (url.pathname === "/buyer-guide.json") {
-      return jsonResponse(res, 200, await remoteJson("/buyer-guide.json", localBuyerGuide()));
+      return jsonResponse(res, 200, normalizeBuyerGuideForWrapper(await remoteJson("/buyer-guide.json", localBuyerGuide())));
     }
     if (url.pathname === "/pricing.json") {
       return jsonResponse(res, 200, await remoteJson("/pricing.json", localPricing()));

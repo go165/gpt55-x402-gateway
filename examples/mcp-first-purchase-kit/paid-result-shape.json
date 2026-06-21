@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "tool": "x402McpIntegrationKit",
+  "service": {
+    "name": "GPT-5.5 x402 Gateway",
+    "baseUrl": "https://gpt55.558686.xyz",
+    "remoteMcpUrl": "https://gpt55.558686.xyz/mcp"
+  },
+  "x402": {
+    "discovery": "https://gpt55.558686.xyz/.well-known/x402",
+    "pricing": "https://gpt55.558686.xyz/pricing.json",
+    "openapi": "https://gpt55.558686.xyz/openapi.json",
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "buyerPolicy": {
+    "maxUsdcPerCall": 0.01,
+    "quoteFirst": true,
+    "privateKeyRequiredByService": false,
+    "accountRequired": false,
+    "kycRequired": false
+  },
+  "copyPaste": {
+    "quoteOnly": "ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs",
+    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"
+  },
+  "integrationChecklist": [
+    "Fetch the paid endpoint without X-PAYMENT immediately before payment.",
+    "Verify amountAtomic is 6000 or below the buyer's configured cap.",
+    "Verify network is eip155:8453.",
+    "Verify payTo is 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+    "Store the paid JSON response and any x402 receipt headers after settlement."
+  ]
+}

@@ -64,4 +64,16 @@ node examples/mcp-first-purchase-kit/check-mcp-first-purchase.mjs
 
 The example fetches public JSON and an unauthenticated HTTP 402 quote. It does not use private keys, sign, pay, broadcast, register, or do KYC.
 
+## Paid Result Shape
+
+The paid result is designed to answer the buyer's immediate MCP integration question, not just prove payment. It should provide:
+
+- remote MCP URL and service metadata
+- x402 discovery, pricing, and OpenAPI links
+- quote test commands for buyer-owned clients
+- spend cap and payTo verification guidance
+- integration checklist for MCP clients, Flowise builders, and agent runtimes
+
+GitHub expected result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json
+
 Only externally settled x402 payments from non-self buyers count as revenue. Quote-only runs are not revenue.
