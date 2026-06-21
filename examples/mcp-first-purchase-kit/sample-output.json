@@ -1,0 +1,21 @@
+{
+  "safeToConsiderPayment": true,
+  "policyChecks": {
+    "statusIs402": true,
+    "hasAccepts": true,
+    "payToMatches": true,
+    "networkMatches": true,
+    "amountMatchesKit": true,
+    "amountWithinBudget": true
+  },
+  "sourceKit": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json",
+  "quote": {
+    "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+    "amountAtomic": "6000",
+    "priceUsd": 0.006,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "nextAction": "If safeToConsiderPayment is true, hand this quote to your own x402 wallet/client. This script does not pay."
+}
