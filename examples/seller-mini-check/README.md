@@ -8,6 +8,12 @@ Endpoint:
 https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
 ```
 
+First-purchase pack:
+
+```text
+https://gpt55.558686.xyz/x402/seller-mini-check-first-purchase.json
+```
+
 Price:
 
 ```text
@@ -43,6 +49,12 @@ The quote tells your wallet or agent:
 node decode-quote.mjs
 ```
 
+Or check the live first-purchase policy and quote together:
+
+```bash
+node check-first-purchase.mjs
+```
+
 The script only reads the quote. It does not pay, sign, use a private key, register an account, or perform KYC.
 
 ## Paid Output
@@ -51,6 +63,8 @@ After a valid x402 payment, the endpoint returns a deterministic market benchmar
 
 - Growth checklist: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
 - Full seller intelligence: `https://gpt55.558686.xyz/v1/paid/x402-seller-intel`
+
+The policy JSON describes the expected paid result shape, including buyer-ready score, metadata gaps, directory gaps, and the recommended next step.
 
 ## Safety Boundary
 
