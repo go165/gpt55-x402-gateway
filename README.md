@@ -28,6 +28,9 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer Conversion Suite: `https://gpt55.558686.xyz/x402/buyer-conversion-suite`
 - Buyer Conversion Suite JSON: `https://gpt55.558686.xyz/x402/buyer-conversion-suite.json`
 - Buyer Conversion Suite examples: [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/)
+- MCP First Purchase Kit: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit`
+- MCP First Purchase Kit JSON: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json`
+- MCP First Purchase examples: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/)
 - Agent Commerce Suite: `https://gpt55.558686.xyz/x402/agent-commerce-suite`
 - Agent Commerce Suite JSON: `https://gpt55.558686.xyz/x402/agent-commerce-suite.json`
 - Buyer payment policy pack: `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack`
@@ -105,6 +108,8 @@ Core endpoints include:
 - `GET /v1/paid/x402-seller-intel`
 - `GET /v1/paid/x402-growth-plan`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
+
+MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the highest-signal MCP integration endpoint, check amount/network/payTo, and stop before payment.
 
 Seller mini-check example: [examples/seller-mini-check/](examples/seller-mini-check/) shows how to fetch and decode the live HTTP 402 quote without paying, signing, registering, or using a private key.
 
