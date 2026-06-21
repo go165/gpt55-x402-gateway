@@ -1,8 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const routeId = process.env.ROUTE_ID || 'wallet-signing-safety-pack';
 const centerUrl = process.env.CENTER_URL || defaultCenterUrl(routeId);
 const maxUsdc = Number(process.env.MAX_USDC || (routeId === 'wallet-signing-safety-pack' ? '0.02' : '0.01'));
 const payReal = process.env.PAY_REAL_X402 === '1';
 const privateKey = process.env.EVM_PRIVATE_KEY || '';
+const evidenceFile = process.env.EVIDENCE_FILE || path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  'last-run.evidence.json',
+);
 
 const center = await fetchJson(centerUrl);
 const route = selectRoute(center, routeId);
@@ -10,15 +18,18 @@ const quote = await fetchQuote(route);
 const decision = evaluateQuote({ center, route, quote, maxUsdc });
 
 if (!payReal) {
-  print({
+  await finish({
     ok: true,
     mode: 'quote-only',
     paymentSent: false,
+    generatedAt: new Date().toISOString(),
     centerUrl,
     routeId: route.id,
     paidUrl: route.paidUrl,
     quote,
+    buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
     decision,
+    evidenceFile,
     nextAction: decision.safeToPay
       ? 'Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment.'
       : 'Do not pay. Fix quote mismatches first.',
@@ -35,14 +46,16 @@ if (!decision.safeToPay) {
 }
 
 const paid = await payWithBuyerWallet({ route, privateKey });
-print({
+await finish({
   ok: true,
   mode: 'real-payment',
   paymentSent: true,
+  generatedAt: new Date().toISOString(),
   centerUrl,
   routeId: route.id,
   paidUrl: route.paidUrl,
   quote,
+  buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
   decision,
   paid,
   evidence: {
@@ -50,13 +63,20 @@ print({
     receiptId: paid.headers['x-x402-receipt-id'] || null,
     receiptUrl: paid.headers['x-x402-receipt-url'] || null,
   },
+  evidenceFile,
 });
 
 async function payWithBuyerWallet({ route, privateKey }) {
-  const [{ wrapFetchWithPayment }, { privateKeyToAccount }] = await Promise.all([
-    import('@x402/fetch'),
-    import('viem/accounts'),
-  ]);
+  let wrapFetchWithPayment;
+  let privateKeyToAccount;
+  try {
+    [{ wrapFetchWithPayment }, { privateKeyToAccount }] = await Promise.all([
+      import('@x402/fetch'),
+      import('viem/accounts'),
+    ]);
+  } catch (error) {
+    throw new Error(`Real payment mode needs dependencies installed first. Run npm install in the repository root. Original error: ${error.message}`);
+  }
   const account = privateKeyToAccount(privateKey);
   const x402Fetch = wrapFetchWithPayment(fetch, account);
   const request = paidRequest(route);
@@ -223,6 +243,21 @@ function evaluateQuote({ center, route, quote, maxUsdc }) {
   };
 }
 
+function buyerPolicySummary({ center, route, maxUsdc }) {
+  const policy = center.paymentPolicy || {};
+  return {
+    quoteBeforePay: true,
+    noPaymentByDefault: !payReal,
+    maxUsdc,
+    expectedAmountAtomic: route.amountAtomic,
+    expectedNetwork: route.expectedNetwork || policy.expectedNetwork,
+    expectedAsset: route.expectedAsset || policy.expectedAsset || null,
+    expectedPayTo: route.expectedPayTo || policy.expectedPayTo,
+    paymentOptInRequired: 'PAY_REAL_X402=1',
+    walletSource: 'buyer-owned EVM_PRIVATE_KEY only; never send private keys to the API',
+  };
+}
+
 function decodePaymentRequired(value) {
   if (!value) return null;
   try {
@@ -242,4 +277,16 @@ function parseJson(value) {
 
 function print(value) {
   console.log(JSON.stringify(value, null, 2));
+}
+
+async function finish(result) {
+  await writeEvidence(result);
+  print(result);
+}
+
+async function writeEvidence(result) {
+  if (process.env.EVIDENCE_FILE === '0') return;
+  await fs.promises.mkdir(path.dirname(evidenceFile), { recursive: true });
+  await fs.promises.writeFile(`${evidenceFile}.tmp`, `${JSON.stringify(result, null, 2)}\n`);
+  await fs.promises.rename(`${evidenceFile}.tmp`, evidenceFile);
 }

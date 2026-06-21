@@ -21,6 +21,7 @@ description: Buyer-owned x402 first payment client with quote-only default mode 
 This is the bridge from quote to settlement for a real external buyer.
 
 Default mode is safe: it only fetches the live HTTP 402 quote and checks `amount`, `network`, and `payTo`.
+Each run writes a local evidence file at `examples/x402-first-payment-client/last-run.evidence.json` unless `EVIDENCE_FILE=0` is set.
 
 ## Run Quote-only
 
@@ -28,11 +29,14 @@ Default mode is safe: it only fetches the live HTTP 402 quote and checks `amount
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
+The evidence file records the requested URL, live quote, spend cap, expected `payTo`, expected network, expected asset, and whether all prepay checks passed.
+
 ## Real Payment Mode
 
 Only the buyer should run this with a buyer-owned wallet.
 
 ```bash
+npm install
 PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 

@@ -1,3 +1,5 @@
 .env
 *.log
 node_modules/
+examples/x402-first-payment-client/last-run.evidence.json
+*.evidence.json

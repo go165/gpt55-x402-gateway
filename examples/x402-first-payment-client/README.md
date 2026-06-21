@@ -10,6 +10,17 @@ Default mode is quote-only. It does not sign, pay, broadcast, register, or use K
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
+The quote-only run writes `examples/x402-first-payment-client/last-run.evidence.json`.
+That file is local evidence for the buyer: requested URL, HTTP `402` quote,
+amount, asset, network, `payTo`, spend cap, and whether every prepay check passed.
+It is ignored by git.
+
+You can disable evidence writes for automation:
+
+```bash
+EVIDENCE_FILE=0 node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
 ## Real payment mode
 
 Real payment is opt-in and must be run by the buyer with their own wallet.
@@ -21,6 +32,12 @@ cp .env.example .env
 PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
+Install the optional payment dependencies before real payment mode:
+
+```bash
+npm install
+```
+
 The script refuses to pay unless:
 
 - `PAY_REAL_X402=1`
@@ -28,6 +45,10 @@ The script refuses to pay unless:
 - the live quote is HTTP `402`
 - `amount`, `network`, and `payTo` match the policy
 - the quote is within `MAX_USDC`
+
+The real-payment run stores the paid JSON response and receipt-like headers in
+the same evidence file. Do not send private keys or seed phrases to the API; the
+private key is used only inside the buyer's local Node process.
 
 Recommended first route:
 
