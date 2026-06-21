@@ -21,6 +21,27 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, quote `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check` for the lowest-friction $0.006 first paid check, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full bundle.
 - Directory or marketplace reviewer: use the GitHub Pages merchant-readiness brief at `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html` for copy-paste listing text and live quote steps.
 
+## For Buyers Ready To Pay
+
+Start quote-only. These commands do not use a private key, do not sign, and do not pay:
+
+```bash
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+Only after the live quote matches amount, network, asset, and `payTo`, a buyer-owned wallet environment can opt in to a real x402 payment:
+
+```bash
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+Expected paid result shapes:
+
+- Wallet safety pack: [examples/wallet-signing-safety-pack/paid-result-shape.json](examples/wallet-signing-safety-pack/paid-result-shape.json)
+- MCP integration kit: [examples/mcp-first-purchase-kit/paid-result-shape.json](examples/mcp-first-purchase-kit/paid-result-shape.json)
+
 ## Public Endpoints
 
 - Service: `https://gpt55.558686.xyz`
