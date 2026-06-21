@@ -20,6 +20,13 @@ Expected live policy:
 Use the result to decide which route a real buyer should pay with their own wallet:
 
 - `buyer-prepay-risk-score` for agent payment policy.
+- `wallet-signing-safety-pack` for one bundled sign/pay/manual-review decision.
 - `eip712-signature-risk-decoder` for typed-data signing risk.
 - `evm-transaction-risk-decoder` for calldata signing risk.
 - `approval-risk-auditor` for existing approval exposure.
+
+For the bundled route only:
+
+```bash
+node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
+```

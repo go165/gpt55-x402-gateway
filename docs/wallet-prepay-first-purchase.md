@@ -30,6 +30,7 @@ Use this page when a wallet, agent runtime, MCP client, or Flowise node needs to
 - x402 discovery: https://gpt55.558686.xyz/.well-known/x402
 - Live prices: https://gpt55.558686.xyz/x402/live-prices.json
 - Wallet signing kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit
+- Wallet signing safety pack example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-safety-pack
 
 ## Quote-only Check
 
@@ -50,8 +51,17 @@ Expected policy values:
 ## Which Paid Route To Quote
 
 - Use `buyer-prepay-risk-score` when the question is: should my agent pay this x402 quote?
+- Use `wallet-signing-safety-pack` when the question is: should this agent or wallet sign and pay after checking the same action bundle?
 - Use `eip712-signature-risk-decoder` when the question is: should this wallet sign typed data?
 - Use `evm-transaction-risk-decoder` when the question is: should this wallet sign transaction calldata?
 - Use `approval-risk-auditor` when the question is: which existing approvals need review?
 
 Only externally settled x402 payments from non-self buyers count as revenue. Quote-only runs are not revenue.
+
+## Bundled Wallet Signing Safety Pack
+
+```bash
+node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
+```
+
+This checks the live 402 quote for `/v1/paid/wallet-signing-safety-pack`. The advertised price is `$0.018`; the expected amount is `18000` atomic USDC on `eip155:8453`.

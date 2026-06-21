@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "paymentSent": false,
+  "route": {
+    "id": "wallet-signing-safety-pack",
+    "advertisedPrice": "$0.018",
+    "advertisedAmountAtomic": "18000"
+  },
+  "policy": {
+    "expectedNetwork": "eip155:8453",
+    "expectedAsset": "USDC",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "spendCapUsd": 0.02,
+    "privateKeysRequired": false,
+    "serviceSignsOrBroadcasts": false
+  },
+  "quote": {
+    "status": 402,
+    "amountAtomic": "18000",
+    "amountUsd": 0.018,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "safeToPay": true
+}
