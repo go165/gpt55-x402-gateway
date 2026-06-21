@@ -20,17 +20,18 @@ description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools
     { "@type": "Offer", "name": "EVM transaction risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/evm-transaction-risk-decoder" },
     { "@type": "Offer", "name": "EIP-712 signature risk decoder", "price": "0.01", "priceCurrency": "USD", "url": "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder" }
   ],
-  "keywords": "x402, wallet security, signing safety, EIP-712, Permit2, MCP, Flowise, Base USDC, agent payment safety"
+  "keywords": "x402, buyer conversion, quote to settle, wallet security, signing safety, EIP-712, Permit2, MCP, Flowise, Base USDC, agent payment safety"
 }
 </script>
 
-# x402 Wallet Signing Safety Router
+# x402 Buyer Conversion and Wallet Safety Router
 
-Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automations that need to choose the right x402 paid safety check before paying, signing calldata, signing EIP-712 typed data, or reviewing standing approvals.
+Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x402 sellers that need to turn a live HTTP 402 quote into a safe first purchase, receipt evidence, and a useful paid JSON result.
 
 ## Start Here
 
-- Agent or wallet buyer evaluating paid x402 endpoints: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
+- Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
+- Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
 - About to pay or sign: use the wallet signing risk kit first.
 - About to revoke, approve, or move treasury funds: use the approval risk auditor.
 - Selling an x402 or paid MCP API: use the merchant readiness page, quote the $0.006 seller mini-check first, then buy the growth plan or seller intelligence when you need the deeper report.
@@ -38,6 +39,9 @@ Copy-paste routing pack for wallets, MCP tools, Flowise agents, and DeFi automat
 
 ## Live Links
 
+- Buyer Conversion Suite: https://gpt55.558686.xyz/x402/buyer-conversion-suite
+- Buyer Conversion Suite JSON: https://gpt55.558686.xyz/x402/buyer-conversion-suite.json
+- Buyer Conversion Suite examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-conversion-suite
 - Agent Commerce Suite: https://gpt55.558686.xyz/x402/agent-commerce-suite
 - Agent Commerce Suite JSON: https://gpt55.558686.xyz/x402/agent-commerce-suite.json
 - Buyer Payment Policy Pack: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack
