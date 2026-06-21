@@ -66,3 +66,5 @@ ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payme
 ```
 
 This checks the live 402 quote for `/v1/paid/wallet-signing-safety-pack`. The advertised price is `$0.018`; the expected amount is `18000` atomic USDC on `eip155:8453`.
+
+Expected paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json

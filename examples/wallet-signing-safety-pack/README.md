@@ -19,3 +19,19 @@ Expected live policy:
 - advertised price: `$0.018`
 
 After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `copyPastePolicy`, and `checklist`.
+
+See [`paid-result-shape.json`](paid-result-shape.json) for the expected paid response fields before deciding whether to pay.
+
+## Buyer-owned Payment Path
+
+Quote-only checkout through the shared first-payment client:
+
+```bash
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node ../x402-first-payment-client/first-payment-client.mjs
+```
+
+Real payment remains opt-in and must run only from a buyer-owned wallet environment:
+
+```bash
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node ../x402-first-payment-client/first-payment-client.mjs
+```

@@ -44,6 +44,7 @@ console.log(JSON.stringify({
   quote,
   checks,
   safeToPay,
+  paidResultShapeUrl: 'https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json',
   nextAction: safeToPay
     ? 'A buyer-owned x402 client can pay this route with its own wallet and capture the paid JSON decision pack.'
     : 'Do not pay automatically. Review quote mismatches first.',

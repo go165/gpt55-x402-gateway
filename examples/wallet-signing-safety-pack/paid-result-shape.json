@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "tool": "walletSigningSafetyPack",
+  "route": {
+    "id": "wallet-signing-safety-pack",
+    "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+    "price": "$0.018",
+    "amountAtomic": "18000",
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "decision": {
+    "safeToProceed": false,
+    "riskLevel": "high",
+    "reason": "Example shape only. A real paid response evaluates the submitted typed data, calldata, approval, and x402 prepay policy."
+  },
+  "riskFlags": [
+    "unlimited_approval",
+    "spender_review_required",
+    "typed_data_chain_verified",
+    "x402_pay_to_verified"
+  ],
+  "checks": {
+    "eip712": {
+      "chainId": 8453,
+      "primaryType": "Permit",
+      "spender": "0x1111111111111111111111111111111111111111",
+      "flags": ["spender_review_required"]
+    },
+    "transaction": {
+      "method": "approve(address,uint256)",
+      "flags": ["unlimited_approval"]
+    },
+    "prepayPolicy": {
+      "expectedNetwork": "eip155:8453",
+      "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "maxUsdcPerCall": 0.02,
+      "quoteFirst": true
+    }
+  },
+  "copyPastePolicy": {
+    "quoteOnly": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs",
+    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"
+  },
+  "checklist": [
+    "Fetch the paid route without X-PAYMENT immediately before paying.",
+    "Verify amountAtomic is 18000 and within the buyer's cap.",
+    "Verify network is eip155:8453.",
+    "Verify payTo is 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+    "Review decision.safeToProceed and riskFlags before signing or broadcasting."
+  ]
+}
