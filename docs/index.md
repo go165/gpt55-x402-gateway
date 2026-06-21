@@ -42,6 +42,9 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer Conversion Suite: https://gpt55.558686.xyz/x402/buyer-conversion-suite
 - Buyer Conversion Suite JSON: https://gpt55.558686.xyz/x402/buyer-conversion-suite.json
 - Buyer Conversion Suite examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-conversion-suite
+- MCP First Purchase Kit: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit
+- MCP First Purchase Kit JSON: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json
+- MCP First Purchase examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit
 - Agent Commerce Suite: https://gpt55.558686.xyz/x402/agent-commerce-suite
 - Agent Commerce Suite JSON: https://gpt55.558686.xyz/x402/agent-commerce-suite.json
 - Buyer Payment Policy Pack: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack
