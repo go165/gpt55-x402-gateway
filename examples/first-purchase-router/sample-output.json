@@ -1,0 +1,27 @@
+{
+  "router": "https://gpt55.558686.xyz/x402/first-purchase-router.json",
+  "paymentSent": false,
+  "policy": {
+    "maxUsdc": 0.01,
+    "expectedNetwork": "eip155:8453",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "quoteFirst": true
+  },
+  "results": [
+    {
+      "id": "mcp-integration-kit",
+      "advertisedAmountAtomic": "6000",
+      "quote": {
+        "status": 402,
+        "amountAtomic": "6000",
+        "amountUsd": 0.006,
+        "network": "eip155:8453",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      },
+      "checks": {
+        "safeToPay": true,
+        "recommendation": "quote-ok: buyer-owned x402 client may run the opt-in payment command"
+      }
+    }
+  ]
+}

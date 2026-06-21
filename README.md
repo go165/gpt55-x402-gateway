@@ -6,6 +6,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
+- Buyer unsure which x402 route to buy first: start with the First Purchase Router at `https://gpt55.558686.xyz/x402/first-purchase-router`, then run [examples/first-purchase-router/](examples/first-purchase-router/) to verify the live quote without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: start with the Buyer Conversion Suite at `https://gpt55.558686.xyz/x402/buyer-conversion-suite`, then use [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/) to choose the safest first paid URL without paying.
 - Agent payment integrator: use the Agent Commerce Suite at `https://gpt55.558686.xyz/x402/agent-commerce-suite`, load the buyer payment policy at `https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json`, then use [examples/buyer-payment-policy-pack/](examples/buyer-payment-policy-pack/), [examples/agent-commerce-suite/](examples/agent-commerce-suite/), or [examples/agentcore-mcp-buyer-quickstart/](examples/agentcore-mcp-buyer-quickstart/) to decode the first live quote without paying.
 - Agent/MCP buyer trying to move from quote to first payment: start with the Agent Payment Readiness Lab at `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`, then run [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/) to quote first-purchase routes without paying.
@@ -28,6 +29,10 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- First Purchase Router: `https://gpt55.558686.xyz/x402/first-purchase-router`
+- First Purchase Router JSON: `https://gpt55.558686.xyz/x402/first-purchase-router.json`
+- First Purchase Router examples: [examples/first-purchase-router/](examples/first-purchase-router/)
+- First Purchase Router Pages brief: `https://go165.github.io/gpt55-x402-gateway/first-purchase-router.html`
 - Buyer Conversion Suite: `https://gpt55.558686.xyz/x402/buyer-conversion-suite`
 - Buyer Conversion Suite JSON: `https://gpt55.558686.xyz/x402/buyer-conversion-suite.json`
 - Buyer Conversion Suite examples: [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/)
@@ -123,6 +128,8 @@ Core endpoints include:
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
 
 MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the highest-signal MCP integration endpoint, check amount/network/payTo, and stop before payment.
+
+First purchase router example: [examples/first-purchase-router/](examples/first-purchase-router/) shows how to choose between MCP integration, buyer prepay risk, wallet signing risk, and seller mini-check routes, then verify live amount/network/payTo before any payment.
 
 Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) shows how to quote buyer prepay risk, EIP-712 signing risk, EVM transaction risk, and approval-risk routes without paying, signing, registering, or using a private key.
 

@@ -30,6 +30,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Start Here
 
+- Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
 - Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
 - About to pay or sign: use the wallet signing risk kit first.
@@ -39,6 +40,10 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Live Links
 
+- First Purchase Router: https://gpt55.558686.xyz/x402/first-purchase-router
+- First Purchase Router JSON: https://gpt55.558686.xyz/x402/first-purchase-router.json
+- First Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/first-purchase-router.html
+- First Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/first-purchase-router
 - Buyer Conversion Suite: https://gpt55.558686.xyz/x402/buyer-conversion-suite
 - Buyer Conversion Suite JSON: https://gpt55.558686.xyz/x402/buyer-conversion-suite.json
 - Buyer Conversion Suite examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-conversion-suite
