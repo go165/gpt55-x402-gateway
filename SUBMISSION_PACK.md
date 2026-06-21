@@ -4,17 +4,27 @@ Use this pack for marketplaces and directories that require a human login, brows
 
 ## Primary Product
 
-- Name: GPT-5.5 x402 Wallet Safety and Merchant Readiness
+- Name: GPT-5.5 x402 Agent Payment Control Plane
 - Canonical site: https://gpt55.558686.xyz
 - GitHub repository: https://github.com/go165/gpt55-x402-gateway
 - GitHub Pages docs: https://go165.github.io/gpt55-x402-gateway/
-- GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.18-wallet-safety-router
+- GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.21-agent-payment-control-plane
 - MCP endpoint: https://gpt55.558686.xyz/mcp
 - Server metadata: https://gpt55.558686.xyz/server.json
 - x402 discovery: https://gpt55.558686.xyz/.well-known/x402
 - OpenAPI: https://gpt55.558686.xyz/openapi.json
 - Pricing: https://gpt55.558686.xyz/pricing.json
 - Buyer guide: https://gpt55.558686.xyz/buyer-guide.json
+- Agent payment control plane: https://gpt55.558686.xyz/x402/agent-payment-control-plane
+- Agent payment control plane JSON: https://gpt55.558686.xyz/x402/agent-payment-control-plane.json
+- Agent payment control plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane
+- First-payment client: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-first-payment-client
+- Wallet safety first-purchase center: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase
+- Wallet safety paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json
+- MCP first-purchase kit: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit
+- MCP paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json
+- AI crawler monetization kit: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit
+- AI crawler monetization example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/ai-crawler-monetization-kit
 - Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
 - Merchant-readiness live page: https://gpt55.558686.xyz/x402/merchant-readiness
 - Seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
@@ -38,15 +48,31 @@ Use this pack for marketplaces and directories that require a human login, brows
 
 ## Short Copy
 
-GPT-5.5 x402 Gateway provides OpenAI-compatible GPT-5.5 calls plus buyer-ready wallet safety, signing-risk, approval-risk, x402 prepay trust, MCP, and merchant-readiness tools over Base USDC x402 payments.
+GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x402 payments: quote-first wallet safety, MCP first purchase examples, AI crawler monetization kits, and buyer-ready API audit tools over Base USDC.
 
 ## Long Copy
 
-GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic text/web/JSON utilities, wallet signing safety, EVM calldata risk decoding, EIP-712 / Permit2 typed-data risk decoding, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The wallet-safety assets include copy-paste JSON, Markdown, and TypeScript examples for agents, wallets, Flowise builders, and MCP tools. The service does not require buyers to send private keys, seed phrases, or custody credentials; callers quote first, verify amount/network/asset/payTo/facilitator, and then pay exact or upto Base USDC x402 quotes when they choose a paid check.
+GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
+
+## Buyer First-Purchase Commands
+
+Quote-only, no private key, no payment:
+
+```bash
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+Buyer-owned opt-in payment mode:
+
+```bash
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+```
 
 ## Tags
 
-x402, mcp, wallet-security, signing-safety, eip712, permit2, base-usdc, agentic-commerce, merchant-readiness, buyer-ready-api-audit, openai-compatible, gpt-5-5, flowise, agent-payment-safety
+x402, x402-payments, agent-payments, payment-control-plane, pay-per-crawl, mcp, wallet-security, signing-safety, eip712, permit2, base-usdc, agentic-commerce, merchant-readiness, buyer-ready-api-audit, openai-compatible, gpt-5-5
 
 ## Price Anchors
 
@@ -54,6 +80,9 @@ x402, mcp, wallet-security, signing-safety, eip712, permit2, base-usdc, agentic-
 - x402 prepay trust check: $0.004
 - EVM transaction risk decoder: $0.01
 - EIP-712 signature risk decoder: $0.01
+- Wallet signing safety pack: $0.018
+- MCP integration kit: $0.006
+- AI crawler monetization kit: $0.019
 - Approval risk auditor: $0.01
 - Seller mini-check: $0.006
 - Seller growth plan: $0.019
