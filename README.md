@@ -7,6 +7,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 ## Start Here
 
 - Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
+- Seller/operator trying to understand why x402 quotes are not turning into paid calls: run [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) to separate quote-only traffic from payment-header, verify, and settle events. It is read-only and never signs or pays.
 - Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: inspect `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` field `firstPurchaseCheckoutContract`, then run `npm run wallet-checkout:contract` and `npm run wallet-policy:quote` before any private key or payment is involved.
@@ -68,6 +69,7 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - MCP server metadata: `https://gpt55.558686.xyz/server.json`
 - Directory channel registry: [directory-channel-registry.json](directory-channel-registry.json)
 - Directory channel health check: [examples/directory-channel-health/](examples/directory-channel-health/)
+- Checkout drop-off summary: [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/)
 - x402 discovery: `https://gpt55.558686.xyz/.well-known/x402`
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
@@ -238,6 +240,8 @@ Agent payment control plane example: [examples/agent-payment-control-plane/](exa
 Agent payment policy manifest: [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/) gives buyer agents a local allowlist for first-purchase routes, a 0.02 USDC cap, expected Base USDC `payTo`, and a quote-only checker that refuses mismatched live 402 quotes.
 
 AI crawler monetization example: [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) shows how a content/API/MCP seller can quote the paid crawler monetization kit and inspect the expected result shape before paying.
+
+Checkout drop-off summary: [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) shows how an x402 seller can diagnose whether buyers stop at quote-only inspection, payment-header verification, or settlement. It parses local JSONL logs only and never signs, pays, or submits directory entries.
 
 Recommended quote-only checkout for the bundled wallet and prepay decision:
 
