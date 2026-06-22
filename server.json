@@ -19,6 +19,51 @@
       "url": "https://gpt55.558686.xyz/mcp/sse"
     }
   ],
+  "authentication": {
+    "type": "x402-payment-header",
+    "apiKeyRequired": false,
+    "accountRequired": false,
+    "kycRequired": false,
+    "privateKeyUploadRequired": false,
+    "quoteFirst": true,
+    "header": "X-PAYMENT",
+    "summary": "Buyers fetch a live HTTP 402 quote, verify amount/network/payTo locally, then retry with an x402 payment header. No API key, registration, KYC, or private-key upload is required by this service."
+  },
+  "payment": {
+    "protocol": "x402",
+    "network": "eip155:8453",
+    "asset": "USDC on Base",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "pricingType": "paid-per-call",
+    "freeTier": false,
+    "subscriptionRequired": false,
+    "firstPurchasePrice": "$0.0001 translate canary, then $0.006 MCP or seller mini-check, $0.018 wallet signing safety pack"
+  },
+  "firstPurchase": {
+    "quoteOnlyGuide": "https://gpt55.558686.xyz/x402/first-payment-client",
+    "downloadableClient": "https://gpt55.558686.xyz/x402/first-payment-client.mjs",
+    "mcpGuide": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
+    "walletGuide": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase",
+    "quoteOnlyCommand": "curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs && npm install @x402/fetch viem && ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs"
+  },
+  "directorySummary": "x402 paid-per-call MCP and OpenAI-compatible gateway. Not an API-key or free-tier service: public buyers use quote-first Base USDC payment, keep private keys local, and can test the $0.0001 translate canary before higher-value MCP, wallet-safety, and merchant-readiness tools.",
+  "keywords": [
+    "x402",
+    "mcp",
+    "agent-payments",
+    "base-usdc",
+    "wallet-signing-safety",
+    "mcp-first-purchase",
+    "merchant-readiness",
+    "buyer-ready-api-audit",
+    "quote-before-pay"
+  ],
+  "categories": [
+    "agent-payments",
+    "mcp-server",
+    "wallet-security",
+    "x402-commerce"
+  ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "protocol": "x402",
