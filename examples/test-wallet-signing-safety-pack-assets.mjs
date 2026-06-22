@@ -22,6 +22,7 @@ assertIncludes(readme, 'npm run receipt:verify', 'README links receipt verifier 
 assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape');
 assertIncludes(readme, 'payment-policy-decision.mjs', 'README mentions policy decision script');
 assertIncludes(readme, 'paymentPolicyDecision', 'README names paid policy decision field');
+assertIncludes(readme, 'agentEnforcementPayload', 'README names agent enforcement payload field');
 
 const script = fs.readFileSync('examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs', 'utf8');
 assertIncludes(script, 'receiptEvidence', 'quote checker emits receipt evidence guidance');
@@ -38,6 +39,10 @@ assert(paidShape.receiptEvidence?.verifierCommand?.includes('npm run receipt:ver
 assert(paidShape.copyPastePolicy?.quoteOnly?.includes('MAX_USDC=0.02'), 'paid result shape includes capped quote-only command');
 assert(paidShape.paymentPolicyDecision?.action === 'allow', 'paid result shape includes paymentPolicyDecision');
 assert(paidShape.paymentPolicyInputs?.quote_pay_to, 'paid result shape includes paymentPolicyInputs quote_pay_to');
+assert(paidShape.agentEnforcementPayload?.mcpToolPolicy, 'paid result shape includes MCP enforcement policy');
+assert(paidShape.agentEnforcementPayload?.flowiseGuardConfig, 'paid result shape includes Flowise guard config');
+assert(paidShape.agentEnforcementPayload?.walletRuntimeGuard, 'paid result shape includes wallet runtime guard');
+assert(paidShape.agentEnforcementPayload?.receiptBinding, 'paid result shape includes receipt binding');
 
 const sampleOutput = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/sample-output.json', 'utf8'));
 assert(sampleOutput.paymentSent === false, 'sample output is quote-only');

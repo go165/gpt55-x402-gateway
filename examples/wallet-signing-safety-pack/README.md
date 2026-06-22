@@ -21,7 +21,9 @@ Expected live policy:
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 - advertised price: `$0.018`
 
-After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
+After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
+
+`agentEnforcementPayload` is the copy-paste integration contract for buyer agents. It includes `mcpToolPolicy`, `flowiseGuardConfig`, `walletRuntimeGuard`, and `receiptBinding` so an MCP client, Flowise node, or wallet runtime can block, allow, or require manual review without inventing its own policy shape.
 
 See [`paid-result-shape.json`](paid-result-shape.json) for the expected paid response fields before deciding whether to pay.
 
