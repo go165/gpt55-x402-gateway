@@ -69,6 +69,24 @@ This checks the live 402 quote for `/v1/paid/wallet-signing-safety-pack`. The ad
 
 Expected paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json
 
+## After Payment: Use The Guard Examples
+
+The paid `wallet-signing-safety-pack` result includes `paymentPolicyDecision`, `paymentPolicyInputs`, and `agentEnforcementPayload`.
+
+Copy that paid JSON into the wallet guard examples when a buyer agent needs to enforce the result before MCP, Flowise, or wallet-runtime execution:
+
+```bash
+npm run wallet-guard:mcp
+npm run wallet-guard:flowise
+npm run wallet-guard:runtime
+```
+
+- MCP enforcement gate: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/mcp-enforcement-gate.mjs
+- Flowise wallet guard node: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/flowise-wallet-guard-node.mjs
+- Wallet runtime guard: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs
+
+These examples consume the paid result JSON. They do not use private keys, sign, pay, broadcast, register, or do KYC.
+
 After payment, save `x-x402-receipt-id` and `x-x402-receipt-url` from the paid response. Use the x402 Receipt Verifier to recompute `receiptHash`, `actionRef`, `payTo`, network, amount, route, and transaction evidence:
 
 ```bash

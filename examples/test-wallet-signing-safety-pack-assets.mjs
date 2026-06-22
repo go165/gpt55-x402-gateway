@@ -68,6 +68,13 @@ assert(sampleOutput.receiptEvidence?.verifierCommand?.includes('npm run receipt:
 const docsPage = fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8');
 assertIncludes(docsPage, 'x402 Receipt Verifier', 'Pages brief points to receipt verifier');
 assertIncludes(docsPage, 'x-x402-receipt-id', 'Pages brief explains receipt header');
+assertIncludes(docsPage, 'agentEnforcementPayload', 'Pages brief names paid enforcement payload');
+assertIncludes(docsPage, 'npm run wallet-guard:mcp', 'Pages brief shows MCP guard command');
+assertIncludes(docsPage, 'npm run wallet-guard:flowise', 'Pages brief shows Flowise guard command');
+assertIncludes(docsPage, 'npm run wallet-guard:runtime', 'Pages brief shows wallet runtime guard command');
+assertIncludes(docsPage, 'mcp-enforcement-gate.mjs', 'Pages brief links MCP enforcement gate');
+assertIncludes(docsPage, 'flowise-wallet-guard-node.mjs', 'Pages brief links Flowise guard node');
+assertIncludes(docsPage, 'wallet-runtime-guard.mjs', 'Pages brief links wallet runtime guard');
 
 const rootReadme = fs.readFileSync('README.md', 'utf8');
 assertIncludes(rootReadme, 'examples/wallet-signing-safety-pack', 'root README links wallet safety pack');
