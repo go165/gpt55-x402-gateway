@@ -7,6 +7,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 ## Start Here
 
 - Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
+- Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
@@ -67,6 +68,10 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
 - Agent Payment Launchpad examples: [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/)
 - Agent Payment Launchpad Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html`
+- x402 Translate First Purchase: `https://gpt55.558686.xyz/x402/translate-first-purchase`
+- x402 Translate First Purchase JSON: `https://gpt55.558686.xyz/x402/translate-first-purchase.json`
+- x402 Translate First Purchase examples: [examples/translate-first-purchase/](examples/translate-first-purchase/)
+- x402 Translate First Purchase Pages brief: `https://go165.github.io/gpt55-x402-gateway/translate-first-purchase.html`
 - Payment Evidence Center: `https://gpt55.558686.xyz/x402/payment-evidence-center`
 - Payment Evidence Center JSON: `https://gpt55.558686.xyz/x402/payment-evidence-center.json`
 - Payment Evidence Center examples: [examples/payment-evidence-center/](examples/payment-evidence-center/)
@@ -225,9 +230,12 @@ AI crawler monetization example: [examples/ai-crawler-monetization-kit/](example
 Recommended quote-only checkout for the bundled wallet and prepay decision:
 
 ```bash
+npm run translate:first-quote
 npm run launchpad:quote
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
+
+Translate first-purchase example: [examples/translate-first-purchase/](examples/translate-first-purchase/) shows how to fetch the live `/v1/tools/translate` HTTP 402 quote, verify amount/network/payTo/spend cap, and stop before payment. It is designed as the lowest-friction first paid route before a buyer upgrades into wallet safety, MCP integration, or the agent payment risk gate.
 
 Seller mini-check example: [examples/seller-mini-check/](examples/seller-mini-check/) shows how to fetch and decode the live HTTP 402 quote without paying, signing, registering, or using a private key.
 

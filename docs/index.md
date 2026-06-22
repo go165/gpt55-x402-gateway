@@ -31,6 +31,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Start Here
 
 - Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
+- Buyer agent looking for the lowest-friction first paid tool with verified external settlement: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
@@ -51,6 +52,10 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 - Agent Payment Launchpad Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html
 - Agent Payment Launchpad examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-launchpad
+- x402 Translate First Purchase: https://gpt55.558686.xyz/x402/translate-first-purchase
+- x402 Translate First Purchase JSON: https://gpt55.558686.xyz/x402/translate-first-purchase.json
+- x402 Translate First Purchase Pages brief: https://go165.github.io/gpt55-x402-gateway/translate-first-purchase.html
+- x402 Translate First Purchase examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/translate-first-purchase
 - Payment Evidence Center: https://gpt55.558686.xyz/x402/payment-evidence-center
 - Payment Evidence Center JSON: https://gpt55.558686.xyz/x402/payment-evidence-center.json
 - Payment Evidence Center Pages brief: https://go165.github.io/gpt55-x402-gateway/payment-evidence-center.html
@@ -150,6 +155,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Quote-Only Checks
 
 ```bash
+npm run translate:first-quote
 npm run launchpad:quote
 npm run risk-gate:quote
 npm run payment-evidence:quote
