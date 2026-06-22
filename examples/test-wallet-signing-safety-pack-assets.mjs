@@ -1,0 +1,52 @@
+import fs from 'node:fs';
+
+const requiredFiles = [
+  'examples/wallet-signing-safety-pack/README.md',
+  'examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs',
+  'examples/wallet-signing-safety-pack/paid-result-shape.json',
+  'examples/wallet-signing-safety-pack/sample-output.json',
+  'docs/wallet-prepay-first-purchase.md',
+  'README.md',
+];
+
+for (const file of requiredFiles) {
+  assert(fs.existsSync(file), `${file} exists`);
+}
+
+const readme = fs.readFileSync('examples/wallet-signing-safety-pack/README.md', 'utf8');
+assertIncludes(readme, 'quote-only', 'README states quote-only path');
+assertIncludes(readme, 'does not use private keys', 'README states no private keys in quote-only mode');
+assertIncludes(readme, 'x-x402-receipt-id', 'README explains receipt-id header');
+assertIncludes(readme, 'npm run receipt:verify', 'README links receipt verifier command');
+assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape');
+
+const script = fs.readFileSync('examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs', 'utf8');
+assertIncludes(script, 'receiptEvidence', 'quote checker emits receipt evidence guidance');
+assertIncludes(script, 'x-x402-receipt-url', 'quote checker names receipt URL header');
+
+const paidShape = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/paid-result-shape.json', 'utf8'));
+assert(paidShape.receiptEvidence?.headers?.includes('x-x402-receipt-id'), 'paid result shape includes receipt-id header');
+assert(paidShape.receiptEvidence?.verifierCommand?.includes('npm run receipt:verify'), 'paid result shape includes verifier command');
+assert(paidShape.copyPastePolicy?.quoteOnly?.includes('MAX_USDC=0.02'), 'paid result shape includes capped quote-only command');
+
+const sampleOutput = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/sample-output.json', 'utf8'));
+assert(sampleOutput.paymentSent === false, 'sample output is quote-only');
+assert(sampleOutput.receiptEvidence?.verifierCommand?.includes('npm run receipt:verify'), 'sample output links receipt verifier');
+
+const docsPage = fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8');
+assertIncludes(docsPage, 'x402 Receipt Verifier', 'Pages brief points to receipt verifier');
+assertIncludes(docsPage, 'x-x402-receipt-id', 'Pages brief explains receipt header');
+
+const rootReadme = fs.readFileSync('README.md', 'utf8');
+assertIncludes(rootReadme, 'examples/wallet-signing-safety-pack', 'root README links wallet safety pack');
+assertIncludes(rootReadme, 'npm run receipt:verify', 'root README shows post-payment verifier');
+
+function assertIncludes(text, needle, label) {
+  assert(text.includes(needle), `${label}: missing ${needle}`);
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}

@@ -47,6 +47,12 @@ Expected paid result shapes:
 - Wallet safety pack: [examples/wallet-signing-safety-pack/paid-result-shape.json](examples/wallet-signing-safety-pack/paid-result-shape.json)
 - MCP integration kit: [examples/mcp-first-purchase-kit/paid-result-shape.json](examples/mcp-first-purchase-kit/paid-result-shape.json)
 
+After a buyer-owned wallet payment, save `x-x402-receipt-id` and `x-x402-receipt-url`, then verify the receipt before trusting automated follow-up actions:
+
+```bash
+npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{receiptId}
+```
+
 ## Public Endpoints
 
 - Service: `https://gpt55.558686.xyz`

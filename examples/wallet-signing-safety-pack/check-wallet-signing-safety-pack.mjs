@@ -44,6 +44,14 @@ console.log(JSON.stringify({
   quote,
   checks,
   safeToPay,
+  receiptEvidence: {
+    headers: [
+      'x-x402-receipt-id',
+      'x-x402-receipt-url',
+    ],
+    receiptLookupTemplate: 'https://gpt55.558686.xyz/x402/receipts/{receiptId}',
+    verifierCommand: 'npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{receiptId}',
+  },
   paidResultShapeUrl: 'https://github.com/go165/gpt55-x402-gateway/blob/main/examples/wallet-signing-safety-pack/paid-result-shape.json',
   nextAction: safeToPay
     ? 'A buyer-owned x402 client can pay this route with its own wallet and capture the paid JSON decision pack.'

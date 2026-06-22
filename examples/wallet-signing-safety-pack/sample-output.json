@@ -22,5 +22,13 @@
     "network": "eip155:8453",
     "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
   },
+  "receiptEvidence": {
+    "headers": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ],
+    "receiptLookupTemplate": "https://gpt55.558686.xyz/x402/receipts/{receiptId}",
+    "verifierCommand": "npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{receiptId}"
+  },
   "safeToPay": true
 }

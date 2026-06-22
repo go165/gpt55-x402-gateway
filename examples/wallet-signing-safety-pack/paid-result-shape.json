@@ -43,11 +43,30 @@
     "quoteOnly": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs",
     "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"
   },
+  "receiptEvidence": {
+    "headers": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ],
+    "receiptLookupTemplate": "https://gpt55.558686.xyz/x402/receipts/{receiptId}",
+    "verifierCommand": "npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{receiptId}",
+    "verifies": [
+      "receiptHash",
+      "actionRef",
+      "payTo",
+      "network",
+      "amount",
+      "route",
+      "transaction"
+    ]
+  },
   "checklist": [
     "Fetch the paid route without X-PAYMENT immediately before paying.",
     "Verify amountAtomic is 18000 and within the buyer's cap.",
     "Verify network is eip155:8453.",
     "Verify payTo is 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+    "After payment, save x-x402-receipt-id and x-x402-receipt-url with the paid JSON result.",
+    "Run npm run receipt:verify against the receipt URL before trusting automated follow-up actions.",
     "Review decision.safeToProceed and riskFlags before signing or broadcasting."
   ]
 }
