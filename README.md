@@ -214,6 +214,8 @@ x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-f
 
 Wallet signing safety payment-policy example: [examples/wallet-signing-safety-pack/](examples/wallet-signing-safety-pack/) shows how to fetch the live wallet safety pack quote, turn amount/network/payTo/asset into `paymentPolicyInputs`, and compute a local `allow` or `deny` decision before any wallet-owned payment.
 
+Wallet signing guard examples: [examples/wallet-signing-safety-pack/](examples/wallet-signing-safety-pack/) includes `npm run wallet-guard:mcp`, `npm run wallet-guard:flowise`, and `npm run wallet-guard:runtime` for applying a paid `agentEnforcementPayload` in MCP, Flowise, and buyer-owned wallet runtimes without signing or paying again.
+
 Payment evidence center example: [examples/payment-evidence-center/](examples/payment-evidence-center/) shows how a buyer-side agent can verify live quote amount, Base network, `payTo`, spend cap, receipt headers, and paid JSON evidence before deciding whether a buyer-owned wallet should pay.
 
 x402 receipt verifier example: [examples/receipt-verifier/](examples/receipt-verifier/) shows how a buyer-side agent can recompute `receiptHash`, `actionRef`, `verification.digest`, expected Base USDC network, `payTo`, amount cap, route, and transaction evidence after a buyer-owned payment. The sample verifier does not use a private key, sign, or send payment.
@@ -235,6 +237,9 @@ Recommended quote-only checkout for the bundled wallet and prepay decision:
 ```bash
 npm run translate:first-quote
 npm run wallet-policy:quote
+npm run wallet-guard:mcp
+npm run wallet-guard:flowise
+npm run wallet-guard:runtime
 npm run launchpad:quote
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ```

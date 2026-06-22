@@ -11,6 +11,9 @@
     "launchpad:quote": "node examples/agent-payment-launchpad/agent-payment-launchpad.mjs",
     "translate:first-quote": "node examples/translate-first-purchase/translate-first-purchase.mjs",
     "wallet-policy:quote": "node examples/wallet-signing-safety-pack/payment-policy-decision.mjs",
+    "wallet-guard:mcp": "node examples/wallet-signing-safety-pack/mcp-enforcement-gate.mjs",
+    "wallet-guard:flowise": "node examples/wallet-signing-safety-pack/flowise-wallet-guard-node.mjs",
+    "wallet-guard:runtime": "node examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs",
     "risk-gate:quote": "node examples/agent-payment-risk-gate/agent-payment-risk-gate.mjs",
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
     "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs"

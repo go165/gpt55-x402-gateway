@@ -7,6 +7,9 @@ This first-purchase example is for wallets, agent runtimes, MCP clients, and Flo
 ```bash
 node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
 npm run wallet-policy:quote
+npm run wallet-guard:mcp
+npm run wallet-guard:flowise
+npm run wallet-guard:runtime
 ```
 
 The checks fetch public JSON and unauthenticated HTTP 402 quotes. This quote-only path does not use private keys, sign, pay, broadcast, register, or do KYC.
@@ -24,6 +27,12 @@ Expected live policy:
 After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
 
 `agentEnforcementPayload` is the copy-paste integration contract for buyer agents. It includes `mcpToolPolicy`, `flowiseGuardConfig`, `walletRuntimeGuard`, and `receiptBinding` so an MCP client, Flowise node, or wallet runtime can block, allow, or require manual review without inventing its own policy shape.
+
+Copy-paste guard examples:
+
+- `mcp-enforcement-gate.mjs` reads `mcpToolPolicy` and returns whether an MCP tool call may continue.
+- `flowise-wallet-guard-node.mjs` reads `flowiseGuardConfig` and returns a Flowise-style stop/manual-review decision.
+- `wallet-runtime-guard.mjs` reads `walletRuntimeGuard` plus `receiptBinding` and returns signing/payment gates for a buyer-owned wallet runtime.
 
 See [`paid-result-shape.json`](paid-result-shape.json) for the expected paid response fields before deciding whether to pay.
 

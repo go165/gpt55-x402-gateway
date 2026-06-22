@@ -4,6 +4,9 @@ const requiredFiles = [
   'examples/wallet-signing-safety-pack/README.md',
   'examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs',
   'examples/wallet-signing-safety-pack/payment-policy-decision.mjs',
+  'examples/wallet-signing-safety-pack/mcp-enforcement-gate.mjs',
+  'examples/wallet-signing-safety-pack/flowise-wallet-guard-node.mjs',
+  'examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs',
   'examples/wallet-signing-safety-pack/paid-result-shape.json',
   'examples/wallet-signing-safety-pack/sample-output.json',
   'docs/wallet-prepay-first-purchase.md',
@@ -23,6 +26,9 @@ assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape
 assertIncludes(readme, 'payment-policy-decision.mjs', 'README mentions policy decision script');
 assertIncludes(readme, 'paymentPolicyDecision', 'README names paid policy decision field');
 assertIncludes(readme, 'agentEnforcementPayload', 'README names agent enforcement payload field');
+assertIncludes(readme, 'mcp-enforcement-gate.mjs', 'README links MCP enforcement gate');
+assertIncludes(readme, 'flowise-wallet-guard-node.mjs', 'README links Flowise guard node');
+assertIncludes(readme, 'wallet-runtime-guard.mjs', 'README links wallet runtime guard');
 
 const script = fs.readFileSync('examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs', 'utf8');
 assertIncludes(script, 'receiptEvidence', 'quote checker emits receipt evidence guidance');
@@ -32,6 +38,17 @@ const policyScript = fs.readFileSync('examples/wallet-signing-safety-pack/paymen
 assertIncludes(policyScript, 'paymentPolicyDecision', 'policy script names paid policy decision field');
 assertIncludes(policyScript, 'paymentPolicyInputs', 'policy script emits payment policy inputs');
 assertIncludes(policyScript, 'paymentSent: false', 'policy script is quote-only');
+
+for (const guardFile of [
+  'examples/wallet-signing-safety-pack/mcp-enforcement-gate.mjs',
+  'examples/wallet-signing-safety-pack/flowise-wallet-guard-node.mjs',
+  'examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs',
+]) {
+  const guard = fs.readFileSync(guardFile, 'utf8');
+  assertIncludes(guard, 'agentEnforcementPayload', `${guardFile} reads agentEnforcementPayload`);
+  assertIncludes(guard, 'paymentSent: false', `${guardFile} does not pay`);
+  assertIncludes(guard, 'x-x402-receipt-id', `${guardFile} preserves receipt evidence requirement`);
+}
 
 const paidShape = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/paid-result-shape.json', 'utf8'));
 assert(paidShape.receiptEvidence?.headers?.includes('x-x402-receipt-id'), 'paid result shape includes receipt-id header');
@@ -56,6 +73,7 @@ const rootReadme = fs.readFileSync('README.md', 'utf8');
 assertIncludes(rootReadme, 'examples/wallet-signing-safety-pack', 'root README links wallet safety pack');
 assertIncludes(rootReadme, 'npm run receipt:verify', 'root README shows post-payment verifier');
 assertIncludes(rootReadme, 'npm run wallet-policy:quote', 'root README shows wallet policy quote command');
+assertIncludes(rootReadme, 'npm run wallet-guard:mcp', 'root README shows MCP wallet guard command');
 
 function assertIncludes(text, needle, label) {
   assert(text.includes(needle), `${label}: missing ${needle}`);
