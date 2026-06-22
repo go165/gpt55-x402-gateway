@@ -17,6 +17,7 @@ const route = selectRoute(center, routeId);
 const quote = await fetchQuote(route);
 const decision = evaluateQuote({ center, route, quote, maxUsdc });
 const buyerPaymentReadiness = buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxUsdc });
+const buyerPaymentHandoff = buildBuyerPaymentHandoff({ route, quote, decision, buyerPaymentReadiness, maxUsdc });
 
 if (!payReal) {
   await finish({
@@ -31,6 +32,7 @@ if (!payReal) {
     buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
     decision,
     buyerPaymentReadiness,
+    buyerPaymentHandoff,
     evidenceFile,
     nextAction: decision.safeToPay
       ? 'Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment.'
@@ -60,6 +62,7 @@ await finish({
   buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
   decision,
   buyerPaymentReadiness,
+  buyerPaymentHandoff,
   paid,
   evidence: {
     responseStatus: paid.status,
@@ -317,6 +320,54 @@ function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxU
       : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs`,
     mustPassChecks: Object.keys(decision.checks),
     evidenceAfterPayment: ['mode', 'paymentSent', 'paid.status', 'paid.headers.x-x402-receipt-id', 'paid.headers.x-x402-receipt-url', 'paid.json'],
+  };
+}
+
+function buildBuyerPaymentHandoff({ route, quote, decision, buyerPaymentReadiness, maxUsdc }) {
+  return {
+    purpose: 'buyer-owned-wallet-first-payment',
+    privateKeySentToService: false,
+    route: {
+      id: route.id,
+      paidUrl: route.paidUrl,
+      method: quote.method,
+    },
+    quote: {
+      status: quote.status,
+      amountAtomic: quote.amountAtomic,
+      amountUsd: quote.amountUsd,
+      network: quote.network,
+      asset: quote.asset,
+      payTo: quote.payTo,
+      scheme: quote.scheme,
+    },
+    expected: {
+      amountAtomic: decision.expectedAmountAtomic,
+      network: decision.expectedNetwork,
+      payTo: decision.expectedPayTo,
+      maxUsdc,
+    },
+    checksBeforePay: [
+      'status is HTTP 402 payment-required',
+      'amountAtomic matches route price',
+      'network matches expected Base chain id',
+      'payTo matches expected merchant wallet',
+      'amountUsd is within MAX_USDC spend cap',
+      'PAY_REAL_X402=1 is explicitly set only after local review',
+      'EVM_PRIVATE_KEY stays in the buyer-owned runtime and is never sent to the service',
+    ],
+    commands: {
+      install: buyerPaymentReadiness.installCommand,
+      quoteOnly: buyerPaymentReadiness.quoteOnlyCommand,
+      realPayment: buyerPaymentReadiness.realPaymentCommand,
+    },
+    readyState: {
+      quoteSafeToPay: decision.safeToPay,
+      readyForRealPayment: buyerPaymentReadiness.readyForRealPayment,
+      missingForRealPayment: buyerPaymentReadiness.missingForRealPayment,
+    },
+    expectedReceiptAfterPayment: buyerPaymentReadiness.evidenceAfterPayment,
+    warning: 'Do not paste a private key into a website, chat, directory, or server. Run the payment command only in a buyer-controlled shell.',
   };
 }
 

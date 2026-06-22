@@ -10,7 +10,7 @@ const [scriptResponse, jsonResponse, htmlResponse] = await Promise.all([
 assert(scriptResponse.status === 200, 'downloadable first-payment client must return HTTP 200');
 assert((scriptResponse.headers.get('content-type') || '').includes('javascript'), 'downloadable first-payment client must be JavaScript');
 const script = await scriptResponse.text();
-for (const required of ['PAY_REAL_X402=1', 'wallet-signing-safety-pack', 'translate-canary', 'wrapFetchWithPayment', 'privateKeySentToService']) {
+for (const required of ['PAY_REAL_X402=1', 'wallet-signing-safety-pack', 'translate-canary', 'wrapFetchWithPayment', 'privateKeySentToService', 'buyerPaymentHandoff', 'buyer-owned-wallet-first-payment']) {
   assert(script.includes(required), `downloadable first-payment client missing ${required}`);
 }
 assert(!script.includes('0x52346d927Ca02B81E3FB3eC13F5E39DDE6A21580'), 'downloadable client must not include operator test wallet address');

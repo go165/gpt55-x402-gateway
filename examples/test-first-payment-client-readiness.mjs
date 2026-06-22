@@ -30,3 +30,15 @@ assert(result.buyerPaymentReadiness?.realPaymentCommand?.includes('PAY_REAL_X402
 assert(result.buyerPaymentReadiness?.realPaymentCommand?.includes('EVM_PRIVATE_KEY=0x...'), 'readiness must use a placeholder, not a real private key');
 assert.equal(result.buyerPaymentReadiness?.privateKeySentToService, false, 'readiness must state private key is not sent to service');
 assert(result.buyerPaymentReadiness?.evidenceAfterPayment?.includes('paid.headers.x-x402-receipt-id'), 'readiness must list receipt id evidence');
+
+assert.equal(result.buyerPaymentHandoff?.purpose, 'buyer-owned-wallet-first-payment', 'handoff must name the buyer wallet first-payment purpose');
+assert.equal(result.buyerPaymentHandoff?.privateKeySentToService, false, 'handoff must state private keys stay local');
+assert.equal(result.buyerPaymentHandoff?.quote?.amountAtomic, result.quote.amountAtomic, 'handoff must repeat live quote amount');
+assert.equal(result.buyerPaymentHandoff?.quote?.network, result.quote.network, 'handoff must repeat live quote network');
+assert.equal(result.buyerPaymentHandoff?.quote?.payTo, result.quote.payTo, 'handoff must repeat live quote payTo');
+assert(result.buyerPaymentHandoff?.checksBeforePay?.includes('amountAtomic matches route price'), 'handoff must list amount check');
+assert(result.buyerPaymentHandoff?.checksBeforePay?.includes('payTo matches expected merchant wallet'), 'handoff must list payTo check');
+assert(result.buyerPaymentHandoff?.commands?.quoteOnly?.includes('ROUTE_ID=wallet-signing-safety-pack'), 'handoff must expose quote-only command');
+assert(result.buyerPaymentHandoff?.commands?.realPayment?.includes('PAY_REAL_X402=1'), 'handoff must expose opt-in payment command');
+assert(result.buyerPaymentHandoff?.commands?.realPayment?.includes('EVM_PRIVATE_KEY=0x...'), 'handoff must use private-key placeholder only');
+assert(!JSON.stringify(result.buyerPaymentHandoff).includes('0x52346d927Ca02B81E3FB3eC13F5E39DDE6A21580'), 'handoff must not include operator test wallet address');

@@ -32,7 +32,7 @@ ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
-The evidence file records the requested URL, live quote, spend cap, expected `payTo`, expected network, expected asset, and whether all prepay checks passed.
+The evidence file records the requested URL, live quote, spend cap, expected `payTo`, expected network, expected asset, whether all prepay checks passed, and `buyerPaymentHandoff`: a compact buyer-owned wallet handoff with quote fields, local checks, copy-paste commands, and expected receipt evidence.
 
 ## Real Payment Mode
 

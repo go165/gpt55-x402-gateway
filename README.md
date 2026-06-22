@@ -56,7 +56,7 @@ cat examples/x402-first-payment-client/last-run.evidence.json
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
-The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, and spend-cap checks before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
+The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, spend-cap checks, and `buyerPaymentHandoff` before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
 
 The same client is also directly downloadable from the service at `https://gpt55.558686.xyz/x402/first-payment-client.mjs`, so buyers can run the first quote without cloning the full repository.
 
