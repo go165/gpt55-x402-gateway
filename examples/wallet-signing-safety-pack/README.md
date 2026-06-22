@@ -16,6 +16,17 @@ The checks fetch public JSON and unauthenticated HTTP 402 quotes. This quote-onl
 
 Use `payment-policy-decision.mjs` through `npm run wallet-policy:quote` when a buyer agent wants a local `allow` / `deny` payment policy decision before it lets a wallet-owned x402 client pay.
 
+The public checkout contract is machine-readable at:
+
+- `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json`
+- field: `firstPurchaseCheckoutContract`
+
+It tells buyers the exact paid URL, amount, network, `payTo`, quote-only command, payment gates, paid result fields, and post-payment guard examples. Validate it without paying:
+
+```bash
+npm run wallet-checkout:contract
+```
+
 Expected live policy:
 
 - route: `wallet-signing-safety-pack`

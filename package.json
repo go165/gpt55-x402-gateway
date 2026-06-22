@@ -18,7 +18,8 @@
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
     "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs",
     "directories:channels": "node examples/directory-channel-health/directory-channel-health.mjs",
-    "x402-ping:consistency": "node examples/test-x402-ping-directory-consistency.mjs"
+    "x402-ping:consistency": "node examples/test-x402-ping-directory-consistency.mjs",
+    "wallet-checkout:contract": "node examples/test-wallet-safety-checkout-contract.mjs"
   },
   "engines": {
     "node": ">=20"
