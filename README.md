@@ -7,6 +7,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 ## Start Here
 
 - Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
+- Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
 - Buyer that needs the broader discovery and checkout map: use the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to inspect route selection and quote policy without paying.
@@ -81,6 +82,10 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - Agent Payment Safety Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json`
 - Agent Payment Safety Control Plane examples: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/)
 - Agent Payment Safety Control Plane Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html`
+- Agent Payment Risk Gate: `https://gpt55.558686.xyz/x402/agent-payment-risk-gate`
+- Agent Payment Risk Gate JSON: `https://gpt55.558686.xyz/x402/agent-payment-risk-gate.json`
+- Agent Payment Risk Gate examples: [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/)
+- Agent Payment Risk Gate Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-risk-gate.html`
 - x402 Next Purchase Router examples: [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/)
 - x402 Next Purchase Router Pages brief: `https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html`
 - Agent Payment Policy Manifest: [examples/agent-payment-policy-manifest/agent-payment-policy.json](examples/agent-payment-policy-manifest/agent-payment-policy.json)
@@ -206,6 +211,8 @@ Payment evidence center example: [examples/payment-evidence-center/](examples/pa
 x402 receipt verifier example: [examples/receipt-verifier/](examples/receipt-verifier/) shows how a buyer-side agent can recompute `receiptHash`, `actionRef`, `verification.digest`, expected Base USDC network, `payTo`, amount cap, route, and transaction evidence after a buyer-owned payment. The sample verifier does not use a private key, sign, or send payment.
 
 Agent payment safety control plane example: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) shows how a buyer-side agent can load the safety control plane, quote the wallet-signing-safety first-purchase route, verify amount/network/payTo/spend cap, and stop before payment.
+
+Agent payment risk gate example: [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) shows how a buyer-side agent can turn a live x402 quote into a local safe-to-pay decision by checking HTTP 402 status, amount, network, payTo, spend cap, and receipt evidence before any wallet-owned payment.
 
 x402 next purchase router example: [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) shows how a buyer-side agent can read `x402NextPurchase` from a paid tool response, choose the wallet-safety or MCP next route, enforce amount/network/payTo policy, and stop before payment.
 

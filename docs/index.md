@@ -31,6 +31,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Start Here
 
 - Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
+- Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Safety Control Plane, then run the GitHub safety-control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
@@ -66,6 +67,10 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Agent Payment Safety Control Plane JSON: https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json
 - Agent Payment Safety Control Plane Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html
 - Agent Payment Safety Control Plane examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-safety-control-plane
+- Agent Payment Risk Gate: https://gpt55.558686.xyz/x402/agent-payment-risk-gate
+- Agent Payment Risk Gate JSON: https://gpt55.558686.xyz/x402/agent-payment-risk-gate.json
+- Agent Payment Risk Gate Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-risk-gate.html
+- Agent Payment Risk Gate examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-risk-gate
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
@@ -146,6 +151,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ```bash
 npm run launchpad:quote
+npm run risk-gate:quote
 npm run payment-evidence:quote
 npm run receipt:verify
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs

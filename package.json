@@ -9,6 +9,7 @@
     "smoke": "node smoke.mjs",
     "first-payment:quote": "node examples/x402-first-payment-client/first-payment-client.mjs",
     "launchpad:quote": "node examples/agent-payment-launchpad/agent-payment-launchpad.mjs",
+    "risk-gate:quote": "node examples/agent-payment-risk-gate/agent-payment-risk-gate.mjs",
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
     "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs"
   },
