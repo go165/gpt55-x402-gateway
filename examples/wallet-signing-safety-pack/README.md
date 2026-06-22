@@ -6,9 +6,12 @@ This first-purchase example is for wallets, agent runtimes, MCP clients, and Flo
 
 ```bash
 node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
+npm run wallet-policy:quote
 ```
 
-The check fetches public JSON and an unauthenticated HTTP 402 quote. It does not use private keys, sign, pay, broadcast, register, or do KYC.
+The checks fetch public JSON and unauthenticated HTTP 402 quotes. This quote-only path does not use private keys, sign, pay, broadcast, register, or do KYC.
+
+Use `payment-policy-decision.mjs` through `npm run wallet-policy:quote` when a buyer agent wants a local `allow` / `deny` payment policy decision before it lets a wallet-owned x402 client pay.
 
 Expected live policy:
 
@@ -18,7 +21,7 @@ Expected live policy:
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 - advertised price: `$0.018`
 
-After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
+After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
 
 See [`paid-result-shape.json`](paid-result-shape.json) for the expected paid response fields before deciding whether to pay.
 

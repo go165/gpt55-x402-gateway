@@ -39,6 +39,25 @@
       "quoteFirst": true
     }
   },
+  "paymentPolicyInputs": {
+    "quote_amount_atomic": "18000",
+    "quote_amount_usd": 0.018,
+    "quote_pay_to": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "quote_network": "eip155:8453",
+    "quote_asset": "USDC",
+    "quote_scheme": "exact",
+    "max_usdc_per_call": 0.02
+  },
+  "paymentPolicyDecision": {
+    "action": "allow",
+    "allow": true,
+    "deny": false,
+    "reasons": [],
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "expectedNetwork": "eip155:8453",
+    "expectedAsset": "USDC",
+    "maxUsdcPerCall": 0.02
+  },
   "copyPastePolicy": {
     "quoteOnly": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs",
     "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"

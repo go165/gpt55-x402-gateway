@@ -35,6 +35,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
+- Wallet buyer evaluating `wallet-signing-safety-pack`: run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Safety Control Plane, then run the GitHub safety-control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
 - Buyer agent that already received `x402NextPurchase`: open the x402 Next Purchase Router, then run the GitHub example to choose the next wallet-safety or MCP route without paying.
 - Buyer that needs the broader discovery and checkout map: open the Agent Payment Control Plane, then run the GitHub control-plane example to inspect route selection and quote policy without paying.
@@ -156,6 +157,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ```bash
 npm run translate:first-quote
+npm run wallet-policy:quote
 npm run launchpad:quote
 npm run risk-gate:quote
 npm run payment-evidence:quote

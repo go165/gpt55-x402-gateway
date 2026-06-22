@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const requiredFiles = [
   'examples/wallet-signing-safety-pack/README.md',
   'examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs',
+  'examples/wallet-signing-safety-pack/payment-policy-decision.mjs',
   'examples/wallet-signing-safety-pack/paid-result-shape.json',
   'examples/wallet-signing-safety-pack/sample-output.json',
   'docs/wallet-prepay-first-purchase.md',
@@ -19,15 +20,24 @@ assertIncludes(readme, 'does not use private keys', 'README states no private ke
 assertIncludes(readme, 'x-x402-receipt-id', 'README explains receipt-id header');
 assertIncludes(readme, 'npm run receipt:verify', 'README links receipt verifier command');
 assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape');
+assertIncludes(readme, 'payment-policy-decision.mjs', 'README mentions policy decision script');
+assertIncludes(readme, 'paymentPolicyDecision', 'README names paid policy decision field');
 
 const script = fs.readFileSync('examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs', 'utf8');
 assertIncludes(script, 'receiptEvidence', 'quote checker emits receipt evidence guidance');
 assertIncludes(script, 'x-x402-receipt-url', 'quote checker names receipt URL header');
 
+const policyScript = fs.readFileSync('examples/wallet-signing-safety-pack/payment-policy-decision.mjs', 'utf8');
+assertIncludes(policyScript, 'paymentPolicyDecision', 'policy script names paid policy decision field');
+assertIncludes(policyScript, 'paymentPolicyInputs', 'policy script emits payment policy inputs');
+assertIncludes(policyScript, 'paymentSent: false', 'policy script is quote-only');
+
 const paidShape = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/paid-result-shape.json', 'utf8'));
 assert(paidShape.receiptEvidence?.headers?.includes('x-x402-receipt-id'), 'paid result shape includes receipt-id header');
 assert(paidShape.receiptEvidence?.verifierCommand?.includes('npm run receipt:verify'), 'paid result shape includes verifier command');
 assert(paidShape.copyPastePolicy?.quoteOnly?.includes('MAX_USDC=0.02'), 'paid result shape includes capped quote-only command');
+assert(paidShape.paymentPolicyDecision?.action === 'allow', 'paid result shape includes paymentPolicyDecision');
+assert(paidShape.paymentPolicyInputs?.quote_pay_to, 'paid result shape includes paymentPolicyInputs quote_pay_to');
 
 const sampleOutput = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/sample-output.json', 'utf8'));
 assert(sampleOutput.paymentSent === false, 'sample output is quote-only');
@@ -40,6 +50,7 @@ assertIncludes(docsPage, 'x-x402-receipt-id', 'Pages brief explains receipt head
 const rootReadme = fs.readFileSync('README.md', 'utf8');
 assertIncludes(rootReadme, 'examples/wallet-signing-safety-pack', 'root README links wallet safety pack');
 assertIncludes(rootReadme, 'npm run receipt:verify', 'root README shows post-payment verifier');
+assertIncludes(rootReadme, 'npm run wallet-policy:quote', 'root README shows wallet policy quote command');
 
 function assertIncludes(text, needle, label) {
   assert(text.includes(needle), `${label}: missing ${needle}`);
