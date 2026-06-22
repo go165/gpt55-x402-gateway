@@ -1,47 +1,77 @@
 {
-  "ok": true,
-  "mode": "quote-only",
-  "paymentSent": false,
-  "generatedAt": "2026-06-21T10:59:48.793Z",
-  "centerUrl": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json",
-  "routeId": "wallet-signing-safety-pack",
-  "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
-  "quote": {
-    "status": 402,
-    "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack?typed_data=...&data=...&chain=base&expected_chain_id=8453&max_usdc_per_call=0.02",
-    "method": "GET",
-    "amountAtomic": "18000",
-    "amountUsd": 0.018,
-    "scheme": "exact",
-    "network": "eip155:8453",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
-  },
-  "buyerPolicy": {
-    "quoteBeforePay": true,
-    "noPaymentByDefault": true,
-    "maxUsdc": 0.02,
-    "expectedAmountAtomic": "18000",
-    "expectedNetwork": "eip155:8453",
-    "expectedAsset": "USDC",
-    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
-    "paymentOptInRequired": "PAY_REAL_X402=1",
-    "walletSource": "buyer-owned EVM_PRIVATE_KEY only; never send private keys to the API"
-  },
-  "decision": {
-    "safeToPay": true,
-    "checks": {
-      "statusIs402": true,
-      "networkMatches": true,
-      "payToMatches": true,
-      "amountMatchesRoute": true,
-      "withinSpendCap": true
-    },
-    "maxUsdc": 0.02,
-    "expectedAmountAtomic": "18000",
-    "expectedNetwork": "eip155:8453",
-    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
-  },
-  "evidenceFile": "examples/x402-first-payment-client/last-run.evidence.json",
-  "nextAction": "Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment."
+    "ok":  true,
+    "mode":  "quote-only",
+    "paymentSent":  false,
+    "generatedAt":  "2026-06-22T12:48:25.179Z",
+    "centerUrl":  "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json",
+    "routeId":  "wallet-signing-safety-pack",
+    "paidUrl":  "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+    "quote":  {
+                  "status":  402,
+                  "url":  "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack?typed_data=...\u0026data=...\u0026chain=base\u0026expected_chain_id=8453\u0026max_usdc_per_call=0.02",
+                  "method":  "GET",
+                  "amountAtomic":  "18000",
+                  "amountUsd":  0.018,
+                  "scheme":  "exact",
+                  "network":  "eip155:8453",
+                  "asset":  "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                  "payTo":  "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+              },
+    "buyerPolicy":  {
+                        "quoteBeforePay":  true,
+                        "noPaymentByDefault":  true,
+                        "maxUsdc":  0.02,
+                        "expectedAmountAtomic":  "18000",
+                        "expectedNetwork":  "eip155:8453",
+                        "expectedAsset":  "USDC",
+                        "expectedPayTo":  "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+                        "paymentOptInRequired":  "PAY_REAL_X402=1",
+                        "walletSource":  "buyer-owned EVM_PRIVATE_KEY only; never send private keys to the API"
+                    },
+    "decision":  {
+                     "safeToPay":  true,
+                     "checks":  {
+                                    "statusIs402":  true,
+                                    "networkMatches":  true,
+                                    "payToMatches":  true,
+                                    "amountMatchesRoute":  true,
+                                    "withinSpendCap":  true
+                                },
+                     "maxUsdc":  0.02,
+                     "expectedAmountAtomic":  "18000",
+                     "expectedNetwork":  "eip155:8453",
+                     "expectedPayTo":  "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+                 },
+    "buyerPaymentReadiness":  {
+                                  "readyForRealPayment":  false,
+                                  "quoteSafeToPay":  true,
+                                  "realPaymentOptInPresent":  false,
+                                  "buyerWalletPresent":  false,
+                                  "privateKeySentToService":  false,
+                                  "missingForRealPayment":  [
+                                                                "PAY_REAL_X402=1",
+                                                                "EVM_PRIVATE_KEY"
+                                                            ],
+                                  "installCommand":  "npm install",
+                                  "quoteOnlyCommand":  "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs",
+                                  "realPaymentCommand":  "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs",
+                                  "mustPassChecks":  [
+                                                         "statusIs402",
+                                                         "networkMatches",
+                                                         "payToMatches",
+                                                         "amountMatchesRoute",
+                                                         "withinSpendCap"
+                                                     ],
+                                  "evidenceAfterPayment":  [
+                                                               "mode",
+                                                               "paymentSent",
+                                                               "paid.status",
+                                                               "paid.headers.x-x402-receipt-id",
+                                                               "paid.headers.x-x402-receipt-url",
+                                                               "paid.json"
+                                                           ]
+                              },
+    "evidenceFile":  "examples/x402-first-payment-client/last-run.evidence.json",
+    "nextAction":  "Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment."
 }
+

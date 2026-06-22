@@ -16,6 +16,7 @@ const center = await fetchJson(centerUrl);
 const route = selectRoute(center, routeId);
 const quote = await fetchQuote(route);
 const decision = evaluateQuote({ center, route, quote, maxUsdc });
+const buyerPaymentReadiness = buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxUsdc });
 
 if (!payReal) {
   await finish({
@@ -29,6 +30,7 @@ if (!payReal) {
     quote,
     buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
     decision,
+    buyerPaymentReadiness,
     evidenceFile,
     nextAction: decision.safeToPay
       ? 'Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment.'
@@ -57,6 +59,7 @@ await finish({
   quote,
   buyerPolicy: buyerPolicySummary({ center, route, maxUsdc }),
   decision,
+  buyerPaymentReadiness,
   paid,
   evidence: {
     responseStatus: paid.status,
@@ -255,6 +258,30 @@ function buyerPolicySummary({ center, route, maxUsdc }) {
     expectedPayTo: route.expectedPayTo || policy.expectedPayTo,
     paymentOptInRequired: 'PAY_REAL_X402=1',
     walletSource: 'buyer-owned EVM_PRIVATE_KEY only; never send private keys to the API',
+  };
+}
+
+function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxUsdc }) {
+  const missingForRealPayment = [];
+  if (!payReal) missingForRealPayment.push('PAY_REAL_X402=1');
+  if (!privateKey) missingForRealPayment.push('EVM_PRIVATE_KEY');
+  if (!decision.safeToPay) missingForRealPayment.push('decision.safeToPay=true');
+  return {
+    readyForRealPayment: payReal && Boolean(privateKey) && decision.safeToPay,
+    quoteSafeToPay: decision.safeToPay,
+    realPaymentOptInPresent: payReal,
+    buyerWalletPresent: Boolean(privateKey),
+    privateKeySentToService: false,
+    missingForRealPayment,
+    installCommand: 'npm install',
+    quoteOnlyCommand: route.id === 'wallet-signing-safety-pack'
+      ? 'ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs'
+      : `ROUTE_ID=${route.id} node examples/x402-first-payment-client/first-payment-client.mjs`,
+    realPaymentCommand: route.id === 'wallet-signing-safety-pack'
+      ? 'PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs'
+      : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs`,
+    mustPassChecks: Object.keys(decision.checks),
+    evidenceAfterPayment: ['mode', 'paymentSent', 'paid.status', 'paid.headers.x-x402-receipt-id', 'paid.headers.x-x402-receipt-url', 'paid.json'],
   };
 }
 

@@ -15,6 +15,13 @@ That file is local evidence for the buyer: requested URL, HTTP `402` quote,
 amount, asset, network, `payTo`, spend cap, and whether every prepay check passed.
 It is ignored by git.
 
+The output includes `buyerPaymentReadiness`. In quote-only mode it should normally say:
+
+- `quoteSafeToPay: true` when the live 402 quote matches policy.
+- `readyForRealPayment: false` until the buyer intentionally sets `PAY_REAL_X402=1`.
+- `missingForRealPayment` lists the remaining local requirements, usually `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY`.
+- `realPaymentCommand` is a copy-paste template with `EVM_PRIVATE_KEY=0x...`; replace it only inside the buyer-owned wallet environment.
+
 You can disable evidence writes for automation:
 
 ```bash
