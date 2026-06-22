@@ -10,7 +10,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Seller/operator trying to understand why x402 quotes are not turning into paid calls: run [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) to separate quote-only traffic from payment-header, verify, and settle events. It is read-only and never signs or pays.
 - Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
-- Wallet buyer evaluating `wallet-signing-safety-pack`: inspect `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` field `firstPurchaseCheckoutContract`, then run `npm run wallet-checkout:contract` and `npm run wallet-policy:quote` before any private key or payment is involved.
+- Wallet buyer evaluating `wallet-signing-safety-pack`: inspect `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` field `firstPurchaseCheckoutContract.livePaymentChecklist`, then run `npm run wallet-checkout:contract` and the quote-only first-payment client before any private key or payment is involved.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
 - Buyer that needs the broader discovery and checkout map: use the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to inspect route selection and quote policy without paying.
@@ -40,7 +40,7 @@ ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payme
 ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
-The wallet checkout contract lives at `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` under `firstPurchaseCheckoutContract`. It names the exact paid URL, amount `18000`, network `eip155:8453`, `payTo`, payment gates, paid result fields, and post-payment guard examples.
+The wallet checkout contract lives at `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` under `firstPurchaseCheckoutContract`. It names the exact paid URL, amount `18000`, network `eip155:8453`, `payTo`, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples.
 
 Only after the live quote matches amount, network, asset, and `payTo`, a buyer-owned wallet environment can opt in to a real x402 payment:
 

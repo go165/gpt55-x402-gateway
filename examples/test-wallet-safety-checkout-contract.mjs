@@ -38,10 +38,25 @@ assert(contract.postPaymentExamples?.mcpEnforcementGate?.includes('mcp-enforceme
 assert(contract.postPaymentExamples?.flowiseWalletGuard?.includes('flowise-wallet-guard-node.mjs'), 'checkout contract must link Flowise guard');
 assert(contract.postPaymentExamples?.walletRuntimeGuard?.includes('wallet-runtime-guard.mjs'), 'checkout contract must link wallet runtime guard');
 
+assert(contract.livePaymentChecklist?.id === 'wallet-signing-safety-pack-live-payment-checklist', 'checkout contract must expose live payment checklist');
+assert(contract.livePaymentChecklist?.defaultMode === 'quote-only', 'live payment checklist must default to quote-only');
+assert(contract.livePaymentChecklist?.buyerOwnedPaymentOnly === true, 'live payment checklist must require buyer-owned payment');
+assert(contract.livePaymentChecklist?.quoteOnlyCommand === contract.quoteOnly.firstPaymentClientCommand, 'live payment checklist must reuse quote-only command');
+assert(String(contract.livePaymentChecklist?.realPaymentCommand || '').includes('PAY_REAL_X402=1'), 'live payment checklist must expose opt-in real payment command');
+assert(String(contract.livePaymentChecklist?.realPaymentCommand || '').includes('EVM_PRIVATE_KEY=0x...'), 'live payment checklist must show buyer-owned wallet placeholder');
+for (const field of ['statusIs402', 'amountMatchesRoute', 'networkMatches', 'payToMatches', 'withinSpendCap']) {
+  assert(contract.livePaymentChecklist?.mustPassChecks?.includes(field), `live payment checklist missing must-pass check: ${field}`);
+}
+for (const field of ['mode', 'paymentSent', 'quote.amountAtomic', 'quote.network', 'quote.payTo', 'decision.safeToPay', 'paid.headers.x-x402-receipt-id']) {
+  assert(contract.livePaymentChecklist?.evidenceFields?.includes(field), `live payment checklist missing evidence field: ${field}`);
+}
+assert(contract.livePaymentChecklist?.dropoffDiagnosis === 'current logs show quote-only drop-off; no payment header reaches verify/settle for this route', 'live payment checklist must name the current drop-off diagnosis');
+
 const html = await getText(`${baseUrl}/x402/wallet-prepay-first-purchase`);
 assert(html.includes('wallet-signing-safety-pack-checkout'), 'HTML must render checkout contract id');
 assert(html.includes('No private key is needed to inspect the quote'), 'HTML must explain quote inspection without private key');
 assert(html.includes('Pay only if these fields match'), 'HTML must show payment gates');
+assert(html.includes('Live payment checklist'), 'HTML must render the live payment checklist');
 
 async function getJson(url) {
   const response = await fetch(url, { headers: { accept: 'application/json' } });

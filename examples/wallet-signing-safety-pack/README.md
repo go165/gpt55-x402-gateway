@@ -21,7 +21,7 @@ The public checkout contract is machine-readable at:
 - `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json`
 - field: `firstPurchaseCheckoutContract`
 
-It tells buyers the exact paid URL, amount, network, `payTo`, quote-only command, payment gates, paid result fields, and post-payment guard examples. Validate it without paying:
+It tells buyers the exact paid URL, amount, network, `payTo`, quote-only command, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples. Validate it without paying:
 
 ```bash
 npm run wallet-checkout:contract
@@ -73,3 +73,13 @@ Real payment remains opt-in and must run only from a buyer-owned wallet environm
 ```bash
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node ../x402-first-payment-client/first-payment-client.mjs
 ```
+
+Before real payment, `livePaymentChecklist.mustPassChecks` must all pass:
+
+- `statusIs402`
+- `amountMatchesRoute`
+- `networkMatches`
+- `payToMatches`
+- `withinSpendCap`
+
+After real payment, store the local evidence JSON plus any `x-x402-receipt-id` and `x-x402-receipt-url` headers.
