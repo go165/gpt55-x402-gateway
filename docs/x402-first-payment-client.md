@@ -32,6 +32,8 @@ ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
+The public JSON at `https://gpt55.558686.xyz/x402/first-payment-client.json` also exposes top-level `buyerPaymentHandoff` so directories and buyer agents can read the route, `amountAtomic`, network, `payTo`, `PAY_REAL_X402=1` command, and receipt fields without executing the client first.
+
 The evidence file records the requested URL, live quote, spend cap, expected `payTo`, expected network, expected asset, whether all prepay checks passed, and `buyerPaymentHandoff`: a compact buyer-owned wallet handoff with quote fields, local checks, copy-paste commands, and expected receipt evidence.
 
 ## Real Payment Mode

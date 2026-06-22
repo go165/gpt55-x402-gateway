@@ -31,6 +31,11 @@ The output includes `buyerPaymentReadiness`. In quote-only mode it should normal
 - `missingForRealPayment` lists the remaining local requirements, usually `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY`.
 - `realPaymentCommand` is a copy-paste template with `EVM_PRIVATE_KEY=0x...`; replace it only inside the buyer-owned wallet environment.
 
+The service JSON at `https://gpt55.558686.xyz/x402/first-payment-client.json`
+also exposes `buyerPaymentHandoff` at the top level for crawlers and buyer
+agents that do not execute this script before deciding whether the first paid
+step is clear enough.
+
 You can disable evidence writes for automation:
 
 ```bash
