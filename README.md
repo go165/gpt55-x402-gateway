@@ -22,7 +22,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Agent/MCP buyer trying to move from quote to first payment: start with the Agent Payment Readiness Lab at `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`, then run [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/) to quote first-purchase routes without paying.
 - Wallet or agent buyer choosing the first safety purchase: start with `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase`, then run [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) to quote wallet/prepay routes without paying.
 - Agent or MCP buyer ready for checkout: start with `https://gpt55.558686.xyz/x402/agent-checkout-kit`, then run [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode for either `wallet-signing-safety-pack` or `mcp-integration-kit`.
-- Buyer ready to move from quote to a real first payment: use [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode first. Recommended route is `wallet-signing-safety-pack` with `MAX_USDC=0.02`; real payment mode must run only from a buyer-owned wallet environment.
+- Buyer ready to move from quote to a real first payment: use [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode first. Lowest-cost settlement canary is `ROUTE_ID=translate-canary MAX_USDC=0.001`; after that works, upgrade to `wallet-signing-safety-pack` with `MAX_USDC=0.02` or `mcp-integration-kit`.
 - Buyer or agent that already paid and needs proof before trusting the result: use the x402 Receipt Verifier at `https://gpt55.558686.xyz/x402/receipt-verifier`, then run [examples/receipt-verifier/](examples/receipt-verifier/) to recompute `receiptHash`, `actionRef`, `payTo`, network, amount, route, and transaction evidence without signing or paying.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
@@ -36,6 +36,7 @@ Start quote-only. These commands do not use a private key, do not sign, and do n
 
 ```bash
 npm run wallet-checkout:contract
+ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
 ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
 ```
@@ -46,6 +47,7 @@ Only after the live quote matches amount, network, asset, and `payTo`, a buyer-o
 
 ```bash
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
 PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
