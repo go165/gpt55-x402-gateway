@@ -10,7 +10,7 @@ description: Quote-only first-purchase guide for MCP clients and agent runtimes 
   "name": "x402 MCP First Purchase Kit",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "Quote-only first-purchase guide for MCP clients, Flowise builders, and agent runtimes buying an x402 MCP integration report over Base USDC.",
+  "description": "Quote-only first-purchase guide for MCP clients, Flowise builders, and agent runtimes buying an x402 MCP integration report over Base USDC with an x402 payment header, not an API key.",
   "url": "https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html",
   "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
   "downloadUrl": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit",
@@ -71,9 +71,20 @@ The paid result is designed to answer the buyer's immediate MCP integration ques
 - remote MCP URL and service metadata
 - x402 discovery, pricing, and OpenAPI links
 - quote test commands for buyer-owned clients
+- `mcpRuntimeInstallPlan` with remote MCP URL, `/mcp/config`, `/server.json`, and a Claude Desktop-style config shape
+- `buyerMcpExecutionContract` with quote-before-tool-call, expected network, expected payTo, spend cap, and API-key-not-required policy
+- `receiptGate` with required `x-x402-receipt-id` and `x-x402-receipt-url` headers after payment
 - spend cap and payTo verification guidance
 - integration checklist for MCP clients, Flowise builders, and agent runtimes
 
 GitHub expected result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json
+
+## Directory Channel Tracking
+
+Public directory state is tracked in `directory-channel-registry.json`. The health checker records x402gle, PulseMCP, MCPBench, MCPToplist, Claude Marketplaces, GitHub Pages, API.market, and IndexNow follow-up state without paying, signing, or repeating 402.ad submissions.
+
+```bash
+node examples/directory-channel-health/directory-channel-health.mjs
+```
 
 Only externally settled x402 payments from non-self buyers count as revenue. Quote-only runs are not revenue.

@@ -3,7 +3,7 @@
   "name": "xyz.558686.gpt55/token-gateway",
   "title": "GPT-5.5 x402 Agent Payment Control Plane",
   "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, agent payment control-plane assets, wallet signing safety checks, MCP first-purchase examples, AI crawler monetization kits, prepay trust checks, approval-risk auditing, merchant-readiness reports, and buyer-ready API audit tools for agents.",
-  "version": "2026.06.21",
+  "version": "2026.06.22",
   "websiteUrl": "https://gpt55.558686.xyz",
   "repository": {
     "url": "https://github.com/go165/gpt55-x402-gateway",
@@ -25,6 +25,57 @@
       "network": "eip155:8453",
       "asset": "USDC",
       "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "authentication": {
+        "type": "x402-payment-header",
+        "apiKeyRequired": false,
+        "accountRequired": false,
+        "kycRequired": false,
+        "quoteFirst": true,
+        "header": "X-PAYMENT",
+        "note": "Public buyers fetch a 402 quote first, then retry with an x402 payment header. This is not an API-key marketplace listing."
+      },
+      "paymentModel": {
+        "protocol": "x402",
+        "costType": "paid-per-call",
+        "quoteFirst": true,
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "firstPurchaseEndpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+        "firstPurchasePrice": "$0.006",
+        "noSubscription": true,
+        "noFreeTierClaim": true
+      },
+      "directoryHints": {
+        "authType": "x402 payment header, not API key",
+        "pricingType": "paid-per-call x402 Base USDC",
+        "remoteEndpoint": "https://gpt55.558686.xyz/mcp",
+        "sseEndpoint": "https://gpt55.558686.xyz/mcp/sse",
+        "setupGuide": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
+        "setupGuideJson": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json",
+        "quoteBeforeCall": true,
+        "apiKeyRequired": false,
+        "accountRequired": false,
+        "kycRequired": false
+      },
+      "mcpFirstPurchaseContract": {
+        "paidEndpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+        "method": "GET or POST",
+        "price": "$0.006",
+        "amountAtomic": "6000",
+        "remoteMcpServer": "https://gpt55.558686.xyz/mcp",
+        "configUrl": "https://gpt55.558686.xyz/mcp/config",
+        "quoteOnlyCurl": "curl -i -X POST \"https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit\" -H \"content-type: application/json\" -d '{\"base_url\":\"https://gpt55.558686.xyz\",\"service_name\":\"GPT55 x402 Gateway\",\"max_usdc_per_call\":0.02}'",
+        "receiptHeaders": [
+          "x-x402-receipt-id",
+          "x-x402-receipt-url"
+        ],
+        "expectedPaidResultFields": [
+          "mcpRuntimeInstallPlan",
+          "buyerMcpExecutionContract",
+          "receiptGate"
+        ]
+      },
       "facilitator": "https://facilitator.openx402.ai",
       "fallbackFacilitators": [
         "https://facilitator.payai.network",
@@ -40,10 +91,15 @@
       "x402": "https://gpt55.558686.xyz/.well-known/x402",
       "agentPaymentControlPlane": "https://gpt55.558686.xyz/x402/agent-payment-control-plane",
       "agentPaymentControlPlaneJson": "https://gpt55.558686.xyz/x402/agent-payment-control-plane.json",
-      "agentPaymentControlPlaneGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane",
-      "agentPaymentControlPlaneRelease": "https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.21-agent-payment-control-plane",
+      "agentPaymentSafetyControlPlane": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane",
+      "agentPaymentSafetyControlPlaneJson": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json",
+      "agentPaymentSafetyControlPlanePurpose": "Buyer-side quote-before-pay, wallet-signing-safety, MCP first-purchase, spend-cap, payTo/network verification, and receipt evidence control plane.",
+      "agentPaymentPolicyManifest": "https://gpt55.558686.xyz/x402/agent-payment-policy-manifest",
+      "agentPaymentPolicyManifestJson": "https://gpt55.558686.xyz/x402/agent-payment-policy-manifest.json",
       "agentPaymentPolicyManifestGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-policy-manifest",
       "agentPaymentPolicyManifestRaw": "https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/examples/agent-payment-policy-manifest/agent-payment-policy.json",
+      "agentPaymentControlPlaneGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-control-plane",
+      "agentPaymentControlPlaneRelease": "https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.21-agent-payment-control-plane",
       "firstPaymentClient": "https://gpt55.558686.xyz/x402/first-payment-client",
       "firstPaymentClientGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-first-payment-client",
       "walletPrepayFirstPurchase": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase",
@@ -79,7 +135,6 @@
         "gpt-5.5",
         "agent-payments",
         "payment-control-plane",
-        "agent-payment-policy",
         "pay-per-crawl",
         "wallet-security",
         "signing-safety",

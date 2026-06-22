@@ -63,6 +63,8 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - MCP SSE discovery: `https://gpt55.558686.xyz/mcp/sse`
 - MCP config: `https://gpt55.558686.xyz/mcp/config`
 - MCP server metadata: `https://gpt55.558686.xyz/server.json`
+- Directory channel registry: [directory-channel-registry.json](directory-channel-registry.json)
+- Directory channel health check: [examples/directory-channel-health/](examples/directory-channel-health/)
 - x402 discovery: `https://gpt55.558686.xyz/.well-known/x402`
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
@@ -112,6 +114,7 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - MCP First Purchase Kit: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit`
 - MCP First Purchase Kit JSON: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json`
 - MCP First Purchase examples: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/)
+- MCP paid result contract fields: `mcpRuntimeInstallPlan`, `buyerMcpExecutionContract`, `receiptGate`
 - Agent Payment Readiness Lab: `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab`
 - Agent Payment Readiness Lab JSON: `https://gpt55.558686.xyz/x402/agent-payment-readiness-lab.json`
 - Agent Payment Readiness examples: [examples/agent-payment-readiness-lab/](examples/agent-payment-readiness-lab/)

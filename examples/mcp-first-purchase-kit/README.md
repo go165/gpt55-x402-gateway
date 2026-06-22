@@ -32,6 +32,9 @@ The paid MCP integration kit is meant to be copied into an agent or MCP client s
 - remote MCP URL and service metadata
 - x402 discovery, pricing, and OpenAPI links
 - quote test commands for buyer-owned clients
+- `mcpRuntimeInstallPlan` for remote MCP URL, `/mcp/config`, `/server.json`, and client config shape
+- `buyerMcpExecutionContract` for quote-before-tool-call, spend cap, expected payTo/network, and "x402 payment header, not API key"
+- `receiptGate` for required `x-x402-receipt-id` and `x-x402-receipt-url` after payment
 - spend cap and payTo verification guidance
 - integration checklist for MCP clients, Flowise builders, and agent runtimes
 

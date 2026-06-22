@@ -16,7 +16,8 @@
     "wallet-guard:runtime": "node examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs",
     "risk-gate:quote": "node examples/agent-payment-risk-gate/agent-payment-risk-gate.mjs",
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
-    "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs"
+    "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs",
+    "directories:channels": "node examples/directory-channel-health/directory-channel-health.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -17,9 +17,43 @@
   "buyerPolicy": {
     "maxUsdcPerCall": 0.01,
     "quoteFirst": true,
+    "authType": "x402 payment header, not API key",
     "privateKeyRequiredByService": false,
     "accountRequired": false,
     "kycRequired": false
+  },
+  "mcpRuntimeInstallPlan": {
+    "remoteMcpServer": "https://gpt55.558686.xyz/mcp",
+    "sseFallback": "https://gpt55.558686.xyz/mcp/sse",
+    "configUrl": "https://gpt55.558686.xyz/mcp/config",
+    "serverJsonUrl": "https://gpt55.558686.xyz/server.json",
+    "claudeDesktopConfig": {
+      "mcpServers": {
+        "gpt-5-5-x402-gateway": {
+          "type": "streamable-http",
+          "url": "https://gpt55.558686.xyz/mcp"
+        }
+      }
+    }
+  },
+  "buyerMcpExecutionContract": {
+    "quoteBeforeToolCall": true,
+    "authType": "x402 payment header, not API key",
+    "expectedNetwork": "eip155:8453",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "expectedAsset": "USDC",
+    "spendCapUsd": 0.01,
+    "rejectIf": [
+      "HTTP status is not 402 before payment.",
+      "Quote amount exceeds spendCapUsd.",
+      "Quote payTo or network differs from policy.",
+      "No receipt headers are returned after payment."
+    ]
+  },
+  "receiptGate": {
+    "requiredAfterPayment": true,
+    "requiredHeaders": ["x-x402-receipt-id", "x-x402-receipt-url"],
+    "receiptMetadata": "https://gpt55.558686.xyz/.well-known/x402-receipts"
   },
   "copyPaste": {
     "quoteOnly": "ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs",

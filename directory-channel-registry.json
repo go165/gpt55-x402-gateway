@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "2026-06-22",
+  "generatedAt": "2026-06-22T09:10:00.000Z",
+  "service": {
+    "name": "GPT-5.5 x402 Token Gateway",
+    "publicBaseUrl": "https://gpt55.558686.xyz",
+    "githubRepository": "https://github.com/go165/gpt55-x402-gateway",
+    "githubPages": "https://go165.github.io/gpt55-x402-gateway",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "network": "eip155:8453",
+    "asset": "Base USDC"
+  },
+  "policy": {
+    "noPaidRetestWithoutHuman": true,
+    "noWalletSigning": true,
+    "noKycOrPaidRegistration": true,
+    "doNotRepeat402AdSubmission": true,
+    "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count."
+  },
+  "channels": [
+    {
+      "id": "x402gle",
+      "name": "x402gle",
+      "type": "x402 explorer",
+      "url": "https://x402gle.com/servers/gpt55.558686.xyz",
+      "controlledByUs": false,
+      "requiresPaidRetest": true,
+      "currentStatus": "indexed-with-inconsistent-resource",
+      "knownIssues": [
+        "Resource https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a for https://gpt55.558686.xyz/v1/x402-ping is marked Inconsistent: 0/4 recent graded runs passed, 10 runs over 11 days, avg score 0.",
+        "Server machine-readable manifest currently reports unknown_host at /servers/gpt55.558686.xyz/manifest.json, so synthesized atomic skills are not available."
+      ],
+      "nextAction": "Do not run audition or paid retest automatically. Improve public x402/OpenAPI/server metadata, then ask user before any paid x402gle audition.",
+      "healthChecks": [
+        {
+          "url": "https://x402gle.com/servers/gpt55.558686.xyz",
+          "expectText": ["gpt55.558686.xyz"]
+        },
+        {
+          "url": "https://x402gle.com/servers/gpt55.558686.xyz/manifest.json",
+          "acceptableStatuses": [200, 404],
+          "nonBlockingKnownIssue": true,
+          "expectText": ["unknown_host"]
+        },
+        {
+          "url": "https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a",
+          "expectText": ["https://gpt55.558686.xyz/v1/x402-ping"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/pricing.json",
+        "https://gpt55.558686.xyz/server.json"
+      ]
+    },
+    {
+      "id": "pulsemcp",
+      "name": "PulseMCP",
+      "type": "MCP directory",
+      "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed-but-positioning-stale",
+      "knownIssues": [
+        "Observed public listing has shown Current Version 1.0.0 and can present the service as API Key / Free Tier instead of x402 paid-per-call.",
+        "Directory display may truncate remote endpoint to https://gpt55.558686.xyz/...; server.json must expose exact remotes and x402 auth hints."
+      ],
+      "nextAction": "Keep server.json version and auth/payment hints current; check listing after directory recrawl.",
+      "healthChecks": [
+        {
+          "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
+          "expectText": ["gpt55", "MCP"]
+        },
+        {
+          "url": "https://gpt55.558686.xyz/server.json",
+          "expectText": ["x402-payment-header", "paid-per-call", "https://gpt55.558686.xyz/mcp"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+    },
+    {
+      "id": "mcpbench",
+      "name": "MCPBench",
+      "type": "MCP directory",
+      "url": "https://mcpbench.com",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "known-stale-index-risk",
+      "knownIssues": [
+        "Observed external search snippets have shown old title/version metadata for this service."
+      ],
+      "nextAction": "Keep GitHub server.json and public server.json synchronized; verify by search/snippet after recrawl.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/server.json",
+          "expectText": ["2026.06.22", "GPT-5.5 x402 Agent Payment Control Plane"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway/blob/main/server.json"
+      ]
+    },
+    {
+      "id": "mcptoplist",
+      "name": "MCPToplist",
+      "type": "MCP directory",
+      "url": "https://mcptoplist.com",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "known-auth-wording-risk",
+      "knownIssues": [
+        "Observed directory-style wording can describe remote MCP services as requiring authentication/credentials, which is misleading for this x402 buyer flow."
+      ],
+      "nextAction": "Expose API-key-not-required and account-not-required hints in server.json and public MCP first-purchase docs.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/server.json",
+          "expectText": ["apiKeyRequired", "accountRequired", "quoteFirst"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+    },
+    {
+      "id": "claude-marketplaces",
+      "name": "Claude Marketplaces",
+      "type": "MCP directory",
+      "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed",
+      "knownIssues": [
+        "Public directory quality depends on server.json and GitHub README clarity."
+      ],
+      "nextAction": "Verify listing still points to current server.json, GitHub repository, and x402 buyer guides.",
+      "healthChecks": [
+        {
+          "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
+          "expectText": ["GPT", "x402"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+    },
+    {
+      "id": "github-pages",
+      "name": "GitHub Pages",
+      "type": "owned public docs",
+      "url": "https://go165.github.io/gpt55-x402-gateway",
+      "controlledByUs": true,
+      "requiresPaidRetest": false,
+      "currentStatus": "owned-sync-required-after-material-changes",
+      "knownIssues": [
+        "Pages can lag main service if examples/docs are not synced after server changes."
+      ],
+      "nextAction": "Sync README, server.json, MCP first-purchase docs, and examples after server metadata changes.",
+      "healthChecks": [
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/",
+          "expectText": ["x402", "gpt55"]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html",
+          "expectText": ["x402 MCP First Purchase Kit", "6000"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://github.com/go165/gpt55-x402-gateway"]
+    },
+    {
+      "id": "api-market",
+      "name": "API.market owned listing",
+      "type": "owned listing endpoint",
+      "url": "https://gpt55.558686.xyz/api-market/listing.json",
+      "controlledByUs": true,
+      "requiresPaidRetest": false,
+      "currentStatus": "protected",
+      "knownIssues": [
+        "High-value seller-intelligence routes must not be leaked for free in API.market listing."
+      ],
+      "nextAction": "Continue running npm run api-market:check after public asset changes.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/api-market/listing.json",
+          "expectText": ["gpt55", "x402"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://gpt55.558686.xyz/api-market/listing.json"]
+    },
+    {
+      "id": "indexnow-main",
+      "name": "IndexNow main host",
+      "type": "search indexing",
+      "url": "https://gpt55.558686.xyz/sitemap.xml",
+      "controlledByUs": true,
+      "requiresPaidRetest": false,
+      "currentStatus": "submit-after-material-change-only",
+      "knownIssues": [
+        "Main host Bing/IndexNow submissions may return 403; Yandex has accepted recent submissions. Do not spam repeat unchanged URLs."
+      ],
+      "nextAction": "Run npm run indexnow:submit once after material public metadata changes.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/sitemap.xml",
+          "expectText": ["/x402/mcp-first-purchase-kit", "/server.json"]
+        }
+      ],
+      "ownedFixSurfaces": ["https://gpt55.558686.xyz/sitemap.xml"]
+    }
+  ]
+}
