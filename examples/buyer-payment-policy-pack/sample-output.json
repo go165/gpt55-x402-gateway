@@ -13,5 +13,57 @@
   "priceUsd": 0.006,
   "network": "eip155:8453",
   "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
-  "nextStep": "A wallet-capable buyer can decide whether to create a real x402 payment."
+  "paymentSent": false,
+  "paidResultExecutionContract": {
+    "responseField": "buyerAgentPaymentDecision",
+    "buyerGetsAfterPayment": [
+      "allowPayment",
+      "requireManualReview",
+      "skipPayment",
+      "recommendedNextAction",
+      "agentPolicyInputs",
+      "receiptEvidenceRequiredAfterPayment"
+    ]
+  },
+  "expectedPaidResultShape": {
+    "buyerAgentPaymentDecision": {
+      "allowPayment": "boolean",
+      "requireManualReview": "boolean",
+      "skipPayment": "boolean",
+      "recommendedNextAction": "pay_with_buyer_owned_x402_client | manual_review_before_payment | skip_payment",
+      "agentPolicyInputs": [
+        "quoteStatus",
+        "amountAtomic",
+        "payTo",
+        "network",
+        "asset",
+        "riskScore",
+        "riskLevel"
+      ],
+      "receiptEvidenceRequiredAfterPayment": [
+        "x-x402-receipt-id",
+        "x-x402-receipt-url"
+      ]
+    }
+  },
+  "buyerAgentPaymentDecisionPreview": {
+    "allowPayment": "boolean",
+    "requireManualReview": "boolean",
+    "skipPayment": "boolean",
+    "recommendedNextAction": "pay_with_buyer_owned_x402_client | manual_review_before_payment | skip_payment",
+    "agentPolicyInputs": [
+      "quoteStatus",
+      "amountAtomic",
+      "payTo",
+      "network",
+      "asset",
+      "riskScore",
+      "riskLevel"
+    ],
+    "receiptEvidenceRequiredAfterPayment": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ]
+  },
+  "nextStep": "A wallet-capable buyer can pay the first decision endpoint, then read buyerAgentPaymentDecision before any target payment."
 }

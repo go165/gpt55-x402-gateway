@@ -7,6 +7,8 @@ if (!policyResponse.ok) {
 
 const policy = await policyResponse.json();
 const endpoint = policy.firstPaidDecisionEndpoint;
+const paidResultExecutionContract = policy.paidResultExecutionContract || {};
+const expectedPaidResultShape = policy.expectedPaidResultShape || {};
 
 const quoteResponse = await fetch(endpoint.url, {
   method: endpoint.method || 'POST',
@@ -46,8 +48,19 @@ console.log(JSON.stringify({
   priceUsd: Number(amountAtomic) / 1_000_000,
   network,
   payTo,
+  paymentSent: false,
+  paidResultExecutionContract,
+  expectedPaidResultShape,
+  buyerAgentPaymentDecisionPreview: expectedPaidResultShape.buyerAgentPaymentDecision || {
+    allowPayment: 'boolean',
+    requireManualReview: 'boolean',
+    skipPayment: 'boolean',
+    recommendedNextAction: 'pay_with_buyer_owned_x402_client | manual_review_before_payment | skip_payment',
+    agentPolicyInputs: ['quoteStatus', 'amountAtomic', 'payTo', 'network', 'asset', 'riskScore', 'riskLevel'],
+    receiptEvidenceRequiredAfterPayment: ['x-x402-receipt-id', 'x-x402-receipt-url'],
+  },
   nextStep: safeToConsiderPayment
-    ? 'A wallet-capable buyer can decide whether to create a real x402 payment.'
+    ? 'A wallet-capable buyer can pay the first decision endpoint, then read buyerAgentPaymentDecision before any target payment.'
     : 'Do not pay automatically. Review the mismatched quote fields first.',
 }, null, 2));
 

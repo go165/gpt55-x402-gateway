@@ -43,7 +43,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, and an edge-worker checklist.
 - Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
-- Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart.
+- Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart. After paying the first decision endpoint, read `buyerAgentPaymentDecision`, `agentPolicyInputs`, and `receiptEvidenceRequiredAfterPayment` before any target payment.
 - About to pay or sign: use the wallet signing risk kit first.
 - About to revoke, approve, or move treasury funds: use the approval risk auditor.
 - Selling an x402 or paid MCP API: use the merchant readiness page, quote the $0.006 seller mini-check first, then buy the growth plan or seller intelligence when you need the deeper report.
@@ -114,6 +114,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer Payment Policy Pack: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack
 - Buyer Payment Policy JSON: https://gpt55.558686.xyz/x402/buyer-payment-policy-pack.json
 - Buyer Payment Policy example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-payment-policy-pack
+- Buyer Payment paid result field: `buyerAgentPaymentDecision` with `agentPolicyInputs` and `receiptEvidenceRequiredAfterPayment`
 - Agent Commerce Suite examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-commerce-suite
 - AgentCore/MCP buyer quickstart: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agentcore-mcp-buyer-quickstart
 - Public kit: https://gpt55.558686.xyz/x402/wallet-signing-risk-kit

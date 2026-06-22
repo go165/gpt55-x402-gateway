@@ -25,15 +25,28 @@ What it does:
 4. Checks `amount`, `network`, and `payTo` against the policy.
 5. Prints a buyer decision object.
 
+If a buyer later pays the first paid decision endpoint, the paid JSON includes `buyerAgentPaymentDecision`. Agent, MCP, Flowise, and wallet runtimes can read:
+
+- `allowPayment`
+- `requireManualReview`
+- `skipPayment`
+- `recommendedNextAction` such as `pay_with_buyer_owned_x402_client`
+- `agentPolicyInputs`
+- `receiptEvidenceRequiredAfterPayment`, including `x-x402-receipt-id` and `x-x402-receipt-url`
+
 Expected output shape:
 
 ```json
 {
   "ok": true,
   "safeToConsiderPayment": true,
+  "paymentSent": false,
   "amountAtomic": "6000",
   "network": "eip155:8453",
-  "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+  "paidResultExecutionContract": {
+    "responseField": "buyerAgentPaymentDecision"
+  }
 }
 ```
 
