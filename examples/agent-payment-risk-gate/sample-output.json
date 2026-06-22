@@ -29,7 +29,7 @@
     "maxFirstPurchaseUsdc": 0.02
   },
   "receiptEvidenceRequiredAfterPayment": {
-    "localEvidenceFile": "examples/x402-first-payment-client/last-run.evidence.json",
+    "localEvidenceFile": "last-run.evidence.json",
     "headers": [
       "x-x402-receipt-id",
       "x-x402-receipt-url"

@@ -21,15 +21,15 @@ description: Buyer-owned x402 first payment client with quote-only default mode 
 This is the bridge from quote to settlement for a real external buyer.
 
 Default mode is safe: it only fetches the live HTTP 402 quote and checks `amount`, `network`, and `payTo`.
-Each run writes a local evidence file at `examples/x402-first-payment-client/last-run.evidence.json` unless `EVIDENCE_FILE=0` is set.
+Each run writes a local evidence file at `last-run.evidence.json` unless `EVIDENCE_FILE=0` is set.
 
 ## Run Quote-only
 
 ```bash
 curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
-npm install @x402/fetch viem
+npm install @x402/fetch @x402/core @x402/evm viem
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
-node examples/x402-first-payment-client/first-payment-client.mjs
+node first-payment-client.mjs
 ```
 
 The public JSON at `https://gpt55.558686.xyz/x402/first-payment-client.json` also exposes top-level `buyerPaymentHandoff` so directories and buyer agents can read the route, `amountAtomic`, network, `payTo`, `PAY_REAL_X402=1` command, and receipt fields without executing the client first.
@@ -42,7 +42,7 @@ Only the buyer should run this with a buyer-owned wallet.
 
 ```bash
 npm install
-PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
@@ -58,7 +58,7 @@ The script refuses to pay unless all quote checks pass and `PAY_REAL_X402=1` is 
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 
 ```bash
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ```
 
 Quote-only runs are not revenue. Only a non-self buyer's settled x402 payment counts as external revenue.

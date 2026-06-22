@@ -56,8 +56,8 @@
     "receiptMetadata": "https://gpt55.558686.xyz/.well-known/x402-receipts"
   },
   "copyPaste": {
-    "quoteOnly": "ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs",
-    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"
+    "quoteOnly": "ROUTE_ID=mcp-integration-kit node first-payment-client.mjs",
+    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node first-payment-client.mjs"
   },
   "integrationChecklist": [
     "Fetch the paid endpoint without X-PAYMENT immediately before payment.",

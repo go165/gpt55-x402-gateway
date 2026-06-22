@@ -36,12 +36,12 @@ Start quote-only. These commands do not use a private key, do not sign, and do n
 
 ```bash
 curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
-npm install @x402/fetch viem
+npm install @x402/fetch @x402/core @x402/evm viem
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 npm run wallet-checkout:contract
-ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ```
 
 The wallet checkout contract lives at `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` under `firstPurchaseCheckoutContract`. It names the exact paid URL, amount `18000`, network `eip155:8453`, `payTo`, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples.
@@ -51,9 +51,9 @@ For `wallet-signing-safety-pack`, the buyer-owned first-payment quickstart is:
 ```bash
 git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
 npm install
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-cat examples/x402-first-payment-client/last-run.evidence.json
-PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+cat last-run.evidence.json
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
 The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, spend-cap checks, and `buyerPaymentHandoff` before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
@@ -63,9 +63,9 @@ The same client is also directly downloadable from the service at `https://gpt55
 Only after the live quote matches amount, network, asset, and `payTo`, a buyer-owned wallet environment can opt in to a real x402 payment:
 
 ```bash
-PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
-PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
-PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
 Expected paid result shapes:
@@ -271,7 +271,7 @@ npm run wallet-guard:mcp
 npm run wallet-guard:flowise
 npm run wallet-guard:runtime
 npm run launchpad:quote
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ```
 
 Translate first-purchase example: [examples/translate-first-purchase/](examples/translate-first-purchase/) shows how to fetch the live `/v1/tools/translate` HTTP 402 quote, verify amount/network/payTo/spend cap, and stop before payment. It is designed as the lowest-friction first paid route before a buyer upgrades into wallet safety, MCP integration, or the agent payment risk gate.

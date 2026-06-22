@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodePaymentRequiredHeader } from '@x402/core/http';
 
 const routeId = process.env.ROUTE_ID || 'wallet-signing-safety-pack';
 const centerUrl = process.env.CENTER_URL || defaultCenterUrl(routeId);
@@ -11,6 +12,9 @@ const evidenceFile = process.env.EVIDENCE_FILE || path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   'last-run.evidence.json',
 );
+const transientFetchStatuses = new Set([408, 429, 500, 502, 503, 504]);
+const fetchRetryAttempts = Math.max(1, Number(process.env.X402_FETCH_RETRIES || '4'));
+const fetchRetryBaseMs = Math.max(0, Number(process.env.X402_FETCH_RETRY_BASE_MS || '500'));
 
 const center = await fetchJson(centerUrl);
 const route = selectRoute(center, routeId);
@@ -49,7 +53,7 @@ if (!decision.safeToPay) {
   throw new Error(`Refusing to pay because quote checks failed: ${JSON.stringify(decision.checks)}`);
 }
 
-const paid = await payWithBuyerWallet({ route, privateKey });
+const paid = await payWithBuyerWallet({ route, quote, privateKey });
 await finish({
   ok: true,
   mode: 'real-payment',
@@ -72,45 +76,92 @@ await finish({
   evidenceFile,
 });
 
-async function payWithBuyerWallet({ route, privateKey }) {
+async function payWithBuyerWallet({ route, quote, privateKey }) {
+  let x402Client;
   let wrapFetchWithPayment;
+  let x402HTTPClient;
+  let registerExactEvmScheme;
   let privateKeyToAccount;
   try {
-    [{ wrapFetchWithPayment }, { privateKeyToAccount }] = await Promise.all([
+    [{ x402Client, wrapFetchWithPayment, x402HTTPClient }, { registerExactEvmScheme }, { privateKeyToAccount }] = await Promise.all([
       import('@x402/fetch'),
+      import('@x402/evm/exact/client'),
       import('viem/accounts'),
     ]);
   } catch (error) {
-    throw new Error(`Real payment mode needs dependencies installed first. Run npm install in the repository root. Original error: ${error.message}`);
+    throw new Error(`Real payment mode needs dependencies installed first. Run npm install @x402/fetch @x402/core @x402/evm viem. Original error: ${error.message}`);
   }
   const account = privateKeyToAccount(privateKey);
-  const x402Fetch = wrapFetchWithPayment(fetch, account);
-  const request = paidRequest(route);
+  const protocolClient = new x402Client();
+  registerExactEvmScheme(protocolClient, {
+    signer: account,
+    paymentRequirementsSelector: makeOfficialExactBaseRequirementSelector({ route, maxUsdc }),
+  });
+  const x402Fetch = wrapFetchWithPayment(fetch, protocolClient);
+  const request = paidRequest(route, quote);
   const response = await x402Fetch(request.url, request.options);
   const text = await response.text();
+  const httpClient = new x402HTTPClient(protocolClient);
+  const paymentResponse = response.ok ? readPaymentResponse(httpClient, response.headers) : null;
   return {
     status: response.status,
     headers: Object.fromEntries(response.headers.entries()),
+    paymentResponse,
     json: parseJson(text),
     text: parseJson(text) ? undefined : text.slice(0, 2000),
   };
 }
 
+function readPaymentResponse(httpClient, headers) {
+  try {
+    return httpClient.getPaymentSettleResponse((name) => headers.get(name));
+  } catch {
+    return null;
+  }
+}
+
+async function fetchWithRetry(input, init, { label } = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= fetchRetryAttempts; attempt += 1) {
+    try {
+      const response = await fetch(input, init);
+      if (!transientFetchStatuses.has(response.status) || attempt === fetchRetryAttempts) {
+        return response;
+      }
+      lastError = new Error(`${label || input} returned HTTP ${response.status}`);
+    } catch (error) {
+      lastError = error;
+      if (attempt === fetchRetryAttempts) throw error;
+    }
+    const delayMs = fetchRetryBaseMs * attempt;
+    if (delayMs > 0) await wait(delayMs);
+  }
+  throw lastError;
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  const response = await fetchWithRetry(
+    url,
+    { headers: { accept: 'application/json' } },
+    { label: `GET ${url}` },
+  );
   if (!response.ok) throw new Error(`GET ${url} failed: HTTP ${response.status}`);
   return response.json();
 }
 
 async function fetchQuote(route) {
   const request = paidRequest(route);
-  const response = await fetch(request.url, {
+  const response = await fetchWithRetry(request.url, {
     ...request.options,
     headers: {
       ...(request.options.headers || {}),
       accept: 'application/json',
     },
-  });
+  }, { label: `${request.options.method || 'GET'} ${request.url}` });
   const header = response.headers.get('payment-required') || response.headers.get('x-payment-required');
   const text = await response.text();
   const decoded = decodePaymentRequired(header) || parseJson(text) || {};
@@ -130,7 +181,7 @@ async function fetchQuote(route) {
   };
 }
 
-function paidRequest(route) {
+function paidRequest(route, quote = null) {
   if (route.id === 'seller-mini-check') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('url', 'https://gpt55.558686.xyz');
@@ -167,6 +218,7 @@ function paidRequest(route) {
     url.searchParams.set('chain', 'base');
     url.searchParams.set('expected_chain_id', '8453');
     url.searchParams.set('max_usdc_per_call', String(Math.max(maxUsdc, 0.02)));
+    addQuoteFields(url, quote);
     return { url: url.toString(), options: { method: 'GET' } };
   }
 
@@ -228,6 +280,16 @@ function paidRequest(route) {
   return { url: route.paidUrl, options: { method: route.method === 'POST' ? 'POST' : 'GET' } };
 }
 
+function addQuoteFields(url, quote) {
+  if (!quote || typeof quote !== 'object') return;
+  if (quote.amountAtomic) url.searchParams.set('quote_amount_atomic', String(quote.amountAtomic));
+  if (quote.amountUsd !== null && quote.amountUsd !== undefined) url.searchParams.set('quote_amount_usd', String(quote.amountUsd));
+  if (quote.payTo) url.searchParams.set('quote_pay_to', quote.payTo);
+  if (quote.network) url.searchParams.set('quote_network', quote.network);
+  if (quote.asset) url.searchParams.set('quote_asset', quote.asset);
+  if (quote.scheme) url.searchParams.set('quote_scheme', quote.scheme);
+}
+
 function selectRoute(center, id) {
   if (id === 'translate-canary' && center.paidRoute) {
     return {
@@ -280,6 +342,25 @@ function evaluateQuote({ center, route, quote, maxUsdc }) {
   };
 }
 
+function makeOfficialExactBaseRequirementSelector({ route, maxUsdc }) {
+  return (_x402Version, paymentRequirements) => {
+    const expectedPayTo = String(route.expectedPayTo || '').toLowerCase();
+    const exactBase = paymentRequirements.find((item) => {
+      const amountUsd = Number(item?.amount || '') / 1_000_000;
+      return item?.scheme === 'exact'
+        && item?.network === 'eip155:8453'
+        && String(item?.payTo || '').toLowerCase() === expectedPayTo
+        && String(item?.amount || '') === String(route.amountAtomic || '')
+        && Number.isFinite(amountUsd)
+        && amountUsd <= maxUsdc;
+    });
+    if (!exactBase) {
+      throw new Error('No exact Base USDC payment requirement matched the expected amount, spend cap, network, and merchant payTo.');
+    }
+    return exactBase;
+  };
+}
+
 function buyerPolicySummary({ center, route, maxUsdc }) {
   const policy = center.paymentPolicy || {};
   return {
@@ -307,17 +388,17 @@ function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxU
     buyerWalletPresent: Boolean(privateKey),
     privateKeySentToService: false,
     missingForRealPayment,
-    installCommand: 'npm install',
+    installCommand: 'npm install @x402/fetch @x402/core @x402/evm viem',
     quoteOnlyCommand: route.id === 'wallet-signing-safety-pack'
-      ? 'ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs'
+      ? 'ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs'
       : route.id === 'translate-canary'
-        ? 'ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs'
-      : `ROUTE_ID=${route.id} node examples/x402-first-payment-client/first-payment-client.mjs`,
+        ? 'ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs'
+      : `ROUTE_ID=${route.id} node first-payment-client.mjs`,
     realPaymentCommand: route.id === 'wallet-signing-safety-pack'
-      ? 'PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs'
+      ? 'PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
       : route.id === 'translate-canary'
-        ? 'PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs'
-      : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs`,
+        ? 'PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
+      : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node first-payment-client.mjs`,
     mustPassChecks: Object.keys(decision.checks),
     evidenceAfterPayment: ['mode', 'paymentSent', 'paid.status', 'paid.headers.x-x402-receipt-id', 'paid.headers.x-x402-receipt-url', 'paid.json'],
   };
@@ -374,7 +455,7 @@ function buildBuyerPaymentHandoff({ route, quote, decision, buyerPaymentReadines
 function decodePaymentRequired(value) {
   if (!value) return null;
   try {
-    return JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+    return decodePaymentRequiredHeader(value);
   } catch {
     return parseJson(value);
   }

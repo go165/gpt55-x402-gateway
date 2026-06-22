@@ -57,18 +57,25 @@ GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints f
 
 ## Buyer First-Purchase Commands
 
+First download the standalone buyer client once in your working directory:
+
+```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch @x402/core @x402/evm viem
+```
+
 Quote-only, no private key, no payment:
 
 ```bash
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ```
 
 Buyer-owned opt-in payment mode:
 
 ```bash
-PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
-PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=mcp-integration-kit EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
 ## Tags

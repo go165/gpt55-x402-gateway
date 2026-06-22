@@ -156,6 +156,15 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Quote-Only Checks
 
+Download the standalone buyer client first:
+
+```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch @x402/core @x402/evm viem
+```
+
+Then run quote-only checks:
+
 ```bash
 npm run translate:first-quote
 npm run wallet-policy:quote
@@ -163,8 +172,8 @@ npm run launchpad:quote
 npm run risk-gate:quote
 npm run payment-evidence:quote
 npm run receipt:verify
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 curl -i "https://gpt55.558686.xyz/v1/tools/x402-prepay-trust-check?url=https%3A%2F%2Fgpt55.558686.xyz%2Fv1%2Fx402-ping&method=GET&expected_network=eip155%3A8453&expected_asset=USDC&max_price_usd=0.01"
 curl -i "https://gpt55.558686.xyz/v1/paid/eip712-signature-risk-decoder?typed_data=%7B%22domain%22%3A%7B%22chainId%22%3A8453%7D%2C%22primaryType%22%3A%22Permit%22%2C%22message%22%3A%7B%22spender%22%3A%220x1111111111111111111111111111111111111111%22%7D%2C%22types%22%3A%7B%22Permit%22%3A%5B%7B%22name%22%3A%22spender%22%2C%22type%22%3A%22address%22%7D%5D%7D%7D&chain=base"
 ```

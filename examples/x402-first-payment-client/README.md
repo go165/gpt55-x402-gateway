@@ -8,18 +8,18 @@ Default mode is quote-only. It does not sign, pay, broadcast, register, or use K
 
 ```bash
 curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
-npm install @x402/fetch viem
+npm install @x402/fetch @x402/core @x402/evm viem
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
-node examples/x402-first-payment-client/first-payment-client.mjs
+node first-payment-client.mjs
 ```
 
 Lowest-cost settlement canary before buying higher-value tools:
 
 ```bash
-ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
 ```
 
-The quote-only run writes `examples/x402-first-payment-client/last-run.evidence.json`.
+The quote-only run writes `last-run.evidence.json`.
 That file is local evidence for the buyer: requested URL, HTTP `402` quote,
 amount, asset, network, `payTo`, spend cap, and whether every prepay check passed.
 It is ignored by git.
@@ -39,7 +39,7 @@ step is clear enough.
 You can disable evidence writes for automation:
 
 ```bash
-EVIDENCE_FILE=0 node examples/x402-first-payment-client/first-payment-client.mjs
+EVIDENCE_FILE=0 node first-payment-client.mjs
 ```
 
 ## Real payment mode

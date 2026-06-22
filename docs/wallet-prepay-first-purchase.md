@@ -60,9 +60,16 @@ Only externally settled x402 payments from non-self buyers count as revenue. Quo
 
 ## Bundled Wallet Signing Safety Pack
 
+Download the standalone buyer client before the quote-only checkout command:
+
+```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch @x402/core @x402/evm viem
+```
+
 ```bash
 node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ```
 
 This checks the live 402 quote for `/v1/paid/wallet-signing-safety-pack`. The advertised price is `$0.018`; the expected amount is `18000` atomic USDC on `eip155:8453`.
@@ -76,9 +83,9 @@ This is the buyer-owned path from a verified `wallet-signing-safety-pack` quote 
 ```bash
 git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
 npm install
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-cat examples/x402-first-payment-client/last-run.evidence.json
-PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+cat last-run.evidence.json
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
 The service never needs a private key. The buyer client creates the `X-PAYMENT` header locally only after the quote shows amount `18000`, network `eip155:8453`, the published `payTo`, and a spend cap within `0.02` USDC.

@@ -92,8 +92,8 @@
     }
   },
   "copyPastePolicy": {
-    "quoteOnly": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs",
-    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs"
+    "quoteOnly": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
+    "realPaymentOptIn": "PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs"
   },
   "receiptEvidence": {
     "headers": [

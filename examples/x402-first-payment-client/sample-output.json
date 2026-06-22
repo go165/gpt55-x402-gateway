@@ -53,8 +53,8 @@
                                                                 "EVM_PRIVATE_KEY"
                                                             ],
                                   "installCommand":  "npm install",
-                                  "quoteOnlyCommand":  "ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs",
-                                  "realPaymentCommand":  "PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs",
+                                  "quoteOnlyCommand":  "ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs",
+                                  "realPaymentCommand":  "PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs",
                                   "mustPassChecks":  [
                                                          "statusIs402",
                                                          "networkMatches",
@@ -71,7 +71,7 @@
                                                                "paid.json"
                                                            ]
                               },
-    "evidenceFile":  "examples/x402-first-payment-client/last-run.evidence.json",
+    "evidenceFile":  "last-run.evidence.json",
     "nextAction":  "Set PAY_REAL_X402=1 and EVM_PRIVATE_KEY in a buyer-controlled environment to attempt a real x402 payment."
 }
 

@@ -48,11 +48,18 @@ typescript,javascript,cloud-service,x402,base-usdc,mcp,streamable-http,agent-pay
 
 ## Buyer First-Purchase Evidence
 
+First download the standalone buyer client once in your working directory:
+
+```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch @x402/core @x402/evm viem
+```
+
 Quote-only commands:
 
 ```bash
-ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
-ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payment-client.mjs
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ```
 
 Expected paid result shapes:
