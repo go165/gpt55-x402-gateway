@@ -175,6 +175,22 @@ function paidRequest(route) {
     return { url: url.toString(), options: { method: 'GET' } };
   }
 
+  if (route.id === 'translate-canary') {
+    return {
+      url: route.paidUrl,
+      options: {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(route.requestBody || {
+          text: 'Hello, x402 buyer.',
+          target_language: 'Spanish',
+          source_language: 'English',
+          max_tokens: 64,
+        }),
+      },
+    };
+  }
+
   if (route.id === 'buyer-prepay-risk-score') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('url', 'https://gpt55.558686.xyz/v1/x402-ping');
@@ -210,6 +226,18 @@ function paidRequest(route) {
 }
 
 function selectRoute(center, id) {
+  if (id === 'translate-canary' && center.paidRoute) {
+    return {
+      id,
+      paidUrl: center.paidRoute.paidUrl,
+      method: center.paidRoute.method || 'POST',
+      amountAtomic: center.paidRoute.amountAtomic,
+      expectedNetwork: center.buyerPolicy?.expectedNetwork,
+      expectedPayTo: center.buyerPolicy?.expectedPayTo,
+      expectedAsset: center.buyerPolicy?.expectedAsset || center.paidRoute.asset || 'USDC',
+      requestBody: center.paidRoute.requestBody,
+    };
+  }
   const routes = Array.isArray(center.firstPurchaseRoutes)
     ? center.firstPurchaseRoutes
     : Array.isArray(center.routes)
@@ -221,6 +249,9 @@ function selectRoute(center, id) {
 }
 
 function defaultCenterUrl(id) {
+  if (id === 'translate-canary') {
+    return 'https://gpt55.558686.xyz/x402/translate-first-purchase.json';
+  }
   if (['mcp-integration-kit', 'wallet-signing-risk', 'seller-mini-check'].includes(id)) {
     return 'https://gpt55.558686.xyz/x402/first-purchase-router.json';
   }
@@ -276,9 +307,13 @@ function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxU
     installCommand: 'npm install',
     quoteOnlyCommand: route.id === 'wallet-signing-safety-pack'
       ? 'ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs'
+      : route.id === 'translate-canary'
+        ? 'ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs'
       : `ROUTE_ID=${route.id} node examples/x402-first-payment-client/first-payment-client.mjs`,
     realPaymentCommand: route.id === 'wallet-signing-safety-pack'
       ? 'PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs'
+      : route.id === 'translate-canary'
+        ? 'PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs'
       : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs`,
     mustPassChecks: Object.keys(decision.checks),
     evidenceAfterPayment: ['mode', 'paymentSent', 'paid.status', 'paid.headers.x-x402-receipt-id', 'paid.headers.x-x402-receipt-url', 'paid.json'],

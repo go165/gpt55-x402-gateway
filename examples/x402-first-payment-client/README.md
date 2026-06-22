@@ -10,6 +10,12 @@ Default mode is quote-only. It does not sign, pay, broadcast, register, or use K
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
+Lowest-cost settlement canary before buying higher-value tools:
+
+```bash
+ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
 The quote-only run writes `examples/x402-first-payment-client/last-run.evidence.json`.
 That file is local evidence for the buyer: requested URL, HTTP `402` quote,
 amount, asset, network, `payTo`, spend cap, and whether every prepay check passed.
@@ -59,6 +65,14 @@ private key is used only inside the buyer's local Node process.
 
 Recommended first route:
 
+- `translate-canary`
+- price: `$0.0001`
+- amount: `100` atomic USDC
+- network: `eip155:8453`
+- payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+
+Recommended higher-value route after the canary:
+
 - `wallet-signing-safety-pack`
 - price: `$0.018`
 - amount: `18000` atomic USDC
@@ -69,6 +83,12 @@ Wallet signing safety pack route:
 
 ```bash
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+```
+
+Translate settlement canary route:
+
+```bash
+ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
 ```
 
 MCP first-purchase route:
@@ -82,6 +102,7 @@ Router-supported first-purchase routes:
 ```bash
 ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
 ROUTE_ID=buyer-prepay-risk-score node first-payment-client.mjs
 ROUTE_ID=wallet-signing-risk node first-payment-client.mjs
 ROUTE_ID=seller-mini-check node first-payment-client.mjs
