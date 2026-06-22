@@ -18,6 +18,10 @@ const checks = {
   withinSpendCap: typeof quote.amountUsd === 'number' && quote.amountUsd <= spendCapUsd,
   networkMatches: quote.network === policy.expectedNetwork,
   payToMatches: String(quote.payTo || '').toLowerCase() === String(policy.expectedPayTo || '').toLowerCase(),
+  quoteBodyExposesBuyerPaymentHandoff: quote.buyerPaymentHandoff?.purpose === 'buyer-owned-wallet-first-payment',
+  quoteBodyExposesOptInCommand: String(quote.buyerPaymentHandoff?.commands?.realPayment || '').includes('PAY_REAL_X402=1'),
+  quoteBodyExposesReceiptEvidence: Array.isArray(quote.buyerPaymentHandoff?.expectedReceiptAfterPayment)
+    && quote.buyerPaymentHandoff.expectedReceiptAfterPayment.includes('paid.headers.x-x402-receipt-id'),
 };
 const safeToPay = Object.values(checks).every(Boolean);
 
@@ -59,6 +63,8 @@ console.log(JSON.stringify({
   generatedAt: new Date().toISOString(),
 }, null, 2));
 
+process.exitCode = safeToPay ? 0 : 2;
+
 async function fetchJson(url) {
   const response = await fetch(url, { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`GET ${url} failed: HTTP ${response.status}`);
@@ -84,6 +90,7 @@ async function fetchQuote(source) {
     network: accept?.network || null,
     asset: accept?.asset || null,
     payTo: accept?.payTo || accept?.pay_to || null,
+    buyerPaymentHandoff: decoded.buyerPaymentHandoff || null,
   };
 }
 
