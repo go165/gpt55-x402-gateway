@@ -30,3 +30,19 @@ For the bundled route only:
 ```bash
 node examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs
 ```
+
+## First-payment Quickstart
+
+Use this when a real buyer wants to move from quote-only inspection to an intentional wallet-owned x402 payment:
+
+```bash
+git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
+npm install
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+cat examples/x402-first-payment-client/last-run.evidence.json
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+The first-payment client defaults to quote-only and should show `paymentSent: false`. Real payment requires `PAY_REAL_X402=1` and a buyer-owned wallet key in the buyer environment. Do not send private keys, seed phrases, wallet passwords, exchange logins, or custodial API keys to the service.
+
+Expected paid status is HTTP `200`; save `x-x402-receipt-id`, `x-x402-receipt-url`, and the paid JSON evidence.

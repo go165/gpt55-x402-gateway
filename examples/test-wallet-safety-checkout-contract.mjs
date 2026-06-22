@@ -52,11 +52,26 @@ for (const field of ['mode', 'paymentSent', 'quote.amountAtomic', 'quote.network
 }
 assert(contract.livePaymentChecklist?.dropoffDiagnosis === 'current logs show quote-only drop-off; no payment header reaches verify/settle for this route', 'live payment checklist must name the current drop-off diagnosis');
 
+assert(contract.buyerOwnedWalletHandoff?.id === 'wallet-signing-safety-pack-buyer-owned-wallet-handoff', 'checkout contract must expose buyer-owned wallet handoff');
+assert(contract.buyerOwnedWalletHandoff?.quickstart?.id === 'wallet-signing-safety-pack-first-payment-quickstart', 'buyer handoff must expose first-payment quickstart');
+assert(contract.buyerOwnedWalletHandoff?.quickstart?.goal === 'turn a verified wallet-signing-safety-pack quote into an intentional buyer-owned x402 payment', 'quickstart must name the quote-to-payment goal');
+assert(Array.isArray(contract.buyerOwnedWalletHandoff?.quickstart?.steps), 'quickstart must expose ordered steps');
+for (const requiredStep of ['clone example repo', 'install dependencies', 'run quote-only safety check', 'inspect evidence JSON', 'opt in to real payment from buyer wallet']) {
+  assert(contract.buyerOwnedWalletHandoff.quickstart.steps.some((step) => step.id === requiredStep), `quickstart missing step: ${requiredStep}`);
+}
+assert(String(contract.buyerOwnedWalletHandoff.quickstart.steps.find((step) => step.id === 'clone example repo')?.command || '').includes('git clone https://github.com/go165/gpt55-x402-gateway.git'), 'quickstart must show where to get the runnable client');
+assert(String(contract.buyerOwnedWalletHandoff.quickstart.steps.find((step) => step.id === 'run quote-only safety check')?.command || '').includes('ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02'), 'quickstart must show wallet safety quote command');
+assert(String(contract.buyerOwnedWalletHandoff.quickstart.steps.find((step) => step.id === 'opt in to real payment from buyer wallet')?.command || '').includes('PAY_REAL_X402=1'), 'quickstart must show explicit real-payment opt-in');
+assert(contract.buyerOwnedWalletHandoff.quickstart.neverSendToService.includes('private key'), 'quickstart must keep private key out of the service');
+assert(contract.buyerOwnedWalletHandoff.quickstart.expectedPaidStatus === 200, 'quickstart must state paid HTTP 200 success');
+
 const html = await getText(`${baseUrl}/x402/wallet-prepay-first-purchase`);
 assert(html.includes('wallet-signing-safety-pack-checkout'), 'HTML must render checkout contract id');
 assert(html.includes('No private key is needed to inspect the quote'), 'HTML must explain quote inspection without private key');
 assert(html.includes('Pay only if these fields match'), 'HTML must show payment gates');
 assert(html.includes('Live payment checklist'), 'HTML must render the live payment checklist');
+assert(html.includes('First-payment quickstart'), 'HTML must render first-payment quickstart');
+assert(html.includes('git clone https://github.com/go165/gpt55-x402-gateway.git'), 'HTML quickstart must show clone command');
 
 async function getJson(url) {
   const response = await fetch(url, { headers: { accept: 'application/json' } });

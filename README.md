@@ -43,6 +43,18 @@ ROUTE_ID=mcp-integration-kit node examples/x402-first-payment-client/first-payme
 
 The wallet checkout contract lives at `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` under `firstPurchaseCheckoutContract`. It names the exact paid URL, amount `18000`, network `eip155:8453`, `payTo`, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples.
 
+For `wallet-signing-safety-pack`, the buyer-owned first-payment quickstart is:
+
+```bash
+git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
+npm install
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
+cat examples/x402-first-payment-client/last-run.evidence.json
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+```
+
+The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, and spend-cap checks before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
+
 Only after the live quote matches amount, network, asset, and `payTo`, a buyer-owned wallet environment can opt in to a real x402 payment:
 
 ```bash
