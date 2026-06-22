@@ -20,6 +20,7 @@
     "directories:channels": "node examples/directory-channel-health/directory-channel-health.mjs",
     "x402-ping:consistency": "node examples/test-x402-ping-directory-consistency.mjs",
     "wallet-checkout:contract": "node examples/test-wallet-safety-checkout-contract.mjs",
+    "first-payment:download": "node examples/test-first-payment-client-download.mjs",
     "first-payment:readiness": "node examples/test-first-payment-client-readiness.mjs",
     "first-payment:translate-canary": "node examples/test-first-payment-client-translate-canary.mjs",
     "checkout:dropoff": "node examples/checkout-dropoff-summary/checkout-dropoff-summary.mjs",

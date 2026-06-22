@@ -7,6 +7,9 @@ Default mode is quote-only. It does not sign, pay, broadcast, register, or use K
 ## Quote-only
 
 ```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch viem
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
@@ -43,6 +46,7 @@ cd examples/x402-first-payment-client
 cp .env.example .env
 # edit .env with the buyer-owned private key and target route
 PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node ../../first-payment-client.mjs
 ```
 
 Install the optional payment dependencies before real payment mode:

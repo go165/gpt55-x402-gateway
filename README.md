@@ -35,6 +35,9 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 Start quote-only. These commands do not use a private key, do not sign, and do not pay:
 
 ```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch viem
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 npm run wallet-checkout:contract
 ROUTE_ID=translate-canary MAX_USDC=0.001 node examples/x402-first-payment-client/first-payment-client.mjs
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node examples/x402-first-payment-client/first-payment-client.mjs
@@ -54,6 +57,8 @@ PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KE
 ```
 
 The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, and spend-cap checks before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
+
+The same client is also directly downloadable from the service at `https://gpt55.558686.xyz/x402/first-payment-client.mjs`, so buyers can run the first quote without cloning the full repository.
 
 Only after the live quote matches amount, network, asset, and `payTo`, a buyer-owned wallet environment can opt in to a real x402 payment:
 

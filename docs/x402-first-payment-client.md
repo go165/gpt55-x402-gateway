@@ -26,6 +26,9 @@ Each run writes a local evidence file at `examples/x402-first-payment-client/las
 ## Run Quote-only
 
 ```bash
+curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs
+npm install @x402/fetch viem
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 node examples/x402-first-payment-client/first-payment-client.mjs
 ```
 
@@ -38,6 +41,7 @@ Only the buyer should run this with a buyer-owned wallet.
 ```bash
 npm install
 PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node examples/x402-first-payment-client/first-payment-client.mjs
+PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
 The script refuses to pay unless all quote checks pass and `PAY_REAL_X402=1` is explicitly set.
