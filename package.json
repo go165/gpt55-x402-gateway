@@ -17,7 +17,8 @@
     "risk-gate:quote": "node examples/agent-payment-risk-gate/agent-payment-risk-gate.mjs",
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
     "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs",
-    "directories:channels": "node examples/directory-channel-health/directory-channel-health.mjs"
+    "directories:channels": "node examples/directory-channel-health/directory-channel-health.mjs",
+    "x402-ping:consistency": "node examples/test-x402-ping-directory-consistency.mjs"
   },
   "engines": {
     "node": ">=20"

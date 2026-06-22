@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026-06-22",
-  "generatedAt": "2026-06-22T09:10:00.000Z",
+  "generatedAt": "2026-06-22T12:10:00.000Z",
   "service": {
     "name": "GPT-5.5 x402 Token Gateway",
     "publicBaseUrl": "https://gpt55.558686.xyz",
@@ -25,12 +25,13 @@
       "url": "https://x402gle.com/servers/gpt55.558686.xyz",
       "controlledByUs": false,
       "requiresPaidRetest": true,
-      "currentStatus": "indexed-with-inconsistent-resource",
+      "currentStatus": "external-inconsistent-owned-fix-applied-awaiting-retest",
       "knownIssues": [
         "Resource https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a for https://gpt55.558686.xyz/v1/x402-ping is marked Inconsistent: 0/4 recent graded runs passed, 10 runs over 11 days, avg score 0.",
-        "Server machine-readable manifest currently reports unknown_host at /servers/gpt55.558686.xyz/manifest.json, so synthesized atomic skills are not available."
+        "Server machine-readable manifest currently reports unknown_host at /servers/gpt55.558686.xyz/manifest.json, so synthesized atomic skills are not available.",
+        "Owned fix applied on 2026-06-22: compact /.well-known/x402 now uses canonical https://gpt55.558686.xyz/v1/x402-ping as resource, keeps https://download.558686.xyz/v1/x402-ping only as alternate/probeSafe URL, and exposes only the GET x402-ping entry in compact discovery."
       ],
-      "nextAction": "Do not run audition or paid retest automatically. Improve public x402/OpenAPI/server metadata, then ask user before any paid x402gle audition.",
+      "nextAction": "Do not run audition or paid retest automatically. Wait for organic recrawl or ask user before any paid x402gle audition/retest.",
       "healthChecks": [
         {
           "url": "https://x402gle.com/servers/gpt55.558686.xyz",
@@ -45,7 +46,15 @@
         {
           "url": "https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a",
           "expectText": ["https://gpt55.558686.xyz/v1/x402-ping"]
+        },
+        {
+          "url": "https://gpt55.558686.xyz/.well-known/x402",
+          "expectText": ["https://gpt55.558686.xyz/v1/x402-ping", "x402-ping-get", "probeSafeUrl"]
         }
+      ],
+      "ownedConsistencyChecks": [
+        "node scripts/test-x402-ping-directory-consistency.mjs",
+        "node examples/test-x402-ping-directory-consistency.mjs"
       ],
       "ownedFixSurfaces": [
         "https://gpt55.558686.xyz/.well-known/x402",
@@ -141,6 +150,101 @@
         }
       ],
       "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+    },
+    {
+      "id": "lobehub",
+      "name": "LobeHub MCP Servers",
+      "type": "MCP directory",
+      "url": "https://lobehub.com/mcp/go165-gpt55-x402-gateway",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed",
+      "knownIssues": [
+        "Directory copy depends on GitHub README/server.json clarity and may lag behind current x402 payment positioning."
+      ],
+      "nextAction": "Keep GitHub README, server.json, and public MCP/x402 docs synchronized after material changes.",
+      "healthChecks": [
+        {
+          "url": "https://lobehub.com/mcp/go165-gpt55-x402-gateway",
+          "acceptableStatuses": [200, 429],
+          "nonBlockingKnownIssue": true,
+          "expectText": ["GPT-5.5 x402 Gateway", "gpt55.558686.xyz"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json"
+      ]
+    },
+    {
+      "id": "awesome-mcp-servers",
+      "name": "Awesome MCP Servers / mcpservers.org",
+      "type": "MCP directory",
+      "url": "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed",
+      "knownIssues": [
+        "Localized directory pages can cache old endpoint wording; keep canonical service links clear in GitHub metadata."
+      ],
+      "nextAction": "Verify localized pages after GitHub/server.json updates; no paid action required.",
+      "healthChecks": [
+        {
+          "url": "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
+          "expectText": ["https://gpt55.558686.xyz/mcp", "x402 discovery"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/.well-known/x402"
+      ]
+    },
+    {
+      "id": "402index",
+      "name": "402 Index",
+      "type": "x402 directory",
+      "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed",
+      "knownIssues": [
+        "402 Index may show cached Bazaar source metadata and stale prices until recrawl."
+      ],
+      "nextAction": "Keep live x402 discovery, pricing.json, and buyer guide consistent; use IndexNow only after material changes.",
+      "healthChecks": [
+        {
+          "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+          "expectText": ["GPT-5.5 x402 MCP Integration Kit", "gpt55.558686.xyz"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/pricing.json",
+        "https://gpt55.558686.xyz/buyer-guide.json"
+      ]
+    },
+    {
+      "id": "chiark-agent-quality",
+      "name": "Chiark Agent Quality Index",
+      "type": "agent quality directory",
+      "url": "https://chiark.ai/agents/26b7de0e-349a-494b-ba59-81816b6bedd3",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "indexed-stable",
+      "knownIssues": [
+        "Observed public page reports strong operational/conformance score but still shows v1.0.0-style metadata."
+      ],
+      "nextAction": "Keep availability and conformance stable; improve version/title metadata through server.json and GitHub docs.",
+      "healthChecks": [
+        {
+          "url": "https://chiark.ai/agents/26b7de0e-349a-494b-ba59-81816b6bedd3",
+          "expectText": ["GPT-5.5 x402 Low Cost Agent Tools", "Operational Score"]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/health"
+      ]
     },
     {
       "id": "github-pages",
