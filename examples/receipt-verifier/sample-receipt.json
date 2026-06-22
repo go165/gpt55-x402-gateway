@@ -1,0 +1,50 @@
+{
+  "version": "gpt55-x402-receipt-v1",
+  "receiptId": "1111111111111111111111111111111111111111111111111111111111111111",
+  "receiptUrl": "https://gpt55.558686.xyz/x402/receipts/1111111111111111111111111111111111111111111111111111111111111111",
+  "actionRef": "f91ce0cc5fd898240c87d6229fe838aa9367b0bcd217221197ff02ecd65e8b3c",
+  "service": {
+    "name": "gpt55-token-gateway",
+    "baseUrl": "https://gpt55.558686.xyz",
+    "model": "gpt-5.5"
+  },
+  "request": {
+    "requestId": "sample-request",
+    "method": "GET",
+    "route": "/v1/paid/wallet-signing-safety-pack",
+    "statusCode": 200,
+    "startedAt": "2026-06-22T00:00:00.000Z",
+    "completedAt": "2026-06-22T00:00:02.000Z"
+  },
+  "payment": {
+    "protocol": "x402",
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "assetAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amountAtomic": "18000",
+    "amountUsd": 0.018,
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "payer": "0xabcd...1234",
+    "transaction": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "settledAt": "2026-06-22T00:00:02.000Z"
+  },
+  "verification": {
+    "actionPreimage": {
+      "service": "gpt55-token-gateway",
+      "action": "x402_paid_http_request",
+      "requestId": "sample-request",
+      "method": "GET",
+      "route": "/v1/paid/wallet-signing-safety-pack",
+      "network": "eip155:8453",
+      "paymentHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "timestamp": "2026-06-22T00:00:02.000Z"
+    },
+    "canonicalization": "stable-json-v1",
+    "digest": "f91ce0cc5fd898240c87d6229fe838aa9367b0bcd217221197ff02ecd65e8b3c",
+    "digestAlgorithm": "sha256",
+    "note": "Sample receipt for verifier testing only."
+  },
+  "generatedAt": "2026-06-22T00:00:03.000Z",
+  "receiptHash": "671da45f7c9653f34eed9af156b5e4e68d4295ace8ff90e982caa25c878f2400"
+}

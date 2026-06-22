@@ -19,6 +19,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Wallet or agent buyer choosing the first safety purchase: start with `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase`, then run [examples/wallet-prepay-first-purchase/](examples/wallet-prepay-first-purchase/) to quote wallet/prepay routes without paying.
 - Agent or MCP buyer ready for checkout: start with `https://gpt55.558686.xyz/x402/agent-checkout-kit`, then run [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode for either `wallet-signing-safety-pack` or `mcp-integration-kit`.
 - Buyer ready to move from quote to a real first payment: use [examples/x402-first-payment-client/](examples/x402-first-payment-client/) in quote-only mode first. Recommended route is `wallet-signing-safety-pack` with `MAX_USDC=0.02`; real payment mode must run only from a buyer-owned wallet environment.
+- Buyer or agent that already paid and needs proof before trusting the result: use the x402 Receipt Verifier at `https://gpt55.558686.xyz/x402/receipt-verifier`, then run [examples/receipt-verifier/](examples/receipt-verifier/) to recompute `receiptHash`, `actionRef`, `payTo`, network, amount, route, and transaction evidence without signing or paying.
 - Paying or signing with an agent wallet: start with `https://gpt55.558686.xyz/x402/wallet-signing-risk-kit`.
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
@@ -63,6 +64,10 @@ Expected paid result shapes:
 - Payment Evidence Center JSON: `https://gpt55.558686.xyz/x402/payment-evidence-center.json`
 - Payment Evidence Center examples: [examples/payment-evidence-center/](examples/payment-evidence-center/)
 - Payment Evidence Center Pages brief: `https://go165.github.io/gpt55-x402-gateway/payment-evidence-center.html`
+- x402 Receipt Verifier: `https://gpt55.558686.xyz/x402/receipt-verifier`
+- x402 Receipt Verifier JSON: `https://gpt55.558686.xyz/x402/receipt-verifier.json`
+- x402 Receipt Verifier examples: [examples/receipt-verifier/](examples/receipt-verifier/)
+- x402 Receipt Verifier Pages brief: `https://go165.github.io/gpt55-x402-gateway/receipt-verifier.html`
 - Agent Payment Control Plane: `https://gpt55.558686.xyz/x402/agent-payment-control-plane`
 - Agent Payment Control Plane JSON: `https://gpt55.558686.xyz/x402/agent-payment-control-plane.json`
 - Agent Payment Control Plane examples: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/)
@@ -191,6 +196,8 @@ Wallet/prepay first-purchase example: [examples/wallet-prepay-first-purchase/](e
 x402 first-payment client: [examples/x402-first-payment-client/](examples/x402-first-payment-client/) shows how a real buyer can move from quote-only checks to an opt-in wallet-owned x402 payment and capture receipt headers. It defaults to quote-only and refuses to pay unless `PAY_REAL_X402=1` and `EVM_PRIVATE_KEY` are provided by the buyer.
 
 Payment evidence center example: [examples/payment-evidence-center/](examples/payment-evidence-center/) shows how a buyer-side agent can verify live quote amount, Base network, `payTo`, spend cap, receipt headers, and paid JSON evidence before deciding whether a buyer-owned wallet should pay.
+
+x402 receipt verifier example: [examples/receipt-verifier/](examples/receipt-verifier/) shows how a buyer-side agent can recompute `receiptHash`, `actionRef`, `verification.digest`, expected Base USDC network, `payTo`, amount cap, route, and transaction evidence after a buyer-owned payment. The sample verifier does not use a private key, sign, or send payment.
 
 Agent payment safety control plane example: [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) shows how a buyer-side agent can load the safety control plane, quote the wallet-signing-safety first-purchase route, verify amount/network/payTo/spend cap, and stop before payment.
 
