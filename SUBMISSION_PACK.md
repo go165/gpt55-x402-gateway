@@ -55,6 +55,15 @@ GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x40
 
 GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with a local payment policy manifest, spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
 
+## Paid Result Contract
+
+After a real buyer-owned x402 payment, the high-intent paid routes return two buyer-facing fields in the paid JSON:
+
+- `paidExperienceSummary`: a short human summary with `buyerOutcome`, `topResult`, `nextStep`, `repeatUseCase`, `repurchasePrompt`, and receipt evidence.
+- `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
+
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+
 ## Buyer First-Purchase Commands
 
 First download the standalone buyer client once in your working directory:

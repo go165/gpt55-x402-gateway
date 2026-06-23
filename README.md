@@ -30,6 +30,15 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, quote `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check` for the lowest-friction $0.006 first paid check, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full bundle.
 - Directory or marketplace reviewer: use the GitHub Pages merchant-readiness brief at `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html` for copy-paste listing text and live quote steps.
 
+## Paid Result Contract
+
+After a real buyer-owned x402 payment, the high-intent paid routes return two buyer-facing fields in the paid JSON:
+
+- `paidExperienceSummary`: a short human summary with `buyerOutcome`, `topResult`, `nextStep`, `repeatUseCase`, `repurchasePrompt`, and receipt evidence.
+- `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
+
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+
 ## For Buyers Ready To Pay
 
 Start quote-only. These commands do not use a private key, do not sign, and do not pay:

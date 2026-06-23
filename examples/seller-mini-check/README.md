@@ -66,6 +66,15 @@ After a valid x402 payment, the endpoint returns a deterministic market benchmar
 
 The policy JSON describes the expected paid result shape, including buyer-ready score, metadata gaps, directory gaps, and the recommended next step.
 
+## Paid Result Contract
+
+After a real buyer-owned x402 payment, the high-intent paid routes return two buyer-facing fields in the paid JSON:
+
+- `paidExperienceSummary`: a short human summary with `buyerOutcome`, `topResult`, `nextStep`, `repeatUseCase`, `repurchasePrompt`, and receipt evidence.
+- `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
+
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+
 ## Safety Boundary
 
 This example never asks for seed phrases, private keys, API keys, wallet exports, or custody access. Always compare the live quote amount, network, asset, and `payTo` before paying.

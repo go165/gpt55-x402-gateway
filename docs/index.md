@@ -49,6 +49,15 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Selling an x402 or paid MCP API: use the merchant readiness page, quote the $0.006 seller mini-check first, then buy the growth plan or seller intelligence when you need the deeper report.
 - Directory or marketplace reviewer: open the merchant-readiness brief for copy-paste listing text and live quote steps.
 
+## Paid Result Contract
+
+After a real buyer-owned x402 payment, the high-intent paid routes return two buyer-facing fields in the paid JSON:
+
+- `paidExperienceSummary`: a short human summary with `buyerOutcome`, `topResult`, `nextStep`, `repeatUseCase`, `repurchasePrompt`, and receipt evidence.
+- `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
+
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+
 ## Live Links
 
 - Agent Payment Launchpad Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html
