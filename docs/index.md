@@ -41,7 +41,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
-- Wallet buyer evaluating `wallet-signing-safety-pack`: run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
+- Wallet buyer evaluating `wallet-signing-safety-pack`: open the standalone Wallet Signing Safety Pack page, then run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
 - Agent, wallet, or MCP buyer moving from quote probes to a real first payment: open the Agent Payment Safety Control Plane, then run the GitHub safety-control-plane example to verify route, spend cap, payTo, network, and expected receipt fields without paying.
 - Buyer agent that already received `x402NextPurchase`: open the x402 Next Purchase Router, then run the GitHub example to choose the next wallet-safety or MCP route without paying.
 - Buyer that needs the broader discovery and checkout map: open the Agent Payment Control Plane, then run the GitHub control-plane example to inspect route selection and quote policy without paying.
@@ -172,6 +172,9 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - Wallet and Prepay First Purchase JSON: https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json
 - Wallet and Prepay First Purchase examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-prepay-first-purchase
 - Wallet and Prepay First Purchase Pages brief: https://go165.github.io/gpt55-x402-gateway/wallet-prepay-first-purchase.html
+- Wallet Signing Safety Pack: https://gpt55.558686.xyz/x402/wallet-signing-safety-pack
+- Wallet Signing Safety Pack JSON: https://gpt55.558686.xyz/x402/wallet-signing-safety-pack.json
+- Wallet Signing Safety Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/wallet-signing-safety-pack.html
 - Agent Checkout Kit: https://gpt55.558686.xyz/x402/agent-checkout-kit
 - Agent Checkout Kit JSON: https://gpt55.558686.xyz/x402/agent-checkout-kit.json
 - x402 First Payment Client examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-first-payment-client
