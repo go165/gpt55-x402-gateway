@@ -202,6 +202,29 @@ function paidRequest(route, quote = null) {
     };
   }
 
+  if (route.id === 'agent-spend-recurrence-guard') {
+    return {
+      url: route.paidUrl,
+      options: {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          service_url: 'https://gpt55.558686.xyz/v1/tools/x402-buyer-prepay-risk-score',
+          amount_usdc: 0.006,
+          expected_pay_to: route.expectedPayTo,
+          expected_network: route.expectedNetwork,
+          max_usdc_per_call: 0.02,
+          hourly_budget_usdc: 0.1,
+          daily_budget_usdc: 1,
+          spent_last_hour_usdc: 0.024,
+          spent_today_usdc: 0.071,
+          consecutive_failures: 0,
+          receipt_present: true,
+        }),
+      },
+    };
+  }
+
   if (route.id === 'seller-mini-check') {
     const url = new URL(route.paidUrl);
     url.searchParams.set('url', 'https://gpt55.558686.xyz');
@@ -311,6 +334,18 @@ function addQuoteFields(url, quote) {
 }
 
 function selectRoute(center, id) {
+  if (id === 'agent-spend-recurrence-guard' && center.paidUrl) {
+    return {
+      id,
+      paidUrl: center.paidUrl,
+      method: 'POST',
+      amountAtomic: center.amountAtomic || '12000',
+      expectedNetwork: 'eip155:8453',
+      expectedPayTo: '0x1f0130669ca6fd02e025a984cc038f139df19a2f',
+      expectedAsset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    };
+  }
+
   if (id === 'agent-payment-policy-compiler' && center.paidUrl) {
     return {
       id,
@@ -346,6 +381,9 @@ function selectRoute(center, id) {
 }
 
 function defaultCenterUrl(id) {
+  if (id === 'agent-spend-recurrence-guard') {
+    return 'https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard.json';
+  }
   if (id === 'agent-payment-policy-compiler') {
     return 'https://gpt55.558686.xyz/x402/agent-payment-policy-compiler.json';
   }
@@ -430,6 +468,8 @@ function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxU
         ? 'ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs'
       : route.id === 'agent-payment-policy-compiler'
         ? 'ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 node first-payment-client.mjs'
+      : route.id === 'agent-spend-recurrence-guard'
+        ? 'ROUTE_ID=agent-spend-recurrence-guard MAX_USDC=0.02 node first-payment-client.mjs'
       : `ROUTE_ID=${route.id} node first-payment-client.mjs`,
     realPaymentCommand: route.id === 'wallet-signing-safety-pack'
       ? 'PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
@@ -437,6 +477,8 @@ function buildBuyerPaymentReadiness({ route, decision, payReal, privateKey, maxU
         ? 'PAY_REAL_X402=1 ROUTE_ID=translate-canary MAX_USDC=0.001 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
       : route.id === 'agent-payment-policy-compiler'
         ? 'PAY_REAL_X402=1 ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
+      : route.id === 'agent-spend-recurrence-guard'
+        ? 'PAY_REAL_X402=1 ROUTE_ID=agent-spend-recurrence-guard MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs'
       : `PAY_REAL_X402=1 ROUTE_ID=${route.id} MAX_USDC=${maxUsdc} EVM_PRIVATE_KEY=0x... node first-payment-client.mjs`,
     mustPassChecks: Object.keys(decision.checks),
     evidenceAfterPayment: ['mode', 'paymentSent', 'paid.status', 'paid.headers.x-x402-receipt-id', 'paid.headers.x-x402-receipt-url', 'paid.json'],

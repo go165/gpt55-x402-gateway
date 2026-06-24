@@ -93,7 +93,7 @@ After a real buyer-owned x402 payment, the high-intent paid routes return buyer-
 - `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
 - `quoteToPaymentHandoff`: the short 402 response handoff that names `@x402/fetch`, `X-PAYMENT`, the same-request retry rule, and `X-PAYMENT-RESPONSE`.
 
-Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-agent-spend-recurrence-guard` repeats before every repeated agent payment, budget burst, route change, payTo/network drift, or missing receipt event, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
 
 Recommended first route:
 
@@ -135,6 +135,12 @@ Agent payment policy compiler route:
 ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 node first-payment-client.mjs
 ```
 
+Agent spend recurrence guard route:
+
+```bash
+ROUTE_ID=agent-spend-recurrence-guard MAX_USDC=0.02 node first-payment-client.mjs
+```
+
 Router-supported first-purchase routes:
 
 ```bash
@@ -142,6 +148,7 @@ ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
 ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 node first-payment-client.mjs
+ROUTE_ID=agent-spend-recurrence-guard MAX_USDC=0.02 node first-payment-client.mjs
 ROUTE_ID=buyer-prepay-risk-score node first-payment-client.mjs
 ROUTE_ID=wallet-signing-risk node first-payment-client.mjs
 ROUTE_ID=seller-mini-check node first-payment-client.mjs
