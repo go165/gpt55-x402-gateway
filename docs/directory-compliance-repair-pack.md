@@ -21,7 +21,7 @@ description: Repair pack for inconsistent x402 directory metadata, marketplace g
 
 # x402 Directory Compliance Repair Pack
 
-Use this when an x402 or paid MCP listing has inconsistent directory grades, stale metadata, mismatched `payTo` / network / price copy, or quote traffic that does not become settled buyer payments.
+Use this when an x402 or paid MCP listing has inconsistent directory grades, stale metadata, mismatched `payTo` / network / price copy, or quote traffic that does not become settled buyer payments. The paid result now includes a checkout source classifier so sellers can tell whether the traffic looks like likely buyers, monitors/indexers, internal tests, or real payment-header attempts.
 
 The paid result returns:
 
@@ -32,6 +32,9 @@ The paid result returns:
 - `warnings`
 - `repairActions`
 - `metadataPatch`
+- `checkoutSourceClassifier`
+- `sourceQualitySummary`
+- `trafficActionPlan`
 - `directorySubmissionCopy`
 - `retestPlan`
 - `nextPurchasePolicy`
@@ -57,5 +60,7 @@ Expected quote:
 ## What A Seller Gets After Payment
 
 After a seller-owned x402 payment, the endpoint returns a repair pack for the target listing: discovery/pricing/OpenAPI checks, exact blockers, copyable metadata, directory submission copy, and a retest plan.
+
+If the seller supplies traffic counts such as `quote_count`, `buyer_intent_quotes`, `monitor_quotes`, `payment_header_count`, `verify_success_count`, and `settle_success_count`, the paid output also returns a `quote-heavy-settle-light` style diagnosis with the next conversion actions.
 
 Buy again when a directory grade changes, `payTo` / network / price changes, a new paid route is promoted, GitHub/Pages copy changes, or OpenAPI/x402 metadata changes.

@@ -180,7 +180,7 @@
       "directoryComplianceRepairPackJson": "https://gpt55.558686.xyz/x402/directory-compliance-repair-pack.json",
       "directoryComplianceRepairPackPages": "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
       "directoryComplianceRepairPackGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
-      "directoryComplianceRepairPackPurpose": "Repair inconsistent x402 directory grading and metadata drift with checks, blockers, repairActions, metadataPatch, directorySubmissionCopy, retestPlan, and nextPurchasePolicy for seller-owned clients.",
+      "directoryComplianceRepairPackPurpose": "Repair inconsistent x402 directory grading, metadata drift, and quote-heavy settle-light traffic with checks, blockers, repairActions, metadataPatch, checkoutSourceClassifier, sourceQualitySummary, trafficActionPlan, directorySubmissionCopy, retestPlan, and nextPurchasePolicy for seller-owned clients.",
       "agentSpendRecurrenceGuard": "https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard",
       "agentSpendRecurrenceGuardJson": "https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard.json",
       "agentSpendRecurrenceGuardPaidEndpoint": "https://gpt55.558686.xyz/v1/tools/x402-agent-spend-recurrence-guard",

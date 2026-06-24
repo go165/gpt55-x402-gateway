@@ -14,6 +14,14 @@ const query = new URLSearchParams({
   target_buyer: 'agent wallet and MCP buyers',
   public_pages_url: 'https://go165.github.io/gpt55-x402-gateway/',
   github_repo: 'https://github.com/go165/gpt55-x402-gateway',
+  quote_count: '621',
+  buyer_intent_quotes: '206',
+  monitor_quotes: '190',
+  internal_quotes: '0',
+  payment_header_count: '0',
+  verify_success_count: '0',
+  settle_success_count: '0',
+  top_user_agents: 'wallet-client/1.0,directory-grader-bot/1.0',
 });
 
 function extractQuotePaymentRequirements(body) {
@@ -52,6 +60,9 @@ const expectedPaidResultFields = [
   'warnings',
   'repairActions',
   'metadataPatch',
+  'checkoutSourceClassifier',
+  'sourceQualitySummary',
+  'trafficActionPlan',
   'directorySubmissionCopy',
   'retestPlan',
   'nextPurchasePolicy',

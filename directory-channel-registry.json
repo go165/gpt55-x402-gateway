@@ -580,7 +580,8 @@
         "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps.",
         "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook.",
         "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract.",
-        "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes."
+        "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes.",
+        "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -606,6 +607,13 @@
           ]
         },
         {
+          "url": "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
+          "expectText": [
+            "x402 Directory Compliance Repair Pack",
+            "checkoutSourceClassifier"
+          ]
+        },
+        {
           "url": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
           "expectText": [
             "Wallet Runtime Spend Guard",
@@ -616,6 +624,8 @@
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
+        "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/x402/service.json"
       ],

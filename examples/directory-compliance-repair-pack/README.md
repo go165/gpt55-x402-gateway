@@ -15,7 +15,7 @@ Expected result:
 - `paymentSent` is `false`
 - `safeToConsiderPayment` is `true` when the quote matches policy
 - quoted amount is `12000` atomic USDC (`$0.012`)
-- paid result is expected to include `status`, `complianceScore`, `checks`, `blockers`, `repairActions`, `metadataPatch`, `directorySubmissionCopy`, and `retestPlan`
+- paid result is expected to include `status`, `complianceScore`, `checks`, `blockers`, `repairActions`, `metadataPatch`, `checkoutSourceClassifier`, `sourceQualitySummary`, `trafficActionPlan`, `directorySubmissionCopy`, and `retestPlan`
 
 ## What A Seller Gets After Payment
 
@@ -26,6 +26,9 @@ After a seller-owned x402 payment, the paid endpoint returns:
 - `blockers`: metadata problems that can break grading or buyer trust
 - `repairActions`: exact fixes by surface
 - `metadataPatch`: copyable title, description, tags, canonical URLs, and payment terms
+- `checkoutSourceClassifier`: separates `likelyBuyer`, `monitorOrIndexer`, `internalOrSelf`, and `paymentHeaderSources` traffic
+- `sourceQualitySummary`: compact quote-to-payment-header and payment-header-to-settle rates
+- `trafficActionPlan`: next actions for `quote-heavy-settle-light`, monitor-dominated, or payment-started settle failures
 - `directorySubmissionCopy`: buyer-facing listing copy
 - `retestPlan`: steps to verify discovery, pricing, OpenAPI, Pages, GitHub, and quote-only behavior
 
