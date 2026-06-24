@@ -19,3 +19,11 @@ npm run translate:first-quote
 The example is quote-only by default. It checks HTTP 402 status, amount, network, payTo, spend cap, and the post-payment `x402NextPurchase` upgrade path before any buyer-owned payment.
 
 After a real buyer-owned payment, the paid response exposes `x402NextPurchase` so agents can continue to wallet-signing-safety-pack, x402-mcp-integration-kit, or the agent-payment-risk-gate.
+
+The JSON now includes `canaryToUpgradeDecisionPack`, a structured upgrade chooser for paid buyers after the tiny translate canary succeeds:
+
+- Buy `wallet-signing-safety-pack` for typed data, Permit2, calldata approval, spender risk, wallet runtime policy, or agent payment signing decisions.
+- Buy `x402-mcp-integration-kit` for MCP client config, Claude Desktop config, receipt gate, or spend policy setup.
+- Buy `x402-payment-failure-doctor` when payment header, verify, settle, facilitator, payTo, network, amount, or receipt evidence is failing or unclear.
+
+Each route exposes `quoteOnlyCommand`, paid result fields, and `repeatPurchaseTriggers` so buyers can decide whether the next payment is worth it.

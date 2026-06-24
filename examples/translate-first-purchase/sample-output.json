@@ -20,7 +20,8 @@
       "withinSpendCap": true,
       "networkMatches": true,
       "payToMatches": true,
-      "hasUpgradePath": true
+      "hasUpgradePath": true,
+      "hasCanaryToUpgradeDecisionPack": true
     },
     "expectedNetwork": "eip155:8453",
     "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
@@ -33,7 +34,177 @@
       "x-x402-next-purchase-url",
       "x-x402-next-purchase-guide",
       "x-x402-risk-gate-url"
+    ],
+    "primary": {
+      "id": "wallet-signing-safety-pack",
+      "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "guide": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane"
+    },
+    "secondary": {
+      "id": "x402-mcp-integration-kit",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "guide": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit"
+    },
+    "riskGate": "https://gpt55.558686.xyz/x402/agent-payment-risk-gate"
+  },
+  "canaryToUpgradeDecisionPack": {
+    "id": "translate-canary-to-upgrade-pack",
+    "buyerJob": "After a tiny translate payment succeeds, choose the next paid x402 route only if it matches the buyer risk or integration job.",
+    "quoteFirstRule": "Fetch the upgrade route without X-PAYMENT first, then pay only if amountAtomic, network, asset, payTo, and buyer spend cap match policy.",
+    "buyerActionChecklist": [
+      "Save x-x402-receipt-id and x-x402-receipt-url from the translate paid response.",
+      "Choose one upgrade route from upgradeRoutes; do not buy every route by default.",
+      "Run the quoteOnlyCommand for the chosen upgrade route and verify amountAtomic, network, asset, and payTo.",
+      "Pay from a buyer-owned x402 client only when the route matches the current job."
+    ],
+    "upgradeRoutes": [
+      {
+        "id": "wallet-signing-safety-pack",
+        "buyWhen": "The next action involves EIP-712 typed data, Permit or Permit2, calldata approval, spender risk, wallet runtime policy, or an agent payment that may sign or authorize funds.",
+        "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+        "price": "$0.018",
+        "amountAtomic": "18000",
+        "quoteOnlyCommand": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
+        "paidResultIncludes": [
+          "decision",
+          "riskLevel",
+          "riskFlags",
+          "paymentPolicyDecision",
+          "agentEnforcementPayload",
+          "buyerActionChecklist",
+          "purchaseResultCard",
+          "repeatPurchaseContract"
+        ],
+        "repeatPurchaseTriggers": [
+          "new typed data",
+          "new spender",
+          "new Permit or Permit2 request",
+          "new calldata approval",
+          "new wallet runtime policy",
+          "changed x402 prepay policy"
+        ]
+      },
+      {
+        "id": "x402-mcp-integration-kit",
+        "buyWhen": "The buyer needs to connect an MCP client, Claude Desktop config, agent runtime, receipt gate, or spending policy to a paid x402 tool.",
+        "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+        "price": "$0.006",
+        "amountAtomic": "6000",
+        "quoteOnlyCommand": "ROUTE_ID=mcp-integration-kit MAX_USDC=0.01 node first-payment-client.mjs",
+        "paidResultIncludes": [
+          "mcpPaidToolOnboardingPackage",
+          "claudeDesktopConfigJson",
+          "x402PaymentClientHandoff",
+          "spendPolicy",
+          "receiptGateConfig",
+          "firstPaidCallRunbook"
+        ],
+        "repeatPurchaseTriggers": [
+          "new MCP client",
+          "new buyer agent",
+          "new paid route",
+          "changed spend cap",
+          "changed receipt gate"
+        ]
+      },
+      {
+        "id": "x402-payment-failure-doctor",
+        "buyWhen": "The buyer has a quote but payment header, verify, settle, network, payTo, amount, facilitator, or receipt evidence is failing or unclear.",
+        "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+        "price": "$0.006",
+        "amountAtomic": "6000",
+        "quoteOnlyCommand": "curl -i -X POST \"https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor\" -H \"content-type: application/json\" -d '{\"url\":\"https://gpt55.558686.xyz/v1/tools/translate\",\"method\":\"POST\",\"status\":402,\"x_payment_header_present\":false,\"expected_pay_to\":\"0x1f0130669ca6fd02e025a984cc038f139df19a2f\",\"expected_network\":\"eip155:8453\",\"expected_amount_atomic\":\"100\"}'",
+        "paidResultIncludes": [
+          "likelyFailureStage",
+          "officialClientAdapter",
+          "sameRequestRetry",
+          "facilitatorRecoveryChecks",
+          "receiptEvidence",
+          "stopConditions"
+        ],
+        "repeatPurchaseTriggers": [
+          "new wallet client",
+          "new facilitator",
+          "new paid route",
+          "changed payment header format",
+          "verify succeeds but settle does not happen"
+        ]
+      }
     ]
   },
-  "nextAction": "Safe to consider a buyer-owned x402 payment. After payment, read x402NextPurchase and receipt headers."
+  "recommendedUpgradeRoutes": [
+    {
+      "id": "wallet-signing-safety-pack",
+      "buyWhen": "The next action involves EIP-712 typed data, Permit or Permit2, calldata approval, spender risk, wallet runtime policy, or an agent payment that may sign or authorize funds.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "price": "$0.018",
+      "amountAtomic": "18000",
+      "quoteOnlyCommand": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
+      "paidResultIncludes": [
+        "decision",
+        "riskLevel",
+        "riskFlags",
+        "paymentPolicyDecision",
+        "agentEnforcementPayload",
+        "buyerActionChecklist",
+        "purchaseResultCard",
+        "repeatPurchaseContract"
+      ],
+      "repeatPurchaseTriggers": [
+        "new typed data",
+        "new spender",
+        "new Permit or Permit2 request",
+        "new calldata approval",
+        "new wallet runtime policy",
+        "changed x402 prepay policy"
+      ]
+    },
+    {
+      "id": "x402-mcp-integration-kit",
+      "buyWhen": "The buyer needs to connect an MCP client, Claude Desktop config, agent runtime, receipt gate, or spending policy to a paid x402 tool.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "quoteOnlyCommand": "ROUTE_ID=mcp-integration-kit MAX_USDC=0.01 node first-payment-client.mjs",
+      "paidResultIncludes": [
+        "mcpPaidToolOnboardingPackage",
+        "claudeDesktopConfigJson",
+        "x402PaymentClientHandoff",
+        "spendPolicy",
+        "receiptGateConfig",
+        "firstPaidCallRunbook"
+      ],
+      "repeatPurchaseTriggers": [
+        "new MCP client",
+        "new buyer agent",
+        "new paid route",
+        "changed spend cap",
+        "changed receipt gate"
+      ]
+    },
+    {
+      "id": "x402-payment-failure-doctor",
+      "buyWhen": "The buyer has a quote but payment header, verify, settle, network, payTo, amount, facilitator, or receipt evidence is failing or unclear.",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "quoteOnlyCommand": "curl -i -X POST \"https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor\" -H \"content-type: application/json\" -d '{\"url\":\"https://gpt55.558686.xyz/v1/tools/translate\",\"method\":\"POST\",\"status\":402,\"x_payment_header_present\":false,\"expected_pay_to\":\"0x1f0130669ca6fd02e025a984cc038f139df19a2f\",\"expected_network\":\"eip155:8453\",\"expected_amount_atomic\":\"100\"}'",
+      "paidResultIncludes": [
+        "likelyFailureStage",
+        "officialClientAdapter",
+        "sameRequestRetry",
+        "facilitatorRecoveryChecks",
+        "receiptEvidence",
+        "stopConditions"
+      ],
+      "repeatPurchaseTriggers": [
+        "new wallet client",
+        "new facilitator",
+        "new paid route",
+        "changed payment header format",
+        "verify succeeds but settle does not happen"
+      ]
+    }
+  ],
+  "nextAction": "Safe to consider a buyer-owned x402 payment. After payment, save receipt headers and choose exactly one upgrade route from canaryToUpgradeDecisionPack."
 }

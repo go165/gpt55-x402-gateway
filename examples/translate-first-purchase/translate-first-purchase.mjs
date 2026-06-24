@@ -3,6 +3,7 @@ const infoUrl = process.env.INFO_URL || 'https://gpt55.558686.xyz/x402/translate
 const info = await fetchJson(infoUrl);
 const quote = await fetchQuote(info.paidRoute);
 const decision = evaluateQuote({ info, quote });
+const upgradeDecisionPack = summarizeUpgradeDecisionPack(info.canaryToUpgradeDecisionPack);
 
 console.log(JSON.stringify({
   ok: true,
@@ -12,8 +13,10 @@ console.log(JSON.stringify({
   quote,
   decision,
   postPaymentUpgrade: info.postPaymentUpgrade,
+  canaryToUpgradeDecisionPack: upgradeDecisionPack,
+  recommendedUpgradeRoutes: upgradeDecisionPack.upgradeRoutes,
   nextAction: decision.safeToPay
-    ? 'Safe to consider a buyer-owned x402 payment. After payment, read x402NextPurchase and receipt headers.'
+    ? 'Safe to consider a buyer-owned x402 payment. After payment, save receipt headers and choose exactly one upgrade route from canaryToUpgradeDecisionPack.'
     : 'Do not pay. Fix quote, amount, network, payTo, or spend-cap mismatch first.',
 }, null, 2));
 
@@ -59,6 +62,7 @@ function evaluateQuote({ info, quote }) {
     networkMatches: quote.network === policy.expectedNetwork,
     payToMatches: String(quote.payTo || '').toLowerCase() === String(policy.expectedPayTo || '').toLowerCase(),
     hasUpgradePath: Boolean(info.postPaymentUpgrade?.responseField === 'x402NextPurchase'),
+    hasCanaryToUpgradeDecisionPack: Boolean(info.canaryToUpgradeDecisionPack?.upgradeRoutes?.length >= 3),
   };
   return {
     safeToPay: Object.values(checks).every(Boolean),
@@ -67,6 +71,25 @@ function evaluateQuote({ info, quote }) {
     expectedPayTo: policy.expectedPayTo,
     expectedAmountAtomic: route.amountAtomic,
     maxFirstPurchaseUsd: policy.firstPurchaseMaxUsd,
+  };
+}
+
+function summarizeUpgradeDecisionPack(pack = {}) {
+  return {
+    id: pack.id || null,
+    buyerJob: pack.buyerJob || null,
+    quoteFirstRule: pack.quoteFirstRule || null,
+    buyerActionChecklist: pack.buyerActionChecklist || [],
+    upgradeRoutes: (pack.upgradeRoutes || []).map((route) => ({
+      id: route.id,
+      buyWhen: route.buyWhen,
+      paidUrl: route.paidUrl,
+      price: route.price,
+      amountAtomic: route.amountAtomic,
+      quoteOnlyCommand: route.quoteOnlyCommand,
+      paidResultIncludes: route.paidResultIncludes,
+      repeatPurchaseTriggers: route.repeatPurchaseTriggers,
+    })),
   };
 }
 
