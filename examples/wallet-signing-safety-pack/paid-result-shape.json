@@ -159,5 +159,74 @@
     ],
     "nextPaidRoute": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
     "repeatTrigger": "Run for every new signing bundle, spender, Permit2 request, calldata approval, or agent payment policy change."
+  },
+  "purchaseResultCard": {
+    "productId": "wallet-signing-safety-pack",
+    "title": "Wallet signing safety decision",
+    "buyerOutcome": "You bought a bundled wallet signing safety decision: EIP-712, calldata, and x402 prepay policy in one result.",
+    "topResult": "Decision: manual_review; risk level: high; flags: unlimited_approval, spender_review_required, typed_data_chain_verified, x402_pay_to_verified.",
+    "nextStep": "Feed agentEnforcementPayload into MCP, Flowise, or wallet runtime guard before allowing follow-up signing or payment.",
+    "repurchasePrompt": "Use this as the recurring pre-sign and prepay gate, not a one-time website audit.",
+    "recommendedRepeatPurchase": {
+      "id": "wallet-signing-safety-pack",
+      "title": "Wallet signing safety pack",
+      "price": "$0.018",
+      "method": "GET or POST",
+      "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "maxUsdc": 0.02,
+      "quoteOnlyCommand": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
+      "useWhen": "Use before an agent or wallet signs EIP-712, Permit2, calldata, approval, or x402 prepay actions."
+    },
+    "receiptEvidence": {
+      "required": true,
+      "expectedHeaders": [
+        "x-x402-receipt-id",
+        "x-x402-receipt-url"
+      ],
+      "verifier": "https://gpt55.558686.xyz/x402/receipt-verifier"
+    }
+  },
+  "repeatPurchaseContract": {
+    "productId": "wallet-signing-safety-pack",
+    "purpose": "Tell a buyer agent when this paid result is reusable and when it must be bought again.",
+    "cacheTtlSeconds": 0,
+    "receiptRequiredForReuse": true,
+    "receiptHeaders": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ],
+    "recommendedRoute": {
+      "id": "wallet-signing-safety-pack",
+      "title": "Wallet signing safety pack",
+      "price": "$0.018",
+      "method": "GET or POST",
+      "url": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+      "maxUsdc": 0.02,
+      "quoteOnlyCommand": "ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
+      "useWhen": "Use before an agent or wallet signs EIP-712, Permit2, calldata, approval, or x402 prepay actions."
+    },
+    "repeatTrigger": "Run for every new signing bundle, spender, Permit2 request, calldata approval, or agent payment policy change.",
+    "doNotReuseWhen": [
+      "target URL, method, amount, payTo, network, asset, spender, calldata, typed data, wallet, MCP client, or spend cap changes",
+      "the buyer cannot attach the receipt that produced this result",
+      "a directory, facilitator, wallet client, or marketplace listing changed since the result was generated"
+    ],
+    "mustRepurchaseWhen": [
+      "new spender",
+      "new Permit or Permit2 request",
+      "new calldata approval",
+      "new typed data",
+      "new wallet runtime policy",
+      "new x402 prepay policy"
+    ],
+    "machineSignals": [
+      "decision",
+      "riskLevel",
+      "riskFlags",
+      "paymentPolicyDecision",
+      "agentEnforcementPayload",
+      "checks",
+      "receiptEvidence"
+    ]
   }
 }

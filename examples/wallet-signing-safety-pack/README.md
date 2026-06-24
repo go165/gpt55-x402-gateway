@@ -35,11 +35,17 @@ Expected live policy:
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 - advertised price: `$0.018`
 
-After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `buyerActionChecklist`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
+After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `purchaseResultCard`, `buyerActionChecklist`, `repeatPurchaseContract`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
 
 `agentEnforcementPayload` is the copy-paste integration contract for buyer agents. It includes `mcpToolPolicy`, `flowiseGuardConfig`, `walletRuntimeGuard`, and `receiptBinding` so an MCP client, Flowise node, or wallet runtime can block, allow, or require manual review without inventing its own policy shape.
 
 `buyerActionChecklist` is the paid-result quick action list. It tells the buyer the next three concrete steps, the receipt headers to save, the next paid route, and when the same route should be bought again for a new spender, Permit2 request, calldata approval, or x402 prepay policy change.
+
+`purchaseResultCard` is the shortest human-readable paid result. It names the buyer outcome, the top result, the next step, the repurchase prompt, and the recommended repeat route so a buyer or agent can decide what to do without reading the whole JSON.
+
+`repeatPurchaseContract` is the machine-readable reuse rule. For `wallet-signing-safety-pack`, it says to repurchase for new typed data, a new spender, a new Permit or Permit2 request, a new calldata approval, a new wallet runtime policy, or a changed x402 prepay policy.
+
+`quoteToPaymentHandoff` appears in the HTTP 402 quote body before payment. It names the official `@x402/fetch` client pattern, `X-PAYMENT`, the same-request retry rule, and `X-PAYMENT-RESPONSE`.
 
 Copy-paste guard examples:
 

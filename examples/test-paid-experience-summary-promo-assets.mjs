@@ -22,7 +22,12 @@ const all = requiredFiles.map((file) => fs.readFileSync(file, 'utf8')).join('\n'
 for (const term of [
   'paidExperienceSummary',
   'buyerActionChecklist',
+  'repeatPurchaseContract',
+  'purchaseResultCard',
+  'quoteToPaymentHandoff',
   'buyerOutcome',
+  'topResult',
+  'nextStep',
   'repeatUseCase',
   'repurchasePrompt',
   'x402-buyer-prepay-risk-score',
@@ -35,8 +40,15 @@ for (const term of [
 
 assert.ok(fs.readFileSync('README.md', 'utf8').includes('paidExperienceSummary'), 'README must explain paid result summary before purchase');
 assert.ok(fs.readFileSync('README.md', 'utf8').includes('buyerActionChecklist'), 'README must explain buyer action checklist before purchase');
+assert.ok(fs.readFileSync('README.md', 'utf8').includes('purchaseResultCard'), 'README must explain the human-readable purchase result card');
 assert.ok(fs.readFileSync('docs/index.md', 'utf8').includes('paidExperienceSummary'), 'Pages home must expose paid result summary');
+assert.ok(fs.readFileSync('docs/index.md', 'utf8').includes('purchaseResultCard'), 'Pages home must expose the purchase result card');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('paidExperienceSummary'), 'first-payment client docs must tell buyers what to expect after payment');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('buyerActionChecklist'), 'first-payment client docs must explain buyer action checklist');
+assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('purchaseResultCard'), 'first-payment client docs must explain purchaseResultCard');
+assert.ok(fs.readFileSync('README.md', 'utf8').includes('quoteToPaymentHandoff'), 'README must explain short quote-to-payment handoff');
+assert.ok(fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8').includes('repeatPurchaseContract'), 'wallet Pages brief must expose repeat purchase contract');
+assert.ok(fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8').includes('purchaseResultCard'), 'wallet Pages brief must expose purchase result card');
+assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('quoteToPaymentHandoff'), 'first-payment client docs must explain quoteToPaymentHandoff');
 
 console.log('paid experience summary promo assets ok');
