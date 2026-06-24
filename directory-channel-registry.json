@@ -67,6 +67,65 @@
         "buyerCopyPasteSteps"
       ],
       "lastUpdatedAt": "2026-06-24T12:09:00.000Z"
+    },
+    {
+      "id": "x402-receipt-bound-execution-gate",
+      "name": "x402 Receipt-Bound Execution Gate",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate",
+      "publicPage": "https://gpt55.558686.xyz/x402/receipt-bound-execution-gate",
+      "json": "https://gpt55.558686.xyz/x402/receipt-bound-execution-gate.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/receipt-bound-execution-gate.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-bound-execution-gate",
+      "operationId": "evaluateX402ReceiptBoundExecutionGate",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "receipt-bound-execution",
+        "post-payment-entitlement",
+        "paid-result-reuse",
+        "mcp-receipt-gate",
+        "flowise-payment-gate"
+      ],
+      "promotionUse": "Use when a buyer-owned agent, MCP client, or Flowise node already has a paid x402 JSON result and needs to know whether it can execute safely or must buy a fresh check.",
+      "paidResultFields": [
+        "receiptBinding",
+        "reuseDecision",
+        "mcpGateConfig",
+        "flowiseGateConfig",
+        "auditRecord",
+        "nextPurchaseRequired"
+      ],
+      "lastUpdatedAt": "2026-06-24T14:45:00.000Z"
+    },
+    {
+      "id": "x402-receipt-dispute-pack",
+      "name": "x402 Receipt Dispute Pack",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack",
+      "publicPage": "https://gpt55.558686.xyz/x402/receipt-dispute-pack",
+      "json": "https://gpt55.558686.xyz/x402/receipt-dispute-pack.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-dispute-pack",
+      "operationId": "buildX402ReceiptDisputePack",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "tags": [
+        "x402-receipt-evidence",
+        "x402-dispute",
+        "post-payment-proof",
+        "receipt-audit",
+        "buyer-support"
+      ],
+      "promotionUse": "Use when a buyer-owned client already has a paid x402 response and needs dispute-ready proof before trusting a repeat payment or opening support.",
+      "paidResultFields": [
+        "readiness",
+        "evidenceScore",
+        "blockers",
+        "missingEvidence",
+        "auditRecord",
+        "disputePacket",
+        "nextPaymentPolicy"
+      ],
+      "lastUpdatedAt": "2026-06-24T14:49:00.000Z"
     }
   ],
   "policy": {
@@ -596,7 +655,8 @@
         "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract.",
         "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes.",
         "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic.",
-        "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery."
+        "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery.",
+        "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -619,6 +679,13 @@
           "expectText": [
             "Checkout Source Quality",
             "quote-heavy"
+          ]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/receipt-bound-execution-gate.html",
+          "expectText": [
+            "x402 Receipt-Bound Execution Gate",
+            "reuseDecision"
           ]
         },
         {
@@ -647,6 +714,8 @@
         "https://github.com/go165/gpt55-x402-gateway",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-bound-execution-gate",
+        "https://go165.github.io/gpt55-x402-gateway/receipt-bound-execution-gate.html",
         "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
         "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://gpt55.558686.xyz/x402/service",

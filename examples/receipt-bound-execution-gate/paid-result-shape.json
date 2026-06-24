@@ -1,0 +1,59 @@
+{
+  "decision": "allow",
+  "receiptBinding": {
+    "receiptUrl": "https://gpt55.558686.xyz/x402/receipts/example",
+    "paidRoute": "/v1/tools/x402-mcp-integration-kit",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "expectedNetwork": "eip155:8453",
+    "expectedAmountAtomic": "6000",
+    "actionRef": "mcp-install",
+    "toolCallId": "toolcall_123",
+    "resultHash": "sha256:example"
+  },
+  "reuseDecision": {
+    "allowExecution": true,
+    "reviewRequired": false,
+    "denyReasons": [],
+    "expiresAt": "2026-06-24T15:45:00.000Z"
+  },
+  "mcpGateConfig": {
+    "type": "mcp-x402-receipt-bound-execution-gate",
+    "failClosed": true,
+    "requiredFields": [
+      "receiptUrl",
+      "paidRoute",
+      "payTo",
+      "network",
+      "amountAtomic",
+      "actionRef",
+      "toolCallId",
+      "resultHash"
+    ]
+  },
+  "flowiseGateConfig": {
+    "nodeType": "x402ReceiptBoundExecutionGate",
+    "failClosed": true,
+    "allowOnDecision": "allow",
+    "manualReviewOnDecision": "manual_review"
+  },
+  "auditRecord": {
+    "schema": "gpt55.x402.receipt-bound-execution-gate.v1",
+    "checkedAt": "2026-06-24T14:45:00.000Z",
+    "paidRoute": "/v1/tools/x402-mcp-integration-kit",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "network": "eip155:8453",
+    "amountAtomic": "6000"
+  },
+  "nextPurchaseRequired": {
+    "required": false,
+    "buyAgainWhen": [
+      "receipt changes",
+      "route changes",
+      "actionRef changes",
+      "toolCallId changes",
+      "resultHash changes",
+      "payTo/network/amount changes"
+    ]
+  },
+  "copyPasteGuardSnippet": "if (!paidResult.reuseDecision.allowExecution) throw new Error('x402 paid result is not reusable for this execution');"
+}
