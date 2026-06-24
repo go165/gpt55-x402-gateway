@@ -151,6 +151,14 @@
       "agentPaymentSafetyControlPlane": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane",
       "agentPaymentSafetyControlPlaneJson": "https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json",
       "agentPaymentSafetyControlPlanePurpose": "Buyer-side quote-before-pay, wallet-signing-safety, MCP first-purchase, spend-cap, payTo/network verification, and receipt evidence control plane.",
+      "buyerPrepayRiskScorePurpose": "Paid prepay decision for unfamiliar x402 URLs that returns buyerAgentPaymentDecision, buyerPaymentPolicy, repeatPurchaseContract, nextBestPaidAction, and receipt requirements before a buyer-owned wallet pays the target endpoint.",
+      "buyerPrepayRiskScoreRepeatTriggers": [
+        "new target URL",
+        "payTo changed",
+        "network changed",
+        "amount changed",
+        "receipt missing"
+      ],
       "agentPaymentPolicyManifest": "https://gpt55.558686.xyz/x402/agent-payment-policy-manifest",
       "agentPaymentPolicyManifestJson": "https://gpt55.558686.xyz/x402/agent-payment-policy-manifest.json",
       "agentPaymentPolicyManifestGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-policy-manifest",

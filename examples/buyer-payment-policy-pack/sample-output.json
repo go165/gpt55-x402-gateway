@@ -25,6 +25,21 @@
       "receiptEvidenceRequiredAfterPayment"
     ]
   },
+  "repeatPurchaseContract": {
+    "mustRepurchaseWhen": [
+      "new target URL",
+      "payTo changed",
+      "network changed",
+      "amount changed",
+      "receipt missing"
+    ],
+    "receiptRequiredForReuse": true
+  },
+  "nextBestPaidAction": {
+    "pay": "x402-agent-spend-recurrence-guard",
+    "manualReview": "wallet-signing-safety-pack",
+    "skip": "x402-payment-failure-doctor"
+  },
   "expectedPaidResultShape": {
     "buyerAgentPaymentDecision": {
       "allowPayment": "boolean",
@@ -43,6 +58,30 @@
       "receiptEvidenceRequiredAfterPayment": [
         "x-x402-receipt-id",
         "x-x402-receipt-url"
+      ]
+    },
+    "buyerPaymentPolicy": {
+      "stopWhen": [
+        "payTo changed",
+        "network changed",
+        "amount changed",
+        "receipt missing"
+      ]
+    },
+    "repeatPurchaseContract": {
+      "mustRepurchaseWhen": [
+        "new target URL",
+        "payTo changed",
+        "network changed",
+        "amount changed",
+        "receipt missing"
+      ]
+    },
+    "nextBestPaidAction": {
+      "alternatives": [
+        "x402-payment-failure-doctor",
+        "wallet-signing-safety-pack",
+        "x402-agent-spend-recurrence-guard"
       ]
     }
   },

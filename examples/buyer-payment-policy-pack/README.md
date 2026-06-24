@@ -33,6 +33,9 @@ If a buyer later pays the first paid decision endpoint, the paid JSON includes `
 - `recommendedNextAction` such as `pay_with_buyer_owned_x402_client`
 - `agentPolicyInputs`
 - `receiptEvidenceRequiredAfterPayment`, including `x-x402-receipt-id` and `x-x402-receipt-url`
+- `buyerPaymentPolicy`, with the exact stop rules before any target payment
+- `repeatPurchaseContract`, with triggers such as `new target URL`, `payTo changed`, `network changed`, `amount changed`, and `receipt missing`
+- `nextBestPaidAction`, which routes `pay` decisions to `x402-agent-spend-recurrence-guard`, manual review to `wallet-signing-safety-pack`, and skip/failure cases to `x402-payment-failure-doctor`
 
 ## Paid Result Contract
 

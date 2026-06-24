@@ -705,6 +705,12 @@
   ],
   "operationalFindings": [
     {
+      "observedAt": "2026-06-24T13:24:00.000Z",
+      "type": "buyer-prepay-risk-repeat-contract",
+      "result": "Production buyer-prepay-risk-score now returns buyerPaymentPolicy, repeatPurchaseContract, and nextBestPaidAction so a buyer who pays the decision endpoint knows when to repurchase, when to stop, and whether the next paid route should be x402-agent-spend-recurrence-guard, wallet-signing-safety-pack, or x402-payment-failure-doctor.",
+      "nextAction": "Monitor whether buyerPrepayRiskScore settled buyers produce follow-up quotes or payment headers on recurrence guard, wallet safety, or payment failure doctor routes."
+    },
+    {
       "observedAt": "2026-06-24T13:02:00.000Z",
       "type": "translate-canary-upgrade-pack",
       "result": "Production /x402/translate-first-purchase.json now exposes canaryToUpgradeDecisionPack so a buyer who completes the lowest-cost translate canary can choose exactly one next paid route: wallet-signing-safety-pack, x402-mcp-integration-kit, or x402-payment-failure-doctor. The GitHub quote-only example now reads that pack and emits recommendedUpgradeRoutes without signing or paying.",

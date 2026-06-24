@@ -26,6 +26,9 @@ const exampleReadme = fs.readFileSync('examples/buyer-payment-policy-pack/README
 assertIncludes(exampleReadme, 'buyerAgentPaymentDecision', 'example README names paid buyer agent decision');
 assertIncludes(exampleReadme, 'pay_with_buyer_owned_x402_client', 'example README shows pay next action');
 assertIncludes(exampleReadme, 'x-x402-receipt-id', 'example README shows receipt-id header');
+assertIncludes(exampleReadme, 'repeatPurchaseContract', 'example README names repeat purchase contract');
+assertIncludes(exampleReadme, 'nextBestPaidAction', 'example README names next paid action');
+assertIncludes(exampleReadme, 'x402-agent-spend-recurrence-guard', 'example README names recurrence guard next action');
 
 const script = fs.readFileSync('examples/buyer-payment-policy-pack/check-first-quote.mjs', 'utf8');
 assertIncludes(script, 'paidResultExecutionContract', 'quote checker prints paid result contract');
@@ -37,6 +40,9 @@ assert(sample.paymentSent === false, 'sample output is quote-only');
 assert(sample.paidResultExecutionContract?.responseField === 'buyerAgentPaymentDecision', 'sample output shows buyerAgentPaymentDecision response field');
 assert(sample.expectedPaidResultShape?.buyerAgentPaymentDecision, 'sample output includes buyerAgentPaymentDecision shape');
 assert(sample.expectedPaidResultShape?.buyerAgentPaymentDecision?.receiptEvidenceRequiredAfterPayment, 'sample output includes receipt evidence shape');
+assert(sample.expectedPaidResultShape?.buyerPaymentPolicy, 'sample output includes buyerPaymentPolicy shape');
+assert(sample.expectedPaidResultShape?.repeatPurchaseContract?.mustRepurchaseWhen?.includes('new target URL'), 'sample output includes repeat purchase triggers');
+assert(sample.expectedPaidResultShape?.nextBestPaidAction?.alternatives?.includes('x402-payment-failure-doctor'), 'sample output includes next paid action alternatives');
 
 function assertIncludes(text, needle, label) {
   assert(text.includes(needle), `${label}: missing ${needle}`);
