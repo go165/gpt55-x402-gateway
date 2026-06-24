@@ -2,6 +2,8 @@
 
 This example helps content sites, documentation sites, API publishers, and MCP services inspect the live paid quote for the AI crawler monetization kit before paying.
 
+After a buyer-owned x402 payment, the paid kit returns a deployable monetization package: `protectedRoutes`, `x402DiscoveryDraft`, `robotsTxt`, `llmsTxt`, `edgeGatewayPolicy`, `mcpPaymentPolicy`, `receiptEvidenceSchema`, `conversionEventSchema`, and `copyPasteDeploymentPlan`.
+
 Live assets:
 
 - Kit page: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit

@@ -32,8 +32,11 @@ console.log(JSON.stringify({
     'x402DiscoveryDraft',
     'robotsTxt',
     'llmsTxt',
-    'edgeWorkerSkeleton',
+    'edgeGatewayPolicy',
     'mcpPaymentPolicy',
+    'receiptEvidenceSchema',
+    'conversionEventSchema',
+    'copyPasteDeploymentPlan',
     'launchChecklist',
   ],
 }, null, 2));

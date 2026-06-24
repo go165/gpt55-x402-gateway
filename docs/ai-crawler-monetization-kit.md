@@ -21,7 +21,7 @@ description: Pay-per-crawl packaging kit for content sites, documentation sites,
 
 # x402 AI Crawler Monetization Kit
 
-Use this page when a content site, documentation site, API publisher, or MCP service wants AI crawlers and buyer agents to discover free metadata but pay before accessing premium routes.
+Use this page when a content site, documentation site, API publisher, or MCP service wants AI crawlers and buyer agents to discover free metadata but pay before accessing premium routes. After payment, the kit returns deployable `edgeGatewayPolicy`, `mcpPaymentPolicy`, `receiptEvidenceSchema`, `conversionEventSchema`, and `copyPasteDeploymentPlan` fields.
 
 ## Live Assets
 
@@ -39,6 +39,8 @@ node examples/ai-crawler-monetization-kit/check-ai-crawler-monetization-kit.mjs
 ```
 
 The example quotes the paid kit and verifies the expected amount, network, asset, and payTo before any payment. It does not use a private key, sign, register, or do KYC.
+
+Expected paid output includes protected route tiers, x402 discovery copy, `robots.txt`, `llms.txt`, edge gateway policy, MCP payment policy, receipt evidence schema, conversion event schema, and a copy-paste deployment plan.
 
 Expected quote:
 
