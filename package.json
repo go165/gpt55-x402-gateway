@@ -24,6 +24,7 @@
     "first-payment:download": "node examples/test-first-payment-client-download.mjs",
     "first-payment:readiness": "node examples/test-first-payment-client-readiness.mjs",
     "first-payment:translate-canary": "node examples/test-first-payment-client-translate-canary.mjs",
+    "first-payment:policy-compiler": "node examples/test-first-payment-client-policy-compiler.mjs",
     "checkout:dropoff": "node examples/checkout-dropoff-summary/checkout-dropoff-summary.mjs",
     "checkout:dropoff:test": "node examples/test-checkout-dropoff-summary.mjs"
   },

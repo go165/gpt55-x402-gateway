@@ -119,12 +119,19 @@ MCP first-purchase route:
 ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ```
 
+Agent payment policy compiler route:
+
+```bash
+ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 node first-payment-client.mjs
+```
+
 Router-supported first-purchase routes:
 
 ```bash
 ROUTE_ID=mcp-integration-kit node first-payment-client.mjs
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs
+ROUTE_ID=agent-payment-policy-compiler MAX_USDC=0.02 node first-payment-client.mjs
 ROUTE_ID=buyer-prepay-risk-score node first-payment-client.mjs
 ROUTE_ID=wallet-signing-risk node first-payment-client.mjs
 ROUTE_ID=seller-mini-check node first-payment-client.mjs
