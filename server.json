@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "xyz.558686.gpt55/token-gateway",
   "title": "GPT-5.5 x402 Agent Payment Control Plane",
-  "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, agent payment control-plane assets, repeat-spend recurrence guards, wallet signing safety checks, MCP first-purchase examples, AI crawler monetization kits, prepay trust checks, approval-risk auditing, merchant-readiness reports, and buyer-ready API audit tools for agents.",
-  "version": "2026.06.22",
+  "description": "Remote MCP and OpenAI-compatible GPT-5.5 gateway with x402 Base USDC settlement, agent payment control-plane assets, repeat-spend recurrence guards, wallet runtime spend guards, wallet signing safety checks, MCP first-purchase examples, AI crawler monetization kits, prepay trust checks, approval-risk auditing, merchant-readiness reports, and buyer-ready API audit tools for agents.",
+  "version": "2026.06.24",
   "websiteUrl": "https://gpt55.558686.xyz",
   "repository": {
     "url": "https://github.com/go165/gpt55-x402-gateway",
@@ -55,6 +55,8 @@
     "x402-payment-failure",
     "x402-client-compatibility",
     "agent-spend-recurrence-guard",
+    "wallet-runtime-spend-guard",
+    "agent-wallet-budget-guard",
     "base-usdc",
     "wallet-signing-safety",
     "mcp-first-purchase",
@@ -225,10 +227,18 @@
         "ai-crawler-monetization",
         "merchant-readiness",
         "buyer-ready-api-audit",
-        "mcp"
+        "mcp",
+        "wallet-runtime-spend-guard",
+        "agent-wallet-budget-guard"
       ],
       "toolCount": 106,
-      "execution": "direct_x402_http"
+      "execution": "direct_x402_http",
+      "walletRuntimeSpendGuard": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard",
+      "walletRuntimeSpendGuardJson": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard.json",
+      "walletRuntimeSpendGuardPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/wallet-runtime-spend-guard",
+      "walletRuntimeSpendGuardPages": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
+      "walletRuntimeSpendGuardGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-runtime-spend-guard",
+      "walletRuntimeSpendGuardPurpose": "Buyer-owned allow/manual_review/deny runtime gate before each x402 wallet, MCP, Flowise, or agent payment using caps, route allowlists, payTo/network checks, recent spend, failures, and receipt evidence."
     }
   }
 }

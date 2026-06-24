@@ -46,6 +46,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Agent or MCP client that needs a local payment allowlist before spending: open the Agent Payment Policy Manifest, then run the GitHub policy checker to verify live 402 amount, asset, network, and payTo without paying.
 - Agent or MCP operator that needs buyer-owned payment policy compiled into guard config: open the Agent Payment Policy Compiler, then run the GitHub quote-only example to verify amount, network, payTo, `mcpGuardConfig`, `flowiseGuardConfig`, and `x402PaymentChecklist` before paying.
 - Agent or MCP operator that needs to decide whether the next repeated spend is allowed: open the Agent Spend Recurrence Guard, then run the GitHub quote-only example to verify amount, network, payTo, `spendLedgerEntry`, `mcpGuardConfig`, `flowiseGuardConfig`, and `runtimeGuardSnippet` before paying.
+- Wallet runtime, MCP client, Flowise node, or agent wallet that needs a final allow/manual_review/deny gate before money moves: open the Wallet Runtime Spend Guard, then run the GitHub quote-only example to verify amount, network, payTo, and the paid alias before paying.
 - x402 seller with many quotes but few settles: open Checkout Source Quality, then run the GitHub example to separate likely buyers from monitors, indexers, and internal tests before changing prices or adding endpoints.
 - Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, and an edge-worker checklist.
 - Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
@@ -66,7 +67,7 @@ After a real buyer-owned x402 payment, the high-intent paid routes return buyer-
 - `repeatPurchaseContract`: the machine-readable rule for when the paid result is no longer reusable and the buyer should purchase the same check again.
 - `x402NextPurchase`: a machine-readable repeat-purchase router with the next quote-only command, max spend, URL, network, payTo policy, and receipt verifier.
 
-Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-agent-spend-recurrence-guard` repeats before every repeated agent payment, budget burst, route change, payTo/network drift, or missing receipt event, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
+Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats before paying any unfamiliar x402 URL, `x402-agent-spend-recurrence-guard` repeats before every repeated agent payment, `wallet-runtime-spend-guard` repeats before every wallet-runtime payment gate, budget burst, route change, payTo/network drift, or missing receipt event, `x402-seller-mini-check` repeats after seller copy/price/tag changes, `wallet-signing-safety-pack` repeats before each new signing or approval bundle, and `x402-mcp-integration-kit` repeats for each new buyer agent or MCP runtime.
 
 ## Live Links
 
@@ -128,6 +129,11 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - Agent Spend Recurrence Guard JSON: https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard.json
 - Agent Spend Recurrence Guard Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html
 - Agent Spend Recurrence Guard examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-spend-recurrence-guard
+- Wallet Runtime Spend Guard: https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard
+- Wallet Runtime Spend Guard JSON: https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard.json
+- Wallet Runtime Spend Guard paid endpoint: https://gpt55.558686.xyz/v1/paid/wallet-runtime-spend-guard
+- Wallet Runtime Spend Guard Pages brief: https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html
+- Wallet Runtime Spend Guard examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-runtime-spend-guard
 - Checkout Source Quality Pages brief: https://go165.github.io/gpt55-x402-gateway/checkout-source-quality.html
 - Checkout Source Quality examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality
 - AI Crawler Monetization Kit: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit
