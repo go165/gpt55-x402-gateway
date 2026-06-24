@@ -17,6 +17,8 @@
       "id": "x402-payment-failure-doctor",
       "name": "x402 payment failure doctor",
       "url": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
       "operationId": "diagnoseX402PaymentFailure",
       "price": "$0.006",
       "tags": [
@@ -26,7 +28,19 @@
         "payment-header",
         "verify-settle"
       ],
-      "promotionUse": "Use when external buyers can quote an x402 route but payment header, verify, settle, payTo, network, or amount compatibility blocks conversion."
+      "promotionUse": "Use when external buyers can quote an x402 route but payment header, verify, settle, payTo, network, or amount compatibility blocks conversion.",
+      "paidResultFields": [
+        "paymentRecoveryPack",
+        "buyerSupportPacket",
+        "recoveryRunbook",
+        "repeatPurchaseContract",
+        "sameRequestRetryTemplate",
+        "officialClientRecipe",
+        "firstPaymentClientRecipe",
+        "facilitatorRecovery",
+        "receiptEvidenceRequired"
+      ],
+      "lastUpdatedAt": "2026-06-24T13:33:00.000Z"
     },
     {
       "id": "wallet-runtime-spend-guard",
@@ -581,7 +595,8 @@
         "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook.",
         "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract.",
         "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes.",
-        "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic."
+        "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic.",
+        "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -619,6 +634,13 @@
             "Wallet Runtime Spend Guard",
             "runtimeGuardSnippet"
           ]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
+          "expectText": [
+            "x402 Payment Failure Doctor",
+            "recoveryRunbook"
+          ]
         }
       ],
       "ownedFixSurfaces": [
@@ -626,6 +648,7 @@
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
         "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
+        "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/x402/service.json"
       ],

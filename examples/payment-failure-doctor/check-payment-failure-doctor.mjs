@@ -52,6 +52,9 @@ const checks = {
 
 const expectedPaidResultFields = [
   'paymentRecoveryPack',
+  'buyerSupportPacket',
+  'recoveryRunbook',
+  'repeatPurchaseContract',
   'quoteOnlyCurl',
   'sameRequestRetryTemplate',
   'officialClientRecipe',
@@ -78,7 +81,8 @@ const summary = {
     payTo: quote.payTo || null,
   },
   expectedPaidResultFields,
-  repeatTrigger: 'Buy again when the target route, amount, network, payTo, facilitator, client library, or failure stage changes.',
+  expectedRecoveryRunbook: ['collect fresh quote', 'select payment requirement', 'create X-PAYMENT locally', 'retry same request', 'verify receipt evidence'],
+  repeatTrigger: 'Buy again when the target route, amount, network, payTo, facilitator, wallet client, verify result, settle result, or payment response evidence changes.',
   buyerOwnedPaymentRequiredForRealCall: true,
 };
 

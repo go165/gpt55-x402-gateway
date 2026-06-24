@@ -25,6 +25,9 @@ Use this when a buyer, agent wallet, MCP client, or x402 seller has a live HTTP 
 
 The paid result returns `paymentRecoveryPack`, including:
 
+- `buyerSupportPacket`
+- `recoveryRunbook`
+- `repeatPurchaseContract`
 - `quoteOnlyCurl`
 - `sameRequestRetryTemplate`
 - `officialClientRecipe`
@@ -56,4 +59,8 @@ Expected quote:
 
 After a buyer-owned x402 payment, the endpoint returns a recovery pack that tells the buyer which request to retry, which headers to preserve, which receipt fields prove success, and when to stop instead of sending another payment.
 
-Buy again when the target route, amount, network, `payTo`, facilitator, client library, or failure stage changes.
+The most important paid fields are:
+
+- `buyerSupportPacket`: a copy-paste issue summary with the route, method, observed status, expected amount, expected `payTo`, expected network, and evidence to attach.
+- `recoveryRunbook`: five buyer-owned steps: collect fresh quote, select payment requirement, create `X-PAYMENT` locally, retry same request, and verify receipt evidence.
+- `repeatPurchaseContract`: the reuse rule. Buy again when the target route, amount, network, `payTo`, facilitator, wallet client, verify result, settle result, or payment-response evidence changes.

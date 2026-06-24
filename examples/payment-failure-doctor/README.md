@@ -15,13 +15,16 @@ Expected result:
 - `paymentSent` is `false`
 - `safeToConsiderPayment` is `true` when the quote matches policy
 - quoted amount is `6000` atomic USDC (`$0.006`)
-- paid result is expected to include `paymentRecoveryPack`, `quoteOnlyCurl`, `sameRequestRetryTemplate`, `officialClientRecipe`, `firstPaymentClientRecipe`, `facilitatorRecovery`, `receiptEvidenceRequired`, and `stopConditions`
+- paid result is expected to include `paymentRecoveryPack`, `buyerSupportPacket`, `recoveryRunbook`, `repeatPurchaseContract`, `quoteOnlyCurl`, `sameRequestRetryTemplate`, `officialClientRecipe`, `firstPaymentClientRecipe`, `facilitatorRecovery`, `receiptEvidenceRequired`, and `stopConditions`
 
 ## What A Buyer Gets After Payment
 
 After a buyer-owned x402 payment, the paid endpoint returns a recovery pack for a failed quote-to-payment path:
 
 - `paymentRecoveryPack`: one buyer-owned retry plan for the same request
+- `buyerSupportPacket`: a copy-paste support issue with evidence to attach, so a wallet/client maintainer can reproduce the failure without seeing the buyer private key
+- `recoveryRunbook`: five exact steps: collect fresh quote, select payment requirement, create `X-PAYMENT` locally, retry same request, and verify receipt evidence
+- `repeatPurchaseContract`: when the diagnosis expires and should be bought again, such as a new facilitator, new wallet client, verify failure, settle failure, or missing payment response
 - `quoteOnlyCurl`: the no-payment quote check that should be run first
 - `sameRequestRetryTemplate`: the request shape to retry after adding `X-PAYMENT`
 - `officialClientRecipe`: the official-client path for x402-compatible buyers
