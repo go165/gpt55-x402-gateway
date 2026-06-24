@@ -255,20 +255,28 @@
       "requiresPaidRetest": false,
       "currentStatus": "owned-sync-required-after-material-changes",
       "knownIssues": [
-        "Pages can lag main service if examples/docs are not synced after server changes."
+        "Pages can lag main service if examples/docs are not synced after server changes.",
+        "Checkout-source-quality docs must stay visible because they explain whether quote-heavy traffic is real buyer demand or monitors/indexers."
       ],
-      "nextAction": "Sync README, server.json, MCP first-purchase docs, and examples after server metadata changes.",
+      "nextAction": "Sync README, server.json, MCP first-purchase docs, checkout-source-quality docs, and examples after server metadata changes.",
       "healthChecks": [
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/",
           "expectText": ["x402", "gpt55"]
         },
         {
+          "url": "https://go165.github.io/gpt55-x402-gateway/checkout-source-quality.html",
+          "expectText": ["Checkout Source Quality", "payment header"]
+        },
+        {
           "url": "https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html",
           "expectText": ["x402 MCP First Purchase Kit", "6000"]
         }
       ],
-      "ownedFixSurfaces": ["https://github.com/go165/gpt55-x402-gateway"]
+      "ownedFixSurfaces": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality"
+      ]
     },
     {
       "id": "api-market",
