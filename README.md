@@ -15,6 +15,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
 - Buyer that needs the broader discovery and checkout map: use the Agent Payment Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-control-plane`, then run [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) to inspect route selection and quote policy without paying.
 - Agent buyer that needs a machine-readable payment allowlist before any real spend: run [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/) to check live 402 quotes against route, budget, `payTo`, and network policy without signing or paying.
+- Agent or MCP operator that needs to turn spend rules into executable guard config: use the Agent Payment Policy Compiler at `https://gpt55.558686.xyz/x402/agent-payment-policy-compiler`, then run [examples/agent-payment-policy-compiler/](examples/agent-payment-policy-compiler/) to quote the paid compiler without paying. The paid result returns `policyJson`, `mcpGuardConfig`, `flowiseGuardConfig`, and `x402PaymentChecklist`.
 - Content site, docs site, API publisher, or MCP service trying to monetize AI crawler/agent traffic: start with the AI Crawler Monetization Kit at `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`, then run [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) to generate protected routes, x402 discovery copy, `robots.txt`, `llms.txt`, edge-worker notes, and a launch checklist.
 - Buyer unsure which x402 route to buy first: start with the First Purchase Router at `https://gpt55.558686.xyz/x402/first-purchase-router`, then run [examples/first-purchase-router/](examples/first-purchase-router/) to verify the live quote without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: start with the Buyer Conversion Suite at `https://gpt55.558686.xyz/x402/buyer-conversion-suite`, then use [examples/buyer-conversion-suite/](examples/buyer-conversion-suite/) to choose the safest first paid URL without paying.
@@ -136,6 +137,11 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - Agent Payment Policy Manifest: [examples/agent-payment-policy-manifest/agent-payment-policy.json](examples/agent-payment-policy-manifest/agent-payment-policy.json)
 - Agent Payment Policy checker: [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/)
 - Agent Payment Policy Manifest Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-manifest.html`
+- Agent Payment Policy Compiler: `https://gpt55.558686.xyz/x402/agent-payment-policy-compiler`
+- Agent Payment Policy Compiler JSON: `https://gpt55.558686.xyz/x402/agent-payment-policy-compiler.json`
+- Agent Payment Policy Compiler paid endpoint: `https://gpt55.558686.xyz/v1/tools/x402-agent-payment-policy-compiler`
+- Agent Payment Policy Compiler examples: [examples/agent-payment-policy-compiler/](examples/agent-payment-policy-compiler/)
+- Agent Payment Policy Compiler Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-compiler.html`
 - Agent Payment Control Plane Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-control-plane.html`
 - AI Crawler Monetization Kit: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit`
 - AI Crawler Monetization Kit JSON: `https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json`
@@ -270,6 +276,8 @@ x402 next purchase router example: [examples/x402-next-purchase-router/](example
 Agent payment control plane example: [examples/agent-payment-control-plane/](examples/agent-payment-control-plane/) shows how a buyer-side agent can load the broader control plane JSON, choose a route, verify live quote amount/network/payTo against policy, and stop before payment unless the buyer opts in from their own wallet environment.
 
 Agent payment policy manifest: [examples/agent-payment-policy-manifest/](examples/agent-payment-policy-manifest/) gives buyer agents a local allowlist for first-purchase routes, a 0.02 USDC cap, expected Base USDC `payTo`, and a quote-only checker that refuses mismatched live 402 quotes.
+
+Agent Payment Policy Compiler: [examples/agent-payment-policy-compiler/](examples/agent-payment-policy-compiler/) shows how a buyer-side agent can quote the paid compiler, verify amount/network/payTo, and then buy a generated `policyJson`, `mcpGuardConfig`, `flowiseGuardConfig`, and `auditLogSchema` only from a buyer-owned x402 client.
 
 AI crawler monetization example: [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) shows how a content/API/MCP seller can quote the paid crawler monetization kit and inspect the expected result shape before paying.
 
