@@ -577,7 +577,8 @@
       "knownIssues": [
         "Pages can lag main service if examples/docs are not synced after server changes.",
         "Observed on 2026-06-24: wallet-runtime-spend-guard GitHub Pages page resolved successfully and IndexNow Pages batch was accepted by api.indexnow.org, Bing, and Yandex.",
-        "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps."
+        "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps.",
+        "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook."
       ],
       "nextAction": "Sync README, server.json, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -596,6 +597,13 @@
           ]
         },
         {
+          "url": "https://go165.github.io/gpt55-x402-gateway/checkout-source-quality.html",
+          "expectText": [
+            "Checkout Source Quality",
+            "quote-heavy"
+          ]
+        },
+        {
           "url": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
           "expectText": [
             "Wallet Runtime Spend Guard",
@@ -605,6 +613,7 @@
       ],
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/x402/service.json"
       ],
@@ -683,6 +692,12 @@
     }
   ],
   "operationalFindings": [
+    {
+      "observedAt": "2026-06-24T12:30:00.000Z",
+      "type": "mcp-paid-tool-onboarding-v2",
+      "result": "Production MCP integration kit and public docs now advertise a buyer-ready onboarding package: mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook. Quote-only check confirmed amount 6000, Base network eip155:8453, Base USDC asset, and payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "nextAction": "After GitHub docs are pushed and Pages rebuilds, submit IndexNow once and monitor whether mcpIntegrationKit quotes begin to produce external payment headers."
+    },
     {
       "observedAt": "2026-06-24T12:09:00.000Z",
       "type": "wallet-runtime-spend-guard-v2",

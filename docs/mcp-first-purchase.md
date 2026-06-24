@@ -72,6 +72,12 @@ The paid result is designed to answer the buyer's immediate MCP integration ques
 - x402 discovery, pricing, and OpenAPI links
 - quote test commands for buyer-owned clients
 - `mcpRuntimeInstallPlan` with remote MCP URL, `/mcp/config`, `/server.json`, and a Claude Desktop-style config shape
+- `mcpPaidToolOnboardingPackage` with the copyable paid MCP onboarding deliverables
+- `claudeDesktopConfigJson` for remote MCP client setup
+- `x402PaymentClientHandoff` for the quote-first, retry-same-request, `X-PAYMENT` flow
+- `spendPolicy` for amount, network, and `payTo` rejection rules
+- `receiptGateConfig` for storing receipt evidence with the paid result
+- `firstPaidCallRunbook` for the first real paid MCP call from quote to receipt
 - `buyerMcpExecutionContract` with quote-before-tool-call, expected network, expected payTo, spend cap, and API-key-not-required policy
 - `receiptGate` with required `x-x402-receipt-id` and `x-x402-receipt-url` headers after payment
 - spend cap and payTo verification guidance

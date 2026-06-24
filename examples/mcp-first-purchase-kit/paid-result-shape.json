@@ -36,6 +36,59 @@
       }
     }
   },
+  "mcpPaidToolOnboardingPackage": {
+    "version": "2026-06-24.mcp-paid-tool-onboarding.v2",
+    "product": "x402-mcp-integration-kit",
+    "buyerOwnedRuntime": true,
+    "paymentSentByThisService": false,
+    "privateKeySentToService": false,
+    "deliverables": ["claudeDesktopConfigJson", "x402PaymentClientHandoff", "spendPolicy", "receiptGateConfig", "firstPaidCallRunbook"],
+    "repeatTrigger": "Re-run when the MCP service URL, paid endpoint, payTo, network, spend cap, or receipt policy changes."
+  },
+  "claudeDesktopConfigJson": "{\n  \"mcpServers\": {\n    \"gpt-5-5-x402-gateway\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"https://gpt55.558686.xyz/mcp\"\n    }\n  }\n}",
+  "x402PaymentClientHandoff": {
+    "version": "2026-06-24.mcp-x402-handoff.v2",
+    "paymentHeader": "X-PAYMENT",
+    "quoteFirst": true,
+    "retrySameRequestAfterPayment": true,
+    "buyerProvidesPaymentHeader": true,
+    "privateKeySentToService": false,
+    "paidEndpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+    "expectedQuote": {
+      "status": 402,
+      "amountAtomic": "6000",
+      "network": "eip155:8453",
+      "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "maxUsdcPerCall": 0.01
+    }
+  },
+  "spendPolicy": {
+    "version": "2026-06-24.mcp-spend-policy.v2",
+    "buyerOwnedRuntime": true,
+    "privateKeySentToService": false,
+    "paymentSentByThisService": false,
+    "quoteFirst": true,
+    "maxUsdcPerCall": 0.01,
+    "expectedNetwork": "eip155:8453",
+    "expectedAsset": "USDC",
+    "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+    "stopOn": ["quoteStatusIsNot402", "amountExceedsMaxUsdcPerCall", "networkMismatch", "payToMismatch", "missingReceiptAfterPayment"]
+  },
+  "receiptGateConfig": {
+    "version": "2026-06-24.mcp-receipt-gate.v2",
+    "requiredAfterPayment": true,
+    "requiredHeaders": ["x-x402-receipt-id", "x-x402-receipt-url"],
+    "optionalHeaders": ["x-payment-response", "x-402-payment-response"],
+    "receiptMetadata": "https://gpt55.558686.xyz/.well-known/x402-receipts",
+    "storeWith": ["paidResultJson", "requestUrl", "quoteAmount", "payTo", "network", "clientRouteId"]
+  },
+  "firstPaidCallRunbook": [
+    { "step": 1, "action": "quote", "command": "curl -i https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit", "stopIf": "HTTP status is not 402 or quote fields are missing." },
+    { "step": 2, "action": "compare_policy", "checks": ["amount <= maxUsdcPerCall", "network matches expectedNetwork", "payTo matches expectedPayTo"], "stopIf": "Any policy check fails." },
+    { "step": 3, "action": "pay_with_buyer_client", "header": "X-PAYMENT", "note": "Create the payment header in the buyer wallet or x402-capable client; this service never receives the private key." },
+    { "step": 4, "action": "retry_same_request", "requiredResult": ["HTTP 200", "JSON body ok=true", "receipt headers present"] },
+    { "step": 5, "action": "install_mcp_config", "guard": "Keep spendPolicy and receiptGateConfig active for every paid MCP tool call." }
+  ],
   "buyerMcpExecutionContract": {
     "quoteBeforeToolCall": true,
     "authType": "x402 payment header, not API key",

@@ -124,7 +124,13 @@
         "expectedPaidResultFields": [
           "mcpRuntimeInstallPlan",
           "buyerMcpExecutionContract",
-          "receiptGate"
+          "receiptGate",
+          "mcpPaidToolOnboardingPackage",
+          "claudeDesktopConfigJson",
+          "x402PaymentClientHandoff",
+          "spendPolicy",
+          "receiptGateConfig",
+          "firstPaidCallRunbook"
         ]
       },
       "facilitator": "https://facilitator.openx402.ai",

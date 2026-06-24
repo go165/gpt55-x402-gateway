@@ -33,6 +33,12 @@ The paid MCP integration kit is meant to be copied into an agent or MCP client s
 - x402 discovery, pricing, and OpenAPI links
 - quote test commands for buyer-owned clients
 - `mcpRuntimeInstallPlan` for remote MCP URL, `/mcp/config`, `/server.json`, and client config shape
+- `mcpPaidToolOnboardingPackage` that bundles the fields needed to wire a paid MCP tool after purchase
+- `claudeDesktopConfigJson` for copy-paste remote MCP client setup
+- `x402PaymentClientHandoff` for the quote-first, retry-same-request, `X-PAYMENT` flow
+- `spendPolicy` so the buyer runtime can reject wrong amount, network, or `payTo`
+- `receiptGateConfig` for storing receipt evidence with the paid result
+- `firstPaidCallRunbook` for the first real paid MCP call from quote to receipt
 - `buyerMcpExecutionContract` for quote-before-tool-call, spend cap, expected payTo/network, and "x402 payment header, not API key"
 - `receiptGate` for required `x-x402-receipt-id` and `x-x402-receipt-url` after payment
 - spend cap and payTo verification guidance
