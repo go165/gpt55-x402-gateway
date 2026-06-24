@@ -13,6 +13,16 @@ ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 node first-payment-client.mjs
 ```
 
+When using the GitHub repository, run the same buyer client from the repository root:
+
+```bash
+git clone https://github.com/go165/gpt55-x402-gateway.git
+cd gpt55-x402-gateway
+npm install
+npm run first-payment:root
+ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
+```
+
 Lowest-cost settlement canary before buying higher-value tools:
 
 ```bash

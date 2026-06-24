@@ -44,6 +44,7 @@
     "downloadableClient": "https://gpt55.558686.xyz/x402/first-payment-client.mjs",
     "mcpGuide": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
     "walletGuide": "https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase",
+    "firstPaymentClientRootCommand": "git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway && npm install && npm run first-payment:root && ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs",
     "quoteOnlyCommand": "curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs && npm install @x402/fetch viem && ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs"
   },
   "directorySummary": "x402 paid-per-call MCP and OpenAI-compatible gateway. Not an API-key or free-tier service: public buyers use quote-first Base USDC payment, keep private keys local, and can test the $0.0001 translate canary before higher-value MCP, wallet-safety, and merchant-readiness tools.",

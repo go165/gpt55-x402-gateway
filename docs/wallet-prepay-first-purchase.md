@@ -83,12 +83,13 @@ This is the buyer-owned path from a verified `wallet-signing-safety-pack` quote 
 ```bash
 git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
 npm install
+npm run first-payment:root
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 cat last-run.evidence.json
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
 
-The service never needs a private key. The buyer client creates the `X-PAYMENT` header locally only after the quote shows amount `18000`, network `eip155:8453`, the published `payTo`, and a spend cap within `0.02` USDC.
+The root `first-payment-client.mjs` file delegates to the maintained client in `examples/x402-first-payment-client/`, so the command above works immediately after cloning. The service never needs a private key. The buyer client creates the `X-PAYMENT` header locally only after the quote shows amount `18000`, network `eip155:8453`, the published `payTo`, and a spend cap within `0.02` USDC.
 
 Expected paid status is HTTP `200`. Save `x-x402-receipt-id`, `x-x402-receipt-url`, `decision`, and `receiptEvidence` from the paid response.
 

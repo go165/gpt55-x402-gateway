@@ -23,11 +23,12 @@ assert(json.download?.quoteOnlyCommand?.includes('node first-payment-client.mjs'
 assert(json.download?.realPaymentCommand?.includes('PAY_REAL_X402=1'), 'JSON must expose local opt-in payment command');
 assert(json.buyerPaymentHandoff?.purpose === 'buyer-owned-wallet-first-payment', 'JSON must expose buyerPaymentHandoff purpose');
 assert(json.buyerPaymentHandoff?.privateKeySentToService === false, 'JSON handoff must state private keys stay local');
-assert(json.buyerPaymentHandoff?.primaryRoute?.id === 'wallet-signing-safety-pack', 'JSON handoff must name wallet safety route');
-assert(json.buyerPaymentHandoff?.primaryRoute?.amountAtomic === '18000', 'JSON handoff must expose wallet safety amount');
+assert(json.buyerPaymentHandoff?.primaryRoute?.id === 'translate-canary', 'JSON handoff must name lowest-cost canary route');
+assert(json.buyerPaymentHandoff?.primaryRoute?.amountAtomic === '100', 'JSON handoff must expose canary amount');
 assert(json.buyerPaymentHandoff?.primaryRoute?.network === 'eip155:8453', 'JSON handoff must expose Base network');
 assert(json.buyerPaymentHandoff?.primaryRoute?.payTo === '0x1f0130669ca6fd02e025a984cc038f139df19a2f', 'JSON handoff must expose merchant payTo');
 assert(json.buyerPaymentHandoff?.commands?.realPayment?.includes('PAY_REAL_X402=1'), 'JSON handoff must expose opt-in real payment command');
+assert(json.buyerPaymentHandoff?.commands?.upgradeAfterCanary?.includes('wallet-signing-safety-pack'), 'JSON handoff must expose wallet safety upgrade after canary');
 assert(json.buyerPaymentHandoff?.expectedReceiptAfterPayment?.includes('paid.headers.x-x402-receipt-id'), 'JSON handoff must expose receipt evidence');
 assert(!JSON.stringify(json.buyerPaymentHandoff).includes('0x52346d927Ca02B81E3FB3eC13F5E39DDE6A21580'), 'JSON handoff must not include operator test wallet address');
 

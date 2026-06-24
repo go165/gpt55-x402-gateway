@@ -65,10 +65,13 @@ For `wallet-signing-safety-pack`, the buyer-owned first-payment quickstart is:
 ```bash
 git clone https://github.com/go165/gpt55-x402-gateway.git && cd gpt55-x402-gateway
 npm install
+npm run first-payment:root
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 cat last-run.evidence.json
 PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs
 ```
+
+The repository root now includes `first-payment-client.mjs`, a thin wrapper around the maintained client in `examples/x402-first-payment-client/`. `npm run first-payment:root` proves the root command works in quote-only mode before any buyer tries a real payment.
 
 The first-payment client starts quote-only. It should show `paymentSent: false`, the live `amountAtomic`, network, `payTo`, spend-cap checks, and `buyerPaymentHandoff` before the buyer opts into `PAY_REAL_X402=1`. Never send a private key, seed phrase, wallet password, exchange login, or custodial API key to the service.
 
