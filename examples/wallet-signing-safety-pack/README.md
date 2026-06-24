@@ -19,9 +19,12 @@ Use `payment-policy-decision.mjs` through `npm run wallet-policy:quote` when a b
 The public checkout contract is machine-readable at:
 
 - `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json`
+- field: `buyerOwnedCheckoutCard`
 - field: `firstPurchaseCheckoutContract`
 
-It tells buyers the exact paid URL, amount, network, `payTo`, quote-only command, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples. Validate it without paying:
+`buyerOwnedCheckoutCard` is the shortest buyer handoff. It answers `Can I safely pay for wallet-signing-safety-pack now?` with the paid URL, amount, network, `payTo`, quote-only command, opt-in real payment command, pay gates, success evidence, and the `x402-payment-failure-doctor` fallback if payment fails.
+
+`firstPurchaseCheckoutContract` is the longer machine contract. It tells buyers the exact paid URL, amount, network, `payTo`, quote-only command, payment gates, `livePaymentChecklist`, paid result fields, and post-payment guard examples. Validate it without paying:
 
 ```bash
 npm run wallet-checkout:contract
@@ -91,3 +94,5 @@ Before real payment, `livePaymentChecklist.mustPassChecks` must all pass:
 - `withinSpendCap`
 
 After real payment, store the local evidence JSON plus any `x-x402-receipt-id` and `x-x402-receipt-url` headers.
+
+If a buyer-owned client cannot create `X-PAYMENT`, verify fails, settle fails, or receipt evidence is missing, quote `x402-payment-failure-doctor` before retrying blindly.

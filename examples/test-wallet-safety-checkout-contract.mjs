@@ -4,6 +4,38 @@ const paidUrl = `${baseUrl}/v1/paid/wallet-signing-safety-pack`;
 
 const doc = await getJson(`${baseUrl}/x402/wallet-prepay-first-purchase.json`);
 const contract = doc.firstPurchaseCheckoutContract || {};
+const checkoutCard = doc.buyerOwnedCheckoutCard || {};
+const quote = await getPaymentRequiredQuote(paidUrl);
+
+assert(checkoutCard.id === 'wallet-signing-safety-pack-buyer-owned-checkout-card', 'wallet page must expose buyerOwnedCheckoutCard');
+assert(checkoutCard.primaryQuestion === 'Can I safely pay for wallet-signing-safety-pack now?', 'checkout card must name the buyer question');
+assert(checkoutCard.paidUrl === paidUrl, 'checkout card paidUrl mismatch');
+assert(checkoutCard.amountAtomic === '18000', 'checkout card amountAtomic mismatch');
+assert(checkoutCard.price === '$0.018', 'checkout card price mismatch');
+assert(checkoutCard.network === 'eip155:8453', 'checkout card network mismatch');
+assert(String(checkoutCard.payTo || '').toLowerCase() === payTo.toLowerCase(), 'checkout card payTo mismatch');
+assert(checkoutCard.quoteOnlyCommand === 'ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs', 'checkout card must expose quote-only command');
+assert(String(checkoutCard.realPaymentCommand || '').includes('PAY_REAL_X402=1 ROUTE_ID=wallet-signing-safety-pack'), 'checkout card must expose real payment command');
+assert(checkoutCard.defaultMode === 'quote-only', 'checkout card must default to quote-only');
+assert(checkoutCard.privateKeySentToService === false, 'checkout card must keep private keys out of the service');
+assert(checkoutCard.serviceReceives === 'X-PAYMENT header only after buyer-owned quote checks pass', 'checkout card must explain the service receives X-PAYMENT, not keys');
+for (const gate of ['statusIs402', 'amountMatchesRoute', 'networkMatches', 'payToMatches', 'withinSpendCap']) {
+  assert(checkoutCard.payOnlyIf?.includes(gate), `checkout card missing pay gate: ${gate}`);
+}
+for (const field of ['paid.status=200', 'paid.json.decision', 'paid.json.agentEnforcementPayload', 'paid.headers.x-x402-receipt-id']) {
+  assert(checkoutCard.successEvidence?.includes(field), `checkout card missing success evidence: ${field}`);
+}
+assert(checkoutCard.failureFallback?.id === 'x402-payment-failure-doctor', 'checkout card must route failures to payment failure doctor');
+assert(String(checkoutCard.failureFallback?.quoteOnlyCommand || '').includes('/v1/tools/x402-payment-failure-doctor'), 'checkout card failure fallback must include payment failure doctor quote command');
+
+assert(quote.status === 402, 'wallet safety paid route must return HTTP 402 before payment');
+assert(quote.buyerPaymentHandoff?.purpose === 'buyer-owned-wallet-first-payment', 'wallet safety quote must expose buyerPaymentHandoff');
+assert(quote.buyerPaymentHandoff?.route?.id === 'wallet-signing-safety-pack', 'quote handoff route id mismatch');
+assert(quote.buyerPaymentHandoff?.quote?.amountAtomic === '18000', 'quote handoff amountAtomic mismatch');
+assert(String(quote.buyerPaymentHandoff?.quote?.payTo || '').toLowerCase() === payTo.toLowerCase(), 'quote handoff payTo mismatch');
+assert(String(quote.buyerPaymentHandoff?.commands?.realPayment || '').includes('PAY_REAL_X402=1'), 'quote handoff must expose opt-in real payment command');
+assert(quote.buyerPaymentHandoff?.expectedReceiptAfterPayment?.includes('paid.headers.x-x402-receipt-id'), 'quote handoff must expose receipt evidence');
+assert(quote.quoteToPaymentHandoff?.purpose === 'short-official-x402-quote-to-payment-handoff', 'quote must expose short quote-to-payment handoff');
 
 assert(contract.id === 'wallet-signing-safety-pack-checkout', 'missing wallet safety checkout contract id');
 assert(contract.primaryPaidUrl === paidUrl, 'checkout contract primaryPaidUrl mismatch');
@@ -66,6 +98,8 @@ assert(contract.buyerOwnedWalletHandoff.quickstart.neverSendToService.includes('
 assert(contract.buyerOwnedWalletHandoff.quickstart.expectedPaidStatus === 200, 'quickstart must state paid HTTP 200 success');
 
 const html = await getText(`${baseUrl}/x402/wallet-prepay-first-purchase`);
+assert(html.includes('Buyer-owned checkout card'), 'HTML must render buyer-owned checkout card');
+assert(html.includes('Can I safely pay for wallet-signing-safety-pack now?'), 'HTML must render checkout card question');
 assert(html.includes('wallet-signing-safety-pack-checkout'), 'HTML must render checkout contract id');
 assert(html.includes('No private key is needed to inspect the quote'), 'HTML must explain quote inspection without private key');
 assert(html.includes('Pay only if these fields match'), 'HTML must show payment gates');
@@ -83,6 +117,38 @@ async function getText(url) {
   const response = await fetch(url, { headers: { accept: 'text/html,text/plain,*/*' } });
   if (!response.ok) throw new Error(`GET ${url} failed: HTTP ${response.status}`);
   return response.text();
+}
+
+async function getPaymentRequiredQuote(url) {
+  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  const header = response.headers.get('payment-required') || response.headers.get('x-payment-required');
+  const text = await response.text();
+  const headerJson = decodePaymentRequired(header) || {};
+  const bodyJson = parseJson(text) || {};
+  return {
+    ...bodyJson,
+    ...headerJson,
+    status: response.status,
+    buyerPaymentHandoff: headerJson.buyerPaymentHandoff || bodyJson.buyerPaymentHandoff || null,
+    quoteToPaymentHandoff: headerJson.quoteToPaymentHandoff || bodyJson.quoteToPaymentHandoff || null,
+  };
+}
+
+function decodePaymentRequired(value) {
+  if (!value) return null;
+  try {
+    return JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+  } catch {
+    return parseJson(value);
+  }
+}
+
+function parseJson(value) {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
 }
 
 function assert(condition, message) {

@@ -23,6 +23,8 @@ assertIncludes(readme, 'does not use private keys', 'README states no private ke
 assertIncludes(readme, 'x-x402-receipt-id', 'README explains receipt-id header');
 assertIncludes(readme, 'npm run receipt:verify', 'README links receipt verifier command');
 assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape');
+assertIncludes(readme, 'buyerOwnedCheckoutCard', 'README names buyer-owned checkout card');
+assertIncludes(readme, 'Can I safely pay for wallet-signing-safety-pack now?', 'README names checkout card buyer question');
 assertIncludes(readme, 'payment-policy-decision.mjs', 'README mentions policy decision script');
 assertIncludes(readme, 'paymentPolicyDecision', 'README names paid policy decision field');
 assertIncludes(readme, 'agentEnforcementPayload', 'README names agent enforcement payload field');
@@ -34,6 +36,8 @@ assertIncludes(readme, 'flowise-wallet-guard-node.mjs', 'README links Flowise gu
 assertIncludes(readme, 'wallet-runtime-guard.mjs', 'README links wallet runtime guard');
 
 const script = fs.readFileSync('examples/wallet-signing-safety-pack/check-wallet-signing-safety-pack.mjs', 'utf8');
+assertIncludes(script, 'buyerOwnedCheckoutCard', 'quote checker emits buyer-owned checkout card');
+assertIncludes(script, 'failureFallback', 'quote checker emits payment failure fallback');
 assertIncludes(script, 'receiptEvidence', 'quote checker emits receipt evidence guidance');
 assertIncludes(script, 'x-x402-receipt-url', 'quote checker names receipt URL header');
 

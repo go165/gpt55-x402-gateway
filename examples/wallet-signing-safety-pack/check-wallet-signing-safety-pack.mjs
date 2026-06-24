@@ -4,6 +4,7 @@ const spendCapUsd = Number(process.env.MAX_USDC || '0.02');
 
 const center = await fetchJson(centerUrl);
 const policy = center.paymentPolicy || {};
+const checkoutCard = center.buyerOwnedCheckoutCard || {};
 const routes = Array.isArray(center.firstPurchaseRoutes) ? center.firstPurchaseRoutes : [];
 const route = routes.find((item) => item.id === routeId);
 
@@ -29,6 +30,21 @@ console.log(JSON.stringify({
   ok: true,
   paymentSent: false,
   centerUrl,
+  buyerOwnedCheckoutCard: {
+    id: checkoutCard.id || null,
+    primaryQuestion: checkoutCard.primaryQuestion || null,
+    paidUrl: checkoutCard.paidUrl || null,
+    amountAtomic: checkoutCard.amountAtomic || null,
+    network: checkoutCard.network || null,
+    payTo: checkoutCard.payTo || null,
+    quoteOnlyCommand: checkoutCard.quoteOnlyCommand || null,
+    realPaymentCommand: checkoutCard.realPaymentCommand || null,
+    payOnlyIf: checkoutCard.payOnlyIf || [],
+    successEvidence: checkoutCard.successEvidence || [],
+    failureFallback: checkoutCard.failureFallback || null,
+    privateKeySentToService: false,
+    privateKeyBoundaryVerified: checkoutCard.privateKeySentToService === false,
+  },
   route: {
     id: route.id,
     paidUrl: route.paidUrl,
@@ -76,7 +92,15 @@ async function fetchQuote(source) {
   const response = await fetch(url, { headers: { accept: 'application/json' } });
   const header = response.headers.get('payment-required') || response.headers.get('x-payment-required');
   const text = await response.text();
-  const decoded = decodePaymentRequired(header) || parseJson(text) || {};
+  const decodedHeader = decodePaymentRequired(header) || {};
+  const decodedBody = parseJson(text) || {};
+  const decoded = { ...decodedBody, ...decodedHeader };
+  if (!decoded.buyerPaymentHandoff && decodedBody.buyerPaymentHandoff) {
+    decoded.buyerPaymentHandoff = decodedBody.buyerPaymentHandoff;
+  }
+  if (!decoded.quoteToPaymentHandoff && decodedBody.quoteToPaymentHandoff) {
+    decoded.quoteToPaymentHandoff = decodedBody.quoteToPaymentHandoff;
+  }
   const accept = Array.isArray(decoded.accepts)
     ? decoded.accepts.find((item) => item.scheme === 'exact') || decoded.accepts[0]
     : decoded;
