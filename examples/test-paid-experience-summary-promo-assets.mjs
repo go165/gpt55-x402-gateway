@@ -8,6 +8,7 @@ const requiredFiles = [
   'docs/merchant-readiness.md',
   'docs/wallet-prepay-first-purchase.md',
   'docs/first-purchase-router.md',
+  'docs/x402-first-payment-client.md',
   'examples/seller-mini-check/README.md',
   'examples/buyer-payment-policy-pack/README.md',
   'examples/x402-first-payment-client/README.md',
@@ -46,9 +47,12 @@ assert.ok(fs.readFileSync('docs/index.md', 'utf8').includes('purchaseResultCard'
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('paidExperienceSummary'), 'first-payment client docs must tell buyers what to expect after payment');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('buyerActionChecklist'), 'first-payment client docs must explain buyer action checklist');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('purchaseResultCard'), 'first-payment client docs must explain purchaseResultCard');
+assert.ok(fs.readFileSync('docs/x402-first-payment-client.md', 'utf8').includes('purchaseResultCard'), 'first-payment Pages brief must explain purchaseResultCard');
+assert.ok(fs.readFileSync('docs/x402-first-payment-client.md', 'utf8').includes('repeatPurchaseContract'), 'first-payment Pages brief must explain repeatPurchaseContract');
 assert.ok(fs.readFileSync('README.md', 'utf8').includes('quoteToPaymentHandoff'), 'README must explain short quote-to-payment handoff');
 assert.ok(fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8').includes('repeatPurchaseContract'), 'wallet Pages brief must expose repeat purchase contract');
 assert.ok(fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8').includes('purchaseResultCard'), 'wallet Pages brief must expose purchase result card');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('quoteToPaymentHandoff'), 'first-payment client docs must explain quoteToPaymentHandoff');
+assert.ok(fs.readFileSync('docs/x402-first-payment-client.md', 'utf8').includes('quoteToPaymentHandoff'), 'first-payment Pages brief must explain quoteToPaymentHandoff');
 
 console.log('paid experience summary promo assets ok');
