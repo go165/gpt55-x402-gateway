@@ -69,6 +69,41 @@
       "lastUpdatedAt": "2026-06-24T12:09:00.000Z"
     },
     {
+      "id": "x402-wallet-funding-readiness-doctor",
+      "name": "x402 Wallet Funding Readiness Doctor",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-wallet-funding-readiness-doctor",
+      "publicPage": "https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor",
+      "json": "https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/wallet-funding-readiness-doctor.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-funding-readiness-doctor",
+      "operationId": "diagnoseX402WalletFundingReadiness",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "tags": [
+        "wallet-funding-readiness",
+        "balance-to-payment-header",
+        "official-x402-client",
+        "x-payment",
+        "mcp",
+        "flowise"
+      ],
+      "promotionUse": "Use when a buyer-owned wallet, MCP client, or Flowise node sees a valid x402 quote but has not created a valid X-PAYMENT header yet.",
+      "paidResultFields": [
+        "decision",
+        "readinessScore",
+        "walletChecks",
+        "quoteChecks",
+        "fundingChecks",
+        "paymentHeaderReadiness",
+        "officialClientHandoff",
+        "sameRequestRetry",
+        "mcpGuardConfig",
+        "flowiseGuardConfig",
+        "repeatPurchaseContract"
+      ],
+      "lastUpdatedAt": "2026-06-24T15:45:00.000Z"
+    },
+    {
       "id": "x402-receipt-bound-execution-gate",
       "name": "x402 Receipt-Bound Execution Gate",
       "url": "https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate",
@@ -656,6 +691,7 @@
         "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes.",
         "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic.",
         "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery.",
+        "Updated on 2026-06-24: wallet-funding-readiness-doctor Pages, README, server.json, and GitHub example now advertise paymentHeaderReadiness, officialClientHandoff, sameRequestRetry, mcpGuardConfig, flowiseGuardConfig, repeatPurchaseContract, and balance-to-payment-header positioning.",
         "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
@@ -707,6 +743,13 @@
           "expectText": [
             "x402 Payment Failure Doctor",
             "recoveryRunbook"
+          ]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/wallet-funding-readiness-doctor.html",
+          "expectText": [
+            "x402 Wallet Funding Readiness Doctor",
+            "balance-to-payment-header"
           ]
         }
       ],

@@ -35,6 +35,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
 - Buyer, MCP client, wallet agent, or integrator with a live 402 quote but unclear official-client payment code: open the x402 Client Compatibility Adapter, then run the GitHub client-compatibility example to verify amount, network, payTo, `officialClientAdapter`, `sameRequestRetry`, and receipt requirements before paying.
 - Buyer, agent wallet, MCP client, or seller whose quote did not become a settled paid response: open the x402 Payment Failure Doctor, then run the GitHub payment-failure example to verify the live diagnostic quote and buy a `paymentRecoveryPack`, `buyerSupportPacket`, `recoveryRunbook`, and `repeatPurchaseContract` only from a buyer-owned x402 client.
+- Buyer wallet, MCP client, or Flowise node with Base USDC available but no payment header yet: open the x402 Wallet Funding Readiness Doctor, then run the GitHub wallet-funding example to verify amount, network, payTo, `paymentHeaderReadiness`, `officialClientHandoff`, and same-request retry before paying.
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know whether it can execute or must repurchase: open the x402 Receipt-Bound Execution Gate, then run the GitHub receipt-bound example to verify the live quote and buy `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, and `nextPurchaseRequired` only from a buyer-owned x402 client.
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
@@ -106,6 +107,11 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Payment Failure Doctor paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor
 - x402 Payment Failure Doctor Pages brief: https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html
 - x402 Payment Failure Doctor examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor
+- x402 Wallet Funding Readiness Doctor: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor
+- x402 Wallet Funding Readiness Doctor JSON: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor.json
+- x402 Wallet Funding Readiness Doctor paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-wallet-funding-readiness-doctor
+- x402 Wallet Funding Readiness Doctor Pages brief: https://go165.github.io/gpt55-x402-gateway/wallet-funding-readiness-doctor.html
+- x402 Wallet Funding Readiness Doctor examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-funding-readiness-doctor
 - x402 Receipt Dispute Pack: https://gpt55.558686.xyz/x402/receipt-dispute-pack
 - x402 Receipt Dispute Pack JSON: https://gpt55.558686.xyz/x402/receipt-dispute-pack.json
 - x402 Receipt Dispute Pack paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack
@@ -229,6 +235,7 @@ npm run translate:first-quote
 npm run wallet-policy:quote
 npm run launchpad:quote
 npm run risk-gate:quote
+npm run wallet-funding:quote
 npm run receipt-dispute:quote
 npm run directory-repair:quote
 npm run payment-evidence:quote
