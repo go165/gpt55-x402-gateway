@@ -61,6 +61,15 @@ Expected quote policy:
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 - payment sent by this check: `false`
 
+## First Purchase Handoff
+
+The recommended first paid call is `mev-protection-scanner` at `https://gpt55.558686.xyz/mev-protection-scanner/entrypoints/scan_transaction/invoke`. It is the shortest DeFi buyer path because the agent can quote first, verify `10000` atomic Base USDC on `eip155:8453`, verify `payTo`, and then retry the same POST body with a buyer-owned `X-PAYMENT` header.
+
+Before paying, verify the gateway JSON fields `firstPurchase`, `paymentHandoff`, and `expectedPaidResult`. If a wallet has funds but the request still fails, use wallet funding readiness and the payment failure doctor:
+
+- https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor
+- https://gpt55.558686.xyz/x402/payment-failure-doctor
+
 ## What A Buyer Gets After Payment
 
 After a buyer-owned x402 payment, the selected DeFi route returns an actionable JSON result plus receipt evidence. Useful paid result fields include:
@@ -74,4 +83,3 @@ After a buyer-owned x402 payment, the selected DeFi route returns an actionable 
 - `repeatPurchaseContract`
 
 Buy again when route, token, amount, pool, wallet, collateral, DEX, bridge, gas, pending mempool state, funding window, or market freshness changes. Do not use a stale paid result as sole authority for execution.
-

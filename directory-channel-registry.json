@@ -50,7 +50,9 @@
     {
       "id": "x402-payment-failure-doctor",
       "name": "x402 payment failure doctor",
-      "url": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "url": "https://gpt55.558686.xyz/x402/payment-failure-doctor",
+      "json": "https://gpt55.558686.xyz/x402/payment-failure-doctor.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
       "githubPages": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
       "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
       "operationId": "diagnoseX402PaymentFailure",

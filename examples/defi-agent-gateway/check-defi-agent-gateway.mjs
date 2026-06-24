@@ -33,17 +33,37 @@ const requiredPaidResultFields = [
   'repeatPurchaseContract',
 ];
 
+const firstPurchase = gateway.firstPurchase || {};
+const paymentHandoff = gateway.paymentHandoff || {};
+const failureRecovery = gateway.failureRecovery || {};
+const expectedPaidResult = gateway.expectedPaidResult || {};
+const expectedPayToLower = expectedPayTo.toLowerCase();
+
 const checks = {
   gatewayTitleMatches: gateway.title === 'GPT55 x402 Defi Agent Gateway',
   gatewayPaymentPolicyMatches: gateway.payment?.amountAtomic === expectedAmount
     && gateway.payment?.network === expectedNetwork
-    && String(gateway.payment?.payTo || '').toLowerCase() === expectedPayTo.toLowerCase(),
+    && String(gateway.payment?.payTo || '').toLowerCase() === expectedPayToLower,
+  firstPurchaseReady: firstPurchase.id === 'mev-protection-scanner'
+    && firstPurchase.paidUrl === gateway.paidUrl
+    && firstPurchase.quoteOnlyCurl === gateway.quoteOnlyCurl
+    && firstPurchase.amountAtomic === expectedAmount
+    && firstPurchase.network === expectedNetwork
+    && String(firstPurchase.payTo || '').toLowerCase() === expectedPayToLower,
+  paymentHandoffReady: paymentHandoff.expectedAmountAtomic === expectedAmount
+    && paymentHandoff.expectedNetwork === expectedNetwork
+    && String(paymentHandoff.expectedPayTo || '').toLowerCase() === expectedPayToLower
+    && Array.isArray(paymentHandoff.beforePayingCheck)
+    && paymentHandoff.beforePayingCheck.length >= 3,
+  expectedPaidResultReady: requiredPaidResultFields.every((field) => expectedPaidResult.fields?.includes(field)),
+  failureRecoveryReady: String(failureRecovery.paymentFailureDoctor || '').includes('/x402/payment-failure-doctor')
+    && String(failureRecovery.walletFundingReadinessDoctor || '').includes('/x402/wallet-funding-readiness-doctor'),
   sampledQuoteCount: quoteResults.length === samples.length,
   sampledQuotesAre402: quoteResults.every((item) => item.quote.status === 402),
   sampledAmountsMatch: quoteResults.every((item) => item.quote.amountAtomic === expectedAmount),
   sampledNetworksMatch: quoteResults.every((item) => item.quote.network === expectedNetwork),
   sampledAssetsMatch: quoteResults.every((item) => String(item.quote.asset || '').toLowerCase() === expectedAsset.toLowerCase()),
-  sampledPayToMatches: quoteResults.every((item) => String(item.quote.payTo || '').toLowerCase() === expectedPayTo.toLowerCase()),
+  sampledPayToMatches: quoteResults.every((item) => String(item.quote.payTo || '').toLowerCase() === expectedPayToLower),
   repeatContractsAdvertised: samples.every((item) => requiredPaidResultFields.every((field) => item.expectedPaidResultFields?.includes(field))),
 };
 
@@ -54,6 +74,16 @@ const summary = {
   paymentSent: false,
   safeToConsiderPayment: Object.values(checks).every((value) => value === true),
   checks,
+  firstPurchaseHandoff: {
+    id: firstPurchase.id,
+    paidUrl: firstPurchase.paidUrl,
+    quoteOnlyCurl: firstPurchase.quoteOnlyCurl,
+    amountAtomic: firstPurchase.amountAtomic,
+    network: firstPurchase.network,
+    payTo: firstPurchase.payTo,
+    expectedPaidResultFields: expectedPaidResult.fields || [],
+    failureRecovery,
+  },
   sampledRoutes: quoteResults,
   repeatUseCase: 'Re-run before each material DeFi transaction, approval, bridge, swap, liquidation, LP, arbitrage, funding, or fresh-market decision.',
   buyerOwnedPaymentRequiredForRealCall: true,
@@ -111,4 +141,3 @@ function parseJson(value) {
     return null;
   }
 }
-

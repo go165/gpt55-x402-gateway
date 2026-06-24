@@ -32,7 +32,13 @@ assertIncludes('examples/defi-agent-gateway/README.md', 'does not use a private 
 assertIncludes('examples/defi-agent-gateway/README.md', '10000', 'example README names amount');
 assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'defi-agent-gateway.json', 'script loads live gateway JSON');
 assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'paymentSent: false', 'script is quote-only');
+assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'firstPurchaseReady', 'script checks first purchase handoff');
+assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'paymentHandoffReady', 'script checks payment handoff policy');
+assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'failureRecoveryReady', 'script checks failure recovery handoff');
 assertIncludes('examples/defi-agent-gateway/check-defi-agent-gateway.mjs', 'repeatContractsAdvertised', 'script checks repeat contract fields');
+assertIncludes('examples/defi-agent-gateway/README.md', 'First purchase handoff', 'example README explains first purchase handoff');
+assertIncludes('docs/defi-agent-gateway.md', 'First Purchase Handoff', 'DeFi docs explain first purchase handoff');
+assertIncludes('docs/defi-agent-gateway.md', 'payment failure doctor', 'DeFi docs link payment failure recovery');
 assertIncludes('docs/sitemap.xml', 'defi-agent-gateway.html', 'Pages sitemap includes DeFi gateway page');
 
 const server = JSON.parse(fs.readFileSync('server.json', 'utf8'));
@@ -49,4 +55,3 @@ assertIncludes('directory-channel-registry.json', 'defi-agent-gateway.html', 'di
 assertIncludes('directory-channel-registry.json', 'mev-protection-scanner', 'directory registry tracks DeFi tools');
 
 console.log(JSON.stringify({ ok: true, checked: 'defi-agent-gateway-assets' }, null, 2));
-
