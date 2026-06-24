@@ -10,6 +10,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Seller/operator trying to understand why x402 quotes are not turning into paid calls: run [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) to separate quote-only traffic from payment-header, verify, and settle events, then run [examples/checkout-source-quality/](examples/checkout-source-quality/) to separate likely buyers from monitors, indexers, and internal tests. Both are read-only and never sign or pay.
 - Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
+- Buyer, MCP client, wallet agent, or integrator with a live 402 quote but unclear official-client payment code: run [examples/client-compatibility-adapter/](examples/client-compatibility-adapter/) to quote `https://gpt55.558686.xyz/v1/tools/x402-client-compatibility-adapter` without paying. The paid result returns `compatibilityDecision`, `officialClientAdapter`, `firstPaymentClientAdapter`, `headerCompatibilityMap`, `sameRequestRetry`, `receiptRequirements`, and `stopConditions`.
 - Buyer, agent wallet, MCP client, or seller whose quote did not become a settled paid response: run [examples/payment-failure-doctor/](examples/payment-failure-doctor/) to quote `https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor` without paying. The paid result returns `paymentRecoveryPack`, `sameRequestRetryTemplate`, `officialClientRecipe`, `firstPaymentClientRecipe`, `facilitatorRecovery`, and `receiptEvidenceRequired`.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: inspect `https://gpt55.558686.xyz/x402/wallet-prepay-first-purchase.json` field `firstPurchaseCheckoutContract.livePaymentChecklist`, then run `npm run wallet-checkout:contract` and the quote-only first-payment client before any private key or payment is involved.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
@@ -139,6 +140,11 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - Agent Payment Risk Gate JSON: `https://gpt55.558686.xyz/x402/agent-payment-risk-gate.json`
 - Agent Payment Risk Gate examples: [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/)
 - Agent Payment Risk Gate Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-risk-gate.html`
+- x402 Client Compatibility Adapter: `https://gpt55.558686.xyz/x402/client-compatibility-adapter`
+- x402 Client Compatibility Adapter JSON: `https://gpt55.558686.xyz/x402/client-compatibility-adapter.json`
+- x402 Client Compatibility Adapter paid endpoint: `https://gpt55.558686.xyz/v1/tools/x402-client-compatibility-adapter`
+- x402 Client Compatibility Adapter examples: [examples/client-compatibility-adapter/](examples/client-compatibility-adapter/)
+- x402 Client Compatibility Adapter Pages brief: `https://go165.github.io/gpt55-x402-gateway/client-compatibility-adapter.html`
 - x402 Payment Failure Doctor paid endpoint: `https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor`
 - x402 Payment Failure Doctor examples: [examples/payment-failure-doctor/](examples/payment-failure-doctor/)
 - x402 Payment Failure Doctor Pages brief: `https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html`
@@ -297,6 +303,8 @@ Agent Payment Policy Compiler: [examples/agent-payment-policy-compiler/](example
 Agent Spend Recurrence Guard: [examples/agent-spend-recurrence-guard/](examples/agent-spend-recurrence-guard/) shows how a buyer-side agent can quote the paid guard, verify amount/network/payTo, and then buy a per-payment `decision`, `spendLedgerEntry`, `nextPaymentPolicy`, `mcpGuardConfig`, `flowiseGuardConfig`, and `runtimeGuardSnippet` only from a buyer-owned x402 client.
 
 x402 Payment Failure Doctor: [examples/payment-failure-doctor/](examples/payment-failure-doctor/) shows how a buyer or seller can diagnose a quote-to-payment failure, verify the diagnostic endpoint amount/network/payTo, and then buy a `paymentRecoveryPack` with `sameRequestRetryTemplate`, `officialClientRecipe`, `firstPaymentClientRecipe`, `facilitatorRecovery`, `receiptEvidenceRequired`, and `stopConditions` only from a buyer-owned x402 client.
+
+x402 Client Compatibility Adapter: [examples/client-compatibility-adapter/](examples/client-compatibility-adapter/) shows how a buyer-side official x402 client, MCP client, or wallet agent can quote the compatibility adapter, verify amount/network/payTo, and then buy `officialClientAdapter`, `firstPaymentClientAdapter`, `headerCompatibilityMap`, `sameRequestRetry`, `receiptRequirements`, and `stopConditions` only from a buyer-owned x402 client.
 
 AI crawler monetization example: [examples/ai-crawler-monetization-kit/](examples/ai-crawler-monetization-kit/) shows how a content/API/MCP seller can quote the paid crawler monetization kit and inspect the expected result shape before paying.
 
