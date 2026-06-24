@@ -33,6 +33,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
 - Buyer agent looking for the lowest-friction first paid tool with verified external settlement: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
+- Buyer, agent wallet, MCP client, or seller whose quote did not become a settled paid response: open the x402 Payment Failure Doctor, then run the GitHub payment-failure example to verify the live diagnostic quote and buy a `paymentRecoveryPack` only from a buyer-owned x402 client.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
@@ -92,6 +93,9 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - Agent Payment Risk Gate JSON: https://gpt55.558686.xyz/x402/agent-payment-risk-gate.json
 - Agent Payment Risk Gate Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-risk-gate.html
 - Agent Payment Risk Gate examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-risk-gate
+- x402 Payment Failure Doctor paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor
+- x402 Payment Failure Doctor Pages brief: https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html
+- x402 Payment Failure Doctor examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest

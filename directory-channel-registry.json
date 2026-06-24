@@ -257,6 +257,7 @@
       "knownIssues": [
         "Pages can lag main service if examples/docs are not synced after server changes.",
         "Agent Spend Recurrence Guard must stay linked from README, Pages index, server.json, sitemap, and examples after every payment-policy or repeat-spend update.",
+        "x402 Payment Failure Doctor must stay linked from README, Pages index, server.json, sitemap, and examples after every paymentRecoveryPack or quote-to-payment recovery update.",
         "Checkout-source-quality docs must stay visible because they explain whether quote-heavy traffic is real buyer demand or monitors/indexers."
       ],
       "nextAction": "Sync README, server.json, MCP first-purchase docs, checkout-source-quality docs, and examples after server metadata changes.",
@@ -276,13 +277,19 @@
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html",
           "expectText": ["Agent Spend Recurrence Guard", "subscriptionless spend ledger"]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
+          "expectText": ["x402 Payment Failure Doctor", "paymentRecoveryPack"]
         }
       ],
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-spend-recurrence-guard",
-        "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html"
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
+        "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html",
+        "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html"
       ]
     },
     {

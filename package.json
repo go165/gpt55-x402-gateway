@@ -16,6 +16,7 @@
     "wallet-guard:flowise": "node examples/wallet-signing-safety-pack/flowise-wallet-guard-node.mjs",
     "wallet-guard:runtime": "node examples/wallet-signing-safety-pack/wallet-runtime-guard.mjs",
     "risk-gate:quote": "node examples/agent-payment-risk-gate/agent-payment-risk-gate.mjs",
+    "payment-failure:quote": "node examples/payment-failure-doctor/check-payment-failure-doctor.mjs",
     "payment-evidence:quote": "node examples/payment-evidence-center/payment-evidence-center.mjs",
     "receipt:verify": "node examples/receipt-verifier/receipt-verifier.mjs",
     "policy-compiler:quote": "node examples/agent-payment-policy-compiler/check-agent-payment-policy-compiler.mjs",
