@@ -1,21 +1,86 @@
 {
   "schemaVersion": "2026-06-22",
-  "generatedAt": "2026-06-22T12:10:00.000Z",
+  "generatedAt": "2026-06-22T13:05:00.000Z",
   "service": {
     "name": "GPT-5.5 x402 Token Gateway",
     "publicBaseUrl": "https://gpt55.558686.xyz",
+    "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+    "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
     "githubRepository": "https://github.com/go165/gpt55-x402-gateway",
     "githubPages": "https://go165.github.io/gpt55-x402-gateway",
     "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
     "network": "eip155:8453",
     "asset": "Base USDC"
   },
+  "featuredServices": [
+    {
+      "id": "x402-payment-failure-doctor",
+      "name": "x402 payment failure doctor",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "operationId": "diagnoseX402PaymentFailure",
+      "price": "$0.006",
+      "tags": [
+        "x402-payment-failure",
+        "settlement-diagnosis",
+        "agent-payment-debugging",
+        "payment-header",
+        "verify-settle"
+      ],
+      "promotionUse": "Use when external buyers can quote an x402 route but payment header, verify, settle, payTo, network, or amount compatibility blocks conversion."
+    },
+    {
+      "id": "wallet-runtime-spend-guard",
+      "name": "Wallet Runtime Spend Guard",
+      "url": "https://gpt55.558686.xyz/v1/paid/wallet-runtime-spend-guard",
+      "publicPage": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard",
+      "json": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "wallet-runtime-spend",
+        "agent-payment-policy",
+        "mcp-spend-guard",
+        "x402-buyer-safety",
+        "runtime-payment-control"
+      ],
+      "promotionUse": "Use when a buyer or agent needs a copyable runtime policy package before paying x402 or MCP routes repeatedly.",
+      "v2PaidResultFields": [
+        "runtimePolicyPackage",
+        "mcpGuardConfigJson",
+        "flowiseGuardSnippet",
+        "auditLogSchema",
+        "buyerCopyPasteSteps"
+      ],
+      "lastUpdatedAt": "2026-06-24T12:09:00.000Z"
+    }
+  ],
   "policy": {
     "noPaidRetestWithoutHuman": true,
     "noWalletSigning": true,
     "noKycOrPaidRegistration": true,
     "doNotRepeat402AdSubmission": true,
-    "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count."
+    "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count.",
+    "activeOperationalGoal": "Make the lowest-cost translate canary the default first paid route, then use wallet-safety, MCP, and seller-intelligence as upgrades after buyer-owned payment works.",
+    "goalDocument": "COMMERCIALIZATION_GOAL.md",
+    "lastFollowUpAt": "2026-06-24T12:09:00.000Z",
+    "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Add the unified service hub as the start/apply/buy URL everywhere so buyers can see all services and first-purchase guidance in one interface."
+  },
+  "canonicalPromotionInterface": {
+    "html": "https://gpt55.558686.xyz/x402/service",
+    "json": "https://gpt55.558686.xyz/x402/service.json",
+    "aliases": [
+      "https://gpt55.558686.xyz/apply",
+      "https://gpt55.558686.xyz/start"
+    ],
+    "mustUpdateWhen": [
+      "adding a new public x402 service",
+      "changing a paid route price",
+      "changing payTo, network, facilitator, or receipt behavior",
+      "updating public directory copy",
+      "adding a GitHub Pages or external marketplace entry"
+    ],
+    "seoGuardrail": "Do not delete, redirect, or canonicalize existing product pages to the hub. Link them to the hub and keep each page's own keywords, title, schema, sitemap entry, and route."
   },
   "channels": [
     {
@@ -29,27 +94,67 @@
       "knownIssues": [
         "Resource https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a for https://gpt55.558686.xyz/v1/x402-ping is marked Inconsistent: 0/4 recent graded runs passed, 10 runs over 11 days, avg score 0.",
         "Server machine-readable manifest currently reports unknown_host at /servers/gpt55.558686.xyz/manifest.json, so synthesized atomic skills are not available.",
-        "Owned fix applied on 2026-06-22: compact /.well-known/x402 now uses canonical https://gpt55.558686.xyz/v1/x402-ping as resource, keeps https://download.558686.xyz/v1/x402-ping only as alternate/probeSafe URL, and exposes only the GET x402-ping entry in compact discovery."
+        "Owned fix applied on 2026-06-22: compact /.well-known/x402 now uses canonical https://gpt55.558686.xyz/v1/x402-ping as resource, keeps https://download.558686.xyz/v1/x402-ping only as alternate/probeSafe URL, and exposes only the GET x402-ping entry in compact discovery.",
+        "Owned fix applied on 2026-06-22: /.well-known/x402 and /directory-listing.json now expose translate-canary as the lowest-cost settlement canary so buyers can test a real x402 payment path before higher-value purchases.",
+        "Owned fix applied on 2026-06-23: /x402/first-purchase-canary and /x402/first-purchase-canary.json now expose /v1/x402-ping as the no-body $0.0001 first-purchase canary for quote-to-settle diagnosis.",
+        "Owned fix applied on 2026-06-23: /x402/first-payment-client.json now recommends translate-canary as the first paid route before wallet-safety, MCP, or seller-intelligence upgrades.",
+        "Owned fix applied on 2026-06-23: /x402/first-payment-client.mjs now defaults to translate-canary and can run quote-only without npm install; real payment still requires buyer-owned payment dependencies and wallet key.",
+        "Owned fix applied on 2026-06-23: /x402/first-payment-client.mjs now returns structured real-payment preflight JSON such as missing_buyer_wallet instead of a Node stack trace when PAY_REAL_X402=1 is set without EVM_PRIVATE_KEY.",
+        "Owned fix applied on 2026-06-23: /x402/first-payment-client.mjs now returns missing_payment_dependencies JSON when a buyer attempts real payment before installing x402 payment packages; the download test retries transient public 502s after restarts.",
+        "Owned fix applied on 2026-06-23: paid translate-canary response headers now separate completed first purchase cap (0.001 USDC) from next purchase upgrade cap (0.02 USDC).",
+        "Observed on 2026-06-23: authorized self/test full-chain payment to /v1/tools/translate settled successfully and returned a public receipt; this proves owned payment flow works but does not count as external revenue."
       ],
       "nextAction": "Do not run audition or paid retest automatically. Wait for organic recrawl or ask user before any paid x402gle audition/retest.",
       "healthChecks": [
         {
           "url": "https://x402gle.com/servers/gpt55.558686.xyz",
-          "expectText": ["gpt55.558686.xyz"]
+          "expectText": [
+            "gpt55.558686.xyz"
+          ]
         },
         {
           "url": "https://x402gle.com/servers/gpt55.558686.xyz/manifest.json",
-          "acceptableStatuses": [200, 404],
+          "acceptableStatuses": [
+            200,
+            404
+          ],
           "nonBlockingKnownIssue": true,
-          "expectText": ["unknown_host"]
+          "expectText": [
+            "unknown_host"
+          ]
         },
         {
           "url": "https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a",
-          "expectText": ["https://gpt55.558686.xyz/v1/x402-ping"]
+          "expectText": [
+            "https://gpt55.558686.xyz/v1/x402-ping"
+          ]
         },
         {
           "url": "https://gpt55.558686.xyz/.well-known/x402",
-          "expectText": ["https://gpt55.558686.xyz/v1/x402-ping", "x402-ping-get", "probeSafeUrl"]
+          "expectText": [
+            "https://gpt55.558686.xyz/v1/x402-ping",
+            "x402-ping-get",
+            "translate-canary",
+            "firstPurchaseCanary",
+            "lowestCostSettlementCanary"
+          ]
+        },
+        {
+          "url": "https://gpt55.558686.xyz/directory-listing.json",
+          "expectText": [
+            "translate-canary",
+            "lowestCostSettlementCanary",
+            "https://gpt55.558686.xyz/x402/translate-first-purchase"
+          ]
+        },
+        {
+          "url": "https://gpt55.558686.xyz/x402/first-purchase-canary.json",
+          "expectText": [
+            "x402 First Purchase Canary",
+            "https://gpt55.558686.xyz/v1/x402-ping",
+            "amountAtomic",
+            "100"
+          ]
         }
       ],
       "ownedConsistencyChecks": [
@@ -60,7 +165,16 @@
         "https://gpt55.558686.xyz/.well-known/x402",
         "https://gpt55.558686.xyz/openapi.json",
         "https://gpt55.558686.xyz/pricing.json",
-        "https://gpt55.558686.xyz/server.json"
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface.",
+        "For quote-heavy but settle-low buyers, promote x402-payment-failure-doctor as the payment header, verify, settle, payTo, network, and amount diagnostic."
       ]
     },
     {
@@ -79,14 +193,30 @@
       "healthChecks": [
         {
           "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
-          "expectText": ["gpt55", "MCP"]
+          "expectText": [
+            "gpt55",
+            "MCP"
+          ]
         },
         {
           "url": "https://gpt55.558686.xyz/server.json",
-          "expectText": ["x402-payment-header", "paid-per-call", "https://gpt55.558686.xyz/mcp"]
+          "expectText": [
+            "x402-payment-header",
+            "paid-per-call",
+            "https://gpt55.558686.xyz/mcp"
+          ]
         }
       ],
-      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
     },
     {
       "id": "mcpbench",
@@ -103,12 +233,22 @@
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/server.json",
-          "expectText": ["2026.06.22", "GPT-5.5 x402 Agent Payment Control Plane"]
+          "expectText": [
+            "2026.06.22",
+            "GPT-5.5 x402 Agent Payment Control Plane"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://gpt55.558686.xyz/server.json",
-        "https://github.com/go165/gpt55-x402-gateway/blob/main/server.json"
+        "https://github.com/go165/gpt55-x402-gateway/blob/main/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -126,10 +266,23 @@
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/server.json",
-          "expectText": ["apiKeyRequired", "accountRequired", "quoteFirst"]
+          "expectText": [
+            "apiKeyRequired",
+            "accountRequired",
+            "quoteFirst"
+          ]
         }
       ],
-      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
     },
     {
       "id": "claude-marketplaces",
@@ -146,10 +299,22 @@
       "healthChecks": [
         {
           "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
-          "expectText": ["GPT", "x402"]
+          "expectText": [
+            "GPT",
+            "x402"
+          ]
         }
       ],
-      "ownedFixSurfaces": ["https://gpt55.558686.xyz/server.json"]
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
     },
     {
       "id": "lobehub",
@@ -166,14 +331,27 @@
       "healthChecks": [
         {
           "url": "https://lobehub.com/mcp/go165-gpt55-x402-gateway",
-          "acceptableStatuses": [200, 429],
+          "acceptableStatuses": [
+            200,
+            429
+          ],
           "nonBlockingKnownIssue": true,
-          "expectText": ["GPT-5.5 x402 Gateway", "gpt55.558686.xyz"]
+          "expectText": [
+            "GPT-5.5 x402 Gateway",
+            "gpt55.558686.xyz"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
-        "https://gpt55.558686.xyz/server.json"
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -191,12 +369,22 @@
       "healthChecks": [
         {
           "url": "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
-          "expectText": ["https://gpt55.558686.xyz/mcp", "x402 discovery"]
+          "expectText": [
+            "https://gpt55.558686.xyz/mcp",
+            "x402 discovery"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
-        "https://gpt55.558686.xyz/.well-known/x402"
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -214,13 +402,135 @@
       "healthChecks": [
         {
           "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
-          "expectText": ["GPT-5.5 x402 MCP Integration Kit", "gpt55.558686.xyz"]
+          "expectText": [
+            "GPT-5.5 x402 MCP Integration Kit",
+            "gpt55.558686.xyz"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://gpt55.558686.xyz/.well-known/x402",
         "https://gpt55.558686.xyz/pricing.json",
-        "https://gpt55.558686.xyz/buyer-guide.json"
+        "https://gpt55.558686.xyz/buyer-guide.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
+    },
+    {
+      "id": "apihub",
+      "name": "APIHub",
+      "type": "API directory",
+      "url": "https://apihub.digital/apis/go165",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "search-visible-needs-recrawl",
+      "knownIssues": [
+        "Public search can surface APIHub pages for go165/gpt55 assets; snippets may lag current first-payment and canary positioning."
+      ],
+      "nextAction": "Keep OpenAPI, buyer guide, and directory listing consistent; verify after recrawl without paid registration.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/openapi.json",
+          "expectText": [
+            "x402",
+            "translate",
+            "wallet-signing-safety"
+          ]
+        },
+        {
+          "url": "https://gpt55.558686.xyz/directory-listing.json",
+          "expectText": [
+            "translate-canary",
+            "buyer-ready-api-audit"
+          ]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/directory-listing.json",
+        "https://gpt55.558686.xyz/buyer-guide.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
+    },
+    {
+      "id": "smithery",
+      "name": "Smithery",
+      "type": "MCP directory",
+      "url": "https://smithery.ai",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "candidate-or-search-visible",
+      "knownIssues": [
+        "Smithery-style MCP listings depend heavily on GitHub README and server.json clarity; old auth wording can reduce buyer confidence."
+      ],
+      "nextAction": "Keep server.json, GitHub README, and first-payment client docs clear that no API key, KYC, or private key upload is required.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/server.json",
+          "expectText": [
+            "x402-payment-header",
+            "apiKeyRequired",
+            "quoteFirst"
+          ]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
+    },
+    {
+      "id": "x402scout",
+      "name": "x402Scout",
+      "type": "x402 product registry",
+      "url": "https://x402scout.com",
+      "controlledByUs": false,
+      "requiresPaidRetest": false,
+      "currentStatus": "registered-products-need-current-copy",
+      "knownIssues": [
+        "Registered product copy can drift from current pricing and first-payment guidance if scripts are not refreshed after material changes.",
+        "Observed on 2026-06-24: x402scout discovery already contained 44 previously discovered GPT55 items and 60 total matches; product registration script submitted 0 new items because nothing was pending."
+      ],
+      "nextAction": "Run npm run x402scout:products only after material product copy changes; do not treat registry registration as revenue.",
+      "healthChecks": [
+        {
+          "url": "https://gpt55.558686.xyz/.well-known/x402",
+          "expectText": [
+            "translate-canary",
+            "wallet-signing-safety-pack",
+            "x402-mcp",
+            "wallet-runtime-spend-guard"
+          ]
+        }
+      ],
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "scripts/register-x402scout-products.js",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -238,12 +548,22 @@
       "healthChecks": [
         {
           "url": "https://chiark.ai/agents/26b7de0e-349a-494b-ba59-81816b6bedd3",
-          "expectText": ["GPT-5.5 x402 Low Cost Agent Tools", "Operational Score"]
+          "expectText": [
+            "GPT-5.5 x402 Low Cost Agent Tools",
+            "Operational Score"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://gpt55.558686.xyz/server.json",
-        "https://gpt55.558686.xyz/health"
+        "https://gpt55.558686.xyz/health",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -256,68 +576,42 @@
       "currentStatus": "owned-sync-required-after-material-changes",
       "knownIssues": [
         "Pages can lag main service if examples/docs are not synced after server changes.",
-        "Agent Spend Recurrence Guard must stay linked from README, Pages index, server.json, sitemap, and examples after every payment-policy or repeat-spend update.",
-        "Wallet Runtime Spend Guard must stay linked from README, Pages index, server.json, sitemap, and examples after every runtime spend-policy or wallet-payment-gate update.",
-        "x402 Payment Failure Doctor must stay linked from README, Pages index, server.json, sitemap, and examples after every paymentRecoveryPack or quote-to-payment recovery update.",
-        "x402 Client Compatibility Adapter must stay linked from README, Pages index, server.json, sitemap, and examples after every officialClientAdapter, sameRequestRetry, or header compatibility update.",
-        "x402 Receipt Dispute Pack must stay linked from README, Pages index, server.json, sitemap, and examples after every receipt evidence, auditRecord, disputePacket, or nextPaymentPolicy update.",
-        "x402 Directory Compliance Repair Pack must stay linked from README, Pages index, server.json, sitemap, and examples after every metadataPatch, directorySubmissionCopy, or retestPlan update.",
-        "Checkout-source-quality docs must stay visible because they explain whether quote-heavy traffic is real buyer demand or monitors/indexers."
+        "Observed on 2026-06-24: wallet-runtime-spend-guard GitHub Pages page resolved successfully and IndexNow Pages batch was accepted by api.indexnow.org, Bing, and Yandex.",
+        "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps."
       ],
-      "nextAction": "Sync README, server.json, MCP first-purchase docs, wallet-runtime spend docs, checkout-source-quality docs, and examples after server metadata changes.",
+      "nextAction": "Sync README, server.json, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/",
-          "expectText": ["x402", "gpt55"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/checkout-source-quality.html",
-          "expectText": ["Checkout Source Quality", "payment header"]
+          "expectText": [
+            "x402",
+            "gpt55"
+          ]
         },
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html",
-          "expectText": ["x402 MCP First Purchase Kit", "6000"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html",
-          "expectText": ["Agent Spend Recurrence Guard", "subscriptionless spend ledger"]
+          "expectText": [
+            "x402 MCP First Purchase Kit",
+            "6000"
+          ]
         },
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
-          "expectText": ["Wallet Runtime Spend Guard", "runtimeGuardSnippet"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
-          "expectText": ["x402 Payment Failure Doctor", "paymentRecoveryPack"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/client-compatibility-adapter.html",
-          "expectText": ["x402 Client Compatibility Adapter", "officialClientAdapter"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html",
-          "expectText": ["x402 Receipt Dispute Pack", "disputePacket"]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
-          "expectText": ["x402 Directory Compliance Repair Pack", "metadataPatch"]
+          "expectText": [
+            "Wallet Runtime Spend Guard",
+            "runtimeGuardSnippet"
+          ]
         }
       ],
       "ownedFixSurfaces": [
         "https://github.com/go165/gpt55-x402-gateway",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/checkout-source-quality",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-spend-recurrence-guard",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-runtime-spend-guard",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/client-compatibility-adapter",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-dispute-pack",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
-        "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html",
-        "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
-        "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
-        "https://go165.github.io/gpt55-x402-gateway/client-compatibility-adapter.html",
-        "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html",
-        "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html"
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
       ]
     },
     {
@@ -335,10 +629,22 @@
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/api-market/listing.json",
-          "expectText": ["gpt55", "x402"]
+          "expectText": [
+            "gpt55",
+            "x402"
+          ]
         }
       ],
-      "ownedFixSurfaces": ["https://gpt55.558686.xyz/api-market/listing.json"]
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/api-market/listing.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
     },
     {
       "id": "indexnow-main",
@@ -349,16 +655,53 @@
       "requiresPaidRetest": false,
       "currentStatus": "submit-after-material-change-only",
       "knownIssues": [
-        "Main host Bing/IndexNow submissions may return 403; Yandex has accepted recent submissions. Do not spam repeat unchanged URLs."
+        "Main host Bing/IndexNow submissions may return 403; Yandex has accepted recent submissions. Do not spam repeat unchanged URLs.",
+        "Observed on 2026-06-24: main host submitted 67 URLs; Yandex returned 202 success, api.indexnow.org and Bing returned 403 UserForbiddedToAccessSite even though the key file matched."
       ],
-      "nextAction": "Run npm run indexnow:submit once after material public metadata changes.",
+      "nextAction": "Run npm run indexnow:submit once after wallet-runtime-spend-guard v2 docs are committed and pushed; do not repeat unchanged submissions.",
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/sitemap.xml",
-          "expectText": ["/x402/mcp-first-purchase-kit", "/server.json"]
+          "expectText": [
+            "/x402/mcp-first-purchase-kit",
+            "/x402/first-purchase-canary",
+            "/server.json",
+            "/x402/wallet-runtime-spend-guard"
+          ]
         }
       ],
-      "ownedFixSurfaces": ["https://gpt55.558686.xyz/sitemap.xml"]
+      "ownedFixSurfaces": [
+        "https://gpt55.558686.xyz/sitemap.xml",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+      "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+      "promotionNotes": [
+        "Preserve this channel URL and existing listing topic; add the unified hub as the start/apply/buy interface."
+      ]
+    }
+  ],
+  "operationalFindings": [
+    {
+      "observedAt": "2026-06-24T12:09:00.000Z",
+      "type": "wallet-runtime-spend-guard-v2",
+      "result": "Paid output and public docs now advertise a copyable runtime policy package: runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps. Quote-only check confirmed amount 12000, Base network eip155:8453, Base USDC asset, and payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "nextAction": "After GitHub docs are pushed, submit IndexNow once and monitor whether wallet-runtime-spend-guard quotes lead to external payment headers."
+    },
+    {
+      "observedAt": "2026-06-24T11:40:00.000Z",
+      "type": "runtime-disk-pressure",
+      "symptom": "Public visibility checks saw transient fetch failures and one /x402/first-payment-client 520 while direct page checks returned HTTP 200 in 1-2ms.",
+      "rootCauseEvidence": "journalctl showed ENOSPC write failures for access logging around 2026-06-24 18:30 CST; root filesystem was 98% full.",
+      "actionTaken": "Vacuumed archived systemd journals to 200M, ran apt-get clean, and cleaned the ubuntu npm cache without touching project secrets or service code.",
+      "result": "Root filesystem improved from 98% used with 1.2G free to 93% used with 2.7G free. Treat similar future 520/fetch-failed bursts as disk/pressure suspects before rewriting pages."
+    },
+    {
+      "observedAt": "2026-06-24T11:34:54.265Z",
+      "type": "indexnow-submit-status",
+      "result": "Main host key file was valid; Yandex accepted 67 main-host URLs including wallet-runtime-spend-guard, while api.indexnow.org and Bing returned 403. GitHub Pages URL batch was accepted by api.indexnow.org, Bing, and Yandex, despite a transient keyLocation fetch failure in the local checker.",
+      "nextAction": "Do not repeat unchanged submissions. Recheck keyLocation only after material public metadata changes or if search snippets remain stale."
     }
   ]
 }

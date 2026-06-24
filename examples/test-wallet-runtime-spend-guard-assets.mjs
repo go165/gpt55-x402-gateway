@@ -27,9 +27,12 @@ assertIncludes('docs/index.md', 'Wallet Runtime Spend Guard', 'Pages index names
 assertIncludes('docs/index.md', 'wallet-runtime-spend-guard.html', 'Pages index links wallet runtime page');
 assertIncludes('docs/wallet-runtime-spend-guard.md', 'buyer-owned wallet', 'wallet runtime docs explain buyer-owned runtime');
 assertIncludes('docs/wallet-runtime-spend-guard.md', 'runtimeGuardSnippet', 'wallet runtime docs name runtime guard snippet');
+assertIncludes('docs/wallet-runtime-spend-guard.md', 'runtimePolicyPackage', 'wallet runtime docs name v2 runtime policy package');
 assertIncludes('examples/wallet-runtime-spend-guard/README.md', 'does not use a private key', 'example README states no private key');
+assertIncludes('examples/wallet-runtime-spend-guard/README.md', 'mcpGuardConfigJson', 'example README names copyable MCP guard JSON');
 assertIncludes('examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs', 'wallet-runtime-spend-guard.json', 'script loads live wallet runtime JSON');
 assertIncludes('examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs', '/v1/paid/wallet-runtime-spend-guard', 'script quotes paid wallet runtime endpoint');
+assertIncludes('examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs', 'v2PaidResultShapeAdvertised', 'script checks v2 paid result shape');
 assertIncludes('docs/sitemap.xml', 'wallet-runtime-spend-guard.html', 'Pages sitemap includes wallet runtime page');
 
 const server = JSON.parse(fs.readFileSync('server.json', 'utf8'));
@@ -42,5 +45,6 @@ const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 assert(pkg.scripts['wallet-runtime:quote'] === 'node examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs', 'package has wallet runtime quote command');
 assert(pkg.scripts['wallet-runtime:assets:test'] === 'node examples/test-wallet-runtime-spend-guard-assets.mjs', 'package has wallet runtime asset test');
 assertIncludes('directory-channel-registry.json', 'Wallet Runtime Spend Guard', 'directory registry tracks wallet runtime guard');
+assertIncludes('directory-channel-registry.json', 'runtimePolicyPackage', 'directory registry tracks wallet runtime v2 output');
 
 console.log(JSON.stringify({ ok: true, checked: 'wallet-runtime-spend-guard-assets' }, null, 2));
