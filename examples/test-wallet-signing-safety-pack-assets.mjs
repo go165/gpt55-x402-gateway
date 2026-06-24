@@ -93,6 +93,17 @@ assertIncludes(rootReadme, 'npm run receipt:verify', 'root README shows post-pay
 assertIncludes(rootReadme, 'npm run wallet-policy:quote', 'root README shows wallet policy quote command');
 assertIncludes(rootReadme, 'npm run wallet-guard:mcp', 'root README shows MCP wallet guard command');
 
+const serverJson = JSON.parse(fs.readFileSync('server.json', 'utf8'));
+const publisherMeta = serverJson._meta?.['io.modelcontextprotocol.registry/publisher-provided'] || {};
+for (const field of ['buyerActionChecklist', 'purchaseResultCard', 'repeatPurchaseContract']) {
+  assert(publisherMeta.walletSigningSafetyPackPaidResultFields?.includes(field), `server.json advertises ${field}`);
+}
+assertIncludes(
+  publisherMeta.walletSigningSafetyPackPurpose || '',
+  'buyerActionChecklist',
+  'server.json wallet safety purpose explains action checklist'
+);
+
 function assertIncludes(text, needle, label) {
   assert(text.includes(needle), `${label}: missing ${needle}`);
 }

@@ -578,9 +578,10 @@
         "Pages can lag main service if examples/docs are not synced after server changes.",
         "Observed on 2026-06-24: wallet-runtime-spend-guard GitHub Pages page resolved successfully and IndexNow Pages batch was accepted by api.indexnow.org, Bing, and Yandex.",
         "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps.",
-        "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook."
+        "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook.",
+        "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract."
       ],
-      "nextAction": "Sync README, server.json, MCP first-purchase docs, and examples after server metadata changes.",
+      "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/",
@@ -692,6 +693,12 @@
     }
   ],
   "operationalFindings": [
+    {
+      "observedAt": "2026-06-24T12:48:00.000Z",
+      "type": "wallet-signing-safety-action-contract",
+      "result": "Production wallet-signing-safety-pack now explicitly exposes buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract in the paid result contract and public server metadata. Quote-only checks preserve amount 18000, Base network eip155:8453, Base USDC asset, and payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "nextAction": "After GitHub docs are pushed and Pages rebuilds, submit IndexNow once and monitor whether walletSigningSafety quotes begin producing external payment headers."
+    },
     {
       "observedAt": "2026-06-24T12:30:00.000Z",
       "type": "mcp-paid-tool-onboarding-v2",
