@@ -14,6 +14,40 @@
   },
   "featuredServices": [
     {
+      "id": "defi-agent-gateway",
+      "name": "GPT55 x402 DeFi Agent Gateway",
+      "url": "https://gpt55.558686.xyz/x402/defi-agent-gateway",
+      "json": "https://gpt55.558686.xyz/x402/defi-agent-gateway.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/defi-agent-gateway",
+      "price": "$0.01",
+      "amountAtomic": "10000",
+      "tags": [
+        "defi-agent-gateway",
+        "mev-protection-scanner",
+        "slippage-sentinel",
+        "bridge-route-pinger",
+        "approval-risk-auditor",
+        "lending-liquidation-sentinel",
+        "lp-impermanent-loss-estimator",
+        "cross-dex-arbitrage-alert",
+        "perps-funding-pulse",
+        "fresh-markets-watch",
+        "x402-buyer-safety"
+      ],
+      "promotionUse": "Use when a buyer-owned agent wallet, trading bot, MCP client, or Flowise node needs repeatable per-action DeFi risk checks before money moves.",
+      "paidResultFields": [
+        "output",
+        "usage",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "x402NextPurchase",
+        "repeatPurchaseContract"
+      ],
+      "lastUpdatedAt": "2026-06-25T04:05:00.000Z"
+    },
+    {
       "id": "x402-payment-failure-doctor",
       "name": "x402 payment failure doctor",
       "url": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
@@ -728,7 +762,8 @@
         "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery.",
         "Updated on 2026-06-24: wallet-funding-readiness-doctor Pages, README, server.json, and GitHub example now advertise paymentHeaderReadiness, officialClientHandoff, sameRequestRetry, mcpGuardConfig, flowiseGuardConfig, repeatPurchaseContract, and balance-to-payment-header positioning.",
         "Updated on 2026-06-24: agent-payment-approval-pack Pages, README, server.json, and GitHub example now advertise approvalPack, budgetApproval, securityReview, receiptEvidencePolicy, mcpApprovalGateConfig, flowiseApprovalGateConfig, procurementSummary, and repeatApprovalContract for paid MCP approval.",
-        "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse."
+        "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse.",
+        "Updated on 2026-06-25: defi-agent-gateway Pages, README, server.json, and GitHub quote-only example now advertise MEV protection, slippage, bridge, approval, liquidation, LP, arbitrage, perps funding, and fresh-market repeat-purchase checks."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -775,6 +810,13 @@
           ]
         },
         {
+          "url": "https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html",
+          "expectText": [
+            "DeFi Agent Gateway",
+            "mev-protection-scanner"
+          ]
+        },
+        {
           "url": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
           "expectText": [
             "x402 Payment Failure Doctor",
@@ -803,6 +845,7 @@
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-bound-execution-gate",
         "https://go165.github.io/gpt55-x402-gateway/receipt-bound-execution-gate.html",
         "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
+        "https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html",
         "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/x402/service.json"

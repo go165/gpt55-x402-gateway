@@ -93,6 +93,10 @@
     <priority>0.96</priority>
   </url>
   <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html</loc>
+    <priority>0.96</priority>
+  </url>
+  <url>
     <loc>https://go165.github.io/gpt55-x402-gateway/first-purchase-router.html</loc>
     <priority>0.95</priority>
   </url>

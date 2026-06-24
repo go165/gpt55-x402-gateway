@@ -47,7 +47,9 @@
     "directory-repair:assets:test": "node examples/test-directory-compliance-repair-pack-assets.mjs",
     "checkout:dropoff:test": "node examples/test-checkout-dropoff-summary.mjs",
     "wallet-runtime:quote": "node examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs",
-    "wallet-runtime:assets:test": "node examples/test-wallet-runtime-spend-guard-assets.mjs"
+    "wallet-runtime:assets:test": "node examples/test-wallet-runtime-spend-guard-assets.mjs",
+    "defi-gateway:quote": "node examples/defi-agent-gateway/check-defi-agent-gateway.mjs",
+    "defi-gateway:assets:test": "node examples/test-defi-agent-gateway-assets.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -52,6 +52,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Wallet runtime, MCP client, Flowise node, or agent wallet that needs a final allow/manual_review/deny gate before money moves: open the Wallet Runtime Spend Guard, then run the GitHub quote-only example to verify amount, network, payTo, and the paid alias before paying.
 - x402 seller with many quotes but few settles: open Checkout Source Quality, then run the GitHub example to separate likely buyers from monitors, indexers, and internal tests before changing prices or adding endpoints.
 - Content site, docs site, API publisher, or MCP service monetizing AI crawler traffic: open the AI Crawler Monetization Kit, then run the GitHub crawler-monetization example to generate protected route tiers, x402 discovery copy, robots.txt, llms.txt, `edgeGatewayPolicy`, `mcpPaymentPolicy`, receipt evidence schema, conversion event schema, and a copy-paste deployment plan.
+- Agent wallet, trading bot, MCP client, or Flowise node checking DeFi actions before money moves: open the DeFi Agent Gateway, then run the GitHub quote-only example to verify MEV, slippage, bridge, approval, liquidation, LP, arbitrage, funding, and fresh-market routes before any buyer-owned payment.
 - Buyer unsure which x402 route to buy first: open the First Purchase Router, then run the GitHub first-purchase-router example to verify live amount, network, and payTo without paying.
 - Agent or wallet buyer evaluating paid x402 endpoints: open the Buyer Conversion Suite first, then use the GitHub buyer-conversion example pack to choose the safest first paid URL without paying.
 - Agent payment integrator: open the Agent Commerce Suite, load the Buyer Payment Policy Pack, then decode the first quote with the GitHub example pack or the AgentCore/MCP buyer quickstart. After paying the first decision endpoint, read `buyerAgentPaymentDecision`, `agentPolicyInputs`, and `receiptEvidenceRequiredAfterPayment` before any target payment.
@@ -157,6 +158,10 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - AI Crawler Monetization Kit JSON: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit.json
 - AI Crawler Monetization Kit Pages brief: https://go165.github.io/gpt55-x402-gateway/ai-crawler-monetization-kit.html
 - AI Crawler Monetization Kit examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/ai-crawler-monetization-kit
+- DeFi Agent Gateway: https://gpt55.558686.xyz/x402/defi-agent-gateway
+- DeFi Agent Gateway JSON: https://gpt55.558686.xyz/x402/defi-agent-gateway.json
+- DeFi Agent Gateway Pages brief: https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html
+- DeFi Agent Gateway examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/defi-agent-gateway
 - First Purchase Router: https://gpt55.558686.xyz/x402/first-purchase-router
 - First Purchase Router JSON: https://gpt55.558686.xyz/x402/first-purchase-router.json
 - First Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/first-purchase-router.html
@@ -246,6 +251,7 @@ npm run risk-gate:quote
 npm run wallet-funding:quote
 npm run receipt-dispute:quote
 npm run directory-repair:quote
+npm run defi-gateway:quote
 npm run payment-evidence:quote
 npm run receipt:verify
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs

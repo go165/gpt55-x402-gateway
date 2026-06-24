@@ -26,6 +26,10 @@ Use this pack for marketplaces and directories that require a human login, brows
 - MCP paid result shape: https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json
 - AI crawler monetization kit: https://gpt55.558686.xyz/x402/ai-crawler-monetization-kit
 - AI crawler monetization example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/ai-crawler-monetization-kit
+- DeFi agent gateway: https://gpt55.558686.xyz/x402/defi-agent-gateway
+- DeFi agent gateway JSON: https://gpt55.558686.xyz/x402/defi-agent-gateway.json
+- DeFi agent gateway Pages brief: https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html
+- DeFi agent gateway example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/defi-agent-gateway
 - Merchant-readiness brief: https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html
 - Merchant-readiness live page: https://gpt55.558686.xyz/x402/merchant-readiness
 - Seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
@@ -101,6 +105,7 @@ x402, x402-payments, agent-payments, payment-control-plane, pay-per-crawl, mcp, 
 - Wallet signing safety pack: $0.018
 - MCP integration kit: $0.006
 - AI crawler monetization kit: $0.019
+- DeFi agent checks: $0.01
 - Approval risk auditor: $0.01
 - Seller mini-check: $0.006
 - Seller growth plan: $0.019
