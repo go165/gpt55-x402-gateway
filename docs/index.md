@@ -36,6 +36,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer, MCP client, wallet agent, or integrator with a live 402 quote but unclear official-client payment code: open the x402 Client Compatibility Adapter, then run the GitHub client-compatibility example to verify amount, network, payTo, `officialClientAdapter`, `sameRequestRetry`, and receipt requirements before paying.
 - Buyer, agent wallet, MCP client, or seller whose quote did not become a settled paid response: open the x402 Payment Failure Doctor, then run the GitHub payment-failure example to verify the live diagnostic quote and buy a `paymentRecoveryPack` only from a buyer-owned x402 client.
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
+- x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
@@ -108,6 +109,11 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Receipt Dispute Pack paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack
 - x402 Receipt Dispute Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html
 - x402 Receipt Dispute Pack examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-dispute-pack
+- x402 Directory Compliance Repair Pack: https://gpt55.558686.xyz/x402/directory-compliance-repair-pack
+- x402 Directory Compliance Repair Pack JSON: https://gpt55.558686.xyz/x402/directory-compliance-repair-pack.json
+- x402 Directory Compliance Repair Pack paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-directory-compliance-repair-pack
+- x402 Directory Compliance Repair Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html
+- x402 Directory Compliance Repair Pack examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
@@ -212,6 +218,7 @@ npm run wallet-policy:quote
 npm run launchpad:quote
 npm run risk-gate:quote
 npm run receipt-dispute:quote
+npm run directory-repair:quote
 npm run payment-evidence:quote
 npm run receipt:verify
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs

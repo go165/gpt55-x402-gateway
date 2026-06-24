@@ -260,6 +260,7 @@
         "x402 Payment Failure Doctor must stay linked from README, Pages index, server.json, sitemap, and examples after every paymentRecoveryPack or quote-to-payment recovery update.",
         "x402 Client Compatibility Adapter must stay linked from README, Pages index, server.json, sitemap, and examples after every officialClientAdapter, sameRequestRetry, or header compatibility update.",
         "x402 Receipt Dispute Pack must stay linked from README, Pages index, server.json, sitemap, and examples after every receipt evidence, auditRecord, disputePacket, or nextPaymentPolicy update.",
+        "x402 Directory Compliance Repair Pack must stay linked from README, Pages index, server.json, sitemap, and examples after every metadataPatch, directorySubmissionCopy, or retestPlan update.",
         "Checkout-source-quality docs must stay visible because they explain whether quote-heavy traffic is real buyer demand or monitors/indexers."
       ],
       "nextAction": "Sync README, server.json, MCP first-purchase docs, checkout-source-quality docs, and examples after server metadata changes.",
@@ -291,6 +292,10 @@
         {
           "url": "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html",
           "expectText": ["x402 Receipt Dispute Pack", "disputePacket"]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html",
+          "expectText": ["x402 Directory Compliance Repair Pack", "metadataPatch"]
         }
       ],
       "ownedFixSurfaces": [
@@ -300,10 +305,12 @@
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/client-compatibility-adapter",
         "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/receipt-dispute-pack",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack",
         "https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html",
         "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://go165.github.io/gpt55-x402-gateway/client-compatibility-adapter.html",
-        "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html"
+        "https://go165.github.io/gpt55-x402-gateway/receipt-dispute-pack.html",
+        "https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html"
       ]
     },
     {
