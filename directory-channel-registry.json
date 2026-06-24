@@ -579,7 +579,8 @@
         "Observed on 2026-06-24: wallet-runtime-spend-guard GitHub Pages page resolved successfully and IndexNow Pages batch was accepted by api.indexnow.org, Bing, and Yandex.",
         "Updated on 2026-06-24: wallet-runtime-spend-guard docs and quote-only example now advertise v2 paid output fields runtimePolicyPackage, mcpGuardConfigJson, flowiseGuardSnippet, auditLogSchema, and buyerCopyPasteSteps.",
         "Updated on 2026-06-24: MCP first-purchase docs and expected paid result shape now advertise v2 onboarding fields mcpPaidToolOnboardingPackage, claudeDesktopConfigJson, x402PaymentClientHandoff, spendPolicy, receiptGateConfig, and firstPaidCallRunbook.",
-        "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract."
+        "Updated on 2026-06-24: wallet-signing-safety-pack production contract, server.json, and GitHub paid result shape now explicitly advertise buyerActionChecklist, purchaseResultCard, and repeatPurchaseContract.",
+        "Updated on 2026-06-24: translate-first-purchase production JSON and GitHub example now expose canaryToUpgradeDecisionPack with wallet safety, MCP integration, and payment failure doctor upgrade routes."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -693,6 +694,12 @@
     }
   ],
   "operationalFindings": [
+    {
+      "observedAt": "2026-06-24T13:02:00.000Z",
+      "type": "translate-canary-upgrade-pack",
+      "result": "Production /x402/translate-first-purchase.json now exposes canaryToUpgradeDecisionPack so a buyer who completes the lowest-cost translate canary can choose exactly one next paid route: wallet-signing-safety-pack, x402-mcp-integration-kit, or x402-payment-failure-doctor. The GitHub quote-only example now reads that pack and emits recommendedUpgradeRoutes without signing or paying.",
+      "nextAction": "Monitor whether translate settled buyers start producing follow-up quote or payment-header activity on wallet safety, MCP integration, or payment failure doctor routes."
+    },
     {
       "observedAt": "2026-06-24T12:48:00.000Z",
       "type": "wallet-signing-safety-action-contract",
