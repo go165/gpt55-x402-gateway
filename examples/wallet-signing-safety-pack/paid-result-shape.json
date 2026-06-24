@@ -26,11 +26,15 @@
       "chainId": 8453,
       "primaryType": "Permit",
       "spender": "0x1111111111111111111111111111111111111111",
-      "flags": ["spender_review_required"]
+      "flags": [
+        "spender_review_required"
+      ]
     },
     "transaction": {
       "method": "approve(address,uint256)",
-      "flags": ["unlimited_approval"]
+      "flags": [
+        "unlimited_approval"
+      ]
     },
     "prepayPolicy": {
       "expectedNetwork": "eip155:8453",
@@ -66,12 +70,23 @@
       "allowToolCall": true,
       "requireHumanApproval": true,
       "denyReasons": [],
-      "passThroughFields": ["decision", "riskLevel", "riskFlags", "paymentPolicyDecision", "receiptEvidence"]
+      "passThroughFields": [
+        "decision",
+        "riskLevel",
+        "riskFlags",
+        "paymentPolicyDecision",
+        "receiptEvidence"
+      ]
     },
     "flowiseGuardConfig": {
       "nodeType": "x402-wallet-signing-safety-guard",
-      "stopOnAction": ["block"],
-      "requireManualReviewOnRiskLevel": ["high", "critical"],
+      "stopOnAction": [
+        "block"
+      ],
+      "requireManualReviewOnRiskLevel": [
+        "high",
+        "critical"
+      ],
       "maxUsdcPerCall": 0.02,
       "expectedPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
       "expectedNetwork": "eip155:8453"
@@ -86,9 +101,18 @@
     },
     "receiptBinding": {
       "requiredAfterPayment": true,
-      "requiredHeaders": ["x-x402-receipt-id", "x-x402-receipt-url"],
+      "requiredHeaders": [
+        "x-x402-receipt-id",
+        "x-x402-receipt-url"
+      ],
       "verifierUrlTemplate": "https://gpt55.558686.xyz/x402/receipts/{receiptId}",
-      "bindTo": ["payTo", "network", "amountAtomic", "route", "transaction"]
+      "bindTo": [
+        "payTo",
+        "network",
+        "amountAtomic",
+        "route",
+        "transaction"
+      ]
     }
   },
   "copyPastePolicy": {
@@ -120,5 +144,20 @@
     "After payment, save x-x402-receipt-id and x-x402-receipt-url with the paid JSON result.",
     "Run npm run receipt:verify against the receipt URL before trusting automated follow-up actions.",
     "Review decision.safeToProceed and riskFlags before signing or broadcasting."
-  ]
+  ],
+  "buyerActionChecklist": {
+    "productId": "wallet-signing-safety-pack",
+    "receiptRequired": true,
+    "receiptHeaders": [
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ],
+    "steps": [
+      "Read decision, riskLevel, and the first four riskFlags before signing or paying.",
+      "Feed agentEnforcementPayload into MCP, Flowise, or wallet runtime guard before allowing the action.",
+      "Re-run for every new spender, Permit2 request, calldata approval, or x402 prepay policy change."
+    ],
+    "nextPaidRoute": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+    "repeatTrigger": "Run for every new signing bundle, spender, Permit2 request, calldata approval, or agent payment policy change."
+  }
 }

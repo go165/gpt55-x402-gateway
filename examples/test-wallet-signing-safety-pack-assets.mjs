@@ -26,6 +26,7 @@ assertIncludes(readme, 'paid-result-shape.json', 'README links paid result shape
 assertIncludes(readme, 'payment-policy-decision.mjs', 'README mentions policy decision script');
 assertIncludes(readme, 'paymentPolicyDecision', 'README names paid policy decision field');
 assertIncludes(readme, 'agentEnforcementPayload', 'README names agent enforcement payload field');
+assertIncludes(readme, 'buyerActionChecklist', 'README names buyer action checklist field');
 assertIncludes(readme, 'mcp-enforcement-gate.mjs', 'README links MCP enforcement gate');
 assertIncludes(readme, 'flowise-wallet-guard-node.mjs', 'README links Flowise guard node');
 assertIncludes(readme, 'wallet-runtime-guard.mjs', 'README links wallet runtime guard');
@@ -60,6 +61,9 @@ assert(paidShape.agentEnforcementPayload?.mcpToolPolicy, 'paid result shape incl
 assert(paidShape.agentEnforcementPayload?.flowiseGuardConfig, 'paid result shape includes Flowise guard config');
 assert(paidShape.agentEnforcementPayload?.walletRuntimeGuard, 'paid result shape includes wallet runtime guard');
 assert(paidShape.agentEnforcementPayload?.receiptBinding, 'paid result shape includes receipt binding');
+assert(paidShape.buyerActionChecklist?.steps?.length >= 3, 'paid result shape includes buyer action checklist steps');
+assert(paidShape.buyerActionChecklist?.nextPaidRoute, 'paid result shape includes buyer action checklist next route');
+assert(paidShape.buyerActionChecklist?.receiptHeaders?.includes('x-x402-receipt-id'), 'paid result shape action checklist includes receipt headers');
 
 const sampleOutput = JSON.parse(fs.readFileSync('examples/wallet-signing-safety-pack/sample-output.json', 'utf8'));
 assert(sampleOutput.paymentSent === false, 'sample output is quote-only');
@@ -69,6 +73,7 @@ const docsPage = fs.readFileSync('docs/wallet-prepay-first-purchase.md', 'utf8')
 assertIncludes(docsPage, 'x402 Receipt Verifier', 'Pages brief points to receipt verifier');
 assertIncludes(docsPage, 'x-x402-receipt-id', 'Pages brief explains receipt header');
 assertIncludes(docsPage, 'agentEnforcementPayload', 'Pages brief names paid enforcement payload');
+assertIncludes(docsPage, 'buyerActionChecklist', 'Pages brief names buyer action checklist');
 assertIncludes(docsPage, 'npm run wallet-guard:mcp', 'Pages brief shows MCP guard command');
 assertIncludes(docsPage, 'npm run wallet-guard:flowise', 'Pages brief shows Flowise guard command');
 assertIncludes(docsPage, 'npm run wallet-guard:runtime', 'Pages brief shows wallet runtime guard command');

@@ -35,9 +35,11 @@ Expected live policy:
 - payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
 - advertised price: `$0.018`
 
-After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
+After a real buyer pays with their own x402-capable client, the paid JSON should include `decision`, `riskLevel`, `riskFlags`, `checks.eip712`, `checks.transaction`, `checks.prepayPolicy`, `paymentPolicyDecision`, `paymentPolicyInputs`, `agentEnforcementPayload`, `buyerActionChecklist`, `copyPastePolicy`, `receiptEvidence`, and `checklist`.
 
 `agentEnforcementPayload` is the copy-paste integration contract for buyer agents. It includes `mcpToolPolicy`, `flowiseGuardConfig`, `walletRuntimeGuard`, and `receiptBinding` so an MCP client, Flowise node, or wallet runtime can block, allow, or require manual review without inventing its own policy shape.
+
+`buyerActionChecklist` is the paid-result quick action list. It tells the buyer the next three concrete steps, the receipt headers to save, the next paid route, and when the same route should be bought again for a new spender, Permit2 request, calldata approval, or x402 prepay policy change.
 
 Copy-paste guard examples:
 

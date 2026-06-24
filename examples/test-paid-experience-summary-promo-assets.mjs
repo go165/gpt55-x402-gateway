@@ -21,6 +21,7 @@ const all = requiredFiles.map((file) => fs.readFileSync(file, 'utf8')).join('\n'
 
 for (const term of [
   'paidExperienceSummary',
+  'buyerActionChecklist',
   'buyerOutcome',
   'repeatUseCase',
   'repurchasePrompt',
@@ -33,7 +34,9 @@ for (const term of [
 }
 
 assert.ok(fs.readFileSync('README.md', 'utf8').includes('paidExperienceSummary'), 'README must explain paid result summary before purchase');
+assert.ok(fs.readFileSync('README.md', 'utf8').includes('buyerActionChecklist'), 'README must explain buyer action checklist before purchase');
 assert.ok(fs.readFileSync('docs/index.md', 'utf8').includes('paidExperienceSummary'), 'Pages home must expose paid result summary');
 assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('paidExperienceSummary'), 'first-payment client docs must tell buyers what to expect after payment');
+assert.ok(fs.readFileSync('examples/x402-first-payment-client/README.md', 'utf8').includes('buyerActionChecklist'), 'first-payment client docs must explain buyer action checklist');
 
 console.log('paid experience summary promo assets ok');
