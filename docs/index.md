@@ -47,6 +47,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer that needs the broader discovery and checkout map: open the Agent Payment Control Plane, then run the GitHub control-plane example to inspect route selection and quote policy without paying.
 - Agent or MCP client that needs a local payment allowlist before spending: open the Agent Payment Policy Manifest, then run the GitHub policy checker to verify live 402 amount, asset, network, and payTo without paying.
 - Agent or MCP operator that needs buyer-owned payment policy compiled into guard config: open the Agent Payment Policy Compiler, then run the GitHub quote-only example to verify amount, network, payTo, `mcpGuardConfig`, `flowiseGuardConfig`, and `x402PaymentChecklist` before paying.
+- Team, agent platform, or MCP operator that needs finance/security approval before enabling real x402 spend: open the Agent Payment Approval Pack, then run the GitHub quote-only example to verify amount, network, payTo, `budgetApproval`, `securityReview`, `mcpApprovalGateConfig`, and `flowiseApprovalGateConfig` before paying.
 - Agent or MCP operator that needs to decide whether the next repeated spend is allowed: open the Agent Spend Recurrence Guard, then run the GitHub quote-only example to verify amount, network, payTo, `spendLedgerEntry`, `mcpGuardConfig`, `flowiseGuardConfig`, and `runtimeGuardSnippet` before paying.
 - Wallet runtime, MCP client, Flowise node, or agent wallet that needs a final allow/manual_review/deny gate before money moves: open the Wallet Runtime Spend Guard, then run the GitHub quote-only example to verify amount, network, payTo, and the paid alias before paying.
 - x402 seller with many quotes but few settles: open Checkout Source Quality, then run the GitHub example to separate likely buyers from monitors, indexers, and internal tests before changing prices or adding endpoints.
@@ -137,6 +138,10 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - Agent Payment Policy Compiler JSON: https://gpt55.558686.xyz/x402/agent-payment-policy-compiler.json
 - Agent Payment Policy Compiler Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-policy-compiler.html
 - Agent Payment Policy Compiler examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-policy-compiler
+- Agent Payment Approval Pack: https://gpt55.558686.xyz/x402/agent-payment-approval-pack
+- Agent Payment Approval Pack JSON: https://gpt55.558686.xyz/x402/agent-payment-approval-pack.json
+- Agent Payment Approval Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-approval-pack.html
+- Agent Payment Approval Pack examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-approval-pack
 - Agent Spend Recurrence Guard: https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard
 - Agent Spend Recurrence Guard JSON: https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard.json
 - Agent Spend Recurrence Guard Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-spend-recurrence-guard.html

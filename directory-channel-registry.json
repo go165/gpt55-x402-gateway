@@ -104,6 +104,41 @@
       "lastUpdatedAt": "2026-06-24T15:45:00.000Z"
     },
     {
+      "id": "x402-agent-payment-approval-pack",
+      "name": "Agent Payment Approval Pack",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-agent-payment-approval-pack",
+      "publicPage": "https://gpt55.558686.xyz/x402/agent-payment-approval-pack",
+      "json": "https://gpt55.558686.xyz/x402/agent-payment-approval-pack.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/agent-payment-approval-pack.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-approval-pack",
+      "operationId": "buildX402AgentPaymentApprovalPack",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "agent-payment-approval",
+        "x402-approval-pack",
+        "paid MCP approval",
+        "budgetApproval",
+        "securityReview",
+        "mcpApprovalGateConfig",
+        "flowiseApprovalGateConfig"
+      ],
+      "promotionUse": "Use when a team, agent platform, MCP client, Flowise node, or wallet runtime needs budget and security approval before real x402 USDC spend.",
+      "paidResultFields": [
+        "approvalPack",
+        "budgetApproval",
+        "securityReview",
+        "receiptEvidencePolicy",
+        "mcpApprovalGateConfig",
+        "flowiseApprovalGateConfig",
+        "procurementSummary",
+        "riskAcceptanceMemo",
+        "repeatApprovalContract",
+        "buyerCopyPasteChecklist"
+      ],
+      "lastUpdatedAt": "2026-06-24T16:20:00.000Z"
+    },
+    {
       "id": "x402-receipt-bound-execution-gate",
       "name": "x402 Receipt-Bound Execution Gate",
       "url": "https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate",
@@ -692,6 +727,7 @@
         "Updated on 2026-06-24: directory-compliance-repair-pack Pages, README, server.json, and GitHub example now advertise checkoutSourceClassifier, sourceQualitySummary, and trafficActionPlan for quote-heavy-settle-light seller traffic.",
         "Updated on 2026-06-24: payment-failure-doctor Pages, README, and GitHub example now advertise buyerSupportPacket, recoveryRunbook, and repeatPurchaseContract for quote-to-payment recovery.",
         "Updated on 2026-06-24: wallet-funding-readiness-doctor Pages, README, server.json, and GitHub example now advertise paymentHeaderReadiness, officialClientHandoff, sameRequestRetry, mcpGuardConfig, flowiseGuardConfig, repeatPurchaseContract, and balance-to-payment-header positioning.",
+        "Updated on 2026-06-24: agent-payment-approval-pack Pages, README, server.json, and GitHub example now advertise approvalPack, budgetApproval, securityReview, receiptEvidencePolicy, mcpApprovalGateConfig, flowiseApprovalGateConfig, procurementSummary, and repeatApprovalContract for paid MCP approval.",
         "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
@@ -750,6 +786,13 @@
           "expectText": [
             "x402 Wallet Funding Readiness Doctor",
             "balance-to-payment-header"
+          ]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/agent-payment-approval-pack.html",
+          "expectText": [
+            "x402 Agent Payment Approval Pack",
+            "budgetApproval"
           ]
         }
       ],
