@@ -18,7 +18,9 @@ Use this when a buyer-owned wallet, agent, MCP client, or Flowise node already h
 
 ## Paid Result
 
-The paid guard returns `decision`, `budgetStatus`, `denyReasons`, `anomalyFlags`, `nextPaymentPolicy`, `spendLedgerEntry`, `mcpGuardConfig`, `flowiseGuardConfig`, `runtimeGuardSnippet`, and `purchaseResultCard`.
+The paid guard returns `decision`, `budgetStatus`, `denyReasons`, `anomalyFlags`, `nextPaymentPolicy`, `spendLedgerEntry`, `runtimePolicyPackage`, `mcpGuardConfig`, `mcpGuardConfigJson`, `flowiseGuardConfig`, `flowiseGuardSnippet`, `auditLogSchema`, `buyerCopyPasteSteps`, `runtimeGuardSnippet`, and `purchaseResultCard`.
+
+`runtimePolicyPackage` is the main v2 output. It bundles the buyer-owned runtime decision, spend caps, expected `payTo` / network / asset, copyable MCP guard JSON, a Flowise guard snippet, and the audit-log schema needed to store receipt evidence after payment.
 
 ## Quote-only Check
 

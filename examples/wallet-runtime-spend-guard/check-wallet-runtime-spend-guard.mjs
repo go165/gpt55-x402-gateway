@@ -45,6 +45,14 @@ const quoteResponse = await fetch(paidUrl, {
 });
 const quoteBody = await quoteResponse.json().catch(() => ({}));
 const quote = extractQuotePaymentRequirements(quoteBody)[0] || {};
+const requiredPaidResultFields = [
+  'runtimePolicyPackage',
+  'mcpGuardConfigJson',
+  'flowiseGuardSnippet',
+  'auditLogSchema',
+  'buyerCopyPasteSteps'
+];
+const expectedPaidResultFields = product.firstPurchase?.expectedOutput || [];
 
 const checks = {
   statusIs402: quoteResponse.status === 402,
@@ -53,7 +61,8 @@ const checks = {
   assetMatches: String(quote.asset || quote.assetAddress || '').toLowerCase() === expectedAsset.toLowerCase(),
   payToMatches: String(quote.payTo || '').toLowerCase() === expectedPayTo.toLowerCase(),
   paidUrlMatchesProduct: product.paidUrl === paidUrl || product.primaryPaidRoute?.url === paidUrl,
-  quoteCurlUsesAlias: String(product.firstPurchase?.quoteOnlyCurl || '').includes('/v1/paid/wallet-runtime-spend-guard')
+  quoteCurlUsesAlias: String(product.firstPurchase?.quoteOnlyCurl || '').includes('/v1/paid/wallet-runtime-spend-guard'),
+  v2PaidResultShapeAdvertised: requiredPaidResultFields.every((field) => expectedPaidResultFields.includes(field))
 };
 
 const summary = {
@@ -72,7 +81,8 @@ const summary = {
     asset: quote.asset || quote.assetAddress || null,
     payTo: quote.payTo || null
   },
-  expectedPaidResultFields: product.firstPurchase?.expectedOutput || [],
+  expectedPaidResultFields,
+  requiredPaidResultFields,
   repeatTrigger: product.repeatTrigger,
   buyerOwnedPaymentRequiredForRealCall: true
 };

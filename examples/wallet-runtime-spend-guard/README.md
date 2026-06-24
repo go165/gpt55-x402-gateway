@@ -15,6 +15,8 @@ Expected result:
 - `paymentSent` is `false`
 - `safeToConsiderPayment` is `true` when the quote matches policy
 - quoted amount is `12000` atomic USDC (`$0.012`)
-- paid result is expected to include `decision`, `budgetStatus`, `denyReasons`, `anomalyFlags`, `nextPaymentPolicy`, `spendLedgerEntry`, `mcpGuardConfig`, `flowiseGuardConfig`, and `runtimeGuardSnippet`
+- paid result is expected to include `decision`, `budgetStatus`, `denyReasons`, `anomalyFlags`, `nextPaymentPolicy`, `spendLedgerEntry`, `runtimePolicyPackage`, `mcpGuardConfig`, `mcpGuardConfigJson`, `flowiseGuardConfig`, `flowiseGuardSnippet`, `auditLogSchema`, `buyerCopyPasteSteps`, and `runtimeGuardSnippet`
+
+The v2 paid result is meant to be copied into a buyer-owned runtime: `runtimePolicyPackage` contains the decision, spend caps, expected `payTo` / network / asset, MCP guard JSON, Flowise snippet, and audit log schema. The example only verifies the quote and expected result shape; it never pays.
 
 Real payment is intentionally outside this example. Use a buyer-owned x402 client only after the quote matches the policy and the buyer intentionally enables payment.
