@@ -48,6 +48,39 @@
       "lastUpdatedAt": "2026-06-25T04:05:00.000Z"
     },
     {
+      "id": "x402-buyer-client-adapter-pack",
+      "name": "x402 Buyer Client Adapter Pack",
+      "url": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
+      "json": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack",
+      "operationId": "buildX402BuyerClientAdapterPack",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "x402-buyer-client-adapter",
+        "quote-to-x-payment",
+        "payment-header",
+        "official-x402-client",
+        "mcp",
+        "flowise",
+        "receipt-evidence"
+      ],
+      "promotionUse": "Use when a buyer-owned wallet runtime, MCP client, Flowise node, or agent has a valid x402 quote but needs copy-paste code and policy to create X-PAYMENT locally without sending private keys to the seller.",
+      "paidResultFields": [
+        "quoteValidationPolicy",
+        "environmentContract",
+        "nodeFetchClient",
+        "pythonHttpxOutline",
+        "mcpWrapperConfig",
+        "sameRequestRetryChecklist",
+        "receiptCapturePolicy",
+        "failureStopConditions"
+      ],
+      "lastUpdatedAt": "2026-06-26T04:45:00.000Z"
+    },
+    {
       "id": "x402-payment-failure-doctor",
       "name": "x402 payment failure doctor",
       "url": "https://gpt55.558686.xyz/x402/payment-failure-doctor",
@@ -765,7 +798,8 @@
         "Updated on 2026-06-24: wallet-funding-readiness-doctor Pages, README, server.json, and GitHub example now advertise paymentHeaderReadiness, officialClientHandoff, sameRequestRetry, mcpGuardConfig, flowiseGuardConfig, repeatPurchaseContract, and balance-to-payment-header positioning.",
         "Updated on 2026-06-24: agent-payment-approval-pack Pages, README, server.json, and GitHub example now advertise approvalPack, budgetApproval, securityReview, receiptEvidencePolicy, mcpApprovalGateConfig, flowiseApprovalGateConfig, procurementSummary, and repeatApprovalContract for paid MCP approval.",
         "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse.",
-        "Updated on 2026-06-25: defi-agent-gateway Pages, README, server.json, and GitHub quote-only example now advertise MEV protection, slippage, bridge, approval, liquidation, LP, arbitrage, perps funding, and fresh-market repeat-purchase checks."
+        "Updated on 2026-06-25: defi-agent-gateway Pages, README, server.json, and GitHub quote-only example now advertise MEV protection, slippage, bridge, approval, liquidation, LP, arbitrage, perps funding, and fresh-market repeat-purchase checks.",
+        "Updated on 2026-06-26: buyer-client-adapter-pack Pages, README, server.json, and GitHub quote-only example now advertise quoteValidationPolicy, nodeFetchClient, mcpWrapperConfig, sameRequestRetryChecklist, receiptCapturePolicy, and buyer-owned X-PAYMENT retry positioning."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -838,6 +872,13 @@
             "x402 Agent Payment Approval Pack",
             "budgetApproval"
           ]
+        },
+        {
+          "url": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+          "expectText": [
+            "x402 Buyer Client Adapter Pack",
+            "nodeFetchClient"
+          ]
         }
       ],
       "ownedFixSurfaces": [
@@ -850,7 +891,9 @@
         "https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html",
         "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://gpt55.558686.xyz/x402/service",
-        "https://gpt55.558686.xyz/x402/service.json"
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack"
       ],
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",

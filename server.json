@@ -54,6 +54,7 @@
     "agent-payments",
     "x402-payment-failure",
     "x402-client-compatibility",
+    "x402-buyer-client-adapter",
     "agent-spend-recurrence-guard",
     "wallet-runtime-spend-guard",
     "agent-wallet-budget-guard",
@@ -288,16 +289,24 @@
         "agent-wallet-budget-guard",
         "wallet-funding-readiness",
         "balance-to-payment-header",
-        "official-x402-client"
+        "official-x402-client",
+        "x402-buyer-client-adapter",
+        "quote-to-x-payment"
       ],
-      "toolCount": 106,
+      "toolCount": 107,
       "execution": "direct_x402_http",
       "walletRuntimeSpendGuard": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard",
       "walletRuntimeSpendGuardJson": "https://gpt55.558686.xyz/x402/wallet-runtime-spend-guard.json",
       "walletRuntimeSpendGuardPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/wallet-runtime-spend-guard",
       "walletRuntimeSpendGuardPages": "https://go165.github.io/gpt55-x402-gateway/wallet-runtime-spend-guard.html",
       "walletRuntimeSpendGuardGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-runtime-spend-guard",
-      "walletRuntimeSpendGuardPurpose": "Buyer-owned allow/manual_review/deny runtime gate before each x402 wallet, MCP, Flowise, or agent payment using caps, route allowlists, payTo/network checks, recent spend, failures, and receipt evidence."
+      "walletRuntimeSpendGuardPurpose": "Buyer-owned allow/manual_review/deny runtime gate before each x402 wallet, MCP, Flowise, or agent payment using caps, route allowlists, payTo/network checks, recent spend, failures, and receipt evidence.",
+      "buyerClientAdapterPack": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
+      "buyerClientAdapterPackGuide": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
+      "buyerClientAdapterPackJson": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
+      "buyerClientAdapterPackPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+      "buyerClientAdapterPackGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack",
+      "buyerClientAdapterPackPurpose": "Build a buyer-owned x402 payment client adapter pack that turns live HTTP 402 quotes into quoteValidationPolicy, environmentContract, nodeFetchClient, pythonHttpxOutline, mcpWrapperConfig, sameRequestRetryChecklist, receiptCapturePolicy, and failureStopConditions without sending private keys to the seller service."
     }
   }
 }

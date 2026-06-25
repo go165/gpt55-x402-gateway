@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "tool": "x402BuyerClientAdapterPack",
+  "adapterId": "buyer_client_adapter_example",
+  "quoteValidationPolicy": {
+    "paidRoute": "https://gpt55.558686.xyz/v1/tools/translate",
+    "method": "POST",
+    "expected": {
+      "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "maxUsdcPerCall": 0.02
+    },
+    "privateKeySentToService": false,
+    "paymentSentByThisService": false
+  },
+  "environmentContract": {
+    "requiredEnv": [
+      "X402_PRIVATE_KEY"
+    ],
+    "neverSendToService": [
+      "X402_PRIVATE_KEY",
+      "private key",
+      "seed phrase",
+      "wallet password"
+    ]
+  },
+  "nodeFetchClient": "copy-paste buyer-owned Node x402 payment client snippet",
+  "pythonHttpxOutline": "Python outline for quote, local payment header creation, same-request retry, and receipt capture",
+  "mcpWrapperConfig": {
+    "beforeToolCall": [
+      "fetch_402_quote",
+      "verify_amount_payTo_network_asset",
+      "create_x_payment_in_buyer_runtime"
+    ]
+  },
+  "sameRequestRetryChecklist": [
+    "Make the first request without X-PAYMENT and require HTTP 402.",
+    "Create X-PAYMENT only inside the buyer runtime.",
+    "Retry the exact same method, URL, body, content-type, and idempotency key."
+  ],
+  "receiptCapturePolicy": {
+    "acceptedHeaders": [
+      "x-payment-response",
+      "x-x402-receipt-id",
+      "x-x402-receipt-url"
+    ]
+  },
+  "failureStopConditions": [
+    "quote amount exceeds maxUsdcPerCall",
+    "payTo, network, or asset differs from buyer policy",
+    "method, URL, content-type, or body changes between quote and paid retry"
+  ]
+}

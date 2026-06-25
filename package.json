@@ -49,7 +49,9 @@
     "wallet-runtime:quote": "node examples/wallet-runtime-spend-guard/check-wallet-runtime-spend-guard.mjs",
     "wallet-runtime:assets:test": "node examples/test-wallet-runtime-spend-guard-assets.mjs",
     "defi-gateway:quote": "node examples/defi-agent-gateway/check-defi-agent-gateway.mjs",
-    "defi-gateway:assets:test": "node examples/test-defi-agent-gateway-assets.mjs"
+    "defi-gateway:assets:test": "node examples/test-defi-agent-gateway-assets.mjs",
+    "buyer-client-adapter:quote": "node examples/buyer-client-adapter-pack/check-buyer-client-adapter-pack.mjs",
+    "buyer-client-adapter:assets:test": "node examples/test-buyer-client-adapter-pack-assets.mjs"
   },
   "engines": {
     "node": ">=20"
