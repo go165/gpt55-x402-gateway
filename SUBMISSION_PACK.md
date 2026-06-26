@@ -44,6 +44,14 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Premium model arbitrage router policy: https://gpt55.558686.xyz/v1/paid/x402-model-arbitrage-router-policy
 - Premium settlement dispute evidence lockbox: https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox
 - Premium agent market data procurement firewall: https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall
+- Premium buyer payment client implementation sprint: https://gpt55.558686.xyz/v1/paid/x402-buyer-payment-client-implementation-sprint
+- Premium Flowise payment node blueprint: https://gpt55.558686.xyz/v1/paid/x402-flowise-payment-node-blueprint
+- Premium MCP enterprise rollout pack: https://gpt55.558686.xyz/v1/paid/x402-mcp-enterprise-rollout-pack
+- Premium payment tax invoice reconciliation kit: https://gpt55.558686.xyz/v1/paid/x402-payment-tax-invoice-reconciliation-kit
+- Premium SOC2 payment control evidence pack: https://gpt55.558686.xyz/v1/paid/x402-soc2-payment-control-evidence-pack
+- Premium private gateway deployment plan: https://gpt55.558686.xyz/v1/paid/x402-private-gateway-deployment-plan
+- Premium agent procurement RFP response pack: https://gpt55.558686.xyz/v1/paid/x402-agent-procurement-rfp-response-pack
+- Premium conversion forensics war room: https://gpt55.558686.xyz/v1/paid/x402-conversion-forensics-war-room
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
 - Network: Base USDC, eip155:8453
 - Default x402 facilitator: https://facilitator.openx402.ai
@@ -67,7 +75,7 @@ GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x40
 
 GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with a local payment policy manifest, spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
 
-Premium high-value tools are also available for buyers who need executable artifacts rather than generic advice: treasury rebalancing policy (`$12.90`), paid API contract test suite (`$11.90`), MCP revenue share ledger (`$10.90`), wallet key rotation drill (`$8.90`), enterprise buyer onboarding dossier (`$12.90`), model arbitrage router policy (`$9.90`), settlement dispute evidence lockbox (`$8.90`), and market data procurement firewall (`$13.90`). Each is quote-first x402 on Base USDC and pays only to `0x1f0130669ca6fd02e025a984cc038f139df19a2f`.
+Premium high-value tools are also available for buyers who need executable artifacts rather than generic advice: treasury rebalancing policy (`$12.90`), paid API contract test suite (`$11.90`), MCP revenue share ledger (`$10.90`), wallet key rotation drill (`$8.90`), enterprise buyer onboarding dossier (`$12.90`), model arbitrage router policy (`$9.90`), settlement dispute evidence lockbox (`$8.90`), market data procurement firewall (`$13.90`), buyer payment client implementation sprint (`$14.90`), Flowise payment node blueprint (`$16.90`), MCP enterprise rollout pack (`$18.90`), payment tax invoice reconciliation kit (`$17.90`), SOC2 payment control evidence pack (`$19.90`), private gateway deployment plan (`$24.90`), agent procurement RFP response pack (`$21.90`), and conversion forensics war room (`$15.90`). Each is quote-first x402 on Base USDC and pays only to `0x1f0130669ca6fd02e025a984cc038f139df19a2f`.
 
 ## Paid Result Contract
 
@@ -130,6 +138,14 @@ x402, x402-payments, agent-payments, payment-control-plane, pay-per-crawl, mcp, 
 - Model arbitrage router policy: $9.90
 - Settlement dispute evidence lockbox: $8.90
 - Agent market data procurement firewall: $13.90
+- Buyer payment client implementation sprint: $14.90
+- Flowise payment node blueprint: $16.90
+- MCP enterprise rollout pack: $18.90
+- Payment tax invoice reconciliation kit: $17.90
+- SOC2 payment control evidence pack: $19.90
+- Private gateway deployment plan: $24.90
+- Agent procurement RFP response pack: $21.90
+- Conversion forensics war room: $15.90
 
 ## Manual Channel Targets
 

@@ -97,6 +97,38 @@
     <priority>0.99</priority>
   </url>
   <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-buyer-payment-client-implementation-sprint.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-flowise-payment-node-blueprint.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-mcp-enterprise-rollout-pack.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-payment-tax-invoice-reconciliation-kit.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-soc2-payment-control-evidence-pack.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-private-gateway-deployment-plan.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-agent-procurement-rfp-response-pack.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/x402-conversion-forensics-war-room.html</loc>
+    <priority>0.99</priority>
+  </url>
+  <url>
     <loc>https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html</loc>
     <priority>0.98</priority>
   </url>

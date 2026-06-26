@@ -40,7 +40,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know whether it can execute or must repurchase: open the x402 Receipt-Bound Execution Gate, then run the GitHub receipt-bound example to verify the live quote and buy `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, and `nextPurchaseRequired` only from a buyer-owned x402 client.
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
-- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, model routing owner, or dispute team that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$13.90`.
+- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, Flowise builder, procurement owner, compliance team, or conversion operator that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$24.90`.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: open the standalone Wallet Signing Safety Pack page, then run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
@@ -160,6 +160,30 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Agent Market Data Procurement Firewall: https://gpt55.558686.xyz/x402/agent-market-data-procurement-firewall
 - x402 Agent Market Data Procurement Firewall Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-market-data-procurement-firewall.html
 - x402 Agent Market Data Procurement Firewall paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall
+- x402 Buyer Payment Client Implementation Sprint: https://gpt55.558686.xyz/x402/buyer-payment-client-implementation-sprint
+- x402 Buyer Payment Client Implementation Sprint Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-buyer-payment-client-implementation-sprint.html
+- x402 Buyer Payment Client Implementation Sprint paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-buyer-payment-client-implementation-sprint
+- x402 Flowise Payment Node Blueprint: https://gpt55.558686.xyz/x402/flowise-payment-node-blueprint
+- x402 Flowise Payment Node Blueprint Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-flowise-payment-node-blueprint.html
+- x402 Flowise Payment Node Blueprint paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-flowise-payment-node-blueprint
+- x402 MCP Enterprise Rollout Pack: https://gpt55.558686.xyz/x402/mcp-enterprise-rollout-pack
+- x402 MCP Enterprise Rollout Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-mcp-enterprise-rollout-pack.html
+- x402 MCP Enterprise Rollout Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-mcp-enterprise-rollout-pack
+- x402 Payment Tax Invoice Reconciliation Kit: https://gpt55.558686.xyz/x402/payment-tax-invoice-reconciliation-kit
+- x402 Payment Tax Invoice Reconciliation Kit Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-payment-tax-invoice-reconciliation-kit.html
+- x402 Payment Tax Invoice Reconciliation Kit paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-payment-tax-invoice-reconciliation-kit
+- x402 SOC2 Payment Control Evidence Pack: https://gpt55.558686.xyz/x402/soc2-payment-control-evidence-pack
+- x402 SOC2 Payment Control Evidence Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-soc2-payment-control-evidence-pack.html
+- x402 SOC2 Payment Control Evidence Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-soc2-payment-control-evidence-pack
+- x402 Private Gateway Deployment Plan: https://gpt55.558686.xyz/x402/private-gateway-deployment-plan
+- x402 Private Gateway Deployment Plan Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-private-gateway-deployment-plan.html
+- x402 Private Gateway Deployment Plan paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-private-gateway-deployment-plan
+- x402 Agent Procurement RFP Response Pack: https://gpt55.558686.xyz/x402/agent-procurement-rfp-response-pack
+- x402 Agent Procurement RFP Response Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-procurement-rfp-response-pack.html
+- x402 Agent Procurement RFP Response Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-procurement-rfp-response-pack
+- x402 Conversion Forensics War Room: https://gpt55.558686.xyz/x402/conversion-forensics-war-room
+- x402 Conversion Forensics War Room Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-conversion-forensics-war-room.html
+- x402 Conversion Forensics War Room paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-conversion-forensics-war-room
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
