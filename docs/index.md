@@ -40,6 +40,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know whether it can execute or must repurchase: open the x402 Receipt-Bound Execution Gate, then run the GitHub receipt-bound example to verify the live quote and buy `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, and `nextPurchaseRequired` only from a buyer-owned x402 client.
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
+- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, model routing owner, or dispute team that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$13.90`.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: open the standalone Wallet Signing Safety Pack page, then run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
@@ -135,6 +136,30 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Directory Compliance Repair Pack paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-directory-compliance-repair-pack
 - x402 Directory Compliance Repair Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/directory-compliance-repair-pack.html
 - x402 Directory Compliance Repair Pack examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/directory-compliance-repair-pack
+- x402 Agent Treasury Rebalancing Policy: https://gpt55.558686.xyz/x402/agent-treasury-rebalancing-policy
+- x402 Agent Treasury Rebalancing Policy Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-treasury-rebalancing-policy.html
+- x402 Agent Treasury Rebalancing Policy paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-treasury-rebalancing-policy
+- x402 Paid API Contract Test Suite: https://gpt55.558686.xyz/x402/paid-api-contract-test-suite
+- x402 Paid API Contract Test Suite Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-paid-api-contract-test-suite.html
+- x402 Paid API Contract Test Suite paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-paid-api-contract-test-suite
+- x402 MCP Tool Revenue Share Ledger: https://gpt55.558686.xyz/x402/mcp-tool-revenue-share-ledger
+- x402 MCP Tool Revenue Share Ledger Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-mcp-tool-revenue-share-ledger.html
+- x402 MCP Tool Revenue Share Ledger paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-mcp-tool-revenue-share-ledger
+- x402 Agent Wallet Key Rotation Drill: https://gpt55.558686.xyz/x402/agent-wallet-key-rotation-drill
+- x402 Agent Wallet Key Rotation Drill Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-wallet-key-rotation-drill.html
+- x402 Agent Wallet Key Rotation Drill paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-key-rotation-drill
+- x402 Enterprise Buyer Onboarding Dossier: https://gpt55.558686.xyz/x402/enterprise-buyer-onboarding-dossier
+- x402 Enterprise Buyer Onboarding Dossier Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-enterprise-buyer-onboarding-dossier.html
+- x402 Enterprise Buyer Onboarding Dossier paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-enterprise-buyer-onboarding-dossier
+- x402 Model Arbitrage Router Policy: https://gpt55.558686.xyz/x402/model-arbitrage-router-policy
+- x402 Model Arbitrage Router Policy Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-model-arbitrage-router-policy.html
+- x402 Model Arbitrage Router Policy paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-model-arbitrage-router-policy
+- x402 Settlement Dispute Evidence Lockbox: https://gpt55.558686.xyz/x402/settlement-dispute-evidence-lockbox
+- x402 Settlement Dispute Evidence Lockbox Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-settlement-dispute-evidence-lockbox.html
+- x402 Settlement Dispute Evidence Lockbox paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox
+- x402 Agent Market Data Procurement Firewall: https://gpt55.558686.xyz/x402/agent-market-data-procurement-firewall
+- x402 Agent Market Data Procurement Firewall Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-market-data-procurement-firewall.html
+- x402 Agent Market Data Procurement Firewall paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest

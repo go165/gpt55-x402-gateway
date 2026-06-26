@@ -17,6 +17,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: run [examples/receipt-dispute-pack/](examples/receipt-dispute-pack/) to quote `https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack` without paying. The paid result returns `readiness`, `evidenceScore`, `blockers`, `missingEvidence`, `auditRecord`, `disputePacket`, and `nextPaymentPolicy`.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know if it can execute or must repurchase: run [examples/receipt-bound-execution-gate/](examples/receipt-bound-execution-gate/) to quote `https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate` without paying. The paid result returns `receiptBinding`, `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, `auditRecord`, and `nextPurchaseRequired`.
 - x402 or paid MCP seller with an inconsistent directory grade, stale listing copy, metadata drift, or quote-heavy settle-light traffic: run [examples/directory-compliance-repair-pack/](examples/directory-compliance-repair-pack/) to quote `https://gpt55.558686.xyz/v1/tools/x402-directory-compliance-repair-pack` without paying. The paid result returns `status`, `complianceScore`, `repairActions`, `metadataPatch`, `checkoutSourceClassifier`, `sourceQualitySummary`, `trafficActionPlan`, `directorySubmissionCopy`, and `retestPlan`.
+- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, model routing owner, or dispute team that needs premium executable policy output: start with the Premium Agent Commerce Tools section below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$13.90`.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: start with `https://gpt55.558686.xyz/x402/wallet-signing-safety-pack` or `https://go165.github.io/gpt55-x402-gateway/wallet-signing-safety-pack.html`, inspect `https://gpt55.558686.xyz/x402/wallet-signing-safety-pack.json`, then run `npm run wallet-checkout:contract` and the quote-only first-payment client before any private key or payment is involved.
 - Agent, wallet, or MCP buyer trying to safely move from quote probes to a real first payment: start with the Agent Payment Safety Control Plane at `https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane`, then run [examples/agent-payment-safety-control-plane/](examples/agent-payment-safety-control-plane/) to verify route, spend cap, `payTo`, network, and expected receipt fields without paying.
 - Buyer agent that already received a paid tool result with `x402NextPurchase`: run [examples/x402-next-purchase-router/](examples/x402-next-purchase-router/) to select the next wallet-safety or MCP route, enforce the 0.02 USDC cap, and stop before payment.
@@ -269,6 +270,21 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - Seller action plan: `https://gpt55.558686.xyz/v1/paid/x402-growth-plan`
 - Pages merchant-readiness brief: `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html`
 
+## Premium Agent Commerce Tools
+
+These routes are built for buyers who need an immediately usable policy, config, ledger, dossier, or evidence artifact, not a generic explanation page. Always fetch the live HTTP `402` quote first and verify amount, network `eip155:8453`, Base USDC, and `payTo` before a buyer-owned wallet pays.
+
+| Tool | Paid endpoint | Price | Pages brief | Paid output focus |
+| --- | --- | ---: | --- | --- |
+| x402 Agent Treasury Rebalancing Policy | `https://gpt55.558686.xyz/v1/paid/x402-agent-treasury-rebalancing-policy` | `$12.90` | `https://go165.github.io/gpt55-x402-gateway/x402-agent-treasury-rebalancing-policy.html` | treasury policy, rebalancing guardrails, signer approval gates, receipt evidence |
+| x402 Paid API Contract Test Suite | `https://gpt55.558686.xyz/v1/paid/x402-paid-api-contract-test-suite` | `$11.90` | `https://go165.github.io/gpt55-x402-gateway/x402-paid-api-contract-test-suite.html` | paid API contract tests, quote assertions, settlement checks, CI gates |
+| x402 MCP Tool Revenue Share Ledger | `https://gpt55.558686.xyz/v1/paid/x402-mcp-tool-revenue-share-ledger` | `$10.90` | `https://go165.github.io/gpt55-x402-gateway/x402-mcp-tool-revenue-share-ledger.html` | partner ledger schema, revenue share rules, payout audit trail |
+| x402 Agent Wallet Key Rotation Drill | `https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-key-rotation-drill` | `$8.90` | `https://go165.github.io/gpt55-x402-gateway/x402-agent-wallet-key-rotation-drill.html` | wallet rotation runbook, staged cutover gates, rollback evidence |
+| x402 Enterprise Buyer Onboarding Dossier | `https://gpt55.558686.xyz/v1/paid/x402-enterprise-buyer-onboarding-dossier` | `$12.90` | `https://go165.github.io/gpt55-x402-gateway/x402-enterprise-buyer-onboarding-dossier.html` | procurement dossier, security answers, payment policy, integration checklist |
+| x402 Model Arbitrage Router Policy | `https://gpt55.558686.xyz/v1/paid/x402-model-arbitrage-router-policy` | `$9.90` | `https://go165.github.io/gpt55-x402-gateway/x402-model-arbitrage-router-policy.html` | model routing policy, cost/quality gates, fallback controls |
+| x402 Settlement Dispute Evidence Lockbox | `https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox` | `$8.90` | `https://go165.github.io/gpt55-x402-gateway/x402-settlement-dispute-evidence-lockbox.html` | receipt lockbox, dispute packet, immutable evidence checklist |
+| x402 Agent Market Data Procurement Firewall | `https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall` | `$13.90` | `https://go165.github.io/gpt55-x402-gateway/x402-agent-market-data-procurement-firewall.html` | data procurement firewall, vendor risk gates, spend policy |
+
 ## Market Positioning
 
 - Compact GPT-5.5 entry request: `$0.0001`, or 10,000 compact requests per `$1`.
@@ -281,6 +297,7 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - DeFi agent gateway: a repeat-use risk-check entry for agent wallets and trading bots before swaps, bridges, approvals, liquidations, LP moves, arbitrage attempts, perps funding checks, fresh-market scans, and MEV-sensitive transactions.
 - Wallet signing safety router: public copy-paste JSON, Markdown, and TypeScript assets route buyers to the right paid safety check before x402 payment, EVM calldata signing, EIP-712 typed-data signing, or approval review.
 - x402/MCP/Bazaar integration kits: paid deterministic endpoints for buyers and sellers that need copy-paste-ready integration payloads.
+- Premium agent commerce tools: high-value buyer-owned packs from `$8.90-$13.90` for treasury rebalancing, paid API contract testing, MCP revenue share ledgers, wallet key rotation, enterprise buyer onboarding, model arbitrage routing, settlement dispute evidence, and market data procurement controls.
 - Merchant readiness and seller intelligence: paid deterministic reports for x402 sellers that need buyer-ready API metadata, pricing, directory visibility, marketplace SEO, and paid MCP listing audits. Start with the $0.006 seller mini-check, then upgrade to the $0.019 growth plan or $0.029 seller-intelligence bundle.
 - Public x402 API listings commonly use per-call pricing around `$0.001-$0.01`; lead with the `$0.0001` compact endpoint for trials, then route larger buyers to `/v1/chat/completions/long` and `/v1/chat/completions/max`.
 - Gross revenue per 1M output tokens is about `$0.521` across the proportional chat tiers.
@@ -321,6 +338,14 @@ Core endpoints include:
 - `GET /v1/paid/x402-seller-mini-check`
 - `GET /v1/paid/x402-seller-intel`
 - `GET /v1/paid/x402-growth-plan`
+- `POST /v1/paid/x402-agent-treasury-rebalancing-policy`
+- `POST /v1/paid/x402-paid-api-contract-test-suite`
+- `POST /v1/paid/x402-mcp-tool-revenue-share-ledger`
+- `POST /v1/paid/x402-agent-wallet-key-rotation-drill`
+- `POST /v1/paid/x402-enterprise-buyer-onboarding-dossier`
+- `POST /v1/paid/x402-model-arbitrage-router-policy`
+- `POST /v1/paid/x402-settlement-dispute-evidence-lockbox`
+- `POST /v1/paid/x402-agent-market-data-procurement-firewall`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
 
 MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the highest-signal MCP integration endpoint, check amount/network/payTo, and stop before payment.

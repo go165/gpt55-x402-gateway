@@ -971,6 +971,22 @@
   ],
   "operationalFindings": [
     {
+      "observedAt": "2026-06-27T05:45:00.000+08:00",
+      "type": "github-pages-premium-agent-commerce-sync",
+      "result": "GitHub Pages and repository submission assets now expose the third-wave premium agent commerce tools: treasury rebalancing policy, paid API contract test suite, MCP revenue share ledger, wallet key rotation drill, enterprise buyer onboarding dossier, model arbitrage router policy, settlement dispute evidence lockbox, and market data procurement firewall.",
+      "slugs": [
+        "x402-agent-treasury-rebalancing-policy",
+        "x402-paid-api-contract-test-suite",
+        "x402-mcp-tool-revenue-share-ledger",
+        "x402-agent-wallet-key-rotation-drill",
+        "x402-enterprise-buyer-onboarding-dossier",
+        "x402-model-arbitrage-router-policy",
+        "x402-settlement-dispute-evidence-lockbox",
+        "x402-agent-market-data-procurement-firewall"
+      ],
+      "nextAction": "Push the GitHub repository, wait for Pages rebuild, then run Pages visibility checks and one material-change IndexNow Pages submission if the published sitemap contains the new premium URLs."
+    },
+    {
       "observedAt": "2026-06-24T13:24:00.000Z",
       "type": "buyer-prepay-risk-repeat-contract",
       "result": "Production buyer-prepay-risk-score now returns buyerPaymentPolicy, repeatPurchaseContract, and nextBestPaidAction so a buyer who pays the decision endpoint knows when to repurchase, when to stop, and whether the next paid route should be x402-agent-spend-recurrence-guard, wallet-signing-safety-pack, or x402-payment-failure-doctor.",

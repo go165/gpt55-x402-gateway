@@ -36,6 +36,14 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Seller mini-check example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-mini-check
 - Seller growth plan: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
 - Seller intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
+- Premium agent treasury rebalancing policy: https://gpt55.558686.xyz/v1/paid/x402-agent-treasury-rebalancing-policy
+- Premium paid API contract test suite: https://gpt55.558686.xyz/v1/paid/x402-paid-api-contract-test-suite
+- Premium MCP tool revenue share ledger: https://gpt55.558686.xyz/v1/paid/x402-mcp-tool-revenue-share-ledger
+- Premium agent wallet key rotation drill: https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-key-rotation-drill
+- Premium enterprise buyer onboarding dossier: https://gpt55.558686.xyz/v1/paid/x402-enterprise-buyer-onboarding-dossier
+- Premium model arbitrage router policy: https://gpt55.558686.xyz/v1/paid/x402-model-arbitrage-router-policy
+- Premium settlement dispute evidence lockbox: https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox
+- Premium agent market data procurement firewall: https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
 - Network: Base USDC, eip155:8453
 - Default x402 facilitator: https://facilitator.openx402.ai
@@ -58,6 +66,8 @@ GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x40
 ## Long Copy
 
 GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with a local payment policy manifest, spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
+
+Premium high-value tools are also available for buyers who need executable artifacts rather than generic advice: treasury rebalancing policy (`$12.90`), paid API contract test suite (`$11.90`), MCP revenue share ledger (`$10.90`), wallet key rotation drill (`$8.90`), enterprise buyer onboarding dossier (`$12.90`), model arbitrage router policy (`$9.90`), settlement dispute evidence lockbox (`$8.90`), and market data procurement firewall (`$13.90`). Each is quote-first x402 on Base USDC and pays only to `0x1f0130669ca6fd02e025a984cc038f139df19a2f`.
 
 ## Paid Result Contract
 
@@ -112,6 +122,14 @@ x402, x402-payments, agent-payments, payment-control-plane, pay-per-crawl, mcp, 
 - Seller intelligence bundle: $0.029
 - Directory rank tracker: $0.01
 - Listing SEO audit: $0.008
+- Agent treasury rebalancing policy: $12.90
+- Paid API contract test suite: $11.90
+- MCP tool revenue share ledger: $10.90
+- Agent wallet key rotation drill: $8.90
+- Enterprise buyer onboarding dossier: $12.90
+- Model arbitrage router policy: $9.90
+- Settlement dispute evidence lockbox: $8.90
+- Agent market data procurement firewall: $13.90
 
 ## Manual Channel Targets
 
