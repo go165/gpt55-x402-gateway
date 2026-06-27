@@ -52,6 +52,14 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Premium private gateway deployment plan: https://gpt55.558686.xyz/v1/paid/x402-private-gateway-deployment-plan
 - Premium agent procurement RFP response pack: https://gpt55.558686.xyz/v1/paid/x402-agent-procurement-rfp-response-pack
 - Premium conversion forensics war room: https://gpt55.558686.xyz/v1/paid/x402-conversion-forensics-war-room
+- Premium Agent Credit Line Underwriting Pack: https://gpt55.558686.xyz/v1/paid/x402-agent-credit-line-underwriting-pack
+- Premium Payment Retry SLO Autopilot: https://gpt55.558686.xyz/v1/paid/x402-payment-retry-slo-autopilot
+- Premium MCP Tenant Entitlement Isolation Pack: https://gpt55.558686.xyz/v1/paid/x402-mcp-tenant-entitlement-isolation-pack
+- Premium Data Room Receipt Redaction Pack: https://gpt55.558686.xyz/v1/paid/x402-data-room-receipt-redaction-pack
+- Premium Usage Quota Billing Reconciliation Agent: https://gpt55.558686.xyz/v1/paid/x402-usage-quota-billing-reconciliation-agent
+- Premium Refund Dispute Resolution Playbook: https://gpt55.558686.xyz/v1/paid/x402-refund-dispute-resolution-playbook
+- Premium Model Procurement Benchmark Pack: https://gpt55.558686.xyz/v1/paid/x402-model-procurement-benchmark-pack
+- Premium Agent Runbook Compliance Attestation Pack: https://gpt55.558686.xyz/v1/paid/x402-agent-runbook-compliance-attestation-pack
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
 - Network: Base USDC, eip155:8453
 - Default x402 facilitator: https://facilitator.openx402.ai

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026-06-22",
-  "generatedAt": "2026-06-22T13:05:00.000Z",
+  "generatedAt": "2026-06-27T07:12:00.000+08:00",
   "service": {
     "name": "GPT-5.5 x402 Token Gateway",
     "publicBaseUrl": "https://gpt55.558686.xyz",
@@ -12,7 +12,315 @@
     "network": "eip155:8453",
     "asset": "Base USDC"
   },
+  "selfPaidCoverage": {
+    "policy": "Self-paid coverage/audition only; not external revenue.",
+    "generatedAt": "2026-06-27T07:12:00.000+08:00",
+    "currentPaidResources": 199,
+    "currentCoveredWithJsonlEvidence": 169,
+    "currentUncovered": 30,
+    "currentUncoveredUsdc": 331,
+    "currentUncoveredMinimumRouteUsdc": 3.9,
+    "testWalletUsdcAfterLatestCoverage": 1.092522,
+    "additionalFundingNeededForCurrentUncoveredUsdc": 329.907478,
+    "latestLowPriceCoverage": {
+      "generatedAt": "2026-06-26T23:09:37.301Z",
+      "coveredResources": 22,
+      "spentUsdc": 0.2181,
+      "averagePaidExperienceScore": 100,
+      "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+      "evidenceSummaryServer": "/home/ubuntu/gpt55-token-gateway/logs/x402-paid-route-tests/current-full-discovery-coverage-20260626T230646306Z.summary.json"
+    },
+    "previousFullCoverageMilestone": {
+      "generatedAt": "2026-06-26T14:49:36.811Z",
+      "allPaidResources": 167,
+      "uniqueCovered": 167,
+      "notCovered": 0,
+      "uniqueSpentUsdc": 16.019769,
+      "averagePaidExperienceScore": 98.28,
+      "evidenceSummaryLocal": "logs/x402-paid-route-tests/current-full-discovery-coverage-20260626-complete.summary.json",
+      "evidenceSummaryServer": "/home/ubuntu/gpt55-token-gateway/logs/x402-paid-route-tests/current-full-discovery-coverage-20260626-complete.summary.json"
+    },
+    "remainingWeakExperienceIssues": [
+      "x402-buyer-shortlist, x402-discovery-price-compare, and x402-quote-inspector need stronger buyer value and next-step fields before more paid traffic is pushed.",
+      "Some chat aliases need clearer purchase result cards or upgrade paths even though they settled successfully."
+    ]
+  },
   "featuredServices": [
+    {
+      "id": "x402-directory-trust-evidence-pack",
+      "name": "x402 Directory Trust Evidence Pack",
+      "url": "https://gpt55.558686.xyz/x402/directory-trust-evidence-pack",
+      "json": "https://gpt55.558686.xyz/x402/directory-trust-evidence-pack.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-directory-trust-evidence-pack",
+      "operationId": "buildX402DirectoryTrustEvidencePack",
+      "price": "$3.90",
+      "amountAtomic": "3900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-directory-trust-evidence-pack"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "directoryTrustEvidencePack",
+        "discoveryEvidence",
+        "consistencyProof",
+        "recrawlPacket",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-seller-price-ladder-optimizer",
+      "name": "x402 Seller Price Ladder Optimizer",
+      "url": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
+      "json": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
+      "operationId": "optimizeX402SellerPriceLadder",
+      "price": "$4.90",
+      "amountAtomic": "4900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-seller-price-ladder-optimizer"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "priceLadderOptimizer",
+        "routePriceLadder",
+        "abTestPlan",
+        "upgradePath",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-agent-spend-simulator",
+      "name": "x402 Agent Spend Simulator",
+      "url": "https://gpt55.558686.xyz/x402/agent-spend-simulator",
+      "json": "https://gpt55.558686.xyz/x402/agent-spend-simulator.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-agent-spend-simulator",
+      "operationId": "simulateX402AgentSpend",
+      "price": "$4.90",
+      "amountAtomic": "4900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-agent-spend-simulator"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "spendSimulation",
+        "scenarioResults",
+        "budgetExhaustionPoints",
+        "denyAllowPolicy",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-wallet-receipt-accounting-pack",
+      "name": "x402 Wallet Receipt Accounting Pack",
+      "url": "https://gpt55.558686.xyz/x402/wallet-receipt-accounting-pack",
+      "json": "https://gpt55.558686.xyz/x402/wallet-receipt-accounting-pack.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-wallet-receipt-accounting-pack",
+      "operationId": "buildX402WalletReceiptAccountingPack",
+      "price": "$3.90",
+      "amountAtomic": "3900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-wallet-receipt-accounting-pack"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "receiptAccountingPack",
+        "ledgerSchema",
+        "accountingRows",
+        "reconciliationChecklist",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-mcp-production-launch-audit",
+      "name": "x402 MCP Production Launch Audit",
+      "url": "https://gpt55.558686.xyz/x402/mcp-production-launch-audit",
+      "json": "https://gpt55.558686.xyz/x402/mcp-production-launch-audit.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-mcp-production-launch-audit",
+      "operationId": "buildX402McpProductionLaunchAudit",
+      "price": "$4.90",
+      "amountAtomic": "4900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-mcp-production-launch-audit"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "mcpProductionLaunchAudit",
+        "productionReadinessGate",
+        "mcpClientConfigChecks",
+        "receiptEntitlementPolicy",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-procurement-vendor-risk-dossier",
+      "name": "x402 Procurement Vendor Risk Dossier",
+      "url": "https://gpt55.558686.xyz/x402/procurement-vendor-risk-dossier",
+      "json": "https://gpt55.558686.xyz/x402/procurement-vendor-risk-dossier.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-procurement-vendor-risk-dossier",
+      "operationId": "buildX402ProcurementVendorRiskDossier",
+      "price": "$5.90",
+      "amountAtomic": "5900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-procurement-vendor-risk-dossier"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "vendorRiskDossier",
+        "vendorScorecard",
+        "approvalMemo",
+        "securityChecklist",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-agent-wallet-incident-response-pack",
+      "name": "x402 Agent Wallet Incident Response Pack",
+      "url": "https://gpt55.558686.xyz/x402/agent-wallet-incident-response-pack",
+      "json": "https://gpt55.558686.xyz/x402/agent-wallet-incident-response-pack.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-incident-response-pack",
+      "operationId": "buildX402AgentWalletIncidentResponsePack",
+      "price": "$3.90",
+      "amountAtomic": "3900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-agent-wallet-incident-response-pack"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "incidentResponsePack",
+        "freezePolicy",
+        "revokeChecklist",
+        "evidenceBundle",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "x402-buyer-payment-execution-runbook",
+      "name": "x402 Buyer Payment Execution Runbook",
+      "url": "https://gpt55.558686.xyz/x402/buyer-payment-execution-runbook",
+      "json": "https://gpt55.558686.xyz/x402/buyer-payment-execution-runbook.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-buyer-payment-execution-runbook",
+      "operationId": "buildX402BuyerPaymentExecutionRunbook",
+      "price": "$4.90",
+      "amountAtomic": "4900000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "high-value-agent",
+        "base-usdc",
+        "x402-buyer-payment-execution-runbook"
+      ],
+      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "paymentExecutionRunbook",
+        "nodePaymentClient",
+        "pythonPaymentClient",
+        "sameRequestRetryPlan",
+        "paidExperienceSummary",
+        "purchaseResultCard",
+        "buyerActionChecklist",
+        "repeatPurchaseContract",
+        "x402NextPurchase"
+      ],
+      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+    },
+    {
+      "id": "wallet-payment-activation-agent",
+      "name": "GPT-5.5 Wallet Payment Activation Agent",
+      "url": "https://gpt55.558686.xyz/x402/wallet-payment-activation-agent",
+      "json": "https://gpt55.558686.xyz/x402/wallet-payment-activation-agent.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-payment-activation-agent",
+      "operationId": "buildX402WalletPaymentActivationAgent",
+      "price": "$2.90",
+      "amountAtomic": "2900000",
+      "tags": [
+        "wallet-payment-activation",
+        "x402-wallet-safety",
+        "quote-to-payment",
+        "buyer-owned-wallet",
+        "x-payment",
+        "receipt-gate",
+        "mcp",
+        "flowise",
+        "agent-commerce"
+      ],
+      "promotionUse": "Use when wallet-safety buyers repeatedly quote but do not create X-PAYMENT; the paid output returns buyer-owned payment policy, Node client, MCP/Flowise config, receipt gate, and stop conditions.",
+      "paidResultFields": [
+        "activationDecision",
+        "walletPaymentActivationPlan",
+        "quoteValidationPolicy",
+        "nodeActivationClient",
+        "mcpPaymentActivationConfig",
+        "flowisePaymentActivationNode",
+        "receiptGatePolicy",
+        "copyPasteActivationCommands",
+        "purchaseResultCard",
+        "repeatPurchaseContract"
+      ],
+      "lastUpdatedAt": "2026-06-26T08:55:00.000Z"
+    },
     {
       "id": "defi-agent-gateway",
       "name": "GPT55 x402 DeFi Agent Gateway",
@@ -46,39 +354,6 @@
         "repeatPurchaseContract"
       ],
       "lastUpdatedAt": "2026-06-25T04:05:00.000Z"
-    },
-    {
-      "id": "x402-buyer-client-adapter-pack",
-      "name": "x402 Buyer Client Adapter Pack",
-      "url": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
-      "json": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
-      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
-      "githubPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
-      "githubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack",
-      "operationId": "buildX402BuyerClientAdapterPack",
-      "price": "$0.012",
-      "amountAtomic": "12000",
-      "tags": [
-        "x402-buyer-client-adapter",
-        "quote-to-x-payment",
-        "payment-header",
-        "official-x402-client",
-        "mcp",
-        "flowise",
-        "receipt-evidence"
-      ],
-      "promotionUse": "Use when a buyer-owned wallet runtime, MCP client, Flowise node, or agent has a valid x402 quote but needs copy-paste code and policy to create X-PAYMENT locally without sending private keys to the seller.",
-      "paidResultFields": [
-        "quoteValidationPolicy",
-        "environmentContract",
-        "nodeFetchClient",
-        "pythonHttpxOutline",
-        "mcpWrapperConfig",
-        "sameRequestRetryChecklist",
-        "receiptCapturePolicy",
-        "failureStopConditions"
-      ],
-      "lastUpdatedAt": "2026-06-26T04:45:00.000Z"
     },
     {
       "id": "x402-payment-failure-doctor",
@@ -265,6 +540,73 @@
         "nextPaymentPolicy"
       ],
       "lastUpdatedAt": "2026-06-24T14:49:00.000Z"
+    },
+    {
+      "id": "x402-buyer-client-adapter-pack",
+      "name": "x402 Buyer Client Adapter Pack",
+      "url": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
+      "json": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
+      "operationId": "buildX402BuyerClientAdapterPack",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "x402-buyer-client-adapter",
+        "x402-payment-client",
+        "quote-to-payment",
+        "x-payment",
+        "official-x402-client",
+        "mcp-wrapper",
+        "receipt-capture",
+        "buyer-readiness"
+      ],
+      "promotionUse": "Use when a buyer, MCP client, wallet runtime, or Flowise node can fetch an x402 quote but needs a buyer-owned client adapter that creates X-PAYMENT locally and captures receipt evidence.",
+      "paidResultFields": [
+        "quoteValidationPolicy",
+        "environmentContract",
+        "nodeFetchClient",
+        "pythonHttpxOutline",
+        "mcpWrapperConfig",
+        "sameRequestRetryChecklist",
+        "receiptCapturePolicy",
+        "failureStopConditions",
+        "purchaseResultCard"
+      ],
+      "lastUpdatedAt": "2026-06-26T04:30:00.000+08:00"
+    },
+    {
+      "id": "paid-mcp-authorization-bridge",
+      "name": "Paid MCP Authorization Bridge",
+      "url": "https://gpt55.558686.xyz/x402/paid-mcp-authorization-bridge",
+      "json": "https://gpt55.558686.xyz/x402/paid-mcp-authorization-bridge.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-paid-mcp-authorization-bridge",
+      "operationId": "bridgeX402PaidMcpAuthorization",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "paid-mcp-authorization",
+        "mcp-authorization",
+        "x402-payment-gate",
+        "agent-payments",
+        "receipt-gate",
+        "same-request-retry",
+        "wallet-safety",
+        "buyer-readiness"
+      ],
+      "promotionUse": "Use when a paid MCP buyer needs one bridge that proves MCP authorization scope, x402 quote policy, same-request retry, and receipt-bound execution before an agent wallet creates X-PAYMENT.",
+      "paidResultFields": [
+        "mcpAuthorizationScope",
+        "x402QuoteGate",
+        "sameRequestRetryPlan",
+        "receiptBoundExecutionGate",
+        "copyPasteClientPolicyJson",
+        "mcpClientConfig",
+        "auditLogSchema",
+        "runtimeGuardSnippet",
+        "buyerCopyPasteSteps",
+        "purchaseResultCard"
+      ],
+      "lastUpdatedAt": "2026-06-25T19:33:00.000Z"
     }
   ],
   "policy": {
@@ -275,7 +617,7 @@
     "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count.",
     "activeOperationalGoal": "Make the lowest-cost translate canary the default first paid route, then use wallet-safety, MCP, and seller-intelligence as upgrades after buyer-owned payment works.",
     "goalDocument": "COMMERCIALIZATION_GOAL.md",
-    "lastFollowUpAt": "2026-06-24T12:09:00.000Z",
+    "lastFollowUpAt": "2026-06-26T15:02:00.000Z",
     "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Add the unified service hub as the start/apply/buy URL everywhere so buyers can see all services and first-purchase guidance in one interface."
   },
   "canonicalPromotionInterface": {
@@ -302,7 +644,7 @@
       "url": "https://x402gle.com/servers/gpt55.558686.xyz",
       "controlledByUs": false,
       "requiresPaidRetest": true,
-      "currentStatus": "external-inconsistent-owned-fix-applied-awaiting-retest",
+      "currentStatus": "external-page-visible-full-self-paid-coverage-complete-opendexter-route-audition-attempted-platform-settle-blocked",
       "knownIssues": [
         "Resource https://x402gle.com/resources/a369e5cb-3158-4599-b0fd-e1321868629a for https://gpt55.558686.xyz/v1/x402-ping is marked Inconsistent: 0/4 recent graded runs passed, 10 runs over 11 days, avg score 0.",
         "Server machine-readable manifest currently reports unknown_host at /servers/gpt55.558686.xyz/manifest.json, so synthesized atomic skills are not available.",
@@ -314,9 +656,12 @@
         "Owned fix applied on 2026-06-23: /x402/first-payment-client.mjs now returns structured real-payment preflight JSON such as missing_buyer_wallet instead of a Node stack trace when PAY_REAL_X402=1 is set without EVM_PRIVATE_KEY.",
         "Owned fix applied on 2026-06-23: /x402/first-payment-client.mjs now returns missing_payment_dependencies JSON when a buyer attempts real payment before installing x402 payment packages; the download test retries transient public 502s after restarts.",
         "Owned fix applied on 2026-06-23: paid translate-canary response headers now separate completed first purchase cap (0.001 USDC) from next purchase upgrade cap (0.02 USDC).",
-        "Observed on 2026-06-23: authorized self/test full-chain payment to /v1/tools/translate settled successfully and returned a public receipt; this proves owned payment flow works but does not count as external revenue."
+        "Observed on 2026-06-23: authorized self/test full-chain payment to /v1/tools/translate settled successfully and returned a public receipt; this proves owned payment flow works but does not count as external revenue.",
+        "Observed on 2026-06-26: authorized self-paid full discovery coverage reached 167/167 paid resources with 0 uncovered routes, uniqueSpent 16.019769 USDC, and average paid experience score 98.28. This is test coverage evidence only and does not count as external revenue.",
+        "Observed on 2026-06-26: x402gle server page https://x402gle.com/servers/gpt55.558686.xyz is reachable, but its external retest/recrawl state remains platform-controlled.",
+        "Observed on 2026-06-27 CST: OpenDexter 1.16.0 paid auditions were triggered for /v1/tools/translate, /v1/x402-ping, and /v1/chat/completions. Each route returned registered=true but auditOutcome=incomplete with incompleteReason 'OpenDexter could not settle a test payment on a chain this route accepts. This is on our side - please retry shortly.' Root-domain audition still fails at the Dexter discoverable API before payment. This is platform-side and did not use or spend the GPT55 test wallet."
       ],
-      "nextAction": "Do not run audition or paid retest automatically. Wait for organic recrawl or ask user before any paid x402gle audition/retest.",
+      "nextAction": "Keep owned manifests stable. Do not run audition automatically. Retrying a single OpenDexter route audition is reasonable only when the Dexter discoverable/audition service recovers and the route quote payTo can be confirmed as GPT55's own payTo; paid route auditions already reached registered=true but platform settlement failed before any GPT55 wallet spend. Do not repeat full 167-route self-paid coverage because 167/167 coverage evidence already exists.",
       "healthChecks": [
         {
           "url": "https://x402gle.com/servers/gpt55.558686.xyz",
@@ -345,10 +690,10 @@
           "url": "https://gpt55.558686.xyz/.well-known/x402",
           "expectText": [
             "https://gpt55.558686.xyz/v1/x402-ping",
-            "x402-ping-get",
-            "translate-canary",
-            "firstPurchaseCanary",
-            "lowestCostSettlementCanary"
+            "GPT-5.5 x402 First Purchase Canary",
+            "https://gpt55.558686.xyz/v1/tools/translate",
+            "wallet-signing-safety-pack",
+            "wallet-runtime-spend-guard"
           ]
         },
         {
@@ -637,15 +982,34 @@
       "id": "apihub",
       "name": "APIHub",
       "type": "API directory",
-      "url": "https://apihub.digital/apis/go165",
+      "url": "https://apihub.io/marketplace/gpt55-x402-agent-tools",
       "controlledByUs": false,
       "requiresPaidRetest": false,
-      "currentStatus": "search-visible-needs-recrawl",
+      "currentStatus": "public-marketplace-page-current-old-external-page-stale-auto-indexed",
       "knownIssues": [
-        "Public search can surface APIHub pages for go165/gpt55 assets; snippets may lag current first-payment and canary positioning."
+        "Public search can surface APIHub pages for go165/gpt55 assets; snippets may lag current first-payment and canary positioning.",
+        "Observed on 2026-06-26: https://apihub.io/marketplace/external/x402_55877d4aef1a is reachable but current public page is stale: it shows 14 endpoints, price from $0.0010 to $0.0040, and 2 on-chain txns instead of the full 167 self-paid-tested resource catalog.",
+        "Observed on 2026-06-26: APIHub login state at C:\\Users\\Administrator\\.codex\\secrets\\apihub\\state.json is valid and opens the provider dashboard.",
+        "Observed on 2026-06-26: https://apihub.io/marketplace/gpt55-x402-agent-tools is publicly visible, appears on the APIHub marketplace homepage, and advertises GPT-5.5 x402 High-Value Agent Tools with 170 endpoints, 100% uptime, and the current high-value agent copy.",
+        "Observed on 2026-06-26: Dashboard Services only lists the owned APIHub proxy service 400860-agent-security-policy; gpt55-x402-agent-tools is a marketplace/external x402 discovery listing and has no Dashboard Services edit page. Do not wrap GPT55 x402 routes through a second APIHub proxy unless intentionally building a separate proxy product."
       ],
-      "nextAction": "Keep OpenAPI, buyer guide, and directory listing consistent; verify after recrawl without paid registration.",
+      "nextAction": "Treat https://apihub.io/marketplace/gpt55-x402-agent-tools as the current public APIHub listing. Keep the stale external/x402_55877d4aef1a URL only as historical auto-index evidence. After new tools, prices, or model copy change, update owned machine surfaces first and let APIHub recrawl; use Dashboard Services only for separately proxied APIHub products.",
       "healthChecks": [
+        {
+          "url": "https://apihub.io/marketplace/gpt55-x402-agent-tools",
+          "expectText": [
+            "GPT-5.5 x402 High-Value Agent Tools",
+            "wallet payment activation",
+            "170"
+          ]
+        },
+        {
+          "url": "https://apihub.io/marketplace/external/x402_55877d4aef1a",
+          "expectText": [
+            "GPT-5.5 x402 Text Tools and Chat Gateway",
+            "Endpoints"
+          ]
+        },
         {
           "url": "https://gpt55.558686.xyz/openapi.json",
           "expectText": [
@@ -716,17 +1080,18 @@
       "url": "https://x402scout.com",
       "controlledByUs": false,
       "requiresPaidRetest": false,
-      "currentStatus": "registered-products-need-current-copy",
+      "currentStatus": "registered-products-current-no-pending-submit",
       "knownIssues": [
         "Registered product copy can drift from current pricing and first-payment guidance if scripts are not refreshed after material changes.",
-        "Observed on 2026-06-24: x402scout discovery already contained 44 previously discovered GPT55 items and 60 total matches; product registration script submitted 0 new items because nothing was pending."
+        "Observed on 2026-06-24: x402scout discovery already contained 44 previously discovered GPT55 items and 60 total matches; product registration script submitted 0 new items because nothing was pending.",
+        "Observed on 2026-06-26: npm run x402scout:products completed successfully; discovery checked 8716 items, found 60 GPT55 matches, pendingBefore 0, submitted 0, alreadyDiscoveredBefore 44, rateLimited false."
       ],
-      "nextAction": "Run npm run x402scout:products only after material product copy changes; do not treat registry registration as revenue.",
+      "nextAction": "No immediate x402Scout submission is pending. Re-run npm run x402scout:products only after material product copy changes; do not treat registry registration or discovery matches as revenue.",
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/.well-known/x402",
           "expectText": [
-            "translate-canary",
+            "https://gpt55.558686.xyz/v1/tools/translate",
             "wallet-signing-safety-pack",
             "x402-mcp",
             "wallet-runtime-spend-guard"
@@ -799,7 +1164,7 @@
         "Updated on 2026-06-24: agent-payment-approval-pack Pages, README, server.json, and GitHub example now advertise approvalPack, budgetApproval, securityReview, receiptEvidencePolicy, mcpApprovalGateConfig, flowiseApprovalGateConfig, procurementSummary, and repeatApprovalContract for paid MCP approval.",
         "Updated on 2026-06-24: receipt-bound-execution-gate Pages, README, server.json, and GitHub example now advertise receiptBinding, reuseDecision, mcpGateConfig, flowiseGateConfig, and nextPurchaseRequired for post-payment paid-result reuse.",
         "Updated on 2026-06-25: defi-agent-gateway Pages, README, server.json, and GitHub quote-only example now advertise MEV protection, slippage, bridge, approval, liquidation, LP, arbitrage, perps funding, and fresh-market repeat-purchase checks.",
-        "Updated on 2026-06-26: buyer-client-adapter-pack Pages, README, server.json, and GitHub quote-only example now advertise quoteValidationPolicy, nodeFetchClient, mcpWrapperConfig, sameRequestRetryChecklist, receiptCapturePolicy, and buyer-owned X-PAYMENT retry positioning."
+        "Updated on 2026-06-26: wallet-payment-activation-agent public JSON and first-payment-client route now advertise walletPaymentActivationPlan, quoteValidationPolicy, nodeActivationClient, MCP/Flowise activation config, receiptGatePolicy, and copyPasteActivationCommands."
       ],
       "nextAction": "Sync README, server.json, wallet safety docs, MCP first-purchase docs, and examples after server metadata changes.",
       "healthChecks": [
@@ -872,13 +1237,6 @@
             "x402 Agent Payment Approval Pack",
             "budgetApproval"
           ]
-        },
-        {
-          "url": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
-          "expectText": [
-            "x402 Buyer Client Adapter Pack",
-            "nodeFetchClient"
-          ]
         }
       ],
       "ownedFixSurfaces": [
@@ -891,9 +1249,7 @@
         "https://go165.github.io/gpt55-x402-gateway/defi-agent-gateway.html",
         "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
         "https://gpt55.558686.xyz/x402/service",
-        "https://gpt55.558686.xyz/x402/service.json",
-        "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
-        "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack"
+        "https://gpt55.558686.xyz/x402/service.json"
       ],
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
@@ -940,12 +1296,15 @@
       "url": "https://gpt55.558686.xyz/sitemap.xml",
       "controlledByUs": true,
       "requiresPaidRetest": false,
-      "currentStatus": "submit-after-material-change-only",
+      "currentStatus": "submitted-2026-06-27-after-premium-tool-sitemap-repair-do-not-repeat-unchanged",
       "knownIssues": [
         "Main host Bing/IndexNow submissions may return 403; Yandex has accepted recent submissions. Do not spam repeat unchanged URLs.",
-        "Observed on 2026-06-24: main host submitted 67 URLs; Yandex returned 202 success, api.indexnow.org and Bing returned 403 UserForbiddedToAccessSite even though the key file matched."
+        "Observed on 2026-06-24: main host submitted 67 URLs; Yandex returned 202 success, api.indexnow.org and Bing returned 403 UserForbiddedToAccessSite even though the key file matched.",
+        "Observed on 2026-06-26: main host keyLocation validated and 82 URLs were submitted; Yandex accepted with 202, api.indexnow.org and Bing still returned 403 UserForbiddedToAccessSite.",
+        "Observed on 2026-06-26: GitHub Pages keyLocation validated and 26 URLs were submitted; api.indexnow.org and Bing returned 200, Yandex returned 202.",
+        "Observed on 2026-06-27: after premium tool visibility coverage and sitemap repair, main host keyLocation validated and 109 URLs were submitted; Yandex returned 202 while api.indexnow.org and Bing still returned 403 UserForbiddedToAccessSite. GitHub Pages keyLocation validated and 26 URLs were submitted; api.indexnow.org and Bing returned 200, Yandex returned 202."
       ],
-      "nextAction": "Run npm run indexnow:submit once after wallet-runtime-spend-guard v2 docs are committed and pushed; do not repeat unchanged submissions.",
+      "nextAction": "Do not resubmit unchanged URLs. Next IndexNow run should only happen after material public metadata, pricing, tool, or docs changes.",
       "healthChecks": [
         {
           "url": "https://gpt55.558686.xyz/sitemap.xml",
@@ -971,9 +1330,65 @@
   ],
   "operationalFindings": [
     {
+      "observedAt": "2026-06-27T07:35:00.000+08:00",
+      "type": "fifth-wave-premium-high-value-agent-tools-built-local-verified",
+      "result": "Built the fifth wave of 8 premium GPT-5.5 x402 agent tools: agent credit line underwriting pack ($29.90), payment retry SLO autopilot ($26.90), MCP tenant entitlement isolation pack ($31.90), data room receipt redaction pack ($27.90), usage quota billing reconciliation agent ($28.90), refund dispute resolution playbook ($25.90), model procurement benchmark pack ($32.90), and agent runbook compliance attestation pack ($34.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose.",
+      "urls": [
+        "https://gpt55.558686.xyz/x402/agent-credit-line-underwriting-pack",
+        "https://gpt55.558686.xyz/x402/payment-retry-slo-autopilot",
+        "https://gpt55.558686.xyz/x402/mcp-tenant-entitlement-isolation-pack",
+        "https://gpt55.558686.xyz/x402/data-room-receipt-redaction-pack",
+        "https://gpt55.558686.xyz/x402/usage-quota-billing-reconciliation-agent",
+        "https://gpt55.558686.xyz/x402/refund-dispute-resolution-playbook",
+        "https://gpt55.558686.xyz/x402/model-procurement-benchmark-pack",
+        "https://gpt55.558686.xyz/x402/agent-runbook-compliance-attestation-pack"
+      ],
+      "paidRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-credit-line-underwriting-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-payment-retry-slo-autopilot",
+        "https://gpt55.558686.xyz/v1/paid/x402-mcp-tenant-entitlement-isolation-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-data-room-receipt-redaction-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-usage-quota-billing-reconciliation-agent",
+        "https://gpt55.558686.xyz/v1/paid/x402-refund-dispute-resolution-playbook",
+        "https://gpt55.558686.xyz/v1/paid/x402-model-procurement-benchmark-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-runbook-compliance-attestation-pack"
+      ],
+      "localVerification": [
+        "node --check src/server.js",
+        "node scripts/test-high-value-agent-tools-contract.mjs",
+        "node scripts/test-new-high-value-tool-visibility-coverage.mjs"
+      ],
+      "nextAction": "Deploy to production, restart the service, run contract/readiness/visibility/revenue/verified-gap verification, confirm live 402 quote payTo/amount, then run one IndexNow submission after the material URL change. Do not self-pay these routes until the wallet is funded and every live quote payTo is confirmed as GPT55 receiver.",
+      "selfPaidCoverageNeededUsdc": 238.4,
+      "revenuePolicy": "Only non-self settled x402 payments count as real revenue. Self-paid coverage, quote checks, and indexing submissions are evidence only."
+    },
+    {
+      "observedAt": "2026-06-27T07:12:00.000+08:00",
+      "type": "low-price-self-paid-coverage-and-public-channel-refresh",
+      "result": "Ran the remaining affordable current-discovery self-paid coverage after confirming all selected resources quoted GPT55 payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f. The run covered 22 low-price resources, spent 0.2181 USDC from the test payer, returned 22/22 HTTP 200 paid JSON responses, and scored average paid experience 100. This is self-paid evidence only and does not count as external revenue. x402Scout refresh also completed with checkedItems=8787, matchCount=60, pendingBefore=0, submitted=0, and rateLimited=false. A single OpenDexter audition retry for /v1/tools/translate failed before usable audit output with Unexpected token '<' HTML/non-JSON, so x402gle/OpenDexter remains platform-side blocked rather than GPT55 payment-core blocked.",
+      "selfPaidEvidence": {
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "spentUsdc": 0.2181,
+        "passed": 22,
+        "failed": 0,
+        "evidenceSummaryServer": "/home/ubuntu/gpt55-token-gateway/logs/x402-paid-route-tests/current-full-discovery-coverage-20260626T230646306Z.summary.json",
+        "testWalletUsdcAfterRun": 1.092522
+      },
+      "remainingSelfPaidCoverage": {
+        "currentPaidResources": 199,
+        "currentCoveredWithJsonlEvidence": 169,
+        "currentUncovered": 30,
+        "currentUncoveredUsdc": 331,
+        "minimumUncoveredRouteUsdc": 3.9,
+        "additionalFundingNeededUsdc": 329.907478,
+        "payToMismatchUncovered": 0
+      },
+      "nextAction": "Do not repeat low-price coverage. The remaining current uncovered resources are premium POST routes and cannot be covered until the test wallet has at least 3.90 USDC for the next single route, or about 331 USDC for all remaining premium routes. Keep OpenDexter/x402gle to single-route retries only after their JSON/audition service recovers."
+    },
+    {
       "observedAt": "2026-06-27T06:25:00.000+08:00",
-      "type": "github-pages-fourth-wave-premium-agent-commerce-sync",
-      "result": "GitHub Pages and repository submission assets now expose the fourth-wave premium agent commerce tools: buyer payment client implementation sprint, Flowise payment node blueprint, MCP enterprise rollout pack, payment tax invoice reconciliation kit, SOC2 payment control evidence pack, private gateway deployment plan, agent procurement RFP response pack, and conversion forensics war room.",
+      "type": "fourth-wave-premium-agent-commerce-production-pages-sync",
+      "result": "Production and GitHub Pages now expose the fourth-wave premium GPT-5.5 x402 agent tools: buyer payment client implementation sprint, Flowise payment node blueprint, MCP enterprise rollout pack, payment tax invoice reconciliation kit, SOC2 payment control evidence pack, private gateway deployment plan, agent procurement RFP response pack, and conversion forensics war room.",
       "slugs": [
         "x402-buyer-payment-client-implementation-sprint",
         "x402-flowise-payment-node-blueprint",
@@ -999,12 +1414,13 @@
           "x402-conversion-forensics-war-room": "15900000"
         }
       },
-      "nextAction": "Push the GitHub repository, wait for Pages rebuild, verify the eight new Pages briefs return HTTP 200, then run one material-change IndexNow Pages submission if the published sitemap contains the new premium URLs."
+      "githubCommit": "3db5c7e",
+      "nextAction": "Run one material-change IndexNow submission for main and Pages URLs, record the endpoint responses, then avoid repeat unchanged submissions."
     },
     {
       "observedAt": "2026-06-27T05:45:00.000+08:00",
       "type": "github-pages-premium-agent-commerce-sync",
-      "result": "GitHub Pages and repository submission assets now expose the third-wave premium agent commerce tools: treasury rebalancing policy, paid API contract test suite, MCP revenue share ledger, wallet key rotation drill, enterprise buyer onboarding dossier, model arbitrage router policy, settlement dispute evidence lockbox, and market data procurement firewall.",
+      "result": "GitHub Pages and repository submission assets now expose the third-wave premium agent commerce tools. Commit 4f5bece was pushed to GitHub; Pages brief and sitemap publication were verified; IndexNow Pages submission returned api.indexnow.org=200, Bing=200, Yandex=400 Invalid params.",
       "slugs": [
         "x402-agent-treasury-rebalancing-policy",
         "x402-paid-api-contract-test-suite",
@@ -1015,7 +1431,61 @@
         "x402-settlement-dispute-evidence-lockbox",
         "x402-agent-market-data-procurement-firewall"
       ],
-      "nextAction": "Push the GitHub repository, wait for Pages rebuild, then run Pages visibility checks and one material-change IndexNow Pages submission if the published sitemap contains the new premium URLs."
+      "nextAction": "Do not repeat unchanged GitHub Pages IndexNow submissions. Continue monitoring external recrawls and buyer payment-header conversion."
+    },
+    {
+      "observedAt": "2026-06-26T18:47:00.000Z",
+      "type": "public-channel-readiness-restored-wallet-topfields",
+      "result": "Production public readiness is green again: commerce:brief reports visibilityOk=true, directoriesOk=true, apiMarketOk=true, and cdpBazaarOk=true. /x402/wallet-prepay-first-purchase.json now exposes top-level paidEndpoint, price, amountAtomic, network, asset, expectedPayTo, quoteOnlyCurl, firstPaymentClientCommand, paidResultShape, paidResultRequiredFields, receiptEvidence, and copyPasteCommands for wallet-signing-safety-pack. The top-level expectedPayTo was verified as GPT55's receiver 0x1f0130669ca6fd02e025a984cc038f139df19a2f. x402Scout refresh completed with pendingBefore=0, submitted=0, rateLimited=false. cdp:bazaar-diagnose returned ok=true for discovery with 169 resources but still reports two anonymous missing-accepts sample issues.",
+      "nextAction": "No manual public-channel update is pending from GPT55-owned metadata. Do not count this as revenue. Continue monitoring walletSigningSafety as the current hot-product-without-settle gap, and treat x402gle/OpenDexter as the remaining platform-side paid audition blocker until their settlement infrastructure recovers."
+    },
+    {
+      "observedAt": "2026-06-26T18:49:03.710Z",
+      "type": "post-update-indexnow-and-opendexter-recheck",
+      "result": "IndexNow was submitted once after the wallet-prepay public JSON/material metadata update. Main host key matched; Yandex accepted 82 URLs with 202 while api.indexnow.org and Bing still returned 403. GitHub Pages key matched; api.indexnow.org and Bing accepted 26 URLs with 200 and Yandex accepted with 202. A single OpenDexter 1.16.0 audition retry for https://gpt55.558686.xyz/v1/tools/translate returned ok=true and registered=1/1, but auditOutcome remained incomplete because OpenDexter could not settle a test payment on its side.",
+      "nextAction": "Do not repeat unchanged IndexNow submissions or full self-paid x402 coverage. Retry only a single OpenDexter route later after their settlement infrastructure recovers or x402gle exposes a specific retest control."
+    },
+    {
+      "observedAt": "2026-06-27T01:26:00.000+08:00",
+      "type": "opendexter-paid-audition-platform-settle-blocked",
+      "result": "OpenDexter 1.16.0 paid auditions were executed for https://gpt55.558686.xyz/v1/tools/translate, https://gpt55.558686.xyz/v1/x402-ping, and https://gpt55.558686.xyz/v1/chat/completions. All three returned ok=true, registered=1/1, failed=0, but auditOutcome=incomplete because OpenDexter could not settle a test payment on an accepted chain and reported that the issue is on their side. Root-domain discoverable calls still returned non-JSON/500/502 before payment. Our route quotes remain valid and payTo was confirmed as 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "nextAction": "Do not burn more self-paid full coverage. Retry OpenDexter route auditions later or after the platform recovers; treat current x402gle/manifest/skills gaps as external platform recrawl or audition-infrastructure blocked."
+    },
+    {
+      "observedAt": "2026-06-26T15:02:00.000Z",
+      "type": "full-self-paid-coverage-complete",
+      "result": "Authorized self-paid coverage completed for all 167 paid x402 resources. Unique covered routes: 167/167; uncovered: 0; unique self-test spend: 16.019769 USDC; average paid experience score: 98.28. This proves route coverage and paid response delivery but does not count as external revenue.",
+      "nextAction": "Use this only as public quality evidence and directory retest support. Fix remaining weak buyer-value and next-step issues before pushing more paid traffic to x402-buyer-shortlist, x402-discovery-price-compare, and x402-quote-inspector."
+    },
+    {
+      "observedAt": "2026-06-26T15:00:00.675Z",
+      "type": "x402scout-refresh",
+      "result": "npm run x402scout:products completed successfully. x402Scout discovery checked 8716 items and found 60 GPT55 matches; pendingBefore 0; submitted 0; rateLimited false.",
+      "nextAction": "No x402Scout submission is pending. Re-run only after material product copy changes."
+    },
+    {
+      "observedAt": "2026-06-26T15:01:49.208Z",
+      "type": "indexnow-submit-status",
+      "result": "IndexNow submission refreshed public URLs after the full self-paid coverage milestone. Main host key file matched; Yandex accepted 82 main-host URLs while api.indexnow.org and Bing returned 403. GitHub Pages key file matched; api.indexnow.org and Bing accepted 26 Pages URLs with 200 and Yandex accepted with 202.",
+      "nextAction": "Do not repeat unchanged IndexNow submissions."
+    },
+    {
+      "observedAt": "2026-06-26T15:37:53.000Z",
+      "type": "apihub-current-listing-confirmed",
+      "result": "APIHub login state is valid. The current public listing https://apihub.io/marketplace/gpt55-x402-agent-tools is visible on the marketplace homepage and advertises GPT-5.5 x402 High-Value Agent Tools with 170 endpoints, 100% uptime, high-value agent copy, wallet payment activation, revenue recovery, buyer-owned payment clients, MCP/Flowise config, wallet safety, and settlement diagnostics. The old https://apihub.io/marketplace/external/x402_55877d4aef1a page remains visible but stale with 14 low-price endpoints.",
+      "nextAction": "No APIHub manual form update is available for the gpt55-x402-agent-tools external discovery listing. Keep owned x402 metadata current and let APIHub recrawl. Use APIHub Dashboard Services only for intentionally separate APIHub proxy products; do not paste secrets or wrap all x402 routes through the proxy by accident."
+    },
+    {
+      "observedAt": "2026-06-26T08:55:00.000Z",
+      "type": "wallet-payment-activation-agent-launch",
+      "result": "Built GPT-5.5 Wallet Payment Activation Agent for the live walletSigningSafety quote-only gap. The paid route /v1/paid/wallet-payment-activation-agent returns buyer-owned payment activation policy, Node client source, MCP/Flowise config, receipt gate, copy-paste commands, paidExperienceSummary, purchaseResultCard, x402NextPurchase, and repeatPurchaseContract.",
+      "nextAction": "Deploy to production, verify quote-only amount 2900000 with correct payTo/network, update APIHub marketplace form copy after showing proposed fields to the user, and monitor whether walletSigningSafety quotes start producing external payment headers."
+    },
+    {
+      "observedAt": "2026-06-25T19:33:00.000Z",
+      "type": "paid-mcp-authorization-bridge-launch",
+      "result": "Production now exposes /x402/paid-mcp-authorization-bridge and /v1/tools/x402-paid-mcp-authorization-bridge. The paid result returns mcpAuthorizationScope, x402QuoteGate, sameRequestRetryPlan, receiptBoundExecutionGate, copyPasteClientPolicyJson, and mcpClientConfig for buyer-owned paid MCP runtimes.",
+      "nextAction": "Monitor whether mcpIntegrationKit, walletRuntimeSpendGuard, and paid-mcp-authorization-bridge quotes produce external payment headers; add GitHub Pages example if external buyers start opening the public JSON or quote route."
     },
     {
       "observedAt": "2026-06-24T13:24:00.000Z",
@@ -1060,6 +1530,147 @@
       "type": "indexnow-submit-status",
       "result": "Main host key file was valid; Yandex accepted 67 main-host URLs including wallet-runtime-spend-guard, while api.indexnow.org and Bing returned 403. GitHub Pages URL batch was accepted by api.indexnow.org, Bing, and Yandex, despite a transient keyLocation fetch failure in the local checker.",
       "nextAction": "Do not repeat unchanged submissions. Recheck keyLocation only after material public metadata changes or if search snippets remain stale."
+    }
+  ],
+  "recentUpdates": [
+    {
+      "observedAt": "2026-06-27T05:20:00.000+08:00",
+      "type": "third-wave-premium-high-value-agent-tools-deployed",
+      "result": "Production deployment completed for the third wave of 8 premium GPT-5.5 x402 agent tools. Verification passed: node --check src/server.js, high-value agent contract test, high-value visibility coverage test, directories readiness, visibility snapshot, commerce brief, revenue brief, and verified-gap summary. Live quote verification confirmed all 8 third-wave paid routes return HTTP 402 with expected amounts and GPT55 payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "indexnow": "Ran one IndexNow submission after the material public URL change. Main host submitted 157 URLs; Yandex accepted with 202 while api.indexnow.org and Bing kept the known 403 UserForbiddedToAccessSite. GitHub Pages submitted 26 URLs and api.indexnow.org, Bing, and Yandex accepted with 200.",
+      "publicReadiness": {
+        "visibilityOk": true,
+        "directoriesOk": true,
+        "apiMarketOk": true,
+        "cdpBazaarOk": true,
+        "verifiedWithoutSettle": 0
+      },
+      "nextAction": "Do not repeat unchanged IndexNow. Do not self-pay these routes until wallet balance is sufficient; if self-paid coverage is later attempted, quote each route first and require GPT55 payTo.",
+      "revenuePolicy": "This deployment, quote verification, and IndexNow submission are not revenue. Only non-self settled x402 payments count."
+    },
+    {
+      "observedAt": "2026-06-27T05:15:00.000+08:00",
+      "type": "third-wave-premium-high-value-agent-tools-built",
+      "result": "Built the third wave of 8 premium GPT-5.5 x402 agent tools: agent treasury rebalancing policy ($12.90), paid API contract test suite ($11.90), MCP tool revenue share ledger ($10.90), agent wallet key rotation drill ($8.90), enterprise buyer onboarding dossier ($12.90), model arbitrage router policy ($9.90), settlement dispute evidence lockbox ($8.90), and agent market data procurement firewall ($13.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose.",
+      "urls": [
+        "https://gpt55.558686.xyz/x402/agent-treasury-rebalancing-policy",
+        "https://gpt55.558686.xyz/x402/paid-api-contract-test-suite",
+        "https://gpt55.558686.xyz/x402/mcp-tool-revenue-share-ledger",
+        "https://gpt55.558686.xyz/x402/agent-wallet-key-rotation-drill",
+        "https://gpt55.558686.xyz/x402/enterprise-buyer-onboarding-dossier",
+        "https://gpt55.558686.xyz/x402/model-arbitrage-router-policy",
+        "https://gpt55.558686.xyz/x402/settlement-dispute-evidence-lockbox",
+        "https://gpt55.558686.xyz/x402/agent-market-data-procurement-firewall"
+      ],
+      "paidRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-treasury-rebalancing-policy",
+        "https://gpt55.558686.xyz/v1/paid/x402-paid-api-contract-test-suite",
+        "https://gpt55.558686.xyz/v1/paid/x402-mcp-tool-revenue-share-ledger",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-key-rotation-drill",
+        "https://gpt55.558686.xyz/v1/paid/x402-enterprise-buyer-onboarding-dossier",
+        "https://gpt55.558686.xyz/v1/paid/x402-model-arbitrage-router-policy",
+        "https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall"
+      ],
+      "nextAction": "Deploy to production, run contract/readiness/visibility verification, then run one IndexNow submission only after the material URL change is live. Do not run self-paid coverage unless live quote payTo is confirmed as GPT55 receiver and wallet balance is sufficient.",
+      "selfPaidCoverageNeededUsdc": 89.2,
+      "revenuePolicy": "Only non-self settled x402 payments count as real revenue. Self-paid coverage, quote checks, and indexing submissions are evidence only."
+    },
+    {
+      "observedAt": "2026-06-27T04:20:00.000+08:00",
+      "type": "second-wave-premium-high-value-agent-tools-built",
+      "result": "Built the second wave of 8 premium GPT-5.5 x402 agent tools: agent payment authorization ATO pack ($6.90), MCP entitlement receipt gateway ($7.90), autonomous procurement policy engine ($8.90), Bazaar listing revenue repair ($6.90), wallet drain prevention firewall ($7.90), AI crawler license enforcement pack ($6.90), payment SLO monitoring pack ($5.90), and agentic API red team brief ($9.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose.",
+      "urls": [
+        "https://gpt55.558686.xyz/x402/agent-payment-authorization-ato-pack",
+        "https://gpt55.558686.xyz/x402/mcp-entitlement-receipt-gateway",
+        "https://gpt55.558686.xyz/x402/autonomous-procurement-policy-engine",
+        "https://gpt55.558686.xyz/x402/bazaar-listing-revenue-repair",
+        "https://gpt55.558686.xyz/x402/wallet-drain-prevention-firewall",
+        "https://gpt55.558686.xyz/x402/ai-crawler-license-enforcement-pack",
+        "https://gpt55.558686.xyz/x402/payment-slo-monitoring-pack",
+        "https://gpt55.558686.xyz/x402/agentic-api-red-team-brief"
+      ],
+      "paidRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-payment-authorization-ato-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-mcp-entitlement-receipt-gateway",
+        "https://gpt55.558686.xyz/v1/paid/x402-autonomous-procurement-policy-engine",
+        "https://gpt55.558686.xyz/v1/paid/x402-bazaar-listing-revenue-repair",
+        "https://gpt55.558686.xyz/v1/paid/x402-wallet-drain-prevention-firewall",
+        "https://gpt55.558686.xyz/v1/paid/x402-ai-crawler-license-enforcement-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-payment-slo-monitoring-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-agentic-api-red-team-brief"
+      ],
+      "nextAction": "Production deployment and verification completed. Public readiness is green. Do not rerun unchanged IndexNow; monitor walletSigningSafety quote-only conversion and wait for real non-self settled payments.",
+      "revenuePolicy": "Only non-self settled x402 payments count as real revenue."
+    },
+    {
+      "observedAt": "2026-06-27T04:41:50.000+08:00",
+      "type": "second-wave-premium-tool-indexnow-submit",
+      "result": "Ran one IndexNow submission after the material public URL change for the second premium high-value agent wave. Main host key matched and submitted 133 URLs; Yandex accepted with 202 while api.indexnow.org and Bing kept the known 403 UserForbiddedToAccessSite. GitHub Pages key matched and submitted 26 URLs; api.indexnow.org, Bing, and Yandex accepted with 200.",
+      "nextAction": "Do not resubmit unchanged URLs. Future IndexNow runs should only follow material public metadata, pricing, tool, docs, or sitemap changes.",
+      "revenuePolicy": "Indexing submissions and quote checks are not revenue."
+    },
+    {
+      "observedAt": "2026-06-27T04:10:00.000+08:00",
+      "type": "wallet-signing-safety-checkout-dropoff-classifier-corrected",
+      "result": "checkout-dropoff-summary now propagates known self-payer identity across events with the same requestId, so early x402_paywall_selected rows are no longer misclassified as external payment headers. Corrected walletSigningSafety diagnosis is quote-only-dropoff: 615 quotes, 266 buyer-intent quotes, 0 external payment headers, 56 self payment headers, 28 self verify successes, 14 self settles.",
+      "nextAction": "Treat walletSigningSafety as buyer-owned payment-client activation friction, not seller settlement failure. Improve copy-paste buyer client guidance and monitor external payment headers before changing payment core.",
+      "revenuePolicy": "Self payment headers, self verify successes, self settles, quotes, and probes are evidence only and do not count as real revenue."
+    },
+    {
+      "observedAt": "2026-06-27T03:57:00.000+08:00",
+      "type": "premium-tool-visibility-indexnow-sitemap-repair",
+      "result": "Production sitemap now includes the existing agent-payment-due-diligence-pack public page and JSON plus the 8 new premium tool pages and JSON entries. visibility:snapshot and directories:readiness were extended to check all 8 new premium public pages, JSON docs, and live 402 quotes. Production directories:readiness returned ok=true with missing=[], and visibility:snapshot returned ok=true. IndexNow was submitted once after the material URL-list update: main host submitted 109 URLs with keyLocation matched; Yandex accepted 202 while api.indexnow.org and Bing kept the known 403. GitHub Pages submitted 26 URLs and was accepted by api.indexnow.org, Bing, and Yandex.",
+      "nextAction": "Do not repeat unchanged IndexNow submissions. Continue monitoring walletSigningSafety and MCP routes for external payment headers and settled non-self payments.",
+      "revenuePolicy": "This was metadata, quote, and indexing evidence only; self-tests, quote probes, and indexing submissions do not count as real revenue."
+    },
+    {
+      "observedAt": "2026-06-27T03:30:00.000+08:00",
+      "type": "eight-high-value-agent-tools-launch",
+      "result": "Built and deployed 8 premium GPT-5.5 x402 agent tools. Production verification confirmed public JSON, pricing, OpenAPI, service hub, sitemap, and 402 quote payTo/amount for the new tools. commerce:brief remained publicReadiness.ok=true and verified gap stayed 7/7 settle success with 0 verifiedWithoutSettle.",
+      "urls": [
+        "https://gpt55.558686.xyz/x402/buyer-payment-execution-runbook",
+        "https://gpt55.558686.xyz/x402/agent-wallet-incident-response-pack",
+        "https://gpt55.558686.xyz/x402/procurement-vendor-risk-dossier",
+        "https://gpt55.558686.xyz/x402/mcp-production-launch-audit",
+        "https://gpt55.558686.xyz/x402/wallet-receipt-accounting-pack",
+        "https://gpt55.558686.xyz/x402/agent-spend-simulator",
+        "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
+        "https://gpt55.558686.xyz/x402/directory-trust-evidence-pack"
+      ],
+      "paidRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-buyer-payment-execution-runbook",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-incident-response-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-procurement-vendor-risk-dossier",
+        "https://gpt55.558686.xyz/v1/paid/x402-mcp-production-launch-audit",
+        "https://gpt55.558686.xyz/v1/paid/x402-wallet-receipt-accounting-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-spend-simulator",
+        "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
+        "https://gpt55.558686.xyz/v1/paid/x402-directory-trust-evidence-pack"
+      ],
+      "revenuePolicy": "Self-tests and quote probes are evidence only; only non-self settled x402 payments count as real revenue."
+    },
+    {
+      "observedAt": "2026-06-27T03:32:00.000+08:00",
+      "type": "partial-self-paid-high-value-agent-coverage",
+      "result": "Self-paid coverage ran for the 8 newly launched premium tools with MAX_TOTAL_USDC=10.14 and ALLOW_PARTIAL_COVERAGE=1. Two routes settled and returned HTTP 200 paid JSON: buyer-payment-execution-runbook ($4.90) and agent-wallet-incident-response-pack ($3.90). Six routes were skipped by budget cap. This is self-paid evidence only and does not count as external revenue.",
+      "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+      "spentUsdc": 8.8,
+      "walletUsdcRemaining": 1.340622,
+      "coveredRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-buyer-payment-execution-runbook",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-wallet-incident-response-pack"
+      ],
+      "skippedBudgetCapRoutes": [
+        "https://gpt55.558686.xyz/v1/paid/x402-procurement-vendor-risk-dossier",
+        "https://gpt55.558686.xyz/v1/paid/x402-mcp-production-launch-audit",
+        "https://gpt55.558686.xyz/v1/paid/x402-wallet-receipt-accounting-pack",
+        "https://gpt55.558686.xyz/v1/paid/x402-agent-spend-simulator",
+        "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
+        "https://gpt55.558686.xyz/v1/paid/x402-directory-trust-evidence-pack"
+      ],
+      "additionalFundingNeededUsdc": 27.4,
+      "evidenceSummaryServer": "/home/ubuntu/gpt55-token-gateway/logs/x402-paid-route-tests/current-full-discovery-coverage-20260626T193129447Z.summary.json"
     }
   ]
 }
