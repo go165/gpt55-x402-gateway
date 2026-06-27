@@ -1330,9 +1330,9 @@
   ],
   "operationalFindings": [
     {
-      "observedAt": "2026-06-27T08:55:00.000+08:00",
-      "type": "sixth-wave-premium-agent-tools-production-pages-sync",
-      "result": "Sixth-wave premium GPT55 x402 agent tools are deployed in production, exposed in live server.json premiumAgentCommerceTools, and mirrored into GitHub Pages submission assets. Self-payments were not executed for these premium routes because the next uncovered route requires at least 35.90 USDC; self-paid coverage is evidence only and never real external revenue.",
+      "observedAt": "2026-06-27T08:58:00.000+08:00",
+      "type": "sixth-wave-premium-agent-tools-production-pages-indexnow-complete",
+      "result": "Sixth-wave premium GPT55 x402 agent tools are deployed in production, exposed in live server.json premiumAgentCommerceTools, published to GitHub Pages, and submitted through IndexNow material-change batches. Self-payments were not executed for these premium routes because the next uncovered route requires at least 35.90 USDC; self-paid coverage is evidence only and never real external revenue.",
       "slugs": [
         "x402-agent-data-leak-containment-plan",
         "x402-agent-approval-workflow-compiler",
@@ -1377,18 +1377,47 @@
         }
       },
       "githubPages": {
+        "commit": "fe7724e",
         "pagesAdded": 8,
         "serverJsonMirroredFromProduction": true,
         "sitemapUpdated": true,
         "readmeUpdated": true,
         "submissionPackUpdated": true
       },
-      "manualChannels": {
-        "apiHub": "APIHub's current GPT55 x402 Agent Tools listing is discovery-driven; keep owned metadata current and let APIHub recrawl unless Dashboard exposes an editable proxy product. Do not store one-time login tokens.",
-        "x402gle": "x402gle reads public server/discovery metadata and may require platform-side recrawl or audition. Retry only after material metadata changes; do not repeat unchanged paid auditions.",
-        "opendexterAndPaidAuditionChannels": "Run paid auditions only when the route pays to GPT55 payTo and the test wallet balance can cover the live quote. Self-paid audition evidence is not external revenue."
+      "indexNow": {
+        "mainHost": {
+          "urlCount": 229,
+          "keyMatched": true,
+          "yandexStatus": 202,
+          "apiIndexNowStatus": 403,
+          "bingStatus": 403,
+          "note": "api.indexnow.org and Bing remain the known UserForbiddedToAccessSite issue for the main host."
+        },
+        "githubPages": {
+          "urlCount": 50,
+          "includesSixthWavePages": true,
+          "apiIndexNowStatus": 200,
+          "bingStatus": 200,
+          "yandexStatus": 202
+        }
       },
-      "nextAction": "Push GitHub Pages, run one material-change IndexNow submission, then run api-market, x402scout, directory channel readiness, revenue brief, and verified-gap checks. Do not count quote checks, IndexNow, or self-paid coverage as revenue."
+      "publicReadiness": {
+        "visibilityOk": true,
+        "directoriesOk": true,
+        "apiMarketOk": true,
+        "x402scoutOk": true,
+        "directoriesChannelsOk": false,
+        "directoriesChannelKnownExternalBlockers": [
+          "x402gle external recrawl/audition remains platform-controlled and previously blocked by OpenDexter settlement-side issues.",
+          "APIHub directory-listing check returned 429; current public APIHub listing is discovery-driven and should recrawl owned metadata."
+        ]
+      },
+      "manualChannels": {
+        "apiHub": "Treat https://apihub.io/marketplace/gpt55-x402-agent-tools as the current public APIHub listing. The stale external/x402_55877d4aef1a URL is historical auto-index evidence. Do not store one-time login tokens.",
+        "x402gle": "Keep owned manifests stable. Retry only a single platform audition after Dexter/x402gle recovers, and only if the route quote payTo is GPT55 payTo.",
+        "opendexterAndPaidAuditionChannels": "Self-paid auditions are evidence only and not external revenue. Do not repeat full coverage while platform settlement is blocked."
+      },
+      "nextAction": "Monitor external quote/payment-header traffic on the new premium tools. Do not repeat unchanged IndexNow submissions or count self-paid evidence as real revenue."
     },
     {
       "observedAt": "2026-06-27T08:20:00.000+08:00",
@@ -1666,10 +1695,18 @@
   ],
   "recentUpdates": [
     {
-      "observedAt": "2026-06-27T08:55:00.000+08:00",
-      "type": "sixth-wave-premium-agent-tools-production-pages-sync",
+      "observedAt": "2026-06-27T08:58:00.000+08:00",
+      "type": "sixth-wave-premium-agent-tools-production-pages-indexnow-complete",
       "result": "Production and GitHub Pages now expose the sixth-wave premium GPT-5.5 x402 agent tools: agent data leak containment plan, agent approval workflow compiler, model SLA breach claims pack, MCP asset inventory risk register, cross-chain payment failover playbook, enterprise security questionnaire autofill, customer support refund triage agent, and seller revenue leakage forensics pack.",
-      "nextAction": "Push Pages changes and run one material-change IndexNow submission plus public channel readiness checks. Self-paid coverage for these premium routes requires at least 35.90 USDC for the next single route and is not revenue.",
+      "indexnow": "Main host submitted 229 URLs; Yandex accepted with 202 while api.indexnow.org and Bing kept the known 403 UserForbiddedToAccessSite. GitHub Pages submitted 50 URLs including all sixth-wave Pages briefs; api.indexnow.org and Bing returned 200, Yandex returned 202.",
+      "publicReadiness": {
+        "visibilityOk": true,
+        "directoriesOk": true,
+        "apiMarketOk": true,
+        "x402scoutOk": true,
+        "verifiedWithoutSettle": 0
+      },
+      "nextAction": "Monitor external quote/payment-header traffic on the new premium tools. Self-paid coverage for these premium routes requires at least 35.90 USDC for the next single route and is not revenue.",
       "revenuePolicy": "Only non-self settled x402 payments count as real revenue. Quotes, smoke tests, self-paid auditions, and indexing submissions are evidence only."
     },
     {
