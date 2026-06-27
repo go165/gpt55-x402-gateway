@@ -274,7 +274,7 @@
         "buyer-ready-api-audit",
         "mcp"
       ],
-      "toolCount": 167,
+      "toolCount": 175,
       "execution": "direct_x402_http",
       "premiumAgentCommerceTools": [
         {
@@ -1328,6 +1328,222 @@
             "wallet-spend-governance",
             "high-value-agent"
           ]
+        },
+        {
+          "id": "x402AgentDataLeakContainmentPlan",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-agent-data-leak-containment-plan",
+          "guide": "https://gpt55.558686.xyz/x402/agent-data-leak-containment-plan",
+          "json": "https://gpt55.558686.xyz/x402/agent-data-leak-containment-plan.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-agent-data-leak-containment-plan.html",
+          "price": "$39.90",
+          "amountAtomic": "39900000",
+          "purpose": "Premium incident-response agent that returns PII leak triage, redaction patch set, evidence lockbox, customer notice draft, regulator-ready timeline, and wallet/payment pause policy for x402 agent APIs.",
+          "expectedPaidResultFields": [
+            "dataLeakContainmentPlan",
+            "piiLeakTriageMatrix",
+            "redactionPatchSet",
+            "customerNoticeDraft",
+            "incidentEvidenceLockbox",
+            "paymentPausePolicy"
+          ],
+          "tags": [
+            "agent-data-leak",
+            "pii-containment",
+            "paid-api-incident",
+            "redaction-policy",
+            "customer-notice",
+            "x402-evidence",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402AgentApprovalWorkflowCompiler",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-agent-approval-workflow-compiler",
+          "guide": "https://gpt55.558686.xyz/x402/agent-approval-workflow-compiler",
+          "json": "https://gpt55.558686.xyz/x402/agent-approval-workflow-compiler.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-agent-approval-workflow-compiler.html",
+          "price": "$37.90",
+          "amountAtomic": "37900000",
+          "purpose": "Premium governance agent that returns approval policy JSON, human review queue schema, MCP approval middleware, Flowise approval node, escalation SLA, and audit log contract for x402 spending.",
+          "expectedPaidResultFields": [
+            "approvalWorkflowCompiler",
+            "approvalPolicyJson",
+            "humanReviewQueueSchema",
+            "mcpApprovalMiddleware",
+            "flowiseApprovalNode",
+            "approvalAuditLogSchema"
+          ],
+          "tags": [
+            "agent-approval-workflow",
+            "human-in-the-loop",
+            "mcp-approval",
+            "flowise-approval",
+            "wallet-governance",
+            "x402-spend-control",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402ModelSlaBreachClaimsPack",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-model-sla-breach-claims-pack",
+          "guide": "https://gpt55.558686.xyz/x402/model-sla-breach-claims-pack",
+          "json": "https://gpt55.558686.xyz/x402/model-sla-breach-claims-pack.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-model-sla-breach-claims-pack.html",
+          "price": "$42.90",
+          "amountAtomic": "42900000",
+          "purpose": "Premium procurement agent that returns SLA evidence matrix, claim packet, service credit calculator, supplier remediation plan, benchmark rerun policy, and renewal decision memo.",
+          "expectedPaidResultFields": [
+            "slaBreachClaimsPack",
+            "slaEvidenceMatrix",
+            "claimPacket",
+            "serviceCreditCalculator",
+            "supplierRemediationPlan",
+            "renewalDecisionMemo"
+          ],
+          "tags": [
+            "model-sla",
+            "service-credit",
+            "paid-model-procurement",
+            "quality-evidence",
+            "latency-evidence",
+            "receipt-proof",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402McpAssetInventoryRiskRegister",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-mcp-asset-inventory-risk-register",
+          "guide": "https://gpt55.558686.xyz/x402/mcp-asset-inventory-risk-register",
+          "json": "https://gpt55.558686.xyz/x402/mcp-asset-inventory-risk-register.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-mcp-asset-inventory-risk-register.html",
+          "price": "$35.90",
+          "amountAtomic": "35900000",
+          "purpose": "Premium MCP operations agent that returns tool inventory schema, risk register rows, decommission plan, owner matrix, receipt-scope catalog, and quarterly review cadence.",
+          "expectedPaidResultFields": [
+            "mcpAssetInventoryRiskRegister",
+            "toolInventorySchema",
+            "riskRegisterRows",
+            "decommissionPlan",
+            "ownerMatrix",
+            "receiptScopeCatalog"
+          ],
+          "tags": [
+            "mcp-asset-inventory",
+            "paid-mcp-risk",
+            "tool-governance",
+            "receipt-scope",
+            "decommission-plan",
+            "agent-spend",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402CrossChainPaymentFailoverPlaybook",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-cross-chain-payment-failover-playbook",
+          "guide": "https://gpt55.558686.xyz/x402/cross-chain-payment-failover-playbook",
+          "json": "https://gpt55.558686.xyz/x402/cross-chain-payment-failover-playbook.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-cross-chain-payment-failover-playbook.html",
+          "price": "$44.90",
+          "amountAtomic": "44900000",
+          "purpose": "Premium reliability agent that returns chain failover matrix, liquidity runway plan, facilitator fallback config, retry stop rules, treasury refill procedure, and incident communication template.",
+          "expectedPaidResultFields": [
+            "crossChainPaymentFailoverPlaybook",
+            "chainFailoverMatrix",
+            "liquidityRunwayPlan",
+            "facilitatorFallbackConfig",
+            "retryStopRules",
+            "treasuryRefillProcedure"
+          ],
+          "tags": [
+            "x402-failover",
+            "cross-chain-payments",
+            "facilitator-fallback",
+            "wallet-runway",
+            "liquidity-plan",
+            "double-spend-control",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402EnterpriseSecurityQuestionnaireAutofill",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-enterprise-security-questionnaire-autofill",
+          "guide": "https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill",
+          "json": "https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-enterprise-security-questionnaire-autofill.html",
+          "price": "$49.90",
+          "amountAtomic": "49900000",
+          "purpose": "Premium sales-security agent that returns questionnaire answers, evidence attachment index, exception disclosure table, control mapping, buyer follow-up packet, and redaction-safe response bundle.",
+          "expectedPaidResultFields": [
+            "securityQuestionnaireAutofill",
+            "questionnaireAnswers",
+            "evidenceAttachmentIndex",
+            "exceptionDisclosureTable",
+            "controlMapping",
+            "buyerFollowupPacket"
+          ],
+          "tags": [
+            "security-questionnaire",
+            "enterprise-sales",
+            "x402-vendor-risk",
+            "evidence-attachments",
+            "control-mapping",
+            "secret-redaction",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402CustomerSupportRefundTriageAgent",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-customer-support-refund-triage-agent",
+          "guide": "https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent",
+          "json": "https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-customer-support-refund-triage-agent.html",
+          "price": "$36.90",
+          "amountAtomic": "36900000",
+          "purpose": "Premium support agent that returns refund triage decision, support case timeline, evidence request email, buyer response draft, seller evidence checklist, and escalation decision tree.",
+          "expectedPaidResultFields": [
+            "supportRefundTriageAgent",
+            "refundTriageDecision",
+            "supportCaseTimeline",
+            "evidenceRequestEmail",
+            "buyerResponseDraft",
+            "sellerEvidenceChecklist"
+          ],
+          "tags": [
+            "x402-refund-triage",
+            "customer-support",
+            "receipt-evidence",
+            "dispute-response",
+            "support-automation",
+            "paid-api-delivery",
+            "high-value-agent"
+          ]
+        },
+        {
+          "id": "x402SellerRevenueLeakageForensicsPack",
+          "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-revenue-leakage-forensics-pack",
+          "guide": "https://gpt55.558686.xyz/x402/seller-revenue-leakage-forensics-pack",
+          "json": "https://gpt55.558686.xyz/x402/seller-revenue-leakage-forensics-pack.json",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-seller-revenue-leakage-forensics-pack.html",
+          "price": "$45.90",
+          "amountAtomic": "45900000",
+          "purpose": "Premium seller forensics agent that returns leakage root cause map, route patch queue, settlement recovery forecast, pricing correction memo, channel recrawl checklist, and next-purchase repair map.",
+          "expectedPaidResultFields": [
+            "revenueLeakageForensicsPack",
+            "leakageRootCauseMap",
+            "routePatchQueue",
+            "settlementRecoveryForecast",
+            "pricingCorrectionMemo",
+            "nextPurchaseRepairMap"
+          ],
+          "tags": [
+            "x402-revenue-leakage",
+            "seller-forensics",
+            "quote-to-settle",
+            "verified-gap",
+            "route-patch",
+            "next-purchase",
+            "high-value-agent"
+          ]
         }
       ],
       "x402BuyerPaymentExecutionRunbook": "https://gpt55.558686.xyz/x402/buyer-payment-execution-runbook",
@@ -1609,7 +1825,63 @@
       "x402AgentRunbookComplianceAttestationPackPages": "https://go165.github.io/gpt55-x402-gateway/x402-agent-runbook-compliance-attestation-pack.html",
       "x402AgentRunbookComplianceAttestationPackPrice": "$34.90",
       "x402AgentRunbookComplianceAttestationPackAmountAtomic": "34900000",
-      "x402AgentRunbookComplianceAttestationPackPurpose": "Premium compliance agent that returns attestation checklist, control owner signoff packet, runbook evidence map, test evidence register, exception policy, and renewal cadence for x402 agent operations."
+      "x402AgentRunbookComplianceAttestationPackPurpose": "Premium compliance agent that returns attestation checklist, control owner signoff packet, runbook evidence map, test evidence register, exception policy, and renewal cadence for x402 agent operations.",
+      "x402AgentDataLeakContainmentPlan": "https://gpt55.558686.xyz/x402/agent-data-leak-containment-plan",
+      "x402AgentDataLeakContainmentPlanJson": "https://gpt55.558686.xyz/x402/agent-data-leak-containment-plan.json",
+      "x402AgentDataLeakContainmentPlanPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-agent-data-leak-containment-plan",
+      "x402AgentDataLeakContainmentPlanPages": "https://go165.github.io/gpt55-x402-gateway/x402-agent-data-leak-containment-plan.html",
+      "x402AgentDataLeakContainmentPlanPrice": "$39.90",
+      "x402AgentDataLeakContainmentPlanAmountAtomic": "39900000",
+      "x402AgentDataLeakContainmentPlanPurpose": "Premium incident-response agent that returns PII leak triage, redaction patch set, evidence lockbox, customer notice draft, regulator-ready timeline, and wallet/payment pause policy for x402 agent APIs.",
+      "x402AgentApprovalWorkflowCompiler": "https://gpt55.558686.xyz/x402/agent-approval-workflow-compiler",
+      "x402AgentApprovalWorkflowCompilerJson": "https://gpt55.558686.xyz/x402/agent-approval-workflow-compiler.json",
+      "x402AgentApprovalWorkflowCompilerPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-agent-approval-workflow-compiler",
+      "x402AgentApprovalWorkflowCompilerPages": "https://go165.github.io/gpt55-x402-gateway/x402-agent-approval-workflow-compiler.html",
+      "x402AgentApprovalWorkflowCompilerPrice": "$37.90",
+      "x402AgentApprovalWorkflowCompilerAmountAtomic": "37900000",
+      "x402AgentApprovalWorkflowCompilerPurpose": "Premium governance agent that returns approval policy JSON, human review queue schema, MCP approval middleware, Flowise approval node, escalation SLA, and audit log contract for x402 spending.",
+      "x402ModelSlaBreachClaimsPack": "https://gpt55.558686.xyz/x402/model-sla-breach-claims-pack",
+      "x402ModelSlaBreachClaimsPackJson": "https://gpt55.558686.xyz/x402/model-sla-breach-claims-pack.json",
+      "x402ModelSlaBreachClaimsPackPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-model-sla-breach-claims-pack",
+      "x402ModelSlaBreachClaimsPackPages": "https://go165.github.io/gpt55-x402-gateway/x402-model-sla-breach-claims-pack.html",
+      "x402ModelSlaBreachClaimsPackPrice": "$42.90",
+      "x402ModelSlaBreachClaimsPackAmountAtomic": "42900000",
+      "x402ModelSlaBreachClaimsPackPurpose": "Premium procurement agent that returns SLA evidence matrix, claim packet, service credit calculator, supplier remediation plan, benchmark rerun policy, and renewal decision memo.",
+      "x402McpAssetInventoryRiskRegister": "https://gpt55.558686.xyz/x402/mcp-asset-inventory-risk-register",
+      "x402McpAssetInventoryRiskRegisterJson": "https://gpt55.558686.xyz/x402/mcp-asset-inventory-risk-register.json",
+      "x402McpAssetInventoryRiskRegisterPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-mcp-asset-inventory-risk-register",
+      "x402McpAssetInventoryRiskRegisterPages": "https://go165.github.io/gpt55-x402-gateway/x402-mcp-asset-inventory-risk-register.html",
+      "x402McpAssetInventoryRiskRegisterPrice": "$35.90",
+      "x402McpAssetInventoryRiskRegisterAmountAtomic": "35900000",
+      "x402McpAssetInventoryRiskRegisterPurpose": "Premium MCP operations agent that returns tool inventory schema, risk register rows, decommission plan, owner matrix, receipt-scope catalog, and quarterly review cadence.",
+      "x402CrossChainPaymentFailoverPlaybook": "https://gpt55.558686.xyz/x402/cross-chain-payment-failover-playbook",
+      "x402CrossChainPaymentFailoverPlaybookJson": "https://gpt55.558686.xyz/x402/cross-chain-payment-failover-playbook.json",
+      "x402CrossChainPaymentFailoverPlaybookPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-cross-chain-payment-failover-playbook",
+      "x402CrossChainPaymentFailoverPlaybookPages": "https://go165.github.io/gpt55-x402-gateway/x402-cross-chain-payment-failover-playbook.html",
+      "x402CrossChainPaymentFailoverPlaybookPrice": "$44.90",
+      "x402CrossChainPaymentFailoverPlaybookAmountAtomic": "44900000",
+      "x402CrossChainPaymentFailoverPlaybookPurpose": "Premium reliability agent that returns chain failover matrix, liquidity runway plan, facilitator fallback config, retry stop rules, treasury refill procedure, and incident communication template.",
+      "x402EnterpriseSecurityQuestionnaireAutofill": "https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill",
+      "x402EnterpriseSecurityQuestionnaireAutofillJson": "https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill.json",
+      "x402EnterpriseSecurityQuestionnaireAutofillPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-enterprise-security-questionnaire-autofill",
+      "x402EnterpriseSecurityQuestionnaireAutofillPages": "https://go165.github.io/gpt55-x402-gateway/x402-enterprise-security-questionnaire-autofill.html",
+      "x402EnterpriseSecurityQuestionnaireAutofillPrice": "$49.90",
+      "x402EnterpriseSecurityQuestionnaireAutofillAmountAtomic": "49900000",
+      "x402EnterpriseSecurityQuestionnaireAutofillPurpose": "Premium sales-security agent that returns questionnaire answers, evidence attachment index, exception disclosure table, control mapping, buyer follow-up packet, and redaction-safe response bundle.",
+      "x402CustomerSupportRefundTriageAgent": "https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent",
+      "x402CustomerSupportRefundTriageAgentJson": "https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent.json",
+      "x402CustomerSupportRefundTriageAgentPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-customer-support-refund-triage-agent",
+      "x402CustomerSupportRefundTriageAgentPages": "https://go165.github.io/gpt55-x402-gateway/x402-customer-support-refund-triage-agent.html",
+      "x402CustomerSupportRefundTriageAgentPrice": "$36.90",
+      "x402CustomerSupportRefundTriageAgentAmountAtomic": "36900000",
+      "x402CustomerSupportRefundTriageAgentPurpose": "Premium support agent that returns refund triage decision, support case timeline, evidence request email, buyer response draft, seller evidence checklist, and escalation decision tree.",
+      "x402SellerRevenueLeakageForensicsPack": "https://gpt55.558686.xyz/x402/seller-revenue-leakage-forensics-pack",
+      "x402SellerRevenueLeakageForensicsPackJson": "https://gpt55.558686.xyz/x402/seller-revenue-leakage-forensics-pack.json",
+      "x402SellerRevenueLeakageForensicsPackPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-revenue-leakage-forensics-pack",
+      "x402SellerRevenueLeakageForensicsPackPages": "https://go165.github.io/gpt55-x402-gateway/x402-seller-revenue-leakage-forensics-pack.html",
+      "x402SellerRevenueLeakageForensicsPackPrice": "$45.90",
+      "x402SellerRevenueLeakageForensicsPackAmountAtomic": "45900000",
+      "x402SellerRevenueLeakageForensicsPackPurpose": "Premium seller forensics agent that returns leakage root cause map, route patch queue, settlement recovery forecast, pricing correction memo, channel recrawl checklist, and next-purchase repair map."
     }
   }
 }

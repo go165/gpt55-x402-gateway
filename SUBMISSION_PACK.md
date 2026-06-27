@@ -60,6 +60,14 @@ Use this pack for marketplaces and directories that require a human login, brows
 - Premium Refund Dispute Resolution Playbook: https://gpt55.558686.xyz/v1/paid/x402-refund-dispute-resolution-playbook
 - Premium Model Procurement Benchmark Pack: https://gpt55.558686.xyz/v1/paid/x402-model-procurement-benchmark-pack
 - Premium Agent Runbook Compliance Attestation Pack: https://gpt55.558686.xyz/v1/paid/x402-agent-runbook-compliance-attestation-pack
+- Premium Agent Data Leak Containment Plan: https://gpt55.558686.xyz/v1/paid/x402-agent-data-leak-containment-plan
+- Premium Agent Approval Workflow Compiler: https://gpt55.558686.xyz/v1/paid/x402-agent-approval-workflow-compiler
+- Premium Model SLA Breach Claims Pack: https://gpt55.558686.xyz/v1/paid/x402-model-sla-breach-claims-pack
+- Premium MCP Asset Inventory Risk Register: https://gpt55.558686.xyz/v1/paid/x402-mcp-asset-inventory-risk-register
+- Premium Cross-Chain Payment Failover Playbook: https://gpt55.558686.xyz/v1/paid/x402-cross-chain-payment-failover-playbook
+- Premium Enterprise Security Questionnaire Autofill: https://gpt55.558686.xyz/v1/paid/x402-enterprise-security-questionnaire-autofill
+- Premium Customer Support Refund Triage Agent: https://gpt55.558686.xyz/v1/paid/x402-customer-support-refund-triage-agent
+- Premium Seller Revenue Leakage Forensics Pack: https://gpt55.558686.xyz/v1/paid/x402-seller-revenue-leakage-forensics-pack
 - Pay-to: 0x1f0130669ca6fd02e025a984cc038f139df19a2f
 - Network: Base USDC, eip155:8453
 - Default x402 facilitator: https://facilitator.openx402.ai
@@ -83,7 +91,7 @@ GPT-5.5 x402 Gateway provides an agent payment control plane for buyer-owned x40
 
 GPT-5.5 x402 Gateway exposes public MCP discovery and paid x402 HTTP endpoints for low-cost GPT-5.5 chat, deterministic utilities, wallet signing safety, MCP first-purchase onboarding, AI crawler monetization, approval-risk auditing, x402 prepay trust checks, and merchant-readiness reports. The agent payment control plane gives buyer agents a quote-to-settle path with a local payment policy manifest, spend caps, payTo verification, paid result shapes, and receipt expectations before a buyer-owned wallet opts in to payment. The service does not require buyers to send private keys, seed phrases, custody credentials, accounts, KYC, or seller-side wallet access.
 
-Premium high-value tools are also available for buyers who need executable artifacts rather than generic advice: treasury rebalancing policy (`$12.90`), paid API contract test suite (`$11.90`), MCP revenue share ledger (`$10.90`), wallet key rotation drill (`$8.90`), enterprise buyer onboarding dossier (`$12.90`), model arbitrage router policy (`$9.90`), settlement dispute evidence lockbox (`$8.90`), market data procurement firewall (`$13.90`), buyer payment client implementation sprint (`$14.90`), Flowise payment node blueprint (`$16.90`), MCP enterprise rollout pack (`$18.90`), payment tax invoice reconciliation kit (`$17.90`), SOC2 payment control evidence pack (`$19.90`), private gateway deployment plan (`$24.90`), agent procurement RFP response pack (`$21.90`), and conversion forensics war room (`$15.90`). Each is quote-first x402 on Base USDC and pays only to `0x1f0130669ca6fd02e025a984cc038f139df19a2f`.
+Premium high-value tools are also available for buyers who need executable artifacts rather than generic advice: treasury rebalancing policy (`$12.90`), paid API contract test suite (`$11.90`), MCP revenue share ledger (`$10.90`), wallet key rotation drill (`$8.90`), enterprise buyer onboarding dossier (`$12.90`), model arbitrage router policy (`$9.90`), settlement dispute evidence lockbox (`$8.90`), market data procurement firewall (`$13.90`), buyer payment client implementation sprint (`$14.90`), Flowise payment node blueprint (`$16.90`), MCP enterprise rollout pack (`$18.90`), payment tax invoice reconciliation kit (`$17.90`), SOC2 payment control evidence pack (`$19.90`), private gateway deployment plan (`$24.90`), agent procurement RFP response pack (`$21.90`), conversion forensics war room (`$15.90`), agent data leak containment plan (`$39.90`), agent approval workflow compiler (`$37.90`), model SLA breach claims pack (`$42.90`), MCP asset inventory risk register (`$35.90`), cross-chain payment failover playbook (`$44.90`), enterprise security questionnaire autofill (`$49.90`), customer support refund triage agent (`$36.90`), and seller revenue leakage forensics pack (`$45.90`). Each is quote-first x402 on Base USDC and pays only to `0x1f0130669ca6fd02e025a984cc038f139df19a2f`.
 
 ## Paid Result Contract
 
@@ -154,6 +162,14 @@ x402, x402-payments, agent-payments, payment-control-plane, pay-per-crawl, mcp, 
 - Private gateway deployment plan: $24.90
 - Agent procurement RFP response pack: $21.90
 - Conversion forensics war room: $15.90
+- Agent data leak containment plan: $39.90
+- Agent approval workflow compiler: $37.90
+- Model SLA breach claims pack: $42.90
+- MCP asset inventory risk register: $35.90
+- Cross-chain payment failover playbook: $44.90
+- Enterprise security questionnaire autofill: $49.90
+- Customer support refund triage agent: $36.90
+- Seller revenue leakage forensics pack: $45.90
 
 ## Manual Channel Targets
 

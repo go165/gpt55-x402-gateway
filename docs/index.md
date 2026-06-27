@@ -40,7 +40,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know whether it can execute or must repurchase: open the x402 Receipt-Bound Execution Gate, then run the GitHub receipt-bound example to verify the live quote and buy `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, and `nextPurchaseRequired` only from a buyer-owned x402 client.
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
-- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, Flowise builder, procurement owner, compliance team, or conversion operator that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$34.90`.
+- Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, Flowise builder, procurement owner, compliance team, or conversion operator that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$49.90`.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
 - Wallet buyer evaluating `wallet-signing-safety-pack`: open the standalone Wallet Signing Safety Pack page, then run `npm run wallet-policy:quote` to fetch the live 402 quote and compute a local `paymentPolicyDecision` before any private key or payment is involved.
@@ -208,6 +208,30 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Agent Runbook Compliance Attestation Pack: https://gpt55.558686.xyz/x402/agent-runbook-compliance-attestation-pack
 - x402 Agent Runbook Compliance Attestation Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-runbook-compliance-attestation-pack.html
 - x402 Agent Runbook Compliance Attestation Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-runbook-compliance-attestation-pack
+- x402 Agent Data Leak Containment Plan: https://gpt55.558686.xyz/x402/agent-data-leak-containment-plan
+- x402 Agent Data Leak Containment Plan Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-data-leak-containment-plan.html
+- x402 Agent Data Leak Containment Plan paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-data-leak-containment-plan
+- x402 Agent Approval Workflow Compiler: https://gpt55.558686.xyz/x402/agent-approval-workflow-compiler
+- x402 Agent Approval Workflow Compiler Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-agent-approval-workflow-compiler.html
+- x402 Agent Approval Workflow Compiler paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-agent-approval-workflow-compiler
+- x402 Model SLA Breach Claims Pack: https://gpt55.558686.xyz/x402/model-sla-breach-claims-pack
+- x402 Model SLA Breach Claims Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-model-sla-breach-claims-pack.html
+- x402 Model SLA Breach Claims Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-model-sla-breach-claims-pack
+- x402 MCP Asset Inventory Risk Register: https://gpt55.558686.xyz/x402/mcp-asset-inventory-risk-register
+- x402 MCP Asset Inventory Risk Register Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-mcp-asset-inventory-risk-register.html
+- x402 MCP Asset Inventory Risk Register paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-mcp-asset-inventory-risk-register
+- x402 Cross-Chain Payment Failover Playbook: https://gpt55.558686.xyz/x402/cross-chain-payment-failover-playbook
+- x402 Cross-Chain Payment Failover Playbook Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-cross-chain-payment-failover-playbook.html
+- x402 Cross-Chain Payment Failover Playbook paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-cross-chain-payment-failover-playbook
+- x402 Enterprise Security Questionnaire Autofill: https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill
+- x402 Enterprise Security Questionnaire Autofill Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-enterprise-security-questionnaire-autofill.html
+- x402 Enterprise Security Questionnaire Autofill paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-enterprise-security-questionnaire-autofill
+- x402 Customer Support Refund Triage Agent: https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent
+- x402 Customer Support Refund Triage Agent Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-customer-support-refund-triage-agent.html
+- x402 Customer Support Refund Triage Agent paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-customer-support-refund-triage-agent
+- x402 Seller Revenue Leakage Forensics Pack: https://gpt55.558686.xyz/x402/seller-revenue-leakage-forensics-pack
+- x402 Seller Revenue Leakage Forensics Pack Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-seller-revenue-leakage-forensics-pack.html
+- x402 Seller Revenue Leakage Forensics Pack paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-seller-revenue-leakage-forensics-pack
 - x402 Next Purchase Router Pages brief: https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html
 - x402 Next Purchase Router examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
 - Agent Payment Policy Manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest
