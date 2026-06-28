@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T16:13:00Z",
+  "generatedAt": "2026-06-28T16:20:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -698,6 +698,32 @@
         "Recheck the expected page after processing delay.",
         "Do not resubmit while queued.",
         "If indexed, add the public URL to the submitted evidence list."
+      ]
+    },
+    {
+      "id": "mcpcentral",
+      "priority": "derived",
+      "channelName": "MCPCentral",
+      "targetUrl": "https://mcpcentral.io/",
+      "submissionUrl": "https://mcpcentral.io/api/servers?limit=20&search=gpt55",
+      "status": "active_via_official_registry_health_unknown",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://mcpcentral.io/api/servers?limit=20&search=gpt55",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "xyz.558686.gpt55/token-gateway",
+        "shortDescription": "MCPCentral has ingested GPT55 x402 Gateway from the official MCP Registry.",
+        "longDescription": "MCPCentral API search for gpt55 returned the active server id xyz.558686.gpt55/token-gateway:1.0.0 with source=registry, homepage=https://gpt55.558686.xyz, streamable-http/SSE remotes, GitHub owner go165, and official registry metadata. Health currently reports unknown with errorCode=network, so do not run a duplicate publish; instead investigate scanner compatibility if the status remains stale."
+      },
+      "checklist": [
+        "Recheck MCPCentral health after the next registry/scanner cycle.",
+        "If health remains network, compare its scanner requirements against the public /mcp endpoint.",
+        "Do not run mcp-publisher login or MCPCentral publish while the registry-ingested listing exists."
       ]
     },
     {

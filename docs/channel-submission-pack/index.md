@@ -31,6 +31,7 @@ Current submitted/live channel evidence:
 - Glama: repo metadata pushed at https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/glama.json; waiting for Glama page/index before updating punkpeye PR #7782
 - Awesome Remote MCP Servers: PR https://github.com/jaw9c/awesome-remote-mcp-servers/pull/438
 - MCPRepository: queued valid index request for https://mcprepository.com/go165/gpt55-x402-gateway
+- MCPCentral: active registry-ingested result via https://mcpcentral.io/api/servers?limit=20&search=gpt55; health currently unknown/network
 - mcpservers.org: free form submitted; review pending, optional $39 premium not selected
 - MCP.Directory: repo already submitted; review pending
 - MCP.Pub: queued for editorial review
