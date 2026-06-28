@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T15:49:00Z",
+  "generatedAt": "2026-06-28T16:13:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -430,7 +430,7 @@
       "channelName": "MCP Market",
       "targetUrl": "https://mcpmarket.com/",
       "submissionUrl": "https://mcpmarket.com/submit",
-      "status": "draft_not_submitted",
+      "status": "blocked_vercel_security_checkpoint_manual_required",
       "requiresHumanApprovalBeforeSubmit": true,
       "assets": [
         "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
@@ -440,7 +440,7 @@
       "draft": {
         "title": "GPT55 x402 Gateway MCP Server",
         "shortDescription": "MCP server for GPT55 paid x402 tools, install snippets, and quote-first buyer workflow.",
-        "longDescription": "Submit MCP server metadata with clear install and payment notes after checking current marketplace form rules."
+        "longDescription": "Submit MCP server metadata with clear install and payment notes after checking current marketplace form rules. Browser automation reached a Vercel Security Checkpoint with code 29 on 2026-06-29 Beijing time, so this channel now requires a manual browser/account path rather than scripted submission."
       },
       "checklist": [
         "Confirm required MCP fields.",
@@ -530,8 +530,8 @@
       "channelName": "mcpservers.org",
       "targetUrl": "https://mcpservers.org/",
       "submissionUrl": "https://mcpservers.org/submit",
-      "status": "blocked_needs_verified_contact_email_or_browser_submission",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "submitted_free_form_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://github.com/go165/gpt55-x402-gateway",
         "https://gpt55.558686.xyz/mcp",
@@ -541,12 +541,112 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Remote x402-paid GPT/API and MCP gateway for GPT-5.5 chat, translation, wallet signing safety, and MCP integration packs.",
-        "longDescription": "The site accepts a free listing form with name, description, URL, category, and contact email, plus an optional $39 premium path. The server function returned 403 to non-browser requests. Cloudflare Email Routing lookup did not find a verified 400860 domain email, so free submission is paused until a valid contact email is provided or a browser submission is approved."
+        "longDescription": "Submitted the free listing form in a real browser on 2026-06-29 Beijing time using the Development category and contact email submissions@400860.xyz. The optional $39 Premium Submit checkbox was left unchecked. The success page confirmed that GPT55 x402 Gateway was submitted and will be reviewed within 12 hours, with email notification after approval."
       },
       "checklist": [
-        "Use category development or other if submitting.",
+        "Watch for review/approval email to submissions@400860.xyz.",
         "Do not select the $39 premium option without explicit payment approval.",
-        "Use only a verified contact email."
+        "After approval, capture the public listing URL and add it to the submitted evidence list."
+      ]
+    },
+    {
+      "id": "mcp-directory",
+      "priority": "derived",
+      "channelName": "MCP.Directory",
+      "targetUrl": "https://mcp.directory/",
+      "submissionUrl": "https://mcp.directory/submit",
+      "status": "submitted_pending_review_existing",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Remote x402-paid GPT-5.5 API and MCP gateway for agent payment workflows.",
+        "longDescription": "MCP.Directory accepts a free GitHub-repo based server submission with optional email. A real-browser submission attempt on 2026-06-29 Beijing time returned the site message: This repository has already been submitted. We'll review it soon. Treat as submitted and pending review; do not submit duplicates."
+      },
+      "checklist": [
+        "Recheck for a public MCP.Directory server page after the review window.",
+        "Do not submit the same GitHub repository again while pending.",
+        "If published, capture the listing URL and update docs."
+      ]
+    },
+    {
+      "id": "mcp-pub",
+      "priority": "derived",
+      "channelName": "MCP.Pub",
+      "targetUrl": "https://mcp.pub/",
+      "submissionUrl": "https://mcp.pub/submit/",
+      "status": "submitted_queued_editorial_review",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/mcp"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Public remote MCP and x402 API gateway for GPT55 chat, translate, wallet-safety, buyer shortlist, and MCP integration tools.",
+        "longDescription": "Submitted MCP.Pub's free WPForms intake on 2026-06-29 Beijing time with the public GitHub repo, contact email submissions@400860.xyz, and notes pointing to server.json and the service hub. The form returned: Thanks. The repository has been queued for editorial review."
+      },
+      "checklist": [
+        "Watch for editorial clarification or approval email.",
+        "If published, capture the MCP.Pub listing URL.",
+        "Do not resubmit the same repo unless MCP.Pub asks for changes."
+      ]
+    },
+    {
+      "id": "protodex-mcp-directory",
+      "priority": "derived",
+      "channelName": "Protodex / LuciferForge MCP Directory",
+      "targetUrl": "https://protodex.io/",
+      "submissionUrl": "https://github.com/LuciferForge/mcp-directory/issues/21",
+      "status": "submitted_issue_open",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/LuciferForge/mcp-directory/issues/21",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "Add server: go165/gpt55-x402-gateway",
+        "shortDescription": "GitHub issue requesting Protodex indexing for GPT55 x402 Gateway.",
+        "longDescription": "Created issue #21 in LuciferForge/mcp-directory on 2026-06-29 Beijing time using the repository's README-documented Submit via GitHub Issue path. The issue includes the public repository URL, suggested categories API Integration / AI-LLM / Payments, a short description, and public service metadata URLs."
+      },
+      "checklist": [
+        "Watch issue #21 for maintainer feedback.",
+        "After Protodex indexes the repo, capture the public server page.",
+        "Do not open duplicate Protodex issues."
+      ]
+    },
+    {
+      "id": "mcpdir-dev",
+      "priority": "derived",
+      "channelName": "mcpdir.dev / eL1fe mcpdir",
+      "targetUrl": "https://mcpdir.dev/",
+      "submissionUrl": "https://mcpdir.dev/submit",
+      "status": "unavailable_deployment_paused",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/mcp"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "mcpdir.dev submission candidate once the paused deployment returns.",
+        "longDescription": "The mcpdir.dev submit page returned Vercel 503 DEPLOYMENT_PAUSED on 2026-06-29 Beijing time. No submission was made. The project appears to aggregate from MCP Registry, GitHub topics, Glama, and PulseMCP, so current registry/topic work should help once the service resumes."
+      },
+      "checklist": [
+        "Recheck mcpdir.dev after the deployment is resumed.",
+        "Submit only if the public form is available and the service is not already indexed.",
+        "Do not attempt to bypass the paused deployment."
       ]
     },
     {
