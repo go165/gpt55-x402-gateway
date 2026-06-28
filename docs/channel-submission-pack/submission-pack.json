@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T17:40:00Z",
+  "generatedAt": "2026-06-28T17:50:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -140,7 +140,7 @@
       "channelName": "Coinbase CDP x402 Bazaar",
       "targetUrl": "https://docs.cdp.coinbase.com/x402/bazaar",
       "submissionUrl": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
-      "status": "draft_not_submitted",
+      "status": "blocked_submit_page_403_nonbrowser_manual_required",
       "requiresHumanApprovalBeforeSubmit": true,
       "assets": [
         "https://gpt55.558686.xyz/.well-known/x402",
@@ -405,9 +405,9 @@
       "priority": "P1",
       "channelName": "Agent Payments Stack",
       "targetUrl": "https://agentpaymentsstack.com/",
-      "submissionUrl": "https://agentpaymentsstack.com/",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "submissionUrl": "https://tally.so/r/rjVvd5",
+      "status": "submitted_tally_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/.well-known/x402",
@@ -416,12 +416,12 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Paid API and MCP application layer for agent payments over x402.",
-        "longDescription": "Position as L5 paid API/app layer with x402 payment acceptance, MCP discovery, and buyer payment safety tools."
+        "longDescription": "Submitted the free Agent Payments Stack Tally form on 2026-06-29 Beijing time. Layer selected: L5 Application (what gets bought and why). Status selected: Live. Website URL used the canonical service hub. Metrics/context listed only live public assets and directory submissions, explicitly stating that no external revenue or transaction volume is claimed. The Tally page confirmed: Thanks for completing this form!"
       },
       "checklist": [
-        "Use precise layer positioning.",
-        "Avoid generic GPT gateway copy.",
-        "Submit form only after approval."
+        "Monitor Agent Payments Stack data.json and site search for a published GPT55 entry.",
+        "If accepted, verify layer, status, and description remain factual.",
+        "Do not claim APV, revenue, funding, or transaction volume until real external evidence exists."
       ]
     },
     {
@@ -464,12 +464,12 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Remote MCP server with x402 paid GPT-5.5 and agent-payment tools.",
-        "longDescription": "Prefer registry-based discovery first. If not indexed after the follow-up window, use manual submission material."
+        "longDescription": "Prefer registry-based discovery first. Direct request to https://www.pulsemcp.com/submit returned HTTP 403 from this environment, and a search-page request also returned HTTP 403. No PulseMCP browser form submission was completed. If not indexed after the follow-up window, use manual browser submission material."
       },
       "checklist": [
-        "Check whether registry recrawl already indexed the server.",
+        "Check whether registry recrawl already indexed the server in a normal browser session.",
         "Submit only if absent or stale.",
-        "Avoid duplicate submissions."
+        "Do not bypass 403, buy sponsorship, or use paid placement without exact approval."
       ]
     },
     {
@@ -478,7 +478,7 @@
       "channelName": "Glama MCP Servers",
       "targetUrl": "https://glama.ai/mcp/servers",
       "submissionUrl": "https://glama.ai/mcp/servers",
-      "status": "repo_metadata_pushed_waiting_for_index",
+      "status": "repo_metadata_pushed_waiting_for_index_still_404",
       "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/server.json",
@@ -490,7 +490,7 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Discoverable MCP/x402 gateway for paid agent tools and GPT-5.5 workflows.",
-        "longDescription": "Repository now contains a valid root glama.json with maintainer metadata. GitHub Smoke workflow passed after the commit. Glama public server page still returned 404 immediately after push, so this channel is waiting for Glama crawl/indexing before the punkpeye awesome-mcp PR can add the score badge."
+        "longDescription": "Repository now contains a valid root glama.json with maintainer metadata. GitHub Smoke workflow passed after the commit. Glama public server page and API still returned not_found for go165/gpt55-x402-gateway on the 2026-06-29 Beijing-time recheck, so this channel is still waiting for Glama crawl/indexing before the punkpeye awesome-mcp PR can add the score badge."
       },
       "checklist": [
         "Recheck https://glama.ai/mcp/servers/go165/gpt55-x402-gateway after crawler delay.",

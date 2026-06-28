@@ -51,6 +51,9 @@ Current submitted/live channel evidence:
 - EntRoute: `ai.chat_completion` endpoint submitted; returned HTTP 201 with verification-required ids
 - Floe x402 Directory: official docs found, but PR repo returned 404; email/PR materials prepared, not sent
 - Ontario Protocol: relevant but paid-gated at 0.50 USDC for stored listing; no payment made
+- Agent Payments Stack: free Tally project form submitted as L5 Application; review pending
+- Glama: root `glama.json` still not indexed; public page/API returned not found on recheck
+- PulseMCP: submit/search returned HTTP 403 from this environment; manual browser path still needed
 - Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`
 - AgentFolio: submit API returned HTTP 405; no retry until fixed
 - APIs.io: current Add API form generated a GitHub issue URL whose target repo returned 404; prepared material retained
