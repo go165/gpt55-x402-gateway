@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T16:32:00Z",
+  "generatedAt": "2026-06-28T16:47:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -752,6 +752,155 @@
       ]
     },
     {
+      "id": "agentsai-tools",
+      "priority": "derived",
+      "channelName": "AgentsAI.tools",
+      "targetUrl": "https://agentsai.tools/",
+      "submissionUrl": "https://agentsai.tools/submit",
+      "status": "submitted_review_pending_48h",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first GPT-5.5 API, MCP server, and x402 buyer-safety tools for AI agents.",
+        "longDescription": "Submitted as a platform in Developer Tools with pricing=paid, Open Source checked, Has API checked, and submissions@400860.xyz as the contact. The success page said Submitted and that submissions are reviewed within 48 hours."
+      },
+      "checklist": [
+        "Monitor approval email for the 48 hour review window.",
+        "Search the directory after approval before considering a duplicate submission.",
+        "Keep the service hub and GitHub repo URLs stable."
+      ]
+    },
+    {
+      "id": "pikagent",
+      "priority": "derived",
+      "channelName": "pikagent",
+      "targetUrl": "https://www.pikagent.com/",
+      "submissionUrl": "https://www.pikagent.com/submit",
+      "status": "submitted_review_pending_48h",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Remote MCP and OpenAI-compatible API gateway for GPT55 paid tools.",
+        "longDescription": "Submitted as an MCP Server with category=Coding, pricing=Paid, GitHub repo, service hub URL, and submissions@400860.xyz. The page confirmed Submission received and review within 48 hours."
+      },
+      "checklist": [
+        "Monitor review email and eventual MCP listing URL.",
+        "Do not submit a second AI Agent listing unless maintainers request it.",
+        "If listed, add the public listing URL to this pack."
+      ]
+    },
+    {
+      "id": "ai-agents-gathering",
+      "priority": "derived",
+      "channelName": "AI Agents Gathering",
+      "targetUrl": "https://agentsgathering.ai/",
+      "submissionUrl": "https://agentsgathering.ai/submit",
+      "status": "submitted_review_pending_no_public_id",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/llms.txt"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first GPT55 API, MCP server, and x402 buyer-safety tools for agents.",
+        "longDescription": "Submitted with license model=Paid, category=Coding, GitHub repo, service hub URL, and submissions@400860.xyz. Browser network evidence showed duplicate-name check succeeded and EmailJS send returned HTTP 200 before redirecting to the home page. No public submission id was provided."
+      },
+      "checklist": [
+        "Monitor submissions@400860.xyz for approval/rejection email.",
+        "Search the Coding category after review before retrying.",
+        "Record listing URL only after it is publicly visible."
+      ]
+    },
+    {
+      "id": "aiagents-computer",
+      "priority": "derived",
+      "channelName": "AIAgents.computer",
+      "targetUrl": "https://aiagents.computer/",
+      "submissionUrl": "https://aiagents.computer/list-your-agent",
+      "status": "submitted_free_listing_review_pending_48h",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/apis.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Paid API and remote MCP service for AI agents.",
+        "longDescription": "Submitted through the Free Listing form only, not the paid Verified/Pro/Elite upgrades. The page confirmed Submission Received and review within 48 hours."
+      },
+      "checklist": [
+        "Monitor review email and public listing status.",
+        "Do not purchase Verified, Pro, or Elite upgrades without exact approval.",
+        "If listed, verify the description does not imply fake benchmarks or traffic."
+      ]
+    },
+    {
+      "id": "fushu-register",
+      "priority": "derived",
+      "channelName": "Fushu",
+      "targetUrl": "https://fushu.dev/",
+      "submissionUrl": "https://fushu.dev/register",
+      "status": "blocked_vercel_500_function_invocation_failed",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Agent, tool, and MCP server directory candidate.",
+        "longDescription": "The register page returned Vercel 500 INTERNAL_SERVER_ERROR with FUNCTION_INVOCATION_FAILED before any form could be submitted. Treat as site-side unavailable and do not repeatedly retry."
+      },
+      "checklist": [
+        "Recheck only after a reasonable delay or maintainer notice.",
+        "If the page recovers, submit as MCP Server or Tool with public service hub and GitHub repo.",
+        "Do not hammer the broken endpoint."
+      ]
+    },
+    {
+      "id": "agentfolio",
+      "priority": "derived",
+      "channelName": "AgentFolio",
+      "targetUrl": "https://agentfolio.io/",
+      "submissionUrl": "https://agentfolio.io/submit.html",
+      "status": "blocked_submit_api_405",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+        "https://gpt55.558686.xyz/llms.txt",
+        "https://a2aregistry.org/?agent=5acf7371-c956-40d3-ae37-ea7e0f7d42bb"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "A2A and x402 micropayment agent profile candidate.",
+        "longDescription": "The form was filled with public protocol proof only and explicitly stated that no traffic or settled external revenue was claimed. Submission failed with Network error; browser requests showed POST https://agentfolio.io/api/v1/submit returned HTTP 405. Do not retry until the site fixes the submit API."
+      },
+      "checklist": [
+        "Watch for an updated AgentFolio submit endpoint or maintainer contact.",
+        "Keep revenue fields empty unless real external settled revenue exists.",
+        "Do not fabricate statistics or proof screenshots."
+      ]
+    },
+    {
       "id": "stacka2a",
       "priority": "derived",
       "channelName": "StackA2A",
@@ -1026,22 +1175,23 @@
       "channelName": "APIs.io",
       "targetUrl": "https://apis.io/",
       "submissionUrl": "https://apis.io/add/",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "blocked_prefilled_github_issue_target_404",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/apis.json",
         "https://gpt55.558686.xyz/openapi.json",
-        "https://gpt55.558686.xyz/x402/service"
+        "https://gpt55.558686.xyz/x402/service",
+        "https://apis.io/add/"
       ],
       "draft": {
-        "title": "GPT55 x402 Gateway",
+        "title": "GPT55 x402 Gateway API",
         "shortDescription": "APIs.json and OpenAPI-discoverable paid GPT55/x402 API gateway.",
-        "longDescription": "Submit the APIs.json URL after validating public catalog, OpenAPI, service hub, and route examples."
+        "longDescription": "Filled the APIs.io Add API form with the public APIs.json URL, service hub, provider go165, tags, description, and submissions@400860.xyz. The form opened a prefilled GitHub issue at api-search/network, but GitHub returned Page not found and gh repo view confirmed api-search/network is not accessible. api-evangelist/apis-io is public, but it is not the target named by the current Add form, so no issue was filed there."
       },
       "checklist": [
-        "Validate APIs.json parses.",
-        "Validate OpenAPI parses.",
-        "Do not submit form without approval."
+        "Monitor APIs.io for a repaired submission target or current maintainer instructions.",
+        "Use the prepared copy from this pack if the issue target becomes available.",
+        "Do not file into an unrelated repository unless APIs.io documents it as the current submission path."
       ]
     },
     {

@@ -36,6 +36,13 @@ Current submitted/live channel evidence:
 - Protodex / LuciferForge MCP Directory: issue https://github.com/LuciferForge/mcp-directory/issues/21
 - A2A Registry: registration complete at https://a2aregistry.org/?agent=5acf7371-c956-40d3-ae37-ea7e0f7d42bb
 - StackA2A: submit form blocked by site-side Formspree `YOUR_FORM_ID` misconfiguration; no retry until fixed
+- AgentsAI.tools: submitted; review pending within 48 hours
+- pikagent: submitted as MCP Server; review pending within 48 hours
+- AI Agents Gathering: submitted; EmailJS accepted request, review pending with no public id
+- AIAgents.computer: free listing submitted; review pending within 48 hours
+- Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`
+- AgentFolio: submit API returned HTTP 405; no retry until fixed
+- APIs.io: current Add API form generated a GitHub issue URL whose target repo returned 404; prepared material retained
 - GitHub Pages pack indexed via IndexNow: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 
 Backlog note: `C:\Users\Administrator\channel-backlog.json` is currently not strict JSON, so the P0/P1 list was read with tolerant text extraction.
