@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T15:05:00Z",
+  "generatedAt": "2026-06-28T15:36:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -72,6 +72,7 @@
     "https://gpt55.558686.xyz/insomnia/collection.json",
     "https://gpt55.558686.xyz/hoppscotch/collection.json",
     "https://github.com/go165/gpt55-x402-gateway",
+    "https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/glama.json",
     "https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/",
     "https://go165.github.io/gpt55-x402-gateway/assets/gpt55-x402-logo.png",
     "https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway"
@@ -260,22 +261,23 @@
       "channelName": "MCP.so",
       "targetUrl": "https://mcp.so/",
       "submissionUrl": "https://github.com/chatmcp/mcpso",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "submitted_issue_open_updated",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/server.json",
         "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
-        "https://gpt55.558686.xyz/x402/service"
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/chatmcp/mcpso/issues/2704"
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Remote MCP server for GPT-5.5 x402 paid API tools and buyer payment safety workflows.",
-        "longDescription": "Prepare a GitHub PR or issue entry that links the public server metadata, service hub, and install guide."
+        "longDescription": "Existing mcp.so submission issue #2704 was updated on 2026-06-28 with canonical service hub, priority tools, current registry evidence, ToolSDK PR, Cline issue, TensorBlock PR, and Glama metadata URL."
       },
       "checklist": [
-        "Check repository contribution format before PR.",
-        "Use public URLs only.",
-        "Do not create PR without explicit user approval."
+        "Watch issue #2704 for maintainer feedback.",
+        "Use the service hub as the current buyer entry point.",
+        "Do not open duplicate mcp.so issues."
       ]
     },
     {
@@ -476,22 +478,75 @@
       "channelName": "Glama MCP Servers",
       "targetUrl": "https://glama.ai/mcp/servers",
       "submissionUrl": "https://glama.ai/mcp/servers",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "repo_metadata_pushed_waiting_for_index",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/server.json",
         "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
-        "https://gpt55.558686.xyz/x402/service"
+        "https://gpt55.558686.xyz/x402/service",
+        "https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/glama.json",
+        "https://github.com/go165/gpt55-x402-gateway/actions/runs/28326955703"
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Discoverable MCP/x402 gateway for paid agent tools and GPT-5.5 workflows.",
-        "longDescription": "Use public server metadata and service hub as the source of truth. Verify whether Glama auto-indexes before manual contact."
+        "longDescription": "Repository now contains a valid root glama.json with maintainer metadata. GitHub Smoke workflow passed after the commit. Glama public server page still returned 404 immediately after push, so this channel is waiting for Glama crawl/indexing before the punkpeye awesome-mcp PR can add the score badge."
       },
       "checklist": [
-        "Check auto-index status.",
-        "Prepare metadata-only submission.",
-        "Do not create external listing without approval."
+        "Recheck https://glama.ai/mcp/servers/go165/gpt55-x402-gateway after crawler delay.",
+        "When the page exists, add the Glama score badge to punkpeye/awesome-mcp-servers PR #7782.",
+        "Do not create duplicate Glama submissions."
+      ]
+    },
+    {
+      "id": "tensorblock-mcp-index",
+      "priority": "P1",
+      "channelName": "TensorBlock MCP Index",
+      "targetUrl": "https://mcp-index.tensorblock.co",
+      "submissionUrl": "https://github.com/TensorBlock/awesome-mcp-servers/pull/956",
+      "status": "submitted_pr_open_review_required",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/TensorBlock/awesome-mcp-servers/issues/955",
+        "https://github.com/TensorBlock/awesome-mcp-servers/pull/956",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "Add GPT55 x402 Gateway MCP server",
+        "shortDescription": "TensorBlock-generated docs and metadata PR for GPT55 x402 Gateway.",
+        "longDescription": "Submitted issue #955 using the MCP server issue form. TensorBlock automation created PR #956 with a docs entry in AI & LLM Integration and a structured metadata sidecar. PR is open, mergeable, and waiting for maintainer review."
+      },
+      "checklist": [
+        "Watch PR #956 for maintainer feedback.",
+        "After merge, capture the TensorBlock profile URL and API profile URL.",
+        "Do not open duplicate TensorBlock submissions."
+      ]
+    },
+    {
+      "id": "mcpservers-org",
+      "priority": "P1",
+      "channelName": "mcpservers.org",
+      "targetUrl": "https://mcpservers.org/",
+      "submissionUrl": "https://mcpservers.org/submit",
+      "status": "blocked_needs_verified_contact_email_or_browser_submission",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Remote x402-paid GPT/API and MCP gateway for GPT-5.5 chat, translation, wallet signing safety, and MCP integration packs.",
+        "longDescription": "The site accepts a free listing form with name, description, URL, category, and contact email, plus an optional $39 premium path. The server function returned 403 to non-browser requests. Cloudflare Email Routing lookup did not find a verified 400860 domain email, so free submission is paused until a valid contact email is provided or a browser submission is approved."
+      },
+      "checklist": [
+        "Use category development or other if submitting.",
+        "Do not select the $39 premium option without explicit payment approval.",
+        "Use only a verified contact email."
       ]
     },
     {

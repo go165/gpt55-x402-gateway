@@ -24,6 +24,9 @@ Current submitted/live channel evidence:
 - Official MCP Registry: active search result at https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway
 - Cline MCP Marketplace: issue https://github.com/cline/mcp-marketplace/issues/1902
 - ToolSDK MCP Registry: PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/373
+- TensorBlock MCP Index: issue https://github.com/TensorBlock/awesome-mcp-servers/issues/955 and PR https://github.com/TensorBlock/awesome-mcp-servers/pull/956
+- MCP.so / ChatMCP: existing issue updated at https://github.com/chatmcp/mcpso/issues/2704
+- Glama: repo metadata pushed at https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/glama.json; waiting for Glama page/index before updating punkpeye PR #7782
 - GitHub Pages pack indexed via IndexNow: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 
 Backlog note: `C:\Users\Administrator\channel-backlog.json` is currently not strict JSON, so the P0/P1 list was read with tolerant text extraction.
