@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T18:08:00Z",
+  "generatedAt": "2026-06-28T18:14:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -381,23 +381,31 @@
       "priority": "P1",
       "channelName": "Base Ecosystem",
       "targetUrl": "https://www.base.org/ecosystem",
-      "submissionUrl": "https://github.com/mcsquaredfi/base-ecosystem",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "submissionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSchiaag_jx3u0NvMiTg2sGCKYzc23eUphRAiqyjfPM82Aeanw/viewform",
+      "status": "blocked_required_high_resolution_logo_url_not_public",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
-        "https://gpt55.558686.xyz/projects/558686/",
+        "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/openapi.json",
         "https://github.com/go165/gpt55-x402-gateway"
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
-        "shortDescription": "Base USDC x402 paid GPT-5.5 and agent payment API gateway.",
-        "longDescription": "Prepare ecosystem metadata and logo requirements, but create no PR until editorial fit and review criteria are confirmed."
+        "shortDescription": "Base USDC x402 paid GPT55 and agent payment API gateway.",
+        "longDescription": "Base ecosystem submission path was rechecked on 2026-06-29 Beijing time. The current official Base web repo says ecosystem updates no longer accept PRs and should use a Google Form. The form is reachable without login and asks for Project Name, Project Website/Main URL, Brief Project Description, required high-resolution logo URL, and Primary Category. Submission was paused because the repository logo exists in GitHub contents API but raw.githubusercontent.com returned 404 from this environment, and the production site only exposes a small SVG favicon, not a high-resolution logo URL.",
+        "formFields": {
+          "projectName": "GPT55 x402 Gateway",
+          "projectWebsite": "https://gpt55.558686.xyz/x402/service",
+          "projectDescription": "GPT55 x402 Gateway is a Base USDC x402 paid API and MCP service for OpenAI-compatible chat, translation, wallet signing safety, buyer shortlist, and agent payment integration tools.",
+          "primaryCategory": "AI",
+          "neededLogoUrl": "Public high-resolution PNG or SVG URL required before submission."
+        }
       },
       "checklist": [
-        "Confirm project meets Base ecosystem criteria.",
-        "Prepare short description under the channel limit.",
-        "Do not open PR without approval."
+        "Expose a high-resolution logo under the production domain or a stable public CDN URL.",
+        "Return to the Base Google Form and submit the prepared fields after the logo URL returns HTTP 200.",
+        "Do not use the low-resolution favicon as the required high-resolution logo."
       ]
     },
     {

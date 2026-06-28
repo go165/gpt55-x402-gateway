@@ -57,6 +57,7 @@ Current submitted/live channel evidence:
 - AgentRolodex: register/home page returned a server-side application error with digest `3227098399`; no submission possible until the site recovers.
 - MCPera: free form was filled, but the submit alert stated it was only a front-end placeholder and would be sent to the server in a real implementation; not counted as submitted.
 - AI or Die MCP Directory: submit path is a `mailto:hello@aiordie.com?subject=MCP Server Submission`; email draft prepared, not sent without approval.
+- Base Ecosystem: official repo says the ecosystem list no longer accepts PRs and uses a Google Form; form was opened, but submission paused because the required high-resolution logo URL is not yet publicly reachable.
 - Glama: root `glama.json` still not indexed; public page/API returned not found on recheck
 - PulseMCP: submit/search returned HTTP 403 from this environment; manual browser path still needed
 - Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`
