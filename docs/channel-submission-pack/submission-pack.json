@@ -642,6 +642,31 @@
       ]
     },
     {
+      "id": "appcypher-awesome-mcp-servers",
+      "priority": "P1",
+      "channelName": "appcypher/awesome-mcp-servers",
+      "targetUrl": "https://github.com/appcypher/awesome-mcp-servers",
+      "submissionUrl": "https://github.com/go165/appcypher-awesome-mcp-servers/tree/add-gpt55-x402-gateway-20260628",
+      "status": "branch_prepared_pr_create_blocked",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/go165/appcypher-awesome-mcp-servers/tree/add-gpt55-x402-gateway-20260628",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway"
+      ],
+      "draft": {
+        "title": "Add GPT55 x402 Gateway",
+        "shortDescription": "Add GPT55 x402 Gateway to the Aggregators section.",
+        "longDescription": "Prepared a one-line README addition on the correct appcypher fork branch. GitHub compare shows one README.md commit ahead, but both gh GraphQL and REST PR creation were blocked for the current account/token path."
+      },
+      "checklist": [
+        "Use the prepared branch if manual PR creation is possible in the browser.",
+        "Do not create duplicate branches or issues.",
+        "If maintainers do not accept commercial x402 services, drop this channel."
+      ]
+    },
+    {
       "id": "claude-connectors-directory",
       "priority": "P0",
       "channelName": "Claude Connectors Directory",
