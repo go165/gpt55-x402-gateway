@@ -10,6 +10,9 @@ Target channels prepared:
 - x402-list.com: https://x402-list.com/submit - submitted, probe found 1 valid endpoint
 - agent-tools.cloud: https://agent-tools.cloud/ - existing listing active, health ok
 - 402.ad: https://402.ad/submit - free form filled, blocked by Quick verification after submit click
+- EntRoute: https://api.entroute.com/submit - chat-completions endpoint submitted, verification required
+- Floe x402 Directory: https://floe-labs.gitbook.io/docs/core-concepts/x402-directory/submit.md - PR repo currently 404; email material prepared only
+- Ontario Protocol: https://ontarioprotocol.com/listings - paid stored listing costs 0.50 USDC; no payment made
 - Signal402: https://www.signal402.com/register - paid-gated; do not spend without approval
 - Agentic.Market: https://agentic.market/ - submit path still to confirm
 - x402.direct: https://x402.direct/docs

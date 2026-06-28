@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T17:20:00Z",
+  "generatedAt": "2026-06-28T17:40:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -1194,6 +1194,81 @@
         "Complete the visible Quick verification manually if the user wants the free form finalized.",
         "Do not use paid programmatic 402.ad submission without exact route and amount approval.",
         "After verification, record any success page or listing URL before retrying elsewhere."
+      ]
+    },
+    {
+      "id": "entroute-submit",
+      "priority": "derived",
+      "channelName": "EntRoute",
+      "targetUrl": "https://entroute.com/",
+      "submissionUrl": "https://api.entroute.com/submit",
+      "status": "submitted_chat_completion_requires_verification",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://entroute.com/docs/api",
+        "https://api.entroute.com/capabilities",
+        "https://gpt55.558686.xyz/v1/chat/completions",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "EntRoute endpoint submission for GPT55 x402 chat completions.",
+        "longDescription": "Submitted https://gpt55.558686.xyz/v1/chat/completions to EntRoute POST /submit with capability_id=ai.chat_completion, provider_name=GPT55 x402 Gateway, contact_email=submissions@400860.xyz, and price_per_call=0.01. EntRoute returned HTTP 201 with submission_id=c87c81b8-fec6-4296-91b3-4c70ff454d10, claim_id=2d550831-2a54-4c08-bd5d-b2e5381b9522, and a verification-required status. A second attempt for https://gpt55.558686.xyz/v1/tools/translate with capability_id=translate.text returned HTTP 500 with an empty body, so no retry loop was run."
+      },
+      "checklist": [
+        "Preserve submission_id c87c81b8-fec6-4296-91b3-4c70ff454d10 and claim_id 2d550831-2a54-4c08-bd5d-b2e5381b9522 for follow-up.",
+        "If EntRoute requires DNS TXT claim verification, add the requested record only after reviewing the exact record name and value.",
+        "Do not repeatedly resubmit the translate endpoint while the API returns HTTP 500."
+      ]
+    },
+    {
+      "id": "floe-x402-directory",
+      "priority": "derived",
+      "channelName": "Floe x402 Directory",
+      "targetUrl": "https://floe-labs.gitbook.io/docs/core-concepts/x402-directory",
+      "submissionUrl": "https://floe-labs.gitbook.io/docs/core-concepts/x402-directory/submit.md",
+      "status": "submission_material_prepared_repo_404_email_requires_approval",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://floe-labs.gitbook.io/docs/core-concepts/x402-directory/submit.md",
+        "https://gpt55.558686.xyz/v1/x402-ping",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway for Floe directory",
+        "shortDescription": "Base USDC x402 endpoint for GPT55 quote-first API discovery.",
+        "longDescription": "Floe's Submit an API page says the recommended path is a PR to github.com/Floe-Labs/floe-labs-docs adding x402-directory/entries/your-api-name.json, or an email to hello@floelabs.xyz with endpoint URL, provider name, pricing, and description. The documented GitHub repo currently returns 404 through GitHub REST from this environment, so no PR was opened. Email contact material is prepared but not sent."
+      },
+      "checklist": [
+        "If the Floe docs repo becomes accessible, add an entry JSON matching x402-directory/schema.json and open a small PR.",
+        "If using email instead, send only one concise message to hello@floelabs.xyz after user approval.",
+        "Use endpoint https://gpt55.558686.xyz/v1/x402-ping, provider GPT55 / 558686, Base USDC pricing, and public metadata links."
+      ]
+    },
+    {
+      "id": "ontario-protocol-listings",
+      "priority": "derived",
+      "channelName": "Ontario Protocol Listings",
+      "targetUrl": "https://ontarioprotocol.com/listings",
+      "submissionUrl": "https://ontarioprotocol.com/api/x402/list-service",
+      "status": "blocked_paid_listing_0_50_usdc_free_validate_available",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://ontarioprotocol.com/listings",
+        "https://gpt55.558686.xyz/v1/x402-ping",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Third-party x402 service listing candidate for Ontario Protocol.",
+        "longDescription": "Ontario Protocol documents a paid List a Third-Party x402 Service endpoint at POST /api/x402/list-service with a 0.50 USDC listing fee. It also exposes free validation and sandbox rehearsal paths that do not store a listing. No paid listing call, wallet signature, or settlement was attempted."
+      },
+      "checklist": [
+        "Use the free validator only for payload quality checks; it does not create a listing.",
+        "Ask for exact approval before any 0.50 USDC x402 listing payment.",
+        "Use owner_contact=submissions@400860.xyz and endpoint=https://gpt55.558686.xyz/v1/x402-ping if approved."
       ]
     },
     {
