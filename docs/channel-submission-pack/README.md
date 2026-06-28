@@ -1,6 +1,8 @@
 # GPT55 Channel Submission Pack
 
-Draft only. Do not submit, post, pay, create issues, open PRs, or publish any external listing from this pack without explicit approval.
+Status tracker and reusable submission material for GPT55 discovery channels.
+
+External directory PRs/issues may be created when they are relevant, truthful, and non-spam. Paid submissions, wallet signatures, listing fees, private portals, and credentialed dashboard actions still require exact route/action/amount approval.
 
 Canonical service hub: https://gpt55.558686.xyz/x402/service
 
@@ -12,7 +14,16 @@ This directory contains approval-gated submission material for GPT55 / 558686 x4
 - llms surfaces: https://gpt55.558686.xyz/llms.txt and https://gpt55.558686.xyz/llms-full.txt
 - MCP server metadata: https://gpt55.558686.xyz/server.json and https://gpt55.558686.xyz/.well-known/mcp/server-card.json
 - API catalogs: https://gpt55.558686.xyz/tools.json and https://gpt55.558686.xyz/apis.json
+- GitHub Pages submission pack: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
+- Marketplace logo: https://go165.github.io/gpt55-x402-gateway/assets/gpt55-x402-logo.png
 
 Use `submission-pack.json` as the source of truth for channel IDs, draft copy, assets, and approval gates.
+
+Current submitted/live channel evidence:
+
+- Official MCP Registry: active search result at https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway
+- Cline MCP Marketplace: issue https://github.com/cline/mcp-marketplace/issues/1902
+- ToolSDK MCP Registry: PR https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/373
+- GitHub Pages pack indexed via IndexNow: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 
 Backlog note: `C:\Users\Administrator\channel-backlog.json` is currently not strict JSON, so the P0/P1 list was read with tolerant text extraction.

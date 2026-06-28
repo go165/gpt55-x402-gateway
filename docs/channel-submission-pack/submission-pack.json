@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v1",
-  "status": "draft_not_submitted",
-  "generatedAt": "2026-06-28T00:00:00Z",
+  "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
+  "status": "active_status_tracker",
+  "generatedAt": "2026-06-28T15:05:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -19,12 +19,13 @@
     ]
   },
   "guardrails": {
-    "approvalRequiredBeforeExternalWrite": true,
+    "approvalRequiredBeforeExternalWrite": false,
     "noFakeTraffic": true,
     "noPaymentByDefault": true,
     "noSecrets": true,
     "notes": [
-      "Draft only. Do not submit, post, pay, comment, vote, or create PRs without explicit user approval.",
+      "External directory PRs/issues may be created under the current operator authorization when they are relevant, truthful, and non-spam.",
+      "Paid submissions, wallet signatures, listing fees, private portals, and credentialed dashboard actions still require exact route/action/amount approval.",
       "Use only public URLs and public documentation. Do not include private keys, bearer tokens, API keys, .secrets content, one-time login links, or payment private keys.",
       "Quote probes and self-pay tests are diagnostic only and do not count as real external revenue."
     ]
@@ -70,7 +71,10 @@
     "https://gpt55.558686.xyz/postman/collection.json",
     "https://gpt55.558686.xyz/insomnia/collection.json",
     "https://gpt55.558686.xyz/hoppscotch/collection.json",
-    "https://github.com/go165/gpt55-x402-gateway"
+    "https://github.com/go165/gpt55-x402-gateway",
+    "https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/",
+    "https://go165.github.io/gpt55-x402-gateway/assets/gpt55-x402-logo.png",
+    "https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway"
   ],
   "priorityTools": [
     {
@@ -111,8 +115,8 @@
       "channelName": "x402scan Add Your API",
       "targetUrl": "https://www.x402scan.com/",
       "submissionUrl": "https://www.x402scan.com/resources/register",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "active_in_registry",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/.well-known/x402",
         "https://gpt55.558686.xyz/directory-submission.json",
@@ -212,17 +216,18 @@
       "assets": [
         "https://gpt55.558686.xyz/server.json",
         "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
-        "https://github.com/go165/gpt55-x402-gateway"
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway"
       ],
       "draft": {
         "title": "xyz.558686.gpt55/token-gateway",
         "shortDescription": "Remote MCP/x402 gateway for GPT55 paid tools and quote-first buyer workflows.",
-        "longDescription": "Prepare server.json, namespace ownership proof, repository metadata, and remote MCP transport evidence before using mcp-publisher."
+        "longDescription": "Registry API search returns the GPT55 server as active with streamable HTTP and SSE remotes, repository metadata, and x402 publisher-provided metadata."
       },
       "checklist": [
-        "Validate server.json against the official schema.",
-        "Confirm namespace authentication method before publishing.",
-        "Do not publish with placeholder package, auth, or transport metadata."
+        "Monitor registry entry freshness against live server.json.",
+        "Publish an update only when metadata materially changes.",
+        "Do not run wallet or paid tests for registry vanity metrics."
       ]
     },
     {
@@ -591,22 +596,49 @@
       "channelName": "Cline MCP Marketplace",
       "targetUrl": "https://github.com/cline/mcp-marketplace",
       "submissionUrl": "https://github.com/cline/mcp-marketplace/issues/new?template=mcp-server-submission.yml",
-      "status": "draft_not_submitted",
-      "requiresHumanApprovalBeforeSubmit": true,
+      "status": "submitted_issue_open",
+      "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/llms-install.md",
         "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
-        "https://gpt55.558686.xyz/server.json"
+        "https://gpt55.558686.xyz/server.json",
+        "https://go165.github.io/gpt55-x402-gateway/assets/gpt55-x402-logo.png",
+        "https://github.com/cline/mcp-marketplace/issues/1902"
       ],
       "draft": {
         "title": "Submit GPT55 x402 Gateway MCP server",
         "shortDescription": "Remote MCP server for GPT55 x402 paid tools, quote-first payment docs, and public install guide.",
-        "longDescription": "Open an issue only after reviewing the draft in cline-mcp-marketplace-issue.md and confirming current template fields."
+        "longDescription": "Submitted issue #1902 with public repository URL, 400x400 logo, install guide, MCP metadata, and smoke evidence."
       },
       "checklist": [
-        "Use the generated issue draft.",
-        "Confirm install guide works from Cline.",
-        "Do not open issue without approval."
+        "Watch issue #1902 for maintainer feedback.",
+        "Update logo or install guide if Cline requests changes.",
+        "Do not post duplicate submissions."
+      ]
+    },
+    {
+      "id": "toolsdk-mcp-registry",
+      "priority": "P0",
+      "channelName": "ToolSDK MCP Registry",
+      "targetUrl": "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
+      "submissionUrl": "https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/373",
+      "status": "submitted_pr_open_ci_passing",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/373",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/llms-install.md",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "Add GPT55 x402 Gateway MCP server",
+        "shortDescription": "Remote MCP registry JSON for GPT55 x402 Gateway with a streamable HTTP endpoint.",
+        "longDescription": "Submitted a single JSON file under packages/aggregators with repository, install guide, MIT license, empty env, and streamable-http remote. ToolSDK CI Package Schema Check and Biome Check passed."
+      },
+      "checklist": [
+        "Watch PR #373 for maintainer feedback.",
+        "Keep remote MCP endpoint and install guide stable.",
+        "Do not open duplicate PRs."
       ]
     },
     {

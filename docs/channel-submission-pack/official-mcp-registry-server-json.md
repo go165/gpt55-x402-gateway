@@ -1,8 +1,15 @@
-# Official MCP Registry Server JSON Prep
+# Official MCP Registry Status
 
-Draft only. Do not submit to the registry or run `mcp-publisher publish` without explicit approval.
+Current status: active in the Official MCP Registry.
 
 Canonical service hub: https://gpt55.558686.xyz/x402/service
+
+Registry evidence:
+
+- Search URL: https://registry.modelcontextprotocol.io/v0.1/servers?search=xyz.558686.gpt55%2Ftoken-gateway
+- Registry name: `xyz.558686.gpt55/token-gateway`
+- Status observed: `active`
+- Remotes observed: `https://gpt55.558686.xyz/mcp` and `https://gpt55.558686.xyz/mcp/sse`
 
 Prepared assets:
 
@@ -16,16 +23,15 @@ Registry target:
 - Quickstart: https://modelcontextprotocol.io/registry/quickstart
 - Registry: https://registry.modelcontextprotocol.io/
 
-Draft registry positioning:
+Registry positioning:
 
 Name: xyz.558686.gpt55/token-gateway
 
 Description: Remote MCP/x402 gateway for GPT55 paid tools, quote-first buyer workflows, and OpenAI-compatible GPT-5.5 utility endpoints.
 
-Checklist:
+Maintenance checklist:
 
-- Validate server JSON against the current MCP registry schema.
-- Confirm namespace ownership and authentication method.
-- Confirm remote transport and package metadata are not placeholders.
-- Confirm install instructions include no secrets.
-- Do not publish until the user approves the exact registry action.
+- Keep the registry entry aligned with live `server.json`.
+- Publish an update only when metadata materially changes.
+- Do not run wallet payments or paid tests for registry vanity metrics.
+- Keep install instructions secret-free.

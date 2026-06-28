@@ -9,6 +9,14 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/toolsdk-mcp-registry-pr.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://go165.github.io/gpt55-x402-gateway/assets/gpt55-x402-logo.png</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html</loc>
     <priority>0.9</priority>
   </url>
