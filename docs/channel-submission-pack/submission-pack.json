@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T15:36:00Z",
+  "generatedAt": "2026-06-28T15:45:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -547,6 +547,32 @@
         "Use category development or other if submitting.",
         "Do not select the $39 premium option without explicit payment approval.",
         "Use only a verified contact email."
+      ]
+    },
+    {
+      "id": "awesome-remote-mcp-servers",
+      "priority": "P1",
+      "channelName": "Awesome Remote MCP Servers",
+      "targetUrl": "https://github.com/jaw9c/awesome-remote-mcp-servers",
+      "submissionUrl": "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/438",
+      "status": "submitted_pr_open_mergeable",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/438",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "Add GPT55 x402 Gateway",
+        "shortDescription": "Remote MCP server table entry under Payments with Open / x402 auth.",
+        "longDescription": "Submitted a one-line README table entry for the public remote MCP endpoint. PR #438 is open, mergeable, and has no failing checks. The PR body explicitly discloses that discovery/introspection is open while paid execution uses explicit quote-first x402 Base USDC, not OAuth."
+      },
+      "checklist": [
+        "Watch PR #438 for maintainer feedback.",
+        "If maintainers require OAuth-only entries, accept rejection and keep this as a prepared-but-not-accepted channel.",
+        "Do not open duplicate PRs."
       ]
     },
     {
