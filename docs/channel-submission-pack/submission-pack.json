@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T17:50:00Z",
+  "generatedAt": "2026-06-28T17:55:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -1023,6 +1023,55 @@
         "Do not retry until StackA2A fixes the Formspree form id or publishes another submit path.",
         "If fixed, use repository URL, agent-card URL, Infrastructure category, Custom Framework, TypeScript, and public service hub description.",
         "Do not bypass or scrape around the broken form."
+      ]
+    },
+    {
+      "id": "agentrolodex",
+      "priority": "derived",
+      "channelName": "AgentRolodex",
+      "targetUrl": "https://agentrolodex.com/",
+      "submissionUrl": "https://agentrolodex.com/register",
+      "status": "blocked_site_server_side_application_error",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "A2A agent card and x402 service hub for paid GPT55 tools.",
+        "longDescription": "AgentRolodex was opened in browser on 2026-06-29 Beijing time. The site returned a server-side application error on the home/register flow with digest 3227098399, so no free registration form could be submitted."
+      },
+      "checklist": [
+        "Retry only after https://agentrolodex.com/ and /register load normally.",
+        "Use the public agent-card URL, type service if offered, openness open or approval, and platform custom.",
+        "Do not bypass site errors or create duplicate listings."
+      ]
+    },
+    {
+      "id": "agenstry",
+      "priority": "derived",
+      "channelName": "Agenstry",
+      "targetUrl": "https://agenstry.com/",
+      "submissionUrl": "https://agenstry.com/submit",
+      "status": "blocked_agent_card_too_large_then_github_fetch_404_or_rate_limited",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+        "https://gpt55.558686.xyz/tools.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "A2A, MCP, and x402 service hub for paid GPT55 agent tools.",
+        "longDescription": "Agenstry free submit was tested on 2026-06-29 Beijing time. The A2A agent URL submission for https://gpt55.558686.xyz/.well-known/agent-card.json was rejected with UnsafeUrlError: response body exceeds 262144 bytes. A follow-up GitHub repo submission for https://github.com/go165/gpt55-x402-gateway was tried once and returned: GitHub returned 404 - repo not found or rate-limited. Beijing source now contains a compact agent-card implementation and regression test, but production was not restarted under the no-restart constraint."
+      },
+      "checklist": [
+        "After a safe deploy/restart window, verify live agent-card body is below 262144 bytes.",
+        "Retry Agenstry A2A agent-card submission once with https://gpt55.558686.xyz/.well-known/agent-card.json.",
+        "Do not repeatedly resubmit the same failing URL; same resource resubmission is documented as a no-op."
       ]
     },
     {
