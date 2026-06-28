@@ -34,6 +34,8 @@ Current submitted/live channel evidence:
 - MCP.Directory: repo already submitted; review pending
 - MCP.Pub: queued for editorial review
 - Protodex / LuciferForge MCP Directory: issue https://github.com/LuciferForge/mcp-directory/issues/21
+- A2A Registry: registration complete at https://a2aregistry.org/?agent=5acf7371-c956-40d3-ae37-ea7e0f7d42bb
+- StackA2A: submit form blocked by site-side Formspree `YOUR_FORM_ID` misconfiguration; no retry until fixed
 - GitHub Pages pack indexed via IndexNow: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 
 Backlog note: `C:\Users\Administrator\channel-backlog.json` is currently not strict JSON, so the P0/P1 list was read with tolerant text extraction.

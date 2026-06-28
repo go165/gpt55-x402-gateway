@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T16:20:00Z",
+  "generatedAt": "2026-06-28T16:32:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -724,6 +724,56 @@
         "Recheck MCPCentral health after the next registry/scanner cycle.",
         "If health remains network, compare its scanner requirements against the public /mcp endpoint.",
         "Do not run mcp-publisher login or MCPCentral publish while the registry-ingested listing exists."
+      ]
+    },
+    {
+      "id": "a2a-registry",
+      "priority": "derived",
+      "channelName": "A2A Registry",
+      "targetUrl": "https://a2aregistry.org/",
+      "submissionUrl": "https://a2aregistry.org/",
+      "status": "registration_complete_live",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://a2aregistry.org/?agent=5acf7371-c956-40d3-ae37-ea7e0f7d42bb",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "A2A-discoverable paid API hub for GPT55 x402 tools and MCP buyer workflows.",
+        "longDescription": "Submitted the public agent card URL and received REGISTRATION_COMPLETE. The live registry agent id is 5acf7371-c956-40d3-ae37-ea7e0f7d42bb, with the service hub as the buyer entry point."
+      },
+      "checklist": [
+        "Monitor the registry detail page for crawl freshness and health changes.",
+        "Keep agent-card.json aligned with service hub, OpenAPI, and x402 discovery.",
+        "Do not create duplicate A2A Registry entries."
+      ]
+    },
+    {
+      "id": "stacka2a",
+      "priority": "derived",
+      "channelName": "StackA2A",
+      "targetUrl": "https://stacka2a.com/",
+      "submissionUrl": "https://stacka2a.com/submit",
+      "status": "blocked_broken_formspree_form",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "A2A and x402 service hub for paid GPT55 tools.",
+        "longDescription": "Browser form submission redirected to https://formspree.io/f/YOUR_FORM_ID and Formspree returned Form not found. Treat StackA2A as blocked by a site-side form configuration issue until the submit endpoint is repaired."
+      },
+      "checklist": [
+        "Do not retry until StackA2A fixes the Formspree form id or publishes another submit path.",
+        "If a maintainer contact appears, send only the public agent-card and service hub links.",
+        "Do not bypass or scrape around the broken form."
       ]
     },
     {
