@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T17:00:00Z",
+  "generatedAt": "2026-06-28T17:20:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -1119,6 +1119,81 @@
         "Check whether x402.direct already indexes GPT55.",
         "Do not pay for search/listing without approval.",
         "Keep metadata aligned with public x402 discovery."
+      ]
+    },
+    {
+      "id": "x402-list-com",
+      "priority": "derived",
+      "channelName": "x402-list.com",
+      "targetUrl": "https://x402-list.com/",
+      "submissionUrl": "https://x402-list.com/submit",
+      "status": "submitted_probe_found_1_valid_endpoint",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/v1/x402-ping",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first GPT55 x402 API with a public Base USDC canary endpoint.",
+        "longDescription": "Submitted the public base URL https://gpt55.558686.xyz and endpoint path /v1/x402-ping through x402-list.com. The submit page returned https://x402-list.com/submit?success=1&found=1 and displayed: Submission received. Probe found 1 valid endpoint(s). No payment, wallet signature, fake traffic, or duplicate listing action was used."
+      },
+      "checklist": [
+        "Monitor x402-list.com search/listing pages for the eventual public listing URL.",
+        "Keep /v1/x402-ping returning a valid HTTP 402 quote for unpaid requests.",
+        "Do not resubmit unless the directory loses the entry or maintainers request updated metadata."
+      ]
+    },
+    {
+      "id": "agent-tools-cloud",
+      "priority": "derived",
+      "channelName": "agent-tools.cloud",
+      "targetUrl": "https://agent-tools.cloud/",
+      "submissionUrl": "https://agent-tools.cloud/",
+      "status": "active_existing_listing_health_ok",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://agent-tools.cloud/api/v1/search?q=gpt55",
+        "https://agent-tools.cloud/api/v1/services/gpt55-558686-xyz-gpt55-x402-wallet-safety-and-mer",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Wallet Safety and Merchant Readiness",
+        "shortDescription": "Existing agent-tools.cloud listing for GPT55 x402 wallet safety and merchant readiness.",
+        "longDescription": "The submit flow returned Already in the directory. The public API search https://agent-tools.cloud/api/v1/search?q=gpt55 confirmed an active existing listing with health=ok and service_card_url=/api/v1/services/gpt55-558686-xyz-gpt55-x402-wallet-safety-and-mer. No duplicate submission was created."
+      },
+      "checklist": [
+        "Use the existing service card URL as the directory proof.",
+        "Recheck only when service metadata materially changes.",
+        "Do not create duplicate agent-tools.cloud listings."
+      ]
+    },
+    {
+      "id": "402-ad",
+      "priority": "derived",
+      "channelName": "402.ad",
+      "targetUrl": "https://402.ad/",
+      "submissionUrl": "https://402.ad/submit",
+      "status": "blocked_human_verification_required_after_free_form_submit",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/v1/x402-ping",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "x402 API entry using the public /v1/x402-ping canary endpoint.",
+        "longDescription": "Filled the free 402.ad website submission form as x402 API with endpoint https://gpt55.558686.xyz/v1/x402-ping, Human Developer usage, search term gpt55 x402, organization GPT55 / 558686, contact submissions@400860.xyz, and public metadata links. After clicking Submit for Review, the page disabled fields and showed Submitting..., then displayed a Quick verification dialog. No captcha bypass, paid POST /v1/submit, wallet signature, or $0.10 x402 programmatic submission was attempted."
+      },
+      "checklist": [
+        "Complete the visible Quick verification manually if the user wants the free form finalized.",
+        "Do not use paid programmatic 402.ad submission without exact route and amount approval.",
+        "After verification, record any success page or listing URL before retrying elsewhere."
       ]
     },
     {

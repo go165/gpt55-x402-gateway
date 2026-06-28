@@ -45,6 +45,9 @@ Current submitted/live channel evidence:
 - AI Agents Buzz: submitted via `/submit/thanks/`; review pending
 - AgentsIndex.ai: free form redirects to magic-link login before publish; prepared but not completed
 - a2alist.ai: blocked by $0.99 USDC x402 wallet signature requirement; no payment made
+- x402-list.com: submitted successfully; probe found 1 valid endpoint for `/v1/x402-ping`
+- agent-tools.cloud: existing active listing confirmed via API search; health `ok`
+- 402.ad: free x402 API form filled and submit attempted, then blocked by Quick verification; no paid programmatic submission used
 - Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`
 - AgentFolio: submit API returned HTTP 405; no retry until fixed
 - APIs.io: current Add API form generated a GitHub issue URL whose target repo returned 404; prepared material retained

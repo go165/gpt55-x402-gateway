@@ -1,14 +1,17 @@
 # x402 Directory Checklist
 
-Draft only. Do not submit, pay, or trigger directory writes without explicit approval.
+Status tracker for x402-specific directory work. Free, truthful website submissions may be completed under the current operator authorization. Paid submissions, wallet signatures, listing fees, private portals, credentialed dashboards, or x402 programmatic paid submit calls still require exact route/action/amount approval.
 
 Canonical service hub: https://gpt55.558686.xyz/x402/service
 
 Target channels prepared:
 
-- x402scan: https://www.x402scan.com/resources/register
-- Signal402: https://www.signal402.com/register
-- Agentic.Market: https://agentic.market/
+- x402scan: https://www.x402scan.com/resources/register - active in registry
+- x402-list.com: https://x402-list.com/submit - submitted, probe found 1 valid endpoint
+- agent-tools.cloud: https://agent-tools.cloud/ - existing listing active, health ok
+- 402.ad: https://402.ad/submit - free form filled, blocked by Quick verification after submit click
+- Signal402: https://www.signal402.com/register - paid-gated; do not spend without approval
+- Agentic.Market: https://agentic.market/ - submit path still to confirm
 - x402.direct: https://x402.direct/docs
 - Coinbase CDP x402 Bazaar: https://docs.cdp.coinbase.com/x402/bazaar
 - Binance B402 Bazaar: https://developers.binance.com/docs/onchainpay-x402/b402-bazaar
