@@ -4,15 +4,27 @@ Use this pack for marketplaces and directories that require a human login, brows
 
 ## Primary Product
 
-- Name: GPT-5.5 x402 Agent Payment Control Plane
+- Name: GPT55 x402 Gateway
+- Canonical service hub: https://gpt55.558686.xyz/x402/service
+- Machine service JSON: https://gpt55.558686.xyz/x402/service.json
 - Canonical site: https://gpt55.558686.xyz
 - GitHub repository: https://github.com/go165/gpt55-x402-gateway
 - GitHub Pages docs: https://go165.github.io/gpt55-x402-gateway/
+- Public project page: https://gpt55.558686.xyz/projects/558686/
 - GitHub release: https://github.com/go165/gpt55-x402-gateway/releases/tag/v2026.06.21-agent-payment-control-plane
 - MCP endpoint: https://gpt55.558686.xyz/mcp
 - Server metadata: https://gpt55.558686.xyz/server.json
 - x402 discovery: https://gpt55.558686.xyz/.well-known/x402
 - OpenAPI: https://gpt55.558686.xyz/openapi.json
+- Tools catalog: https://gpt55.558686.xyz/tools.json
+- APIs catalog: https://gpt55.558686.xyz/apis.json
+- Directory submission draft: https://gpt55.558686.xyz/directory-submission.json
+- llms.txt: https://gpt55.558686.xyz/llms.txt
+- llms-full.txt: https://gpt55.558686.xyz/llms-full.txt
+- Agent card: https://gpt55.558686.xyz/.well-known/agent-card.json
+- AI catalog: https://gpt55.558686.xyz/.well-known/ai-catalog.json
+- MCP server card: https://gpt55.558686.xyz/.well-known/mcp/server-card.json
+- Channel submission pack: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 - Pricing: https://gpt55.558686.xyz/pricing.json
 - Buyer guide: https://gpt55.558686.xyz/buyer-guide.json
 - Agent payment control plane: https://gpt55.558686.xyz/x402/agent-payment-control-plane

@@ -6,6 +6,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 
 ## Start Here
 
+- Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: start with the unified service hub at `https://gpt55.558686.xyz/x402/service` and machine JSON at `https://gpt55.558686.xyz/x402/service.json`. Route-level discovery lives at `https://gpt55.558686.xyz/projects/558686/`, `https://gpt55.558686.xyz/tools.json`, `https://gpt55.558686.xyz/apis.json`, and `https://gpt55.558686.xyz/directory-submission.json`.
 - Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
 - Seller/operator trying to understand why x402 quotes are not turning into paid calls: run [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) to separate quote-only traffic from payment-header, verify, and settle events, then run [examples/checkout-source-quality/](examples/checkout-source-quality/) to separate likely buyers from monitors, indexers, and internal tests. Both are read-only and never sign or pay.
 - Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
@@ -111,6 +112,12 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 ## Public Endpoints
 
 - Service: `https://gpt55.558686.xyz`
+- Unified service hub: `https://gpt55.558686.xyz/x402/service`
+- Unified service JSON: `https://gpt55.558686.xyz/x402/service.json`
+- Project page: `https://gpt55.558686.xyz/projects/558686/`
+- Tools catalog: `https://gpt55.558686.xyz/tools.json`
+- APIs catalog: `https://gpt55.558686.xyz/apis.json`
+- Directory submission draft: `https://gpt55.558686.xyz/directory-submission.json`
 - MCP Streamable HTTP: `https://gpt55.558686.xyz/mcp`
 - MCP SSE discovery: `https://gpt55.558686.xyz/mcp/sse`
 - MCP config: `https://gpt55.558686.xyz/mcp/config`
@@ -124,6 +131,12 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - OpenAPI: `https://gpt55.558686.xyz/openapi.json`
 - Pricing: `https://gpt55.558686.xyz/pricing.json`
 - Buyer guide: `https://gpt55.558686.xyz/buyer-guide.json`
+- llms.txt: `https://gpt55.558686.xyz/llms.txt`
+- llms-full.txt: `https://gpt55.558686.xyz/llms-full.txt`
+- Agent card: `https://gpt55.558686.xyz/.well-known/agent-card.json`
+- AI catalog: `https://gpt55.558686.xyz/.well-known/ai-catalog.json`
+- MCP server card: `https://gpt55.558686.xyz/.well-known/mcp/server-card.json`
+- Channel submission pack: [docs/channel-submission-pack/](docs/channel-submission-pack/)
 - Agent Payment Launchpad examples: [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/)
 - Agent Payment Launchpad Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html`
 - x402 Translate First Purchase: `https://gpt55.558686.xyz/x402/translate-first-purchase`

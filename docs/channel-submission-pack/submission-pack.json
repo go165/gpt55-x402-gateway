@@ -1,0 +1,781 @@
+{
+  "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v1",
+  "status": "draft_not_submitted",
+  "generatedAt": "2026-06-28T00:00:00Z",
+  "project": {
+    "id": "558686",
+    "name": "GPT55 x402 Gateway",
+    "baseUrl": "https://gpt55.558686.xyz/",
+    "serviceHub": "https://gpt55.558686.xyz/x402/service",
+    "serviceJson": "https://gpt55.558686.xyz/x402/service.json",
+    "github": "https://github.com/go165/gpt55-x402-gateway",
+    "oneLineValue": "OpenAI-compatible GPT-5.5 chat, translation, and x402 buyer-safety tools paid quote-first with Base USDC.",
+    "categories": [
+      "x402 paid API",
+      "agent payment tools",
+      "MCP server",
+      "OpenAI-compatible gateway",
+      "API marketplace"
+    ]
+  },
+  "guardrails": {
+    "approvalRequiredBeforeExternalWrite": true,
+    "noFakeTraffic": true,
+    "noPaymentByDefault": true,
+    "noSecrets": true,
+    "notes": [
+      "Draft only. Do not submit, post, pay, comment, vote, or create PRs without explicit user approval.",
+      "Use only public URLs and public documentation. Do not include private keys, bearer tokens, API keys, .secrets content, one-time login links, or payment private keys.",
+      "Quote probes and self-pay tests are diagnostic only and do not count as real external revenue."
+    ]
+  },
+  "backlog": {
+    "source": "C:\\Users\\Administrator\\channel-backlog.json",
+    "parseStatus": "invalid_json_tolerant_read_used",
+    "p0p1FitProject558686": [
+      "x402scan-register",
+      "coinbase-cdp-bazaar",
+      "a2alist",
+      "agent-index-x402",
+      "official-mcp-registry",
+      "smithery",
+      "mcp-so",
+      "made-with-stack-api",
+      "agentic-ai",
+      "binance-b402-bazaar",
+      "clawde-base-agent-directory",
+      "base-ecosystem-pr",
+      "agent-payments-stack",
+      "mcp-market",
+      "pulsemcp",
+      "glama-mcp",
+      "docker-mcp-catalog"
+    ]
+  },
+  "publicAssets": [
+    "https://gpt55.558686.xyz/x402/service",
+    "https://gpt55.558686.xyz/x402/service.json",
+    "https://gpt55.558686.xyz/.well-known/x402",
+    "https://gpt55.558686.xyz/openapi.json",
+    "https://gpt55.558686.xyz/llms.txt",
+    "https://gpt55.558686.xyz/llms-full.txt",
+    "https://gpt55.558686.xyz/server.json",
+    "https://gpt55.558686.xyz/tools.json",
+    "https://gpt55.558686.xyz/apis.json",
+    "https://gpt55.558686.xyz/directory-submission.json",
+    "https://gpt55.558686.xyz/.well-known/agent-card.json",
+    "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+    "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+    "https://gpt55.558686.xyz/llms-install.md",
+    "https://gpt55.558686.xyz/postman/collection.json",
+    "https://gpt55.558686.xyz/insomnia/collection.json",
+    "https://gpt55.558686.xyz/hoppscotch/collection.json",
+    "https://github.com/go165/gpt55-x402-gateway"
+  ],
+  "priorityTools": [
+    {
+      "id": "translate",
+      "name": "Translate text",
+      "endpoint": "https://gpt55.558686.xyz/v1/tools/translate",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/translate.html"
+    },
+    {
+      "id": "chat-completions",
+      "name": "Chat completions",
+      "endpoint": "https://gpt55.558686.xyz/v1/chat/completions",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/chat-completions.html"
+    },
+    {
+      "id": "x402-buyer-shortlist",
+      "name": "x402 buyer shortlist",
+      "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-buyer-shortlist",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/x402-buyer-shortlist.html"
+    },
+    {
+      "id": "wallet-signing-safety-pack",
+      "name": "Wallet signing safety pack",
+      "endpoint": "https://gpt55.558686.xyz/v1/tools/wallet-signing-safety-pack",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/wallet-signing-safety-pack.html"
+    },
+    {
+      "id": "x402-mcp-integration-kit",
+      "name": "x402 MCP integration kit",
+      "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/x402-mcp-integration-kit.html"
+    }
+  ],
+  "channelSubmissions": [
+    {
+      "id": "x402scan-register",
+      "priority": "P0",
+      "channelName": "x402scan Add Your API",
+      "targetUrl": "https://www.x402scan.com/",
+      "submissionUrl": "https://www.x402scan.com/resources/register",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/directory-submission.json",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first GPT-5.5 chat, translate, wallet-safety, and MCP integration tools over x402 Base USDC.",
+        "longDescription": "GPT55 exposes OpenAI-compatible and deterministic x402 tools with machine-readable discovery, OpenAPI, tool pages, and quote-first payment flow. Buyers should start at the service hub and verify live HTTP 402 payment terms before sending X-PAYMENT."
+      },
+      "checklist": [
+        "Confirm priority routes return live HTTP 402 quotes.",
+        "Submit public base URL or selected priority route URLs only after approval.",
+        "Do not run self-payment only for vanity listing metrics."
+      ]
+    },
+    {
+      "id": "coinbase-cdp-bazaar",
+      "priority": "P0",
+      "channelName": "Coinbase CDP x402 Bazaar",
+      "targetUrl": "https://docs.cdp.coinbase.com/x402/bazaar",
+      "submissionUrl": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://gpt55.558686.xyz/directory-listing.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway for Bazaar discovery",
+        "shortDescription": "x402-enabled GPT-5.5 API and buyer-safety tools with Base USDC settlement metadata.",
+        "longDescription": "Use the public x402 discovery and service JSON as the source of truth. Only real non-self settlements should be counted as external traction."
+      },
+      "checklist": [
+        "Validate Bazaar discovery metadata from public x402 assets.",
+        "Use real external settlement evidence only when available.",
+        "Do not self-pay without exact route and amount approval."
+      ]
+    },
+    {
+      "id": "a2alist",
+      "priority": "P0",
+      "channelName": "a2alist.ai",
+      "targetUrl": "https://a2alist.ai/",
+      "submissionUrl": "https://a2alist.ai/submit",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "AI-agent discoverable paid API hub for GPT-5.5 chat, translation, x402 buyer shortlist, wallet safety, and MCP setup.",
+        "longDescription": "List as an x402/A2A-compatible paid service with a public service hub, agent card, AI catalog, OpenAPI, and no account-required preview flow."
+      },
+      "checklist": [
+        "Review listing fee and payment recipient before any spend.",
+        "Use service hub as the start/buy URL.",
+        "Confirm listing copy is human-reviewed before submission."
+      ]
+    },
+    {
+      "id": "agent-index-x402",
+      "priority": "P0",
+      "channelName": "The Agent Index",
+      "targetUrl": "https://theagentindex.app/",
+      "submissionUrl": "https://theagentindex.app/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/tools.json",
+        "https://gpt55.558686.xyz/projects/558686/",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Agent-ready GPT-5.5 and x402 payment tools with route-level pages, prices, and sample outputs.",
+        "longDescription": "Submit only the strongest priority tools first: translate, chat completions, buyer shortlist, wallet signing safety, and MCP integration kit."
+      },
+      "checklist": [
+        "Find the current submit or contact path.",
+        "Submit priority tool URLs instead of the whole long tail when possible.",
+        "Keep uptime and 402 behavior checked before submission."
+      ]
+    },
+    {
+      "id": "official-mcp-registry",
+      "priority": "P0",
+      "channelName": "Official MCP Registry",
+      "targetUrl": "https://registry.modelcontextprotocol.io/",
+      "submissionUrl": "https://modelcontextprotocol.io/registry/quickstart",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "xyz.558686.gpt55/token-gateway",
+        "shortDescription": "Remote MCP/x402 gateway for GPT55 paid tools and quote-first buyer workflows.",
+        "longDescription": "Prepare server.json, namespace ownership proof, repository metadata, and remote MCP transport evidence before using mcp-publisher."
+      },
+      "checklist": [
+        "Validate server.json against the official schema.",
+        "Confirm namespace authentication method before publishing.",
+        "Do not publish with placeholder package, auth, or transport metadata."
+      ]
+    },
+    {
+      "id": "smithery",
+      "priority": "P0",
+      "channelName": "Smithery",
+      "targetUrl": "https://smithery.ai/",
+      "submissionUrl": "https://smithery.ai/new",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/llms-install.md"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway MCP Server",
+        "shortDescription": "MCP access to GPT55 x402 paid tools with quote-first payment guidance.",
+        "longDescription": "Use server card, install guide, and service hub as reviewer-facing material. If scanner auth fails, point to static server-card and public docs."
+      },
+      "checklist": [
+        "Verify remote MCP URL is scanner-friendly.",
+        "Provide clear auth/payment setup notes.",
+        "Submit only after human review of Smithery-specific fields."
+      ]
+    },
+    {
+      "id": "mcp-so",
+      "priority": "P0",
+      "channelName": "MCP.so",
+      "targetUrl": "https://mcp.so/",
+      "submissionUrl": "https://github.com/chatmcp/mcpso",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Remote MCP server for GPT-5.5 x402 paid API tools and buyer payment safety workflows.",
+        "longDescription": "Prepare a GitHub PR or issue entry that links the public server metadata, service hub, and install guide."
+      },
+      "checklist": [
+        "Check repository contribution format before PR.",
+        "Use public URLs only.",
+        "Do not create PR without explicit user approval."
+      ]
+    },
+    {
+      "id": "made-with-stack-api",
+      "priority": "P0",
+      "channelName": "MadeWithStack",
+      "targetUrl": "https://www.madewithstack.com/",
+      "submissionUrl": "https://www.madewithstack.com/api/v1/submit",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/apis.json",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/projects/558686/"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Paid API and MCP stack for GPT-5.5 agent commerce over x402 Base USDC.",
+        "longDescription": "Position as an API/MCP/payment-stack project with public OpenAPI, APIs.json, tool pages, and GitHub source."
+      },
+      "checklist": [
+        "Confirm API accepts public project submissions.",
+        "Use concise project category tags.",
+        "Do not submit through API without approval."
+      ]
+    },
+    {
+      "id": "agentic-ai",
+      "priority": "P0",
+      "channelName": "Agentic.ai",
+      "targetUrl": "https://agentic.ai/",
+      "submissionUrl": "https://api.agentic.ai/submit",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/ai-catalog.json",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/tools.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Agentic paid API hub with GPT-5.5 chat, translation, x402 buyer tools, and MCP integration.",
+        "longDescription": "Use AI catalog, agent card, and tools catalog to describe machine-discoverable capabilities and quote-first paid flows."
+      },
+      "checklist": [
+        "Verify current submit API requirements.",
+        "Submit only public agent metadata.",
+        "Do not send write request without approval."
+      ]
+    },
+    {
+      "id": "binance-b402-bazaar",
+      "priority": "P1",
+      "channelName": "Binance B402 Bazaar",
+      "targetUrl": "https://developers.binance.com/docs/onchainpay-x402/b402-bazaar",
+      "submissionUrl": "https://developers.binance.com/docs/onchainpay-x402/b402-bazaar",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/x402/service.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402/B402 candidate",
+        "shortDescription": "Existing x402 Base USDC gateway to evaluate for B402 Bazaar compatibility.",
+        "longDescription": "Treat as P1. Do not change payment rails before CDP Bazaar and x402scan are stable."
+      },
+      "checklist": [
+        "Evaluate B402 integration compatibility separately.",
+        "Do not disrupt current x402 payment flow.",
+        "Submit only after exact integration plan approval."
+      ]
+    },
+    {
+      "id": "clawde-base-agent-directory",
+      "priority": "P1",
+      "channelName": "clawde.co AI Agent Directory on Base",
+      "targetUrl": "https://clawde.co/",
+      "submissionUrl": "https://clawde.co/skill.md",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/llms.txt",
+        "https://gpt55.558686.xyz/projects/558686/"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway Base agent skill",
+        "shortDescription": "Base USDC x402 paid API and agent tool hub with public agent-card and llms surfaces.",
+        "longDescription": "Prepare skill-style public metadata and register only after any onchain gas/payment requirement is approved."
+      },
+      "checklist": [
+        "Confirm onchain registration cost and recipient.",
+        "Use public skill/agent-card URLs.",
+        "Do not sign wallet transaction without approval."
+      ]
+    },
+    {
+      "id": "base-ecosystem-pr",
+      "priority": "P1",
+      "channelName": "Base Ecosystem",
+      "targetUrl": "https://www.base.org/ecosystem",
+      "submissionUrl": "https://github.com/mcsquaredfi/base-ecosystem",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/projects/558686/",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Base USDC x402 paid GPT-5.5 and agent payment API gateway.",
+        "longDescription": "Prepare ecosystem metadata and logo requirements, but create no PR until editorial fit and review criteria are confirmed."
+      },
+      "checklist": [
+        "Confirm project meets Base ecosystem criteria.",
+        "Prepare short description under the channel limit.",
+        "Do not open PR without approval."
+      ]
+    },
+    {
+      "id": "agent-payments-stack",
+      "priority": "P1",
+      "channelName": "Agent Payments Stack",
+      "targetUrl": "https://agentpaymentsstack.com/",
+      "submissionUrl": "https://agentpaymentsstack.com/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Paid API and MCP application layer for agent payments over x402.",
+        "longDescription": "Position as L5 paid API/app layer with x402 payment acceptance, MCP discovery, and buyer payment safety tools."
+      },
+      "checklist": [
+        "Use precise layer positioning.",
+        "Avoid generic GPT gateway copy.",
+        "Submit form only after approval."
+      ]
+    },
+    {
+      "id": "mcp-market",
+      "priority": "P1",
+      "channelName": "MCP Market",
+      "targetUrl": "https://mcpmarket.com/",
+      "submissionUrl": "https://mcpmarket.com/submit",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/llms-install.md"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway MCP Server",
+        "shortDescription": "MCP server for GPT55 paid x402 tools, install snippets, and quote-first buyer workflow.",
+        "longDescription": "Submit MCP server metadata with clear install and payment notes after checking current marketplace form rules."
+      },
+      "checklist": [
+        "Confirm required MCP fields.",
+        "Use server-card and install guide.",
+        "Do not submit before approval."
+      ]
+    },
+    {
+      "id": "pulsemcp",
+      "priority": "P1",
+      "channelName": "PulseMCP",
+      "targetUrl": "https://pulsemcp.com/",
+      "submissionUrl": "https://www.pulsemcp.com/submit",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Remote MCP server with x402 paid GPT-5.5 and agent-payment tools.",
+        "longDescription": "Prefer registry-based discovery first. If not indexed after the follow-up window, use manual submission material."
+      },
+      "checklist": [
+        "Check whether registry recrawl already indexed the server.",
+        "Submit only if absent or stale.",
+        "Avoid duplicate submissions."
+      ]
+    },
+    {
+      "id": "glama-mcp",
+      "priority": "P1",
+      "channelName": "Glama MCP Servers",
+      "targetUrl": "https://glama.ai/mcp/servers",
+      "submissionUrl": "https://glama.ai/mcp/servers",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Discoverable MCP/x402 gateway for paid agent tools and GPT-5.5 workflows.",
+        "longDescription": "Use public server metadata and service hub as the source of truth. Verify whether Glama auto-indexes before manual contact."
+      },
+      "checklist": [
+        "Check auto-index status.",
+        "Prepare metadata-only submission.",
+        "Do not create external listing without approval."
+      ]
+    },
+    {
+      "id": "docker-mcp-catalog",
+      "priority": "P1",
+      "channelName": "Docker MCP Catalog",
+      "targetUrl": "https://hub.docker.com/mcp",
+      "submissionUrl": "https://hub.docker.com/mcp",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/llms-install.md"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway MCP",
+        "shortDescription": "Container/catalog candidate for remote GPT55 x402 MCP server metadata and install docs.",
+        "longDescription": "Treat Docker catalog as P1 until packaging, image policy, and remote-vs-container story are clear."
+      },
+      "checklist": [
+        "Decide whether a Docker image is needed or remote metadata is enough.",
+        "Do not publish container package without review.",
+        "Keep secrets out of image and docs."
+      ]
+    },
+    {
+      "id": "signal402-register",
+      "priority": "derived",
+      "channelName": "Signal402",
+      "targetUrl": "https://www.signal402.com/services",
+      "submissionUrl": "https://www.signal402.com/register",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/directory-submission.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first GPT-5.5 and x402 buyer safety tools for agents.",
+        "longDescription": "Signal402 registration may require a small x402 payment. Stop before spending and ask for exact approval."
+      },
+      "checklist": [
+        "Confirm service URL and payment requirement.",
+        "Ask for exact route and amount approval if registration charges.",
+        "Do not spend by default."
+      ]
+    },
+    {
+      "id": "agentic-market",
+      "priority": "derived",
+      "channelName": "Agentic.Market",
+      "targetUrl": "https://agentic.market/",
+      "submissionUrl": "https://agentic.market/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://gpt55.558686.xyz/tools.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "x402-enabled GPT55 paid services for agents to discover, quote, and pay over HTTP.",
+        "longDescription": "Use x402 discovery, service JSON, and priority tool pages as submission evidence. Count only real external settlements as traction."
+      },
+      "checklist": [
+        "Find current provider submit path.",
+        "Use machine-readable x402 metadata.",
+        "Do not create external listing without approval."
+      ]
+    },
+    {
+      "id": "x402-direct",
+      "priority": "derived",
+      "channelName": "x402.direct",
+      "targetUrl": "https://x402.direct/",
+      "submissionUrl": "https://x402.direct/docs",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/directory-submission.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "x402 paid API directory candidate with service hub, OpenAPI, and route-level tool pages.",
+        "longDescription": "Use x402.direct docs and browsing/search endpoints to verify whether the service is already indexed before any paid search or submission workflow."
+      },
+      "checklist": [
+        "Check whether x402.direct already indexes GPT55.",
+        "Do not pay for search/listing without approval.",
+        "Keep metadata aligned with public x402 discovery."
+      ]
+    },
+    {
+      "id": "cline-mcp-marketplace",
+      "priority": "P0",
+      "channelName": "Cline MCP Marketplace",
+      "targetUrl": "https://github.com/cline/mcp-marketplace",
+      "submissionUrl": "https://github.com/cline/mcp-marketplace/issues/new?template=mcp-server-submission.yml",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/llms-install.md",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "Submit GPT55 x402 Gateway MCP server",
+        "shortDescription": "Remote MCP server for GPT55 x402 paid tools, quote-first payment docs, and public install guide.",
+        "longDescription": "Open an issue only after reviewing the draft in cline-mcp-marketplace-issue.md and confirming current template fields."
+      },
+      "checklist": [
+        "Use the generated issue draft.",
+        "Confirm install guide works from Cline.",
+        "Do not open issue without approval."
+      ]
+    },
+    {
+      "id": "claude-connectors-directory",
+      "priority": "P0",
+      "channelName": "Claude Connectors Directory",
+      "targetUrl": "https://claude.com/docs/connectors/building/submission",
+      "submissionUrl": "https://claude.ai/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/llms-install.md"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway Connector",
+        "shortDescription": "Remote MCP connector for quote-first x402 paid GPT55 tools.",
+        "longDescription": "Prepare remote MCP URL, tool annotations, OAuth/custom auth decision, documentation URL, privacy policy URL, screenshots if needed, and tested prompts before portal submission."
+      },
+      "checklist": [
+        "Confirm Team or Enterprise admin access.",
+        "Run MCP Inspector or Claude custom connector tests.",
+        "Do not submit credentials or portal form without approval."
+      ]
+    },
+    {
+      "id": "openai-apps-sdk-submission",
+      "priority": "P0",
+      "channelName": "OpenAI Apps SDK / Codex Plugin Directory",
+      "targetUrl": "https://developers.openai.com/apps-sdk/deploy/submission",
+      "submissionUrl": "https://platform.openai.com/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json",
+        "https://gpt55.558686.xyz/openapi.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Apps SDK submission candidate for a narrow GPT55 x402 MCP app with explicit quote-first payment flow.",
+        "longDescription": "Use one narrow high-utility app surface, not the whole gateway. Prepare MCP URL, CSP, metadata, screenshots, prompts, expected outputs, privacy policy, and compliance notes before review."
+      },
+      "checklist": [
+        "Confirm organization verification and app permissions.",
+        "Use a public non-local MCP endpoint.",
+        "Do not submit dashboard review without approval."
+      ]
+    },
+    {
+      "id": "postman-publisher-verified-workspace",
+      "priority": "P0",
+      "channelName": "Postman Publisher Verified Workspace",
+      "targetUrl": "https://www.postman.com/publish/",
+      "submissionUrl": "https://www.postman.com/workspace/create?default=public",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/postman/collection.json",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/apis.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway public workspace",
+        "shortDescription": "Postman collection for quote-first GPT55 x402 paid API examples with no secrets.",
+        "longDescription": "Publish collection and optional environment only after variable scrub and manual review. Public workspace should point users to preview and 402 quote inspection before any paid retry."
+      },
+      "checklist": [
+        "Import collection into a public workspace draft.",
+        "Verify environment variables contain no secrets.",
+        "Do not publish workspace or request verification without approval."
+      ]
+    },
+    {
+      "id": "apis-io-submit",
+      "priority": "P1",
+      "channelName": "APIs.io",
+      "targetUrl": "https://apis.io/",
+      "submissionUrl": "https://apis.io/add/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/apis.json",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "APIs.json and OpenAPI-discoverable paid GPT55/x402 API gateway.",
+        "longDescription": "Submit the APIs.json URL after validating public catalog, OpenAPI, service hub, and route examples."
+      },
+      "checklist": [
+        "Validate APIs.json parses.",
+        "Validate OpenAPI parses.",
+        "Do not submit form without approval."
+      ]
+    },
+    {
+      "id": "bump-sh-api-hub-mcp",
+      "priority": "P1",
+      "channelName": "Bump.sh API Hub + MCP Generation",
+      "targetUrl": "https://bump.sh/",
+      "submissionUrl": "https://bump.sh/",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/apis.json",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway API docs",
+        "shortDescription": "OpenAPI-hosted docs candidate for GPT55 paid x402 endpoints and MCP generation.",
+        "longDescription": "Use Bump.sh only if docs can stay source-of-truth synced and generated MCP does not hide the explicit x402 payment step."
+      },
+      "checklist": [
+        "Evaluate hosted docs drift risk.",
+        "Keep x402 payment notes explicit.",
+        "Do not create hosted project without approval."
+      ]
+    },
+    {
+      "id": "scalar-registry-openapi",
+      "priority": "P1",
+      "channelName": "Scalar Registry / OpenAPI Publish",
+      "targetUrl": "https://github.com/scalar/scalar/blob/main/documentation/guides/registry/github-actions.md",
+      "submissionUrl": "https://github.com/scalar/scalar/blob/main/documentation/guides/registry/github-actions.md",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/apis.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway OpenAPI",
+        "shortDescription": "Scalar registry candidate for GPT55 OpenAPI docs and public API reference.",
+        "longDescription": "Do not commit registry tokens. If used, SCALAR_API_KEY must live only in CI secrets and OpenAPI validation must run before publish."
+      },
+      "checklist": [
+        "Validate OpenAPI before registry publish.",
+        "Use CI secrets for any registry token.",
+        "Do not add workflow or token without approval."
+      ]
+    },
+    {
+      "id": "apyhub-provider-marketplace",
+      "priority": "P1",
+      "channelName": "ApyHub API Provider Marketplace",
+      "targetUrl": "https://apyhub.com/api-provider",
+      "submissionUrl": "https://apyhub.com/api-provider",
+      "status": "draft_not_submitted",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/projects/558686/",
+        "https://gpt55.558686.xyz/x402/service"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "API provider candidate for GPT55 translate/chat and x402 buyer-safety APIs.",
+        "longDescription": "Marketplace fit requires a clear pricing/support story because payment is x402 quote-first rather than conventional API key billing."
+      },
+      "checklist": [
+        "Confirm provider marketplace requirements.",
+        "Explain x402 billing clearly.",
+        "Do not apply as provider without approval."
+      ]
+    }
+  ]
+}

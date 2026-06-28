@@ -30,6 +30,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 
 ## Start Here
 
+- Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: start with the unified GPT55 x402 service hub at [https://gpt55.558686.xyz/x402/service](https://gpt55.558686.xyz/x402/service). Machine-readable discovery lives at [service.json](https://gpt55.558686.xyz/x402/service.json), [tools.json](https://gpt55.558686.xyz/tools.json), [apis.json](https://gpt55.558686.xyz/apis.json), [server.json](https://gpt55.558686.xyz/server.json), and the [channel submission pack](channel-submission-pack/).
 - Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
 - Buyer agent looking for the lowest-friction first paid tool with verified external settlement: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
