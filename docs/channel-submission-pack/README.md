@@ -28,6 +28,7 @@ Current submitted/live channel evidence:
 - MCP.so / ChatMCP: existing issue updated at https://github.com/chatmcp/mcpso/issues/2704
 - Glama: repo metadata pushed at https://raw.githubusercontent.com/go165/gpt55-x402-gateway/main/glama.json; waiting for Glama page/index before updating punkpeye PR #7782
 - Awesome Remote MCP Servers: PR https://github.com/jaw9c/awesome-remote-mcp-servers/pull/438
+- MCPRepository: queued valid index request for https://mcprepository.com/go165/gpt55-x402-gateway
 - GitHub Pages pack indexed via IndexNow: https://go165.github.io/gpt55-x402-gateway/channel-submission-pack/
 
 Backlog note: `C:\Users\Administrator\channel-backlog.json` is currently not strict JSON, so the P0/P1 list was read with tolerant text extraction.

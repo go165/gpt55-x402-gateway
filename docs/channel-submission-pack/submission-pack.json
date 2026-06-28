@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T15:45:00Z",
+  "generatedAt": "2026-06-28T15:49:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -573,6 +573,31 @@
         "Watch PR #438 for maintainer feedback.",
         "If maintainers require OAuth-only entries, accept rejection and keep this as a prepared-but-not-accepted channel.",
         "Do not open duplicate PRs."
+      ]
+    },
+    {
+      "id": "mcprepository",
+      "priority": "P1",
+      "channelName": "MCPRepository",
+      "targetUrl": "https://mcprepository.com/",
+      "submissionUrl": "https://mcprepository.com/api/index",
+      "status": "queued_valid_processing",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://mcprepository.com/go165/gpt55-x402-gateway",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "MCPRepository API index request for the GPT55 x402 Gateway GitHub repo.",
+        "longDescription": "Submitted POST /api/index with the public GitHub repo URL. The API returned status=queued, valid=true, duplicate=false, expected URL https://mcprepository.com/go165/gpt55-x402-gateway, and message that the submission was received and processing. A follow-up CLI run returned that the repository had already been indexed. The public page still returned 404 immediately after submission, so wait for async processing before rechecking."
+      },
+      "checklist": [
+        "Recheck the expected page after processing delay.",
+        "Do not resubmit while queued.",
+        "If indexed, add the public URL to the submitted evidence list."
       ]
     },
     {
