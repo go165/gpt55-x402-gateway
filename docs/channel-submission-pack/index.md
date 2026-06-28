@@ -42,6 +42,11 @@ Current submitted/live channel evidence:
 - pikagent: submitted as MCP Server; review pending within 48 hours
 - AI Agents Gathering: submitted; EmailJS accepted request, review pending with no public id
 - AIAgents.computer: free listing submitted; review pending within 48 hours
+- AgentIndex.app: GitHub repo submitted; review pending within 1-3 business days
+- AiAgents.Directory: free review form submitted; review pending
+- AI Agents Buzz: submitted via `/submit/thanks/`; review pending
+- AgentsIndex.ai: free form redirects to magic-link login before publish; prepared but not completed
+- a2alist.ai: blocked by $0.99 USDC x402 wallet signature requirement; no payment made
 - Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`
 - AgentFolio: submit API returned HTTP 405; no retry until fixed
 - APIs.io: current Add API form generated a GitHub issue URL whose target repo returned 404; prepared material retained

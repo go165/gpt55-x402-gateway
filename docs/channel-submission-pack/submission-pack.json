@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T16:47:00Z",
+  "generatedAt": "2026-06-28T17:00:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -164,7 +164,7 @@
       "channelName": "a2alist.ai",
       "targetUrl": "https://a2alist.ai/",
       "submissionUrl": "https://a2alist.ai/submit",
-      "status": "draft_not_submitted",
+      "status": "blocked_paid_wallet_signature_required_0_99_usdc",
       "requiresHumanApprovalBeforeSubmit": true,
       "assets": [
         "https://gpt55.558686.xyz/x402/service",
@@ -174,12 +174,12 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "AI-agent discoverable paid API hub for GPT-5.5 chat, translation, x402 buyer shortlist, wallet safety, and MCP setup.",
-        "longDescription": "List as an x402/A2A-compatible paid service with a public service hub, agent card, AI catalog, OpenAPI, and no account-required preview flow."
+        "longDescription": "a2alist.ai submit page is highly relevant for x402 and A2A, but requires a one-time $0.99 USDC listing fee via x402 wallet signature on Base. No wallet was connected, no payment was signed, and no listing was submitted."
       },
       "checklist": [
-        "Review listing fee and payment recipient before any spend.",
-        "Use service hub as the start/buy URL.",
-        "Confirm listing copy is human-reviewed before submission."
+        "Ask for exact approval before paying the $0.99 USDC listing fee.",
+        "Use service hub, agent-card, x402 discovery, GitHub repo, and Developer Tools category if approved.",
+        "Do not sign wallet transactions or spend funds by default."
       ]
     },
     {
@@ -777,6 +777,56 @@
       ]
     },
     {
+      "id": "agentindex-app",
+      "priority": "derived",
+      "channelName": "AgentIndex.app",
+      "targetUrl": "https://agentindex.app/",
+      "submissionUrl": "https://agentindex.app/submit/",
+      "status": "submitted_review_pending_1_3_business_days",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/mcp/server-card.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "GitHub repo submitted for AgentIndex.app MCP/AI tool review.",
+        "longDescription": "Submitted the public GitHub repository and submissions@400860.xyz through AgentIndex.app. The page confirmed a thank-you state and said review will complete in 1-3 business days."
+      },
+      "checklist": [
+        "Monitor submissions@400860.xyz for review updates.",
+        "Search AgentIndex.app after 1-3 business days before retrying.",
+        "If listed, record the public listing URL and category."
+      ]
+    },
+    {
+      "id": "agentsindex-ai",
+      "priority": "derived",
+      "channelName": "AgentsIndex.ai",
+      "targetUrl": "https://agentsindex.ai/",
+      "submissionUrl": "https://agentsindex.ai/submit",
+      "status": "blocked_magic_link_login_required",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/.well-known/x402"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Paid GPT55 API and remote MCP service for agents.",
+        "longDescription": "Filled the free submit form with name, service hub URL, and a short note, then the site redirected to Sign In / Magic Link before publishing. No login link was requested and no submission was completed in this session."
+      },
+      "checklist": [
+        "Complete with magic-link login from submissions@400860.xyz if mailbox access is available.",
+        "Use a note under 256 characters: Paid GPT55 API and remote MCP service for agents. Sources: OpenAPI, x402 discovery, server.json, agent-card, GitHub repo.",
+        "Do not subscribe to newsletter unless wanted."
+      ]
+    },
+    {
       "id": "pikagent",
       "priority": "derived",
       "channelName": "pikagent",
@@ -852,6 +902,56 @@
       ]
     },
     {
+      "id": "aiagents-directory",
+      "priority": "derived",
+      "channelName": "AiAgents.Directory",
+      "targetUrl": "https://aiagents.directory/",
+      "submissionUrl": "https://aiagents.directory/submit/",
+      "status": "submitted_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/.well-known/agent-card.json",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first paid GPT55 API and remote MCP service for AI agents.",
+        "longDescription": "Submitted the free review form with submissions@400860.xyz, service hub URL, and concise factual description. The success page thanked the submitter and said the team will review and publish quality submissions. Paid Feature Your Agent links were not used."
+      },
+      "checklist": [
+        "Monitor approval email and public listing status.",
+        "Do not purchase the Feature Your Agent Stripe option without exact approval.",
+        "If listed, verify categories and description for factual accuracy."
+      ]
+    },
+    {
+      "id": "aiagentsbuzz",
+      "priority": "derived",
+      "channelName": "AI Agents Buzz",
+      "targetUrl": "https://aiagentsbuzz.com/",
+      "submissionUrl": "https://aiagentsbuzz.com/submit/",
+      "status": "submitted_thanks_route_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/server.json",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Quote-first paid GPT55 API and remote MCP service for AI agents.",
+        "longDescription": "Submitted as Paid with categories Coding, Testing & Security, and Data. The site navigated to /submit/thanks/ with title Submission Received before redirecting to the homepage. No social or chat links were fabricated."
+      },
+      "checklist": [
+        "Monitor review email and public directory search.",
+        "If listed, check selected categories and feature text.",
+        "Do not submit duplicate entries under generic names."
+      ]
+    },
+    {
       "id": "fushu-register",
       "priority": "derived",
       "channelName": "Fushu",
@@ -904,9 +1004,9 @@
       "id": "stacka2a",
       "priority": "derived",
       "channelName": "StackA2A",
-      "targetUrl": "https://stacka2a.com/",
-      "submissionUrl": "https://stacka2a.com/submit",
-      "status": "blocked_broken_formspree_form",
+      "targetUrl": "https://stacka2a.com/ and https://stacka2a.dev/",
+      "submissionUrl": "https://stacka2a.dev/submit-agent",
+      "status": "blocked_broken_formspree_form_on_com_and_dev",
       "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/.well-known/agent-card.json",
@@ -917,11 +1017,11 @@
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "A2A and x402 service hub for paid GPT55 tools.",
-        "longDescription": "Browser form submission redirected to https://formspree.io/f/YOUR_FORM_ID and Formspree returned Form not found. Treat StackA2A as blocked by a site-side form configuration issue until the submit endpoint is repaired."
+        "longDescription": "Both StackA2A submit paths tested in browser redirected to https://formspree.io/f/YOUR_FORM_ID and Formspree returned Form not found. The .dev form was filled with repository, agent-card, Infrastructure category, Custom Framework, TypeScript, description, and contact email, but no submission succeeded because the site-side Formspree form id is still a placeholder."
       },
       "checklist": [
         "Do not retry until StackA2A fixes the Formspree form id or publishes another submit path.",
-        "If a maintainer contact appears, send only the public agent-card and service hub links.",
+        "If fixed, use repository URL, agent-card URL, Infrastructure category, Custom Framework, TypeScript, and public service hub description.",
         "Do not bypass or scrape around the broken form."
       ]
     },
