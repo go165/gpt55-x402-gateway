@@ -52,8 +52,11 @@ Current submitted/live channel evidence:
 - Floe x402 Directory: official docs found, but PR repo returned 404; email/PR materials prepared, not sent
 - Ontario Protocol: relevant but paid-gated at 0.50 USDC for stored listing; no payment made
 - Agent Payments Stack: free Tally project form submitted as L5 Application; review pending
+- Awesome X402: GPT55 is already listed in `xpaysh/awesome-x402` under production x402 services; no duplicate PR created.
 - Agenstry: A2A agent-card submit rejected because live `/.well-known/agent-card.json` body exceeded 262144 bytes; GitHub repo submit then returned GitHub 404/rate-limited. Source has a compact agent-card fix validated on the Beijing server test path, but no production restart was performed.
 - AgentRolodex: register/home page returned a server-side application error with digest `3227098399`; no submission possible until the site recovers.
+- MCPera: free form was filled, but the submit alert stated it was only a front-end placeholder and would be sent to the server in a real implementation; not counted as submitted.
+- AI or Die MCP Directory: submit path is a `mailto:hello@aiordie.com?subject=MCP Server Submission`; email draft prepared, not sent without approval.
 - Glama: root `glama.json` still not indexed; public page/API returned not found on recheck
 - PulseMCP: submit/search returned HTTP 403 from this environment; manual browser path still needed
 - Fushu: register page blocked by Vercel 500 `FUNCTION_INVOCATION_FAILED`

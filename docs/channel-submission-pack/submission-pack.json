@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-06-28.gpt55.channel-submission-pack.v2",
   "status": "active_status_tracker",
-  "generatedAt": "2026-06-28T17:55:00Z",
+  "generatedAt": "2026-06-28T18:08:00Z",
   "project": {
     "id": "558686",
     "name": "GPT55 x402 Gateway",
@@ -422,6 +422,32 @@
         "Monitor Agent Payments Stack data.json and site search for a published GPT55 entry.",
         "If accepted, verify layer, status, and description remain factual.",
         "Do not claim APV, revenue, funding, or transaction volume until real external evidence exists."
+      ]
+    },
+    {
+      "id": "awesome-x402-xpaysh",
+      "priority": "derived",
+      "channelName": "Awesome X402",
+      "targetUrl": "https://github.com/xpaysh/awesome-x402",
+      "submissionUrl": "https://github.com/xpaysh/awesome-x402/pulls",
+      "status": "existing_active_listing_no_duplicate_pr",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://github.com/xpaysh/awesome-x402",
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/x402/wallet-signing-risk-kit",
+        "https://gpt55.558686.xyz/mcp/config"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Wallet Safety and Merchant Readiness",
+        "shortDescription": "Existing listing in a high-relevance x402 resource directory.",
+        "longDescription": "Read-only check on 2026-06-29 Beijing time found an existing GPT55 listing in xpaysh/awesome-x402 under production x402 services. It links the base site, /.well-known/x402 discovery, OpenAPI, Wallet Safety Kit, and MCP Config. No duplicate PR was created because the repository contribution guide says to search first and avoid duplicates."
+      },
+      "checklist": [
+        "Monitor the existing listing for accuracy after future price or endpoint changes.",
+        "Create a focused PR only if links become stale or a material update is needed.",
+        "Do not create duplicate awesome-list entries."
       ]
     },
     {
@@ -1047,6 +1073,59 @@
         "Retry only after https://agentrolodex.com/ and /register load normally.",
         "Use the public agent-card URL, type service if offered, openness open or approval, and platform custom.",
         "Do not bypass site errors or create duplicate listings."
+      ]
+    },
+    {
+      "id": "mcpera",
+      "priority": "derived",
+      "channelName": "MCPera",
+      "targetUrl": "https://mcpera.com/",
+      "submissionUrl": "https://mcpera.com/submit.html",
+      "status": "blocked_frontend_placeholder_no_real_submission_backend",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/llms-install.md",
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway MCP",
+        "shortDescription": "Remote MCP server for GPT55 x402 paid chat, translation, wallet safety, buyer shortlist, and MCP integration tools.",
+        "longDescription": "MCPera free form was filled on 2026-06-29 Beijing time with server URL https://gpt55.558686.xyz/mcp, documentation https://gpt55.558686.xyz/llms-install.md, GitHub repo, AI category, and submissions@400860.xyz. On submit, the page displayed an alert saying: Form submitted successfully! In a real implementation, this would be sent to the server. Because the page says it is a placeholder, this is not counted as a real external submission."
+      },
+      "checklist": [
+        "Revisit MCPera only if the submit form gains a real backend or contact path.",
+        "Use the same factual MCP server fields if a real submission path appears.",
+        "Do not count placeholder alerts as submitted listings."
+      ]
+    },
+    {
+      "id": "aiordie-mcp-directory",
+      "priority": "derived",
+      "channelName": "AI or Die MCP Directory",
+      "targetUrl": "https://www.aiordie.io/tools/mcp",
+      "submissionUrl": "mailto:hello@aiordie.com?subject=MCP%20Server%20Submission",
+      "status": "email_submission_draft_prepared_not_sent",
+      "requiresHumanApprovalBeforeSubmit": true,
+      "assets": [
+        "https://gpt55.558686.xyz/mcp",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/llms-install.md",
+        "https://github.com/go165/gpt55-x402-gateway"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway MCP",
+        "shortDescription": "Remote MCP server for GPT55 x402 paid chat, translation, wallet safety, buyer shortlist, and MCP integration tools.",
+        "longDescription": "AI or Die MCP Directory has a visible Submit Server link, but it is a mailto link to hello@aiordie.com with subject MCP Server Submission. Per external email safety constraints, no email was sent. Draft is ready for operator approval.",
+        "emailTo": "hello@aiordie.com",
+        "emailSubject": "MCP Server Submission: GPT55 x402 Gateway MCP",
+        "emailBody": "Hello AI or Die team,\n\nPlease consider GPT55 x402 Gateway MCP for the MCP Server Directory.\n\nName: GPT55 x402 Gateway MCP\nURL: https://gpt55.558686.xyz/mcp\nDocumentation: https://gpt55.558686.xyz/llms-install.md\nServer metadata: https://gpt55.558686.xyz/server.json\nGitHub: https://github.com/go165/gpt55-x402-gateway\nCategory: AI & ML / Developer Tools\nPlatforms: Claude, Cursor, VS Code, Cline-compatible remote MCP clients\nDescription: Remote MCP server for GPT55 x402 paid chat, translation, wallet safety, buyer shortlist, and MCP integration tools. It exposes public OpenAPI, llms.txt, server.json, and x402 discovery assets.\n\nNo API keys or private wallet material are required to inspect the public discovery assets. Paid calls use buyer-owned x402 payment clients over Base USDC.\n\nThanks."
+      },
+      "checklist": [
+        "Send the prepared email only after explicit operator approval.",
+        "Do not subscribe to the newsletter or create a paid account as part of this submission.",
+        "If listed, verify the page title, URL, description, and server metadata links."
       ]
     },
     {
