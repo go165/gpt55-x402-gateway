@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <link rel="canonical" href="https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html">
+  <title>x402 Agent Payment Safety Control Plane</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #111; background: #fff; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
+    p.lead { margin: 0 0 20px; color: #444; }
+    article { white-space: pre-wrap; word-break: break-word; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>x402 Agent Payment Safety Control Plane</h1>
+    
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "x402 Agent Payment Safety Control Plane",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "Buyer-side x402 payment safety control plane for agents, wallets, and MCP clients: quote-before-pay policy, wallet-signing-safety first purchase, 0.02 USDC cap, payTo/network verification, buyer-owned x402 client commands, and receipt evidence links.",
+  "url": "https://go165.github.io/gpt55-x402-gateway/agent-payment-safety-control-plane.html",
+  "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
+  "downloadUrl": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-safety-control-plane",
+  "keywords": "x402, agent payments, payment safety, quote before pay, quote to settle, wallet safety, MCP, Base USDC, receipt evidence"
+}
+</script>
+    <article><pre>---
+title: x402 Agent Payment Safety Control Plane
+description: Buyer-side quote-before-pay control plane for x402 agents, wallets, and MCP clients.
+---
+
+# x402 Agent Payment Safety Control Plane
+
+Use this page when a buyer-side agent, wallet policy engine, or MCP client has a live x402 quote but needs a safe rule before sending USDC.
+
+## Live Assets
+
+- Safety control plane: https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane
+- Safety control plane JSON: https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane.json
+- GitHub example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-safety-control-plane
+- First payment client: https://go165.github.io/gpt55-x402-gateway/x402-first-payment-client.html
+- Policy manifest: https://gpt55.558686.xyz/x402/agent-payment-policy-manifest.json
+- x402 discovery: https://gpt55.558686.xyz/.well-known/x402
+
+## Quote-only Check
+
+```bash
+node examples/agent-payment-safety-control-plane/check-agent-payment-safety-control-plane.mjs
+```
+
+The example loads the safety control-plane JSON, quotes the recommended `wallet-signing-safety-pack` route, verifies live amount/network/payTo against policy, and stops before settlement.
+
+Expected policy values:
+
+- network: `eip155:8453`
+- payTo: `0x1f0130669ca6fd02e025a984cc038f139df19a2f`
+- first-purchase cap: `0.02` USDC
+- default route: `wallet-signing-safety-pack`
+- payment sent by this check: `false`
+
+Only externally settled x402 payments from non-self buyers count as revenue. Quote-only runs are buyer-readiness checks, not revenue.</pre></article>
+  </main>
+</body>
+</html>

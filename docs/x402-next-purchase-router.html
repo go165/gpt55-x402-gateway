@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <link rel="canonical" href="https://go165.github.io/gpt55-x402-gateway/x402-next-purchase-router.html">
+  <title>x402 Next Purchase Router</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #111; background: #fff; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
+    p.lead { margin: 0 0 20px; color: #444; }
+    article { white-space: pre-wrap; word-break: break-word; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>x402 Next Purchase Router</h1>
+    
+    
+    <article><pre>---
+title: x402 Next Purchase Router
+description: Copy-paste buyer-side router for reading x402NextPurchase from a paid tool result and choosing the next high-value route.
+---
+
+# x402 Next Purchase Router
+
+This page is for buyer agents that have already completed a low-cost x402 tool payment and received a JSON response with `x402NextPurchase`.
+
+The router keeps the next step buyer-owned and quote-first:
+
+- read `x402NextPurchase`
+- choose `wallet-signing-safety-pack` or `x402-mcp-integration-kit`
+- enforce Base network, payTo, and a 0.02 USDC first-purchase cap
+- stop before payment
+
+## Copy-Paste Run
+
+```bash
+node examples/x402-next-purchase-router/next-purchase-router.mjs
+```
+
+Use a saved paid tool response:
+
+```bash
+TOOL_RESPONSE_JSON=/path/to/paid-tool-response.json node examples/x402-next-purchase-router/next-purchase-router.mjs
+```
+
+The example does not use a private key, sign, broadcast, register, do KYC, or send a payment.
+
+Quote-only runs are not revenue. Only externally settled x402 payments from non-self buyers count as revenue.
+
+## Live Assets
+
+- Example: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/x402-next-purchase-router
+- OpenAPI: https://gpt55.558686.xyz/openapi.json
+- x402 discovery: https://gpt55.558686.xyz/.well-known/x402
+- Safety control plane: https://gpt55.558686.xyz/x402/agent-payment-safety-control-plane</pre></article>
+  </main>
+</body>
+</html>
