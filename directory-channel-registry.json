@@ -4,6 +4,8 @@
   "service": {
     "name": "GPT-5.5 x402 Token Gateway",
     "publicBaseUrl": "https://gpt55.558686.xyz",
+    "buyerJumpPage": "https://sub2api.558686.xyz",
+    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
     "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
     "githubRepository": "https://github.com/go165/gpt55-x402-gateway",
@@ -707,12 +709,15 @@
     "activeOperationalGoal": "Make the MCP first-purchase kit the default first paid buyer route, keep the translate canary as optional preflight only, and then use buyer-client adapter, payment-failure recovery, wallet-safety, and seller-intelligence as upgrades after buyer-owned payment works.",
     "goalDocument": "COMMERCIALIZATION_GOAL.md",
     "lastFollowUpAt": "2026-06-26T15:02:00.000Z",
-    "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Add the unified service hub as the start/apply/buy URL everywhere so buyers can see all services and first-purchase guidance in one interface."
+    "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Use https://sub2api.558686.xyz as the required buyer jump page and start/apply/buy URL; keep the unified service hub as the detailed service catalog and machine-readable guide."
   },
   "canonicalPromotionInterface": {
+    "buyerJumpPage": "https://sub2api.558686.xyz",
+    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "html": "https://gpt55.558686.xyz/x402/service",
     "json": "https://gpt55.558686.xyz/x402/service.json",
     "aliases": [
+      "https://sub2api.558686.xyz",
       "https://gpt55.558686.xyz/apply",
       "https://gpt55.558686.xyz/start"
     ],
@@ -723,7 +728,7 @@
       "updating public directory copy",
       "adding a GitHub Pages or external marketplace entry"
     ],
-    "seoGuardrail": "Do not delete, redirect, or canonicalize existing product pages to the hub. Link them to the hub and keep each page's own keywords, title, schema, sitemap entry, and route."
+    "seoGuardrail": "Do not delete, redirect, or canonicalize existing product pages to the hub or jump page. Link buyers to the jump page for start/apply/buy, keep the hub as service catalog, and keep each product page's own keywords, title, schema, sitemap entry, and route."
   },
   "channels": [
     {

@@ -40,6 +40,8 @@
     "firstPurchasePrice": "$0.0001 translate canary as the lowest-friction first paid proof, then $0.006 payment failure doctor or MCP first-purchase kit, then buyer-client adapter pack or seller mini-check, with $0.018 wallet signing safety pack as the next buyer-side upgrade"
   },
   "firstPurchase": {
+    "buyerJumpPage": "https://sub2api.558686.xyz",
+    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "serviceHub": "https://gpt55.558686.xyz/x402/service",
     "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
     "promotionChannels": "https://gpt55.558686.xyz/x402/channels",
@@ -457,6 +459,8 @@
           "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
           "guide": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
           "json": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json",
+          "buyerJumpPage": "https://sub2api.558686.xyz",
+          "startApplyBuyUrl": "https://sub2api.558686.xyz",
           "pages": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
           "githubPagesMirror": "https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html",
           "price": "$4.90",
@@ -1599,6 +1603,8 @@
       "x402SellerPriceLadderOptimizer": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
       "x402SellerPriceLadderOptimizerJson": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json",
       "x402SellerPriceLadderOptimizerPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
+      "x402SellerPriceLadderOptimizerBuyerJumpPage": "https://sub2api.558686.xyz",
+      "x402SellerPriceLadderOptimizerStartApplyBuyUrl": "https://sub2api.558686.xyz",
       "x402SellerPriceLadderOptimizerPages": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
       "x402SellerPriceLadderOptimizerGithubPagesMirror": "https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html",
       "x402SellerPriceLadderOptimizerPrice": "$4.90",

@@ -14,10 +14,12 @@ for (const file of requiredFiles) {
 const rootReadme = fs.readFileSync('README.md', 'utf8');
 assertIncludes(rootReadme, 'seller-price-ladder-optimizer', 'root README links seller price ladder optimizer');
 assertIncludes(rootReadme, 'routePriceLadder', 'root README mentions routePriceLadder');
+assertIncludes(rootReadme, 'https://sub2api.558686.xyz', 'root README names the required buyer jump page');
 
 const pagesIndex = fs.readFileSync('docs/index.md', 'utf8');
 assertIncludes(pagesIndex, 'seller-price-ladder-optimizer', 'Pages index links seller price ladder optimizer');
 assertIncludes(pagesIndex, 'https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer', 'Pages index uses production seller optimizer page');
+assertIncludes(pagesIndex, 'https://sub2api.558686.xyz', 'Pages index names the required buyer jump page');
 
 const docsPage = fs.readFileSync('docs/seller-price-ladder-optimizer.md', 'utf8');
 assertIncludes(docsPage, 'Deterministic seller pricing pack', 'docs page states deterministic output');
@@ -47,9 +49,11 @@ assertIncludes(sitemap, 'https://gpt55.558686.xyz/x402/seller-price-ladder-optim
 const server = JSON.parse(fs.readFileSync('server.json', 'utf8'));
 assertIncludes(JSON.stringify(server), 'x402SellerPriceLadderOptimizer', 'server.json exposes seller price ladder optimizer');
 assertIncludes(JSON.stringify(server), 'x402SellerPriceLadderOptimizerGithubPagesMirror', 'server.json keeps GitHub Pages mirror as secondary link');
+assertIncludes(JSON.stringify(server), 'https://sub2api.558686.xyz', 'server.json exposes required buyer jump page');
 
 const registry = fs.readFileSync('directory-channel-registry.json', 'utf8');
 assertIncludes(registry, 'x402-seller-price-ladder-optimizer', 'directory registry tracks seller price ladder optimizer');
+assertIncludes(registry, 'https://sub2api.558686.xyz', 'directory registry exposes required buyer jump page');
 
 console.log('seller price ladder optimizer assets ok');
 
