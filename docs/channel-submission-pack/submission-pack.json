@@ -6,6 +6,8 @@
     "id": "558686",
     "name": "GPT55 x402 Gateway",
     "baseUrl": "https://gpt55.558686.xyz/",
+    "buyerJumpPage": "https://sub2api.558686.xyz",
+    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "serviceHub": "https://gpt55.558686.xyz/x402/service",
     "serviceJson": "https://gpt55.558686.xyz/x402/service.json",
     "github": "https://github.com/go165/gpt55-x402-gateway",
@@ -54,6 +56,7 @@
     ]
   },
   "publicAssets": [
+    "https://sub2api.558686.xyz",
     "https://gpt55.558686.xyz/x402/service",
     "https://gpt55.558686.xyz/x402/service.json",
     "https://gpt55.558686.xyz/.well-known/x402",
@@ -276,7 +279,7 @@
       },
       "checklist": [
         "Watch issue #2704 for maintainer feedback.",
-        "Use the service hub as the current buyer entry point.",
+        "Use https://sub2api.558686.xyz as the current buyer entry point; keep the service hub as the detailed catalog.",
         "Do not open duplicate mcp.so issues."
       ]
     },
