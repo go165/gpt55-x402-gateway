@@ -7,9 +7,9 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 ## Start Here
 
 - Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: start with the unified service hub at `https://gpt55.558686.xyz/x402/service` and machine JSON at `https://gpt55.558686.xyz/x402/service.json`. Route-level discovery lives at `https://gpt55.558686.xyz/projects/558686/`, `https://gpt55.558686.xyz/tools.json`, `https://gpt55.558686.xyz/apis.json`, and `https://gpt55.558686.xyz/directory-submission.json`.
-- Buyer agent, MCP client, wallet UI, or x402 seller trying to move from quote probes to a real first purchase: start with [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/). It checks wallet safety, MCP integration, and seller mini-check routes in one quote-only run, verifies amount/network/`payTo`, and stops before payment.
+- Buyer agent, MCP client, or agent runtime moving from quote probes to a real first paid setup: start with [examples/translate-first-purchase/](examples/translate-first-purchase/) as the lowest-friction first purchase, then use [examples/payment-failure-doctor/](examples/payment-failure-doctor/) or [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) as the next step depending on whether the buyer needs recovery or MCP setup, then [examples/buyer-client-adapter-pack/](examples/buyer-client-adapter-pack/) for buyer-owned `X-PAYMENT` wiring. It checks the live quote, verifies amount/network/`payTo`, and stops before payment.
 - Seller/operator trying to understand why x402 quotes are not turning into paid calls: run [examples/checkout-dropoff-summary/](examples/checkout-dropoff-summary/) to separate quote-only traffic from payment-header, verify, and settle events, then run [examples/checkout-source-quality/](examples/checkout-source-quality/) to separate likely buyers from monitors, indexers, and internal tests. Both are read-only and never sign or pay.
-- Buyer agent looking for the lowest-friction first paid tool that already has verified external settlement: start with `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying.
+- Buyer agent looking for the lowest-friction first paid proof: use `https://gpt55.558686.xyz/x402/translate-first-purchase`, then run [examples/translate-first-purchase/](examples/translate-first-purchase/) to quote `/v1/tools/translate` without signing or paying. Treat it as the first canary, not the final upgrade.
 - Buyer agent or MCP client that already has a live 402 quote but needs a final allow/deny rule before wallet-owned payment: run [examples/agent-payment-risk-gate/](examples/agent-payment-risk-gate/) to check status, amount, network, `payTo`, spend cap, and receipt evidence without paying.
 - Buyer, MCP client, wallet agent, or integrator with a live 402 quote but unclear official-client payment code: run [examples/client-compatibility-adapter/](examples/client-compatibility-adapter/) to quote `https://gpt55.558686.xyz/v1/tools/x402-client-compatibility-adapter` without paying. The paid result returns `compatibilityDecision`, `officialClientAdapter`, `firstPaymentClientAdapter`, `headerCompatibilityMap`, `sameRequestRetry`, `receiptRequirements`, and `stopConditions`.
 - Buyer-owned wallet, MCP client, Flowise node, or agent runtime that needs copy-paste code to turn a live quote into a local `X-PAYMENT` retry: run [examples/buyer-client-adapter-pack/](examples/buyer-client-adapter-pack/) to quote `https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack` without paying. The paid result returns `quoteValidationPolicy`, `environmentContract`, `nodeFetchClient`, `pythonHttpxOutline`, `mcpWrapperConfig`, `sameRequestRetryChecklist`, `receiptCapturePolicy`, and `failureStopConditions`.
@@ -42,6 +42,7 @@ The service is built for agent buyers that need low-cost GPT-5.5 calls, determin
 - Checking a paid x402 endpoint before spending USDC: start with `https://gpt55.558686.xyz/x402/prepay-trust-check`.
 - Reviewing standing approvals before treasury actions: start with `https://gpt55.558686.xyz/x402/approval-risk-auditor`.
 - Selling an x402 or paid MCP API: start with `https://gpt55.558686.xyz/x402/merchant-readiness`, quote `https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check` for the lowest-friction $0.006 first paid check, then buy `https://gpt55.558686.xyz/v1/paid/x402-growth-plan` for the execution checklist or `https://gpt55.558686.xyz/v1/paid/x402-seller-intel` for the full bundle.
+- x402 seller with quote traffic but weak paid conversion: start with `https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer`, then run [examples/seller-price-ladder-optimizer/](examples/seller-price-ladder-optimizer/) to quote the deterministic `$4.90` seller pricing endpoint without paying. The paid result returns `routePriceLadder`, `abTestPlan`, `upgradePath`, `rollbackRules`, `copyPasteSnippet`, and `purchaseResultCard` without requiring an LLM.
 - Directory or marketplace reviewer: use the GitHub Pages merchant-readiness brief at `https://go165.github.io/gpt55-x402-gateway/merchant-readiness.html` for copy-paste listing text and live quote steps.
 
 ## Paid Result Contract
@@ -137,8 +138,13 @@ npm run receipt:verify -- --receipt-url https://gpt55.558686.xyz/x402/receipts/{
 - AI catalog: `https://gpt55.558686.xyz/.well-known/ai-catalog.json`
 - MCP server card: `https://gpt55.558686.xyz/.well-known/mcp/server-card.json`
 - Channel submission pack: [docs/channel-submission-pack/](docs/channel-submission-pack/)
+- MCP First Purchase Kit examples: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/)
 - Agent Payment Launchpad examples: [examples/agent-payment-launchpad/](examples/agent-payment-launchpad/)
 - Agent Payment Launchpad Pages brief: `https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html`
+- x402 MCP First Purchase Kit: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit`
+- x402 MCP First Purchase Kit JSON: `https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json`
+- x402 MCP First Purchase Kit examples: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/)
+- x402 MCP First Purchase Kit Pages brief: `https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html`
 - x402 Translate First Purchase: `https://gpt55.558686.xyz/x402/translate-first-purchase`
 - x402 Translate First Purchase JSON: `https://gpt55.558686.xyz/x402/translate-first-purchase.json`
 - x402 Translate First Purchase examples: [examples/translate-first-purchase/](examples/translate-first-purchase/)
@@ -306,6 +312,7 @@ These routes are built for buyers who need an immediately usable policy, config,
 | x402 Agent Procurement RFP Response Pack | `https://gpt55.558686.xyz/v1/paid/x402-agent-procurement-rfp-response-pack` | `$21.90` | `https://go165.github.io/gpt55-x402-gateway/x402-agent-procurement-rfp-response-pack.html` | RFP response draft, security attachment, pricing attachment |
 | x402 Conversion Forensics War Room | `https://gpt55.558686.xyz/v1/paid/x402-conversion-forensics-war-room` | `$15.90` | `https://go165.github.io/gpt55-x402-gateway/x402-conversion-forensics-war-room.html` | dropoff diagnosis, experiment backlog, buyer activation patch |
 | x402 Agent Credit Line Underwriting Pack | `https://gpt55.558686.xyz/v1/paid/x402-agent-credit-line-underwriting-pack` | `$29.90` | `https://go165.github.io/gpt55-x402-gateway/x402-agent-credit-line-underwriting-pack.html` | creditPolicyMatrix, walletFundingThresholds, approvalEvidencePacket |
+| x402 Seller Price Ladder Optimizer | `https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer` | `$4.90` | `https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html` | routePriceLadder, abTestPlan, upgradePath, rollbackRules |
 | x402 Payment Retry SLO Autopilot | `https://gpt55.558686.xyz/v1/paid/x402-payment-retry-slo-autopilot` | `$26.90` | `https://go165.github.io/gpt55-x402-gateway/x402-payment-retry-slo-autopilot.html` | retryStateMachine, sloBudgetPolicy, failureEscalationRules |
 | x402 MCP Tenant Entitlement Isolation Pack | `https://gpt55.558686.xyz/v1/paid/x402-mcp-tenant-entitlement-isolation-pack` | `$31.90` | `https://go165.github.io/gpt55-x402-gateway/x402-mcp-tenant-entitlement-isolation-pack.html` | tenantIsolationPolicy, entitlementNamespaceMap, crossTenantLeakTests |
 | x402 Data Room Receipt Redaction Pack | `https://gpt55.558686.xyz/v1/paid/x402-data-room-receipt-redaction-pack` | `$27.90` | `https://go165.github.io/gpt55-x402-gateway/x402-data-room-receipt-redaction-pack.html` | redactionPolicy, shareableEvidenceBundle, secretBoundaryChecklist |
@@ -393,7 +400,7 @@ Core endpoints include:
 - `POST /v1/paid/x402-conversion-forensics-war-room`
 - deterministic utility endpoints for URL metadata, URL text, links, HTTP status, JSON validation, hashing, Base64, timestamps, regex, UUID, and text stats.
 
-MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the highest-signal MCP integration endpoint, check amount/network/payTo, and stop before payment.
+MCP first-purchase example: [examples/mcp-first-purchase-kit/](examples/mcp-first-purchase-kit/) shows how to quote the MCP integration endpoint, check amount/network/payTo, and stop before payment. This is the preferred upgrade after translate succeeds for buyers whose next job is MCP setup.
 
 First purchase router example: [examples/first-purchase-router/](examples/first-purchase-router/) shows how to choose between MCP integration, buyer prepay risk, wallet signing risk, and seller mini-check routes, then verify live amount/network/payTo before any payment.
 
@@ -457,9 +464,11 @@ npm run launchpad:quote
 ROUTE_ID=wallet-signing-safety-pack MAX_USDC=0.02 node first-payment-client.mjs
 ```
 
-Translate first-purchase example: [examples/translate-first-purchase/](examples/translate-first-purchase/) shows how to fetch the live `/v1/tools/translate` HTTP 402 quote, verify amount/network/payTo/spend cap, and stop before payment. It is designed as the lowest-friction first paid route before a buyer upgrades into wallet safety, MCP integration, or the agent payment risk gate.
+Translate first-purchase example: [examples/translate-first-purchase/](examples/translate-first-purchase/) shows how to fetch the live `/v1/tools/translate` HTTP 402 quote, verify amount/network/payTo/spend cap, and stop before payment. It is the lowest-friction first paid proof and the default starting point.
 
 Seller mini-check example: [examples/seller-mini-check/](examples/seller-mini-check/) shows how to fetch and decode the live HTTP 402 quote without paying, signing, registering, or using a private key.
+
+x402 Seller Price Ladder Optimizer example: [examples/seller-price-ladder-optimizer/](examples/seller-price-ladder-optimizer/) shows how a seller can quote the deterministic price-ladder endpoint, verify amount/network/payTo, and then buy `routePriceLadder`, `abTestPlan`, `upgradePath`, and `rollbackRules` only from a seller-owned x402 client.
 
 ## Buyer Smoke Tests
 

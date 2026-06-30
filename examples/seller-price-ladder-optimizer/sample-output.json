@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-06-30T00:00:00.000Z",
+  "product": "x402 Seller Price Ladder Optimizer",
+  "paidUrl": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
+  "paymentSent": false,
+  "safeToConsiderPayment": true,
+  "checks": {
+    "statusIs402": true,
+    "amountMatches": true,
+    "networkMatches": true,
+    "assetMatches": true,
+    "payToMatches": true,
+    "paidUrlMatchesProduct": true
+  },
+  "quote": {
+    "status": 402,
+    "scheme": "exact",
+    "amountAtomic": "4900000",
+    "amountUsdc": 4.9,
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+  },
+  "expectedPaidResultFields": [
+    "routePriceLadder",
+    "abTestPlan",
+    "upgradePath",
+    "rollbackRules",
+    "copyPasteSnippet",
+    "purchaseResultCard"
+  ],
+  "repeatTrigger": "Buy again whenever route prices, upgrade bands, buyer conversion evidence, or rollback thresholds change.",
+  "buyerOwnedPaymentRequiredForRealCall": true
+}

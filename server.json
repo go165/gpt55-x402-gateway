@@ -37,7 +37,7 @@
     "pricingType": "paid-per-call",
     "freeTier": false,
     "subscriptionRequired": false,
-    "firstPurchasePrice": "$0.0001 translate canary, then $0.006 payment failure doctor, MCP, or seller mini-check, $0.018 wallet signing safety pack"
+    "firstPurchasePrice": "$0.0001 translate canary as the lowest-friction first paid proof, then $0.006 payment failure doctor or MCP first-purchase kit, then buyer-client adapter pack or seller mini-check, with $0.018 wallet signing safety pack as the next buyer-side upgrade"
   },
   "firstPurchase": {
     "serviceHub": "https://gpt55.558686.xyz/x402/service",
@@ -53,9 +53,10 @@
     "walletFundingReadinessGuide": "https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor",
     "agentPaymentApprovalPack": "https://gpt55.558686.xyz/v1/tools/x402-agent-payment-approval-pack",
     "agentPaymentApprovalPackGuide": "https://gpt55.558686.xyz/x402/agent-payment-approval-pack",
+    "firstPaymentClientRootCommand": "node first-payment-client.mjs",
     "quoteOnlyCommand": "curl -fsSLO https://gpt55.558686.xyz/x402/first-payment-client.mjs && npm install @x402/fetch @x402/core @x402/evm viem && ROUTE_ID=translate-canary MAX_USDC=0.001 node first-payment-client.mjs"
   },
-  "directorySummary": "x402 paid-per-call MCP and OpenAI-compatible gateway. Public buyers should start at /x402/service to see all services and the first-purchase path; specialized tool pages remain indexable. Not an API-key or free-tier service: public buyers use quote-first Base USDC payment, keep private keys local, and can test the $0.0001 translate canary before higher-value payment-failure diagnosis, MCP, wallet-safety, and merchant-readiness tools.",
+    "directorySummary": "x402 paid-per-call MCP and OpenAI-compatible gateway. Public buyers should start at /x402/service to see all services and the first-purchase path; specialized tool pages remain indexable. Not an API-key or free-tier service: public buyers use quote-first Base USDC payment, keep private keys local, and should start with the $0.0001 translate canary as the lowest-friction proof, then the payment-failure doctor or MCP first-purchase kit, then buyer-client adapter, wallet-safety, and merchant-readiness tools.",
   "keywords": [
     "x402",
     "mcp",
@@ -233,6 +234,12 @@
       "mcpFirstPurchaseKit": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
       "mcpFirstPurchaseKitGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit",
       "mcpFirstPurchaseKitPaidResultShape": "https://github.com/go165/gpt55-x402-gateway/blob/main/examples/mcp-first-purchase-kit/paid-result-shape.json",
+      "buyerClientAdapterPack": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
+      "buyerClientAdapterPackPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+      "buyerClientAdapterPackGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/buyer-client-adapter-pack",
+      "paymentFailureDoctor": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "paymentFailureDoctorPages": "https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html",
+      "paymentFailureDoctorGithubExamples": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor",
       "receiptBoundExecutionGate": "https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate",
       "receiptBoundExecutionGateGuide": "https://gpt55.558686.xyz/x402/receipt-bound-execution-gate",
       "receiptBoundExecutionGateJson": "https://gpt55.558686.xyz/x402/receipt-bound-execution-gate.json",
@@ -450,7 +457,7 @@
           "paidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
           "guide": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
           "json": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json",
-          "pages": "https://go165.github.io/gpt55-x402-gateway/x402-seller-price-ladder-optimizer.html",
+          "pages": "https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html",
           "price": "$4.90",
           "amountAtomic": "4900000",
           "purpose": "Premium seller pricing agent that returns route price ladder, canary-to-premium path, A/B test plan, upgrade copy, quote-to-settle thresholds, and rollback rules based on funnel evidence.",
@@ -1591,7 +1598,7 @@
       "x402SellerPriceLadderOptimizer": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer",
       "x402SellerPriceLadderOptimizerJson": "https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json",
       "x402SellerPriceLadderOptimizerPaidEndpoint": "https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer",
-      "x402SellerPriceLadderOptimizerPages": "https://go165.github.io/gpt55-x402-gateway/x402-seller-price-ladder-optimizer.html",
+      "x402SellerPriceLadderOptimizerPages": "https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html",
       "x402SellerPriceLadderOptimizerPrice": "$4.90",
       "x402SellerPriceLadderOptimizerAmountAtomic": "4900000",
       "x402SellerPriceLadderOptimizerPurpose": "Premium seller pricing agent that returns route price ladder, canary-to-premium path, A/B test plan, upgrade copy, quote-to-settle thresholds, and rollback rules based on funnel evidence.",

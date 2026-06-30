@@ -85,10 +85,10 @@
       "page": "https://gpt55.558686.xyz/projects/558686/tools/translate.html"
     },
     {
-      "id": "chat-completions",
-      "name": "Chat completions",
-      "endpoint": "https://gpt55.558686.xyz/v1/chat/completions",
-      "page": "https://gpt55.558686.xyz/projects/558686/tools/chat-completions.html"
+      "id": "x402-mcp-integration-kit",
+      "name": "x402 MCP integration kit",
+      "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/x402-mcp-integration-kit.html"
     },
     {
       "id": "x402-buyer-shortlist",
@@ -103,10 +103,10 @@
       "page": "https://gpt55.558686.xyz/projects/558686/tools/wallet-signing-safety-pack.html"
     },
     {
-      "id": "x402-mcp-integration-kit",
-      "name": "x402 MCP integration kit",
-      "endpoint": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
-      "page": "https://gpt55.558686.xyz/projects/558686/tools/x402-mcp-integration-kit.html"
+      "id": "chat-completions",
+      "name": "Chat completions",
+      "endpoint": "https://gpt55.558686.xyz/v1/chat/completions",
+      "page": "https://gpt55.558686.xyz/projects/558686/tools/chat-completions.html"
     }
   ],
   "channelSubmissions": [
@@ -125,8 +125,8 @@
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
-        "shortDescription": "Quote-first GPT-5.5 chat, translate, wallet-safety, and MCP integration tools over x402 Base USDC.",
-        "longDescription": "GPT55 exposes OpenAI-compatible and deterministic x402 tools with machine-readable discovery, OpenAPI, tool pages, and quote-first payment flow. Buyers should start at the service hub and verify live HTTP 402 payment terms before sending X-PAYMENT."
+        "shortDescription": "Quote-first GPT-5.5 MCP integration, buyer-client adapters, and buyer-ready x402 tools over Base USDC.",
+        "longDescription": "GPT55 exposes OpenAI-compatible and deterministic x402 tools with machine-readable discovery, OpenAPI, tool pages, and quote-first payment flow. Buyers should start with the MCP first-purchase kit and buyer client adapter pack, verify live HTTP 402 payment terms, and only then move to lower-cost fallback routes such as translate or chat."
       },
       "checklist": [
         "Confirm priority routes return live HTTP 402 quotes.",
@@ -197,8 +197,8 @@
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
-        "shortDescription": "Agent-ready GPT-5.5 and x402 payment tools with route-level pages, prices, and sample outputs.",
-        "longDescription": "Submit only the strongest priority tools first: translate, chat completions, buyer shortlist, wallet signing safety, and MCP integration kit."
+        "shortDescription": "Agent-ready GPT-5.5 and x402 payment tools with MCP-first purchase and buyer-client adapters, route-level pages, prices, and sample outputs.",
+        "longDescription": "Submit only the strongest priority tools first: MCP first-purchase kit, buyer client adapter pack, wallet signing safety, then lower-cost fallback routes such as translate and chat completions."
       },
       "checklist": [
         "Find the current submit or contact path.",
@@ -382,30 +382,78 @@
       "channelName": "Base Ecosystem",
       "targetUrl": "https://www.base.org/ecosystem",
       "submissionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSchiaag_jx3u0NvMiTg2sGCKYzc23eUphRAiqyjfPM82Aeanw/viewform",
-      "status": "blocked_required_high_resolution_logo_url_not_public",
+      "status": "submitted_review_pending",
       "requiresHumanApprovalBeforeSubmit": false,
       "assets": [
         "https://gpt55.558686.xyz/x402/service",
         "https://gpt55.558686.xyz/.well-known/x402",
         "https://gpt55.558686.xyz/openapi.json",
-        "https://github.com/go165/gpt55-x402-gateway"
+        "https://gpt55.558686.xyz/logo.png"
       ],
       "draft": {
         "title": "GPT55 x402 Gateway",
         "shortDescription": "Base USDC x402 paid GPT55 and agent payment API gateway.",
-        "longDescription": "Base ecosystem submission path was rechecked on 2026-06-29 Beijing time. The current official Base web repo says ecosystem updates no longer accept PRs and should use a Google Form. The form is reachable without login and asks for Project Name, Project Website/Main URL, Brief Project Description, required high-resolution logo URL, and Primary Category. Submission was paused because the repository logo exists in GitHub contents API but raw.githubusercontent.com returned 404 from this environment, and the production site only exposes a small SVG favicon, not a high-resolution logo URL.",
+        "longDescription": "Base ecosystem submission path was rechecked on 2026-06-29 Beijing time. The current official Base web repo says ecosystem updates no longer accept PRs and should use a Google Form. The form is reachable without login and asks for Project Name, Project Website/Main URL, Brief Project Description, required high-resolution logo URL, and Primary Category. The production domain now exposes a public high-resolution PNG logo at https://gpt55.558686.xyz/logo.png, and the form returned 'Your response has been recorded' after submission.",
         "formFields": {
           "projectName": "GPT55 x402 Gateway",
           "projectWebsite": "https://gpt55.558686.xyz/x402/service",
           "projectDescription": "GPT55 x402 Gateway is a Base USDC x402 paid API and MCP service for OpenAI-compatible chat, translation, wallet signing safety, buyer shortlist, and agent payment integration tools.",
           "primaryCategory": "AI",
-          "neededLogoUrl": "Public high-resolution PNG or SVG URL required before submission."
+          "neededLogoUrl": "https://gpt55.558686.xyz/logo.png"
         }
       },
       "checklist": [
-        "Expose a high-resolution logo under the production domain or a stable public CDN URL.",
-        "Return to the Base Google Form and submit the prepared fields after the logo URL returns HTTP 200.",
+        "Watch for Base review email or ecosystem refresh.",
+        "Keep the production logo URL stable and public.",
         "Do not use the low-resolution favicon as the required high-resolution logo."
+      ]
+    },
+    {
+      "id": "llmstxt-site-submit",
+      "priority": "P1",
+      "channelName": "llmstxt.site",
+      "targetUrl": "https://llmstxt.site/submit",
+      "submissionUrl": "https://llmstxt.site/submit",
+      "status": "submitted_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/llms.txt",
+        "https://gpt55.558686.xyz/llms-full.txt",
+        "https://gpt55.558686.xyz/"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "llms.txt directory submission for GPT55 x402 Gateway.",
+        "longDescription": "Submitted through the public llmstxt.site form on 2026-06-29 Beijing time. The form accepted the production domain, llms.txt URL, llms-full.txt URL, contact email submissions@400860.xyz, and a concise description, then displayed a thank-you page indicating the site would be reviewed within 24-48 hours."
+      },
+      "checklist": [
+        "Wait for directory review or live listing.",
+        "Do not resubmit unless the site requests an update.",
+        "Keep llms.txt and llms-full.txt reachable over the production domain."
+      ]
+    },
+    {
+      "id": "llmtxt-app-submit",
+      "priority": "P1",
+      "channelName": "llmtxt.app",
+      "targetUrl": "https://llmtxt.app/submit",
+      "submissionUrl": "https://llmtxt.app/submit",
+      "status": "submitted_review_pending",
+      "requiresHumanApprovalBeforeSubmit": false,
+      "assets": [
+        "https://gpt55.558686.xyz/llms.txt",
+        "https://gpt55.558686.xyz/llms-full.txt",
+        "https://gpt55.558686.xyz/"
+      ],
+      "draft": {
+        "title": "GPT55 x402 Gateway",
+        "shortDescription": "Developer Tools llms.txt directory submission for GPT55 x402 Gateway.",
+        "longDescription": "Submitted through the public llmtxt.app form on 2026-06-29 Beijing time. The form accepted the production domain, website title, Developer Tools category, description, long description, contact email submissions@400860.xyz, and the ownership confirmation checkbox, then displayed a success state and review timeline."
+      },
+      "checklist": [
+        "Wait for the directory review email or listing update.",
+        "Do not resubmit while the submission is pending review.",
+        "Keep the production llms assets reachable and current."
       ]
     },
     {

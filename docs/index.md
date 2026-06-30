@@ -31,8 +31,8 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 ## Start Here
 
 - Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: start with the unified GPT55 x402 service hub at [https://gpt55.558686.xyz/x402/service](https://gpt55.558686.xyz/x402/service). Machine-readable discovery lives at [service.json](https://gpt55.558686.xyz/x402/service.json), [tools.json](https://gpt55.558686.xyz/tools.json), [apis.json](https://gpt55.558686.xyz/apis.json), [server.json](https://gpt55.558686.xyz/server.json), and the [channel submission pack](channel-submission-pack/).
-- Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open the Agent Payment Launchpad, then run the GitHub launchpad example to check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
-- Buyer agent looking for the lowest-friction first paid tool with verified external settlement: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
+- Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open Translate First Purchase first, then use the Payment Failure Doctor or MCP First Purchase Kit depending on whether the next job is recovery or setup, and use the Buyer Client Adapter Pack for buyer-owned `X-PAYMENT` wiring. The GitHub examples check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
+- Buyer agent looking for the lowest-friction first paid proof: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.
 - Buyer, MCP client, wallet agent, or integrator with a live 402 quote but unclear official-client payment code: open the x402 Client Compatibility Adapter, then run the GitHub client-compatibility example to verify amount, network, payTo, `officialClientAdapter`, `sameRequestRetry`, and receipt requirements before paying.
 - Buyer-owned wallet, MCP client, Flowise node, or agent runtime that needs copy-paste code to turn a live quote into a local `X-PAYMENT` retry: open the x402 Buyer Client Adapter Pack, then run the GitHub buyer-client-adapter example to verify amount, network, payTo, `nodeFetchClient`, `mcpWrapperConfig`, `sameRequestRetryChecklist`, and receipt capture rules before paying.
@@ -41,6 +41,7 @@ Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x4
 - Buyer, wallet agent, MCP client, or seller that already has a paid response and needs proof before repeat spend or dispute: open the x402 Receipt Dispute Pack, then run the GitHub receipt-dispute example to verify the live quote and buy a `disputePacket` only from a buyer-owned x402 client.
 - Buyer-owned agent, MCP client, or Flowise node that already has a paid JSON result and needs to know whether it can execute or must repurchase: open the x402 Receipt-Bound Execution Gate, then run the GitHub receipt-bound example to verify the live quote and buy `reuseDecision`, `mcpGateConfig`, `flowiseGateConfig`, and `nextPurchaseRequired` only from a buyer-owned x402 client.
 - x402 or paid MCP seller with inconsistent directory grading, stale listing copy, or metadata drift: open the x402 Directory Compliance Repair Pack, then run the GitHub directory-repair example to verify the live quote and buy `metadataPatch`, `directorySubmissionCopy`, and `retestPlan` only from a seller-owned x402 client.
+- x402 seller with quote traffic but weak paid conversion: open the x402 Seller Price Ladder Optimizer, then run the GitHub seller-price-ladder example to verify amount, network, payTo, `routePriceLadder`, `abTestPlan`, `upgradePath`, and `rollbackRules` before paying.
 - Enterprise buyer, agent treasury, paid API seller, MCP marketplace operator, Flowise builder, procurement owner, compliance team, or conversion operator that needs premium executable policy output: open the Premium Agent Commerce Tools below. These high-value routes return JSON policy/config/evidence packs after a buyer-owned x402 payment and currently range from `$8.90` to `$49.90`.
 - Buyer or agent that hesitates after a live 402 quote: open the Payment Evidence Center, then run the GitHub evidence example to verify amount, network, payTo, receipt headers, and paid JSON evidence without paying.
 - Buyer or agent that already paid and needs proof before trusting the paid result: open the x402 Receipt Verifier, then run the GitHub verifier example to recompute receiptHash, actionRef, payTo, network, amount, route, and transaction evidence without signing or paying.
@@ -79,7 +80,12 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 ## Live Links
 
 - Agent Payment Launchpad Pages brief: https://go165.github.io/gpt55-x402-gateway/agent-payment-launchpad.html
+- MCP First Purchase Kit examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit
 - Agent Payment Launchpad examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/agent-payment-launchpad
+- x402 MCP First Purchase Kit: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit
+- x402 MCP First Purchase Kit JSON: https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json
+- x402 MCP First Purchase Kit Pages brief: https://go165.github.io/gpt55-x402-gateway/mcp-first-purchase.html
+- x402 MCP First Purchase Kit examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/mcp-first-purchase-kit
 - x402 Translate First Purchase: https://gpt55.558686.xyz/x402/translate-first-purchase
 - x402 Translate First Purchase JSON: https://gpt55.558686.xyz/x402/translate-first-purchase.json
 - x402 Translate First Purchase Pages brief: https://go165.github.io/gpt55-x402-gateway/translate-first-purchase.html
@@ -117,6 +123,11 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Payment Failure Doctor paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor
 - x402 Payment Failure Doctor Pages brief: https://go165.github.io/gpt55-x402-gateway/payment-failure-doctor.html
 - x402 Payment Failure Doctor examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/payment-failure-doctor
+- x402 Seller Price Ladder Optimizer: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer
+- x402 Seller Price Ladder Optimizer JSON: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json
+- x402 Seller Price Ladder Optimizer paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer
+- x402 Seller Price Ladder Optimizer Pages brief: https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html
+- x402 Seller Price Ladder Optimizer examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-price-ladder-optimizer
 - x402 Wallet Funding Readiness Doctor: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor
 - x402 Wallet Funding Readiness Doctor JSON: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor.json
 - x402 Wallet Funding Readiness Doctor paid endpoint: https://gpt55.558686.xyz/v1/tools/x402-wallet-funding-readiness-doctor
@@ -311,6 +322,8 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - Live merchant-readiness page: https://gpt55.558686.xyz/x402/merchant-readiness
 - First paid seller mini-check: https://gpt55.558686.xyz/v1/paid/x402-seller-mini-check
 - Seller mini-check example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-mini-check
+- Seller price ladder optimizer: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer
+- Seller price ladder optimizer example pack: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-price-ladder-optimizer
 - Seller growth checklist: https://gpt55.558686.xyz/v1/paid/x402-growth-plan
 - Full seller-intelligence bundle: https://gpt55.558686.xyz/v1/paid/x402-seller-intel
 - Default x402 facilitator: https://facilitator.openx402.ai

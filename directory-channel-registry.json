@@ -107,6 +107,95 @@
       "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
     },
     {
+      "id": "x402-payment-failure-doctor",
+      "name": "x402 Payment Failure Doctor",
+      "url": "https://gpt55.558686.xyz/x402/payment-failure-doctor",
+      "json": "https://gpt55.558686.xyz/x402/payment-failure-doctor.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
+      "operationId": "buildX402PaymentFailureDoctor",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "base-usdc",
+        "x402-payment-failure-doctor"
+      ],
+      "promotionUse": "Quote-to-payment recovery pack for buyers, sellers, MCP clients, and agent wallets; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "paymentRecoveryPack",
+        "buyerSupportPacket",
+        "recoveryRunbook",
+        "repeatPurchaseContract",
+        "sameRequestRetryTemplate",
+        "officialClientRecipe",
+        "firstPaymentClientRecipe",
+        "facilitatorRecovery",
+        "receiptEvidenceRequired"
+      ],
+      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
+    },
+    {
+      "id": "x402-mcp-first-purchase-kit",
+      "name": "x402 MCP First Purchase Kit",
+      "url": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
+      "json": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
+      "operationId": "buildX402McpFirstPurchaseKit",
+      "price": "$0.006",
+      "amountAtomic": "6000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "mcp",
+        "base-usdc",
+        "x402-mcp-first-purchase-kit"
+      ],
+      "promotionUse": "Buyer-facing first purchase kit for MCP clients and agent runtimes; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "mcpRuntimeInstallPlan",
+        "mcpPaidToolOnboardingPackage",
+        "claudeDesktopConfigJson",
+        "x402PaymentClientHandoff",
+        "spendPolicy",
+        "receiptGateConfig",
+        "firstPaidCallRunbook",
+        "buyerMcpExecutionContract",
+        "receiptGate"
+      ],
+      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
+    },
+    {
+      "id": "x402-buyer-client-adapter-pack",
+      "name": "x402 Buyer Client Adapter Pack",
+      "url": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
+      "json": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
+      "githubPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
+      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
+      "operationId": "buildX402BuyerClientAdapterPack",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "gpt-5.5-agent",
+        "x402",
+        "mcp",
+        "base-usdc",
+        "x402-buyer-client-adapter-pack"
+      ],
+      "promotionUse": "Buyer-owned quote-to-X-PAYMENT adapter pack for MCP clients and agent runtimes; self-tests and quote probes do not count as revenue.",
+      "paidResultFields": [
+        "quoteValidationPolicy",
+        "environmentContract",
+        "nodeFetchClient",
+        "pythonHttpxOutline",
+        "mcpWrapperConfig",
+        "sameRequestRetryChecklist",
+        "receiptCapturePolicy",
+        "failureStopConditions"
+      ],
+      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
+    },
+    {
       "id": "x402-agent-spend-simulator",
       "name": "x402 Agent Spend Simulator",
       "url": "https://gpt55.558686.xyz/x402/agent-spend-simulator",
@@ -615,7 +704,7 @@
     "noKycOrPaidRegistration": true,
     "doNotRepeat402AdSubmission": true,
     "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count.",
-    "activeOperationalGoal": "Make the lowest-cost translate canary the default first paid route, then use wallet-safety, MCP, and seller-intelligence as upgrades after buyer-owned payment works.",
+    "activeOperationalGoal": "Make the MCP first-purchase kit the default first paid buyer route, keep the translate canary as optional preflight only, and then use buyer-client adapter, payment-failure recovery, wallet-safety, and seller-intelligence as upgrades after buyer-owned payment works.",
     "goalDocument": "COMMERCIALIZATION_GOAL.md",
     "lastFollowUpAt": "2026-06-26T15:02:00.000Z",
     "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Add the unified service hub as the start/apply/buy URL everywhere so buyers can see all services and first-purchase guidance in one interface."
