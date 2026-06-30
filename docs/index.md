@@ -126,7 +126,8 @@ Route-specific repeat paths are explicit: `x402-buyer-prepay-risk-score` repeats
 - x402 Seller Price Ladder Optimizer: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer
 - x402 Seller Price Ladder Optimizer JSON: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer.json
 - x402 Seller Price Ladder Optimizer paid endpoint: https://gpt55.558686.xyz/v1/paid/x402-seller-price-ladder-optimizer
-- x402 Seller Price Ladder Optimizer Pages brief: https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html
+- x402 Seller Price Ladder Optimizer public page: https://gpt55.558686.xyz/x402/seller-price-ladder-optimizer
+- x402 Seller Price Ladder Optimizer GitHub Pages mirror: https://go165.github.io/gpt55-x402-gateway/seller-price-ladder-optimizer.html
 - x402 Seller Price Ladder Optimizer examples: https://github.com/go165/gpt55-x402-gateway/tree/main/examples/seller-price-ladder-optimizer
 - x402 Wallet Funding Readiness Doctor: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor
 - x402 Wallet Funding Readiness Doctor JSON: https://gpt55.558686.xyz/x402/wallet-funding-readiness-doctor.json
