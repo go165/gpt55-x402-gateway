@@ -136,6 +136,12 @@ function mainModelProject() {
         nextAction: 'Monitor the A2A Registry API after its next crawler/health pass or request a platform re-fetch; do not resubmit a duplicate agent while registration returns HTTP 409.',
       },
       'claude-marketplaces': channel('Claude Marketplaces / MCP Servers', 'https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway', 'needs_refresh', 'Search result still says 64 MCP tools in places; update/request refresh to 100 MCP tools and current service hub copy.'),
+      lobehub: {
+        ...channel('LobeHub MCP Servers', 'https://lobehub.com/mcp/go165-gpt55-x402-gateway', 'indexed_public', 'Google/Exa top-result public MCP directory. Readback on 2026-07-03 shows the page is indexed, references gpt55.558686.xyz, server.json, Cloud Service, install prompt, and Refresh Metadata; no direct manual listing edit path was used.'),
+        readbackAt: '2026-07-03T18:03:00+08:00',
+        readbackEvidence: ['GPT-5.5 x402 Gateway', 'gpt55.558686.xyz', 'Cloud Service', 'Refresh Metadata', 'server.json'],
+        nextAction: 'Keep GitHub README, server.json, and public MCP/x402 docs synchronized; use the page refresh metadata action only when directory copy lags materially.',
+      },
       x402gle: channel('x402gle', 'https://x402gle.com/servers/gpt55.558686.xyz', 'monitor', 'Registry records reachable server page but platform-controlled recrawl state. Monitor after material x402 discovery updates.'),
       '402index-main': channel('402index main listing', 'https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4', 'indexed_public', 'Registry records public service page for the main model gateway. Refresh after route/pricing changes.'),
       'awesome-x402-pr': {
@@ -163,6 +169,30 @@ function mainModelProject() {
         lastExternalRefreshAt: '2026-07-03T09:06:03Z',
       },
       'xpaysh-awesome-x402': channel('xpaysh awesome-x402', 'https://github.com/xpaysh/awesome-x402', 'current', 'Search result shows public listing for GPT55 x402 Wallet Safety and Merchant Readiness. Recheck before changing positioning.'),
+      'namixai-awesome-x402': {
+        ...channel('namixai awesome-x402 fork', 'https://github.com/namixai/awesome-x402', 'fork_mirror_indexed', 'Google/Exa result mirrors the GPT55 x402 Wallet Safety and Merchant Readiness listing. Treat as a public fork/mirror channel, not an owned submission target.'),
+        readbackAt: '2026-07-03T18:03:00+08:00',
+        readbackEvidence: ['GPT55 x402 Wallet Safety and Merchant Readiness', 'gpt55.558686.xyz', 'Prices start at $0.0001 for chat, $0.004 for prepay checks, and $0.01 for signing/approval checks'],
+        nextAction: 'Monitor only; update upstream awesome-x402 PR/listing source rather than editing this fork directly.',
+      },
+      'dario933-awesome-x402': {
+        ...channel('dario933 awesome-x402 fork', 'https://github.com/dario933/awesome-x402', 'fork_mirror_indexed', 'Google/Exa result mirrors the GPT55 x402 Wallet Safety and Merchant Readiness listing. Treat as a public fork/mirror channel, not an owned submission target.'),
+        readbackAt: '2026-07-03T18:03:00+08:00',
+        readbackEvidence: ['GPT55 x402 Wallet Safety and Merchant Readiness', 'gpt55.558686.xyz', 'Prices start at $0.0001 for chat, $0.004 for prepay checks, and $0.01 for signing/approval checks'],
+        nextAction: 'Monitor only; update upstream awesome-x402 PR/listing source rather than editing this fork directly.',
+      },
+      'apihub-current': {
+        ...channel('APIHub current marketplace listing', 'https://apihub.io/marketplace/gpt55-x402-agent-tools', 'indexed_public', 'Existing current APIHub public listing. Readback shows GPT-5.5 x402 High-Value Agent Tools, wallet payment activation, and 170 endpoint copy.'),
+        readbackAt: '2026-07-03T18:03:00+08:00',
+        readbackEvidence: ['GPT-5.5 x402 High-Value Agent Tools', 'wallet payment activation', '170'],
+        nextAction: 'Keep owned x402 metadata current and let APIHub recrawl; no manual Dashboard Services edit is available for this external discovery listing.',
+      },
+      'apihub-stale-external': {
+        ...channel('APIHub stale auto-indexed external page', 'https://apihub.io/marketplace/external/x402_55877d4aef1a', 'stale_public_cache', 'Google/Exa can surface this old auto-indexed APIHub page. Readback still shows GPT-5.5 x402 Text Tools and Chat Gateway with old 14-endpoint/low-price route copy; keep as historical stale-cache evidence, not current positioning.'),
+        readbackAt: '2026-07-03T18:03:00+08:00',
+        staleFields: ['old GPT-5.5 Text Tools and Chat Gateway title', '14 endpoint low-price route catalog', 'from $0.0010 / up to $0.0040 pricing band'],
+        nextAction: 'Do not promote this URL as current. Update owned metadata and monitor APIHub recrawl; domain-verification issue blocks separate GPT-5.6 Soul dashboard draft publication.',
+      },
       pulsemcp: channel('PulseMCP', 'https://www.pulsemcp.com/servers/go165-token-gateway', 'monitor', 'Registry records public page. Monitor after MCP/server.json changes.'),
       mcpservers: channel('mcpservers.org / Awesome MCP Servers', 'https://mcpservers.org/es/servers/go165/gpt55-x402-gateway', 'monitor', 'Registry records public page. Search/index language may vary; keep server.json canonical.'),
       'github-pages': channel('GitHub Pages', registry.service.githubPages, 'current', 'Owned public page. Update together with repository assets.'),
@@ -189,10 +219,16 @@ function mainModelProject() {
         'agenstry',
         'a2a-registry-agent',
         'claude-marketplaces',
+        'lobehub',
         'github-release-wallet-safety-router',
         'gold-402-pr',
         'awesome-x402-pr',
         'awesome-agentic-commerce-pr',
+        'xpaysh-awesome-x402',
+        'namixai-awesome-x402',
+        'dario933-awesome-x402',
+        'apihub-current',
+        'apihub-stale-external',
         'quillhash-web3-security-tools-pr',
       ],
       screenedOutExamples: [
@@ -217,6 +253,8 @@ function staleInformationCorrections() {
     { from: 'three Beijing split projects only', to: 'five Beijing x402 projects: main model gateway plus utils, wallet, seller, and key-url packs', action: 'Use this ledger as the shared public-channel maintenance source.' },
     { from: 'key-url project pending x402scan listing', to: 'x402-key.558686.xyz x402scan detail page active with 6 resources', action: 'Use https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105 for public channel references.' },
     { from: 'A2A Registry cached agent-card price text: compact/long $0.110876 and max $0.523889', to: 'source agent-card prices: compact $0.0001, long $0.002134, max $0.066667', action: 'Source fixed on production; A2A duplicate registration returns HTTP 409, so monitor/request re-fetch until cache updates.' },
+    { from: 'APIHub external auto-index page: 14 endpoints and $0.0010-$0.0040 old low-price route copy', to: 'APIHub current marketplace listing and owned service hub metadata', action: 'Treat https://apihub.io/marketplace/external/x402_55877d4aef1a as stale cache evidence; promote https://apihub.io/marketplace/gpt55-x402-agent-tools only when referencing APIHub.' },
+    { from: 'awesome-x402 fork mirrors listed as if they were owned submission targets', to: 'namixai/dario933 are public fork/mirror readbacks of the GPT55 wallet-safety listing', action: 'Record them for search coverage, but update the upstream source listing/PR rather than editing forks.' },
   ];
 }
 

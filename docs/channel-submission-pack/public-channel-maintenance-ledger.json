@@ -127,6 +127,21 @@
         "maintenanceStatus": "needs_refresh",
         "note": "Search result still says 64 MCP tools in places; update/request refresh to 100 MCP tools and current service hub copy."
       },
+      "lobehub": {
+        "name": "LobeHub MCP Servers",
+        "url": "https://lobehub.com/mcp/go165-gpt55-x402-gateway",
+        "maintenanceStatus": "indexed_public",
+        "note": "Google/Exa top-result public MCP directory. Readback on 2026-07-03 shows the page is indexed, references gpt55.558686.xyz, server.json, Cloud Service, install prompt, and Refresh Metadata; no direct manual listing edit path was used.",
+        "readbackAt": "2026-07-03T18:03:00+08:00",
+        "readbackEvidence": [
+          "GPT-5.5 x402 Gateway",
+          "gpt55.558686.xyz",
+          "Cloud Service",
+          "Refresh Metadata",
+          "server.json"
+        ],
+        "nextAction": "Keep GitHub README, server.json, and public MCP/x402 docs synchronized; use the page refresh metadata action only when directory copy lags materially."
+      },
       "x402gle": {
         "name": "x402gle",
         "url": "https://x402gle.com/servers/gpt55.558686.xyz",
@@ -181,6 +196,58 @@
         "maintenanceStatus": "current",
         "note": "Search result shows public listing for GPT55 x402 Wallet Safety and Merchant Readiness. Recheck before changing positioning."
       },
+      "namixai-awesome-x402": {
+        "name": "namixai awesome-x402 fork",
+        "url": "https://github.com/namixai/awesome-x402",
+        "maintenanceStatus": "fork_mirror_indexed",
+        "note": "Google/Exa result mirrors the GPT55 x402 Wallet Safety and Merchant Readiness listing. Treat as a public fork/mirror channel, not an owned submission target.",
+        "readbackAt": "2026-07-03T18:03:00+08:00",
+        "readbackEvidence": [
+          "GPT55 x402 Wallet Safety and Merchant Readiness",
+          "gpt55.558686.xyz",
+          "Prices start at $0.0001 for chat, $0.004 for prepay checks, and $0.01 for signing/approval checks"
+        ],
+        "nextAction": "Monitor only; update upstream awesome-x402 PR/listing source rather than editing this fork directly."
+      },
+      "dario933-awesome-x402": {
+        "name": "dario933 awesome-x402 fork",
+        "url": "https://github.com/dario933/awesome-x402",
+        "maintenanceStatus": "fork_mirror_indexed",
+        "note": "Google/Exa result mirrors the GPT55 x402 Wallet Safety and Merchant Readiness listing. Treat as a public fork/mirror channel, not an owned submission target.",
+        "readbackAt": "2026-07-03T18:03:00+08:00",
+        "readbackEvidence": [
+          "GPT55 x402 Wallet Safety and Merchant Readiness",
+          "gpt55.558686.xyz",
+          "Prices start at $0.0001 for chat, $0.004 for prepay checks, and $0.01 for signing/approval checks"
+        ],
+        "nextAction": "Monitor only; update upstream awesome-x402 PR/listing source rather than editing this fork directly."
+      },
+      "apihub-current": {
+        "name": "APIHub current marketplace listing",
+        "url": "https://apihub.io/marketplace/gpt55-x402-agent-tools",
+        "maintenanceStatus": "indexed_public",
+        "note": "Existing current APIHub public listing. Readback shows GPT-5.5 x402 High-Value Agent Tools, wallet payment activation, and 170 endpoint copy.",
+        "readbackAt": "2026-07-03T18:03:00+08:00",
+        "readbackEvidence": [
+          "GPT-5.5 x402 High-Value Agent Tools",
+          "wallet payment activation",
+          "170"
+        ],
+        "nextAction": "Keep owned x402 metadata current and let APIHub recrawl; no manual Dashboard Services edit is available for this external discovery listing."
+      },
+      "apihub-stale-external": {
+        "name": "APIHub stale auto-indexed external page",
+        "url": "https://apihub.io/marketplace/external/x402_55877d4aef1a",
+        "maintenanceStatus": "stale_public_cache",
+        "note": "Google/Exa can surface this old auto-indexed APIHub page. Readback still shows GPT-5.5 x402 Text Tools and Chat Gateway with old 14-endpoint/low-price route copy; keep as historical stale-cache evidence, not current positioning.",
+        "readbackAt": "2026-07-03T18:03:00+08:00",
+        "staleFields": [
+          "old GPT-5.5 Text Tools and Chat Gateway title",
+          "14 endpoint low-price route catalog",
+          "from $0.0010 / up to $0.0040 pricing band"
+        ],
+        "nextAction": "Do not promote this URL as current. Update owned metadata and monitor APIHub recrawl; domain-verification issue blocks separate GPT-5.6 Soul dashboard draft publication."
+      },
       "pulsemcp": {
         "name": "PulseMCP",
         "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
@@ -228,10 +295,16 @@
         "agenstry",
         "a2a-registry-agent",
         "claude-marketplaces",
+        "lobehub",
         "github-release-wallet-safety-router",
         "gold-402-pr",
         "awesome-x402-pr",
         "awesome-agentic-commerce-pr",
+        "xpaysh-awesome-x402",
+        "namixai-awesome-x402",
+        "dario933-awesome-x402",
+        "apihub-current",
+        "apihub-stale-external",
         "quillhash-web3-security-tools-pr"
       ],
       "screenedOutExamples": [
@@ -283,6 +356,16 @@
       "from": "A2A Registry cached agent-card price text: compact/long $0.110876 and max $0.523889",
       "to": "source agent-card prices: compact $0.0001, long $0.002134, max $0.066667",
       "action": "Source fixed on production; A2A duplicate registration returns HTTP 409, so monitor/request re-fetch until cache updates."
+    },
+    {
+      "from": "APIHub external auto-index page: 14 endpoints and $0.0010-$0.0040 old low-price route copy",
+      "to": "APIHub current marketplace listing and owned service hub metadata",
+      "action": "Treat https://apihub.io/marketplace/external/x402_55877d4aef1a as stale cache evidence; promote https://apihub.io/marketplace/gpt55-x402-agent-tools only when referencing APIHub."
+    },
+    {
+      "from": "awesome-x402 fork mirrors listed as if they were owned submission targets",
+      "to": "namixai/dario933 are public fork/mirror readbacks of the GPT55 wallet-safety listing",
+      "action": "Record them for search coverage, but update the upstream source listing/PR rather than editing forks."
     }
   ],
   "channels": {
