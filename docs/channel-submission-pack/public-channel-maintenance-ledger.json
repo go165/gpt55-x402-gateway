@@ -103,19 +103,25 @@
         "name": "Rug-Munch awesome-x402 PR #3",
         "url": "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
         "maintenanceStatus": "open_pr",
-        "note": "Search result shows renamed GPT55 x402 Agent Tools copy. If still open, update PR body/comments only with current canonical assets."
+        "note": "External PR body refreshed with current service hub, 100 MCP tools wording, and five-project ledger link.",
+        "state": "OPEN",
+        "lastExternalRefreshAt": "2026-07-03T09:05:59Z"
       },
       "awesome-agentic-commerce-pr": {
         "name": "awesome-agentic-commerce PR #22",
         "url": "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
         "maintenanceStatus": "open_pr",
-        "note": "Search result shows renamed GPT55 x402 Agent Tools copy. Keep current canonical discovery/listing links in any follow-up."
+        "note": "External PR body refreshed with current service hub, 100 MCP tools wording, and five-project ledger link.",
+        "state": "OPEN",
+        "lastExternalRefreshAt": "2026-07-03T09:06:01Z"
       },
       "gold-402-pr": {
         "name": "gold-402 PR #12",
         "url": "https://github.com/Haustorium12/gold-402/pull/12",
-        "maintenanceStatus": "open_pr",
-        "note": "Search result still uses older GPT-5.5 x402 Low Cost Agent Tools wording. Needs refresh if maintained."
+        "maintenanceStatus": "closed_public_record",
+        "note": "GitHub readback shows this public PR is CLOSED and still contains older GPT-5.5 x402 Low Cost Agent Tools wording. Keep as historical public record; do not treat as an open maintenance target.",
+        "state": "CLOSED",
+        "updatedAt": "2026-06-15T12:03:03Z"
       },
       "quillhash-web3-security-tools-pr": {
         "name": "Quillhash Web3 Security Tools PR #11",
@@ -126,7 +132,8 @@
         "title": "Add EVM Transaction Risk Decoder",
         "resource": "https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder",
         "createdAt": "2026-06-16T05:38:38Z",
-        "updatedAt": "2026-06-16T05:38:38Z"
+        "updatedAt": "2026-07-03T09:06:03Z",
+        "lastExternalRefreshAt": "2026-07-03T09:06:03Z"
       },
       "xpaysh-awesome-x402": {
         "name": "xpaysh awesome-x402",

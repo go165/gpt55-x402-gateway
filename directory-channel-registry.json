@@ -3278,6 +3278,32 @@
           "unrelated GPT55X profile pages"
         ]
       },
+      "externalChannelRefreshes": [
+        {
+          "url": "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
+          "state": "OPEN",
+          "refreshedAt": "2026-07-03T09:05:59Z",
+          "result": "PR body updated with canonical service hub, 100 MCP tools wording, and five-project maintenance ledger link."
+        },
+        {
+          "url": "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
+          "state": "OPEN",
+          "refreshedAt": "2026-07-03T09:06:01Z",
+          "result": "PR body updated with canonical service hub, 100 MCP tools wording, and five-project maintenance ledger link."
+        },
+        {
+          "url": "https://github.com/Quillhash/Web3-Security-Tools/pull/11",
+          "state": "OPEN",
+          "refreshedAt": "2026-07-03T09:06:03Z",
+          "result": "PR body updated with canonical service hub, service.json, no-private-key boundary, and five-project maintenance ledger link."
+        },
+        {
+          "url": "https://github.com/Haustorium12/gold-402/pull/12",
+          "state": "CLOSED",
+          "refreshedAt": null,
+          "result": "Readback shows closed historical public record with stale older wording; keep as closed_public_record rather than open maintenance target."
+        }
+      ],
       "staleInformationCorrections": [
         "Replace old GPT-5.5 x402 API Gateway wording with GPT55 x402 Agent Tools or GPT55 x402 Token Gateway according to channel context.",
         "Replace stale 64 tools wording with 100 MCP tools where the main MCP facade is described.",

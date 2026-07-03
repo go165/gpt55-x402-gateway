@@ -22,7 +22,7 @@ This ledger records public external channel links for the five Beijing x402 proj
 | 402index-main | 402index main listing | indexed_public | https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4 |
 | awesome-x402-pr | Rug-Munch awesome-x402 PR #3 | open_pr | https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3 |
 | awesome-agentic-commerce-pr | awesome-agentic-commerce PR #22 | open_pr | https://github.com/damoahdominic/awesome-agentic-commerce/pull/22 |
-| gold-402-pr | gold-402 PR #12 | open_pr | https://github.com/Haustorium12/gold-402/pull/12 |
+| gold-402-pr | gold-402 PR #12 | closed_public_record | https://github.com/Haustorium12/gold-402/pull/12 |
 | quillhash-web3-security-tools-pr | Quillhash Web3 Security Tools PR #11 | open_pr | https://github.com/Quillhash/Web3-Security-Tools/pull/11 |
 | xpaysh-awesome-x402 | xpaysh awesome-x402 | current | https://github.com/xpaysh/awesome-x402 |
 | pulsemcp | PulseMCP | monitor | https://www.pulsemcp.com/servers/go165-token-gateway |

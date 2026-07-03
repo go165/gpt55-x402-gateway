@@ -41,8 +41,12 @@ assert.equal(ledger.mainModelProject.canonicalPublicUrl, 'https://gpt55.558686.x
 for (const id of ['github-repository', 'agenstry', 'claude-marketplaces', 'x402gle', '402index-main', 'awesome-x402-pr', 'awesome-agentic-commerce-pr', 'gold-402-pr', 'xpaysh-awesome-x402']) {
   assert.ok(ledger.mainModelProject.publicChannels[id], `missing main model public channel ${id}`);
   assert.ok(ledger.mainModelProject.publicChannels[id].url, `${id} missing url`);
-  assert.match(ledger.mainModelProject.publicChannels[id].maintenanceStatus, /current|needs_refresh|monitor|open_pr|indexed_public/);
+  assert.match(ledger.mainModelProject.publicChannels[id].maintenanceStatus, /current|needs_refresh|monitor|open_pr|closed_public_record|indexed_public/);
 }
+assert.equal(ledger.mainModelProject.publicChannels['gold-402-pr'].state, 'CLOSED');
+assert.equal(ledger.mainModelProject.publicChannels['gold-402-pr'].maintenanceStatus, 'closed_public_record');
+assert.equal(ledger.mainModelProject.publicChannels['awesome-x402-pr'].lastExternalRefreshAt, '2026-07-03T09:05:59Z');
+assert.equal(ledger.mainModelProject.publicChannels['awesome-agentic-commerce-pr'].lastExternalRefreshAt, '2026-07-03T09:06:01Z');
 assert.ok(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'], 'missing Quillhash Web3 Security Tools PR public channel');
 assert.equal(
   ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].url,
@@ -50,6 +54,7 @@ assert.equal(
 );
 assert.equal(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].maintenanceStatus, 'open_pr');
 assert.equal(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].state, 'OPEN');
+assert.equal(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].lastExternalRefreshAt, '2026-07-03T09:06:03Z');
 assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.query, 'gpt55 558686');
 assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.numRequested, 100);
 assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.status, 'blocked_by_google_js_challenge');
@@ -109,6 +114,8 @@ assert.ok(registry.recentUpdates.some((item) => (
   && item.publicChannels?.includes('https://github.com/Quillhash/Web3-Security-Tools/pull/11')
   && item.searchEvidence?.googleAttempt?.status === 'blocked_by_google_js_challenge'
   && item.searchEvidence?.fallbackSearch?.source === 'agent-reach Exa web_search_exa'
+  && item.externalChannelRefreshes?.some((entry) => entry.url === 'https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3' && entry.refreshedAt === '2026-07-03T09:05:59Z')
+  && item.externalChannelRefreshes?.some((entry) => entry.url === 'https://github.com/Haustorium12/gold-402/pull/12' && entry.state === 'CLOSED')
   && item.staleInformationCorrections?.some((entry) => entry.includes('64 tools'))
 )), 'registry recentUpdates missing five-project public channel maintenance ledger entry');
 
