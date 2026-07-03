@@ -17,6 +17,7 @@ This ledger records public external channel links for the five Beijing x402 proj
 | --- | --- | --- | --- |
 | github-repository | GitHub repository | current | https://github.com/go165/gpt55-x402-gateway |
 | agenstry | Agenstry | current | https://agenstry.com/agents/gpt55.558686.xyz |
+| a2a-registry-agent | A2A Registry agent card | source_fixed_registry_cache_pending | https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb |
 | claude-marketplaces | Claude Marketplaces / MCP Servers | needs_refresh | https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway |
 | x402gle | x402gle | monitor | https://x402gle.com/servers/gpt55.558686.xyz |
 | 402index-main | 402index main listing | indexed_public | https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4 |
@@ -35,6 +36,7 @@ This ledger records public external channel links for the five Beijing x402 proj
 | --- | --- | --- | --- |
 | Google direct request | gpt55 558686 | blocked_by_google_js_challenge | https://www.google.com/search?q=gpt55+558686&num=100&hl=en |
 | Exa fallback | gpt55 558686 / "gpt55.558686.xyz" | screened 100 results per query | agent-reach Exa web_search_exa |
+| Google top-result channel supplied by user | A2A Registry agent card | source_fixed_registry_cache_pending | https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb |
 | Newly added screened-in channel | Quillhash Web3 Security Tools PR #11 | open_pr | https://github.com/Quillhash/Web3-Security-Tools/pull/11 |
 
 Screened-out examples include official GPT-5.5 model pages, unrelated #558686 color pages, unrelated Heytraction GPT55 product pages, and unrelated GPT55X profile spam pages.
@@ -71,6 +73,7 @@ Submission URL: https://www.x402scan.com/resources/register
 | 64 tools | 100 MCP tools where the main gateway MCP facade is described | Claude Marketplaces style listings should be refreshed or annotated if the channel permits updates. |
 | three Beijing split projects only | five Beijing x402 projects: main model gateway plus utils, wallet, seller, and key-url packs | Use this ledger as the shared public-channel maintenance source. |
 | key-url project pending x402scan listing | x402-key.558686.xyz x402scan detail page active with 6 resources | Use https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105 for public channel references. |
+| A2A Registry cached agent-card price text: compact/long $0.110876 and max $0.523889 | source agent-card prices: compact $0.0001, long $0.002134, max $0.066667 | Source fixed on production; A2A duplicate registration returns HTTP 409, so monitor/request re-fetch until cache updates. |
 
 ## Maintenance Rules
 

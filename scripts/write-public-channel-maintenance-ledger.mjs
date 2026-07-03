@@ -111,6 +111,30 @@ function mainModelProject() {
     publicChannels: {
       'github-repository': channel('GitHub repository', registry.service.githubRepository, 'current', 'Search result and registry source. Keep README in sync with canonical service hub and five-project public-channel ledger.'),
       agenstry: channel('Agenstry', 'https://agenstry.com/agents/gpt55.558686.xyz', 'current', 'Search result shows live agent card data. Recheck after major agent-card, pricing, or skills changes.'),
+      'a2a-registry-agent': {
+        ...channel('A2A Registry agent card', 'https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb', 'source_fixed_registry_cache_pending', 'Google top-result public channel. Production source agent-card was refreshed to $0.0001/$0.002134/$0.066667 on 2026-07-03, but A2A Registry API readback still shows the older cached $0.110876/$0.523889 description. Repeat registration returns HTTP 409, so monitor or request platform re-fetch.'),
+        apiUrl: 'https://a2aregistry.org/api/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb',
+        agentId: '5acf7371-c956-40d3-ae37-ea7e0f7d42bb',
+        wellKnownURI: 'https://gpt55.558686.xyz/.well-known/agent-card.json',
+        indexedName: 'Low-Price GPT-5.5 x402 API',
+        updatedAt: '2026-07-03T09:12:02.967305Z',
+        lastHealthCheck: '2026-07-03T09:12:02.751989Z',
+        isHealthy: true,
+        uptimePercentage: 90.56603773584906,
+        avgResponseTimeMs: 4295,
+        taskConformance: { category: '402', passed: false, checkedAt: '2026-07-02T17:28:50.280175Z', responseMs: 5318 },
+        maintainerNote: 'Agent endpoint returns 402 Payment Required. Payment-gated agents should declare this in the agent card so clients know what credentials/payment to provide.',
+        sourceAgentCardReadbackAt: '2026-07-03T17:21:55+08:00',
+        sourceAgentCardStatus: 'current',
+        sourceAgentCardPrices: { compact: '$0.0001', long: '$0.002134', max: '$0.066667' },
+        registryRefreshAttempt: { attemptedAt: '2026-07-03T17:22:25+08:00', endpoint: 'POST https://a2aregistry.org/api/agents/register', result: 'HTTP 409 existing agent; no public re-fetch response body returned' },
+        staleFields: [
+          'A2A Registry cached description still advertises compact/long chat at $0.110876 and max-output at $0.523889',
+          'A2A Registry cached description still says $0.110876 is about 200% of official token-cost estimate and roughly 0.5x cheaper',
+          'registry task conformance is category 402 and passed=false; keep payment-required expectation explicit in agent metadata',
+        ],
+        nextAction: 'Monitor the A2A Registry API after its next crawler/health pass or request a platform re-fetch; do not resubmit a duplicate agent while registration returns HTTP 409.',
+      },
       'claude-marketplaces': channel('Claude Marketplaces / MCP Servers', 'https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway', 'needs_refresh', 'Search result still says 64 MCP tools in places; update/request refresh to 100 MCP tools and current service hub copy.'),
       x402gle: channel('x402gle', 'https://x402gle.com/servers/gpt55.558686.xyz', 'monitor', 'Registry records reachable server page but platform-controlled recrawl state. Monitor after material x402 discovery updates.'),
       '402index-main': channel('402index main listing', 'https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4', 'indexed_public', 'Registry records public service page for the main model gateway. Refresh after route/pricing changes.'),
@@ -163,6 +187,7 @@ function mainModelProject() {
         'github-repository',
         'github-readme',
         'agenstry',
+        'a2a-registry-agent',
         'claude-marketplaces',
         'github-release-wallet-safety-router',
         'gold-402-pr',
@@ -191,6 +216,7 @@ function staleInformationCorrections() {
     { from: '64 tools', to: '100 MCP tools where the main gateway MCP facade is described', action: 'Claude Marketplaces style listings should be refreshed or annotated if the channel permits updates.' },
     { from: 'three Beijing split projects only', to: 'five Beijing x402 projects: main model gateway plus utils, wallet, seller, and key-url packs', action: 'Use this ledger as the shared public-channel maintenance source.' },
     { from: 'key-url project pending x402scan listing', to: 'x402-key.558686.xyz x402scan detail page active with 6 resources', action: 'Use https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105 for public channel references.' },
+    { from: 'A2A Registry cached agent-card price text: compact/long $0.110876 and max $0.523889', to: 'source agent-card prices: compact $0.0001, long $0.002134, max $0.066667', action: 'Source fixed on production; A2A duplicate registration returns HTTP 409, so monitor/request re-fetch until cache updates.' },
   ];
 }
 
@@ -222,6 +248,7 @@ function renderMarkdown(value) {
   const searchRows = [
     `| Google direct request | ${value.mainModelProject.searchEvidence.googleAttempt.query} | ${value.mainModelProject.searchEvidence.googleAttempt.status} | ${value.mainModelProject.searchEvidence.googleAttempt.url} |`,
     `| Exa fallback | ${value.mainModelProject.searchEvidence.fallbackSearch.queries.join(' / ')} | screened ${value.mainModelProject.searchEvidence.fallbackSearch.numRequestedPerQuery} results per query | ${value.mainModelProject.searchEvidence.fallbackSearch.source} |`,
+    `| Google top-result channel supplied by user | A2A Registry agent card | source_fixed_registry_cache_pending | https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb |`,
     `| Newly added screened-in channel | Quillhash Web3 Security Tools PR #11 | open_pr | https://github.com/Quillhash/Web3-Security-Tools/pull/11 |`,
   ].join('\n');
   return `# Public Channel Maintenance Ledger

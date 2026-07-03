@@ -2001,9 +2001,10 @@
         "Observed on 2026-06-26: https://apihub.io/marketplace/external/x402_55877d4aef1a is reachable but current public page is stale: it shows 14 endpoints, price from $0.0010 to $0.0040, and 2 on-chain txns instead of the full 167 self-paid-tested resource catalog.",
         "Observed on 2026-06-26: APIHub login state at C:\\Users\\Administrator\\.codex\\secrets\\apihub\\state.json is valid and opens the provider dashboard.",
         "Observed on 2026-06-26: https://apihub.io/marketplace/gpt55-x402-agent-tools is publicly visible, appears on the APIHub marketplace homepage, and advertises GPT-5.5 x402 High-Value Agent Tools with 170 endpoints, 100% uptime, and the current high-value agent copy.",
-        "Observed on 2026-06-26: Dashboard Services only lists the owned APIHub proxy service 400860-agent-security-policy; gpt55-x402-agent-tools is a marketplace/external x402 discovery listing and has no Dashboard Services edit page. Do not wrap GPT55 x402 routes through a second APIHub proxy unless intentionally building a separate proxy product."
+        "Observed on 2026-06-26: Dashboard Services only lists the owned APIHub proxy service 400860-agent-security-policy; gpt55-x402-agent-tools is a marketplace/external x402 discovery listing and has no Dashboard Services edit page. Do not wrap GPT55 x402 routes through a second APIHub proxy unless intentionally building a separate proxy product.",
+        "Observed on 2026-07-03: GPT-5.6 Soul production metadata is live on gpt55.558686.xyz, but https://apihub.io/marketplace/external/x402_55877d4aef1a still renders the old GPT-5.5 title, 14 endpoints, and low-price route copy. A separate Dashboard Services draft was created as gpt55-gpt56-soul-model-gateway with POST /v1/chat/completions/gpt-5.6-sol at $0.091, but activation is blocked because APIHub says gpt55.558686.xyz must be verified while also reporting the domain is already registered."
       ],
-      "nextAction": "Treat https://apihub.io/marketplace/gpt55-x402-agent-tools as the current public APIHub listing. Keep the stale external/x402_55877d4aef1a URL only as historical auto-index evidence. After new tools, prices, or model copy change, update owned machine surfaces first and let APIHub recrawl; use Dashboard Services only for separately proxied APIHub products.",
+      "nextAction": "Treat https://apihub.io/marketplace/gpt55-x402-agent-tools as the current public APIHub listing. Keep the stale external/x402_55877d4aef1a URL only as historical auto-index evidence. After new tools, prices, or model copy change, update owned machine surfaces first and let APIHub recrawl. Do not claim the gpt55-gpt56-soul-model-gateway Dashboard Services draft is published until APIHub domain verification for gpt55.558686.xyz is resolved or a verified owned subdomain is added from the correct DNS account.",
       "healthChecks": [
         {
           "url": "https://apihub.io/marketplace/gpt55-x402-agent-tools",
@@ -3164,6 +3165,12 @@
       "nextAction": "No APIHub manual form update is available for the gpt55-x402-agent-tools external discovery listing. Keep owned x402 metadata current and let APIHub recrawl. Use APIHub Dashboard Services only for intentionally separate APIHub proxy products; do not paste secrets or wrap all x402 routes through the proxy by accident."
     },
     {
+      "observedAt": "2026-07-03T17:13:30.000+08:00",
+      "type": "apihub-gpt56-soul-dashboard-draft",
+      "result": "Created APIHub Dashboard Services draft https://apihub.io/dashboard/services/gpt55-gpt56-soul-model-gateway for GPT55 GPT-5.6 Soul Model Gateway. The draft contains POST /v1/chat/completions/gpt-5.6-sol priced at $0.0910, with upstream model gpt-5.6-sol copy. Attempts to add API Key + URL quota pack endpoints were not retained by the platform; /v1/paid/api-codex-key-pack-100 exceeded the 10000000 atomic price cap and /v1/paid/api-codex-key-pack-10 is blocked by the page's 0.0001 price step unless rounded. Activation is blocked because APIHub requires domain ownership verification for gpt55.558686.xyz but also returns This domain is already registered.",
+      "nextAction": "Resolve APIHub domain ownership with the account that registered gpt55.558686.xyz, or add a fresh verified subdomain from the correct 558686.xyz DNS account. Until then, the draft is not public and the old external/x402_55877d4aef1a listing remains stale."
+    },
+    {
       "observedAt": "2026-06-26T08:55:00.000Z",
       "type": "wallet-payment-activation-agent-launch",
       "result": "Built GPT-5.5 Wallet Payment Activation Agent for the live walletSigningSafety quote-only gap. The paid route /v1/paid/wallet-payment-activation-agent returns buyer-owned payment activation policy, Node client source, MCP/Flowise config, receipt gate, copy-paste commands, paidExperienceSummary, purchaseResultCard, x402NextPurchase, and repeatPurchaseContract.",
@@ -3239,6 +3246,7 @@
       "publicChannels": [
         "https://github.com/go165/gpt55-x402-gateway",
         "https://agenstry.com/agents/gpt55.558686.xyz",
+        "https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb",
         "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
         "https://x402gle.com/servers/gpt55.558686.xyz",
         "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
@@ -3277,6 +3285,45 @@
           "unrelated Heytraction GPT55 mechanical product pages",
           "unrelated GPT55X profile pages"
         ]
+      },
+      "channelReadbacks": {
+        "a2aRegistry": {
+          "url": "https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb",
+          "apiUrl": "https://a2aregistry.org/api/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb",
+          "agentId": "5acf7371-c956-40d3-ae37-ea7e0f7d42bb",
+          "name": "Low-Price GPT-5.5 x402 API",
+          "wellKnownURI": "https://gpt55.558686.xyz/.well-known/agent-card.json",
+          "updatedAt": "2026-07-03T09:12:02.967305Z",
+          "lastHealthCheck": "2026-07-03T09:12:02.751989Z",
+          "isHealthy": true,
+          "uptimePercentage": 90.56603773584906,
+          "avgResponseTimeMs": 4295,
+          "taskConformance": {
+            "category": "402",
+            "passed": false,
+            "checkedAt": "2026-07-02T17:28:50.280175Z",
+            "responseMs": 5318
+          },
+          "maintenanceStatus": "source_fixed_registry_cache_pending",
+          "sourceAgentCardReadbackAt": "2026-07-03T17:21:55+08:00",
+          "sourceAgentCardStatus": "current",
+          "sourceAgentCardPrices": {
+            "compact": "$0.0001",
+            "long": "$0.002134",
+            "max": "$0.066667"
+          },
+          "registryRefreshAttempt": {
+            "attemptedAt": "2026-07-03T17:22:25+08:00",
+            "endpoint": "POST https://a2aregistry.org/api/agents/register",
+            "result": "HTTP 409 existing agent; no public re-fetch response body returned"
+          },
+          "staleFields": [
+            "A2A Registry cached description still advertises compact/long chat at $0.110876 and max-output at $0.523889",
+            "A2A Registry cached description still says $0.110876 is about 200% of official token-cost estimate and roughly 0.5x cheaper",
+            "registry task conformance is category 402 and passed=false; keep payment-required expectation explicit in agent metadata"
+          ],
+          "nextAction": "Monitor the A2A Registry API after its next crawler/health pass or request a platform re-fetch; do not resubmit a duplicate agent while registration returns HTTP 409."
+        }
       },
       "externalChannelRefreshes": [
         {
