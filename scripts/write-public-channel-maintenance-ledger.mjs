@@ -188,10 +188,14 @@ function mainModelProject() {
         nextAction: 'Keep owned x402 metadata current and let APIHub recrawl; no manual Dashboard Services edit is available for this external discovery listing.',
       },
       'apihub-stale-external': {
-        ...channel('APIHub stale auto-indexed external page', 'https://apihub.io/marketplace/external/x402_55877d4aef1a', 'stale_public_cache', 'Google/Exa can surface this old auto-indexed APIHub page. Readback still shows GPT-5.5 x402 Text Tools and Chat Gateway with old 14-endpoint/low-price route copy; keep as historical stale-cache evidence, not current positioning.'),
-        readbackAt: '2026-07-03T18:03:00+08:00',
+        ...channel('APIHub stale auto-indexed external page', 'https://apihub.io/marketplace/external/x402_55877d4aef1a', 'stale_public_cache_not_updated', 'This public UI is still old. It is an APIHub external auto-index page sourced from APIHub external/on-chain records, not the editable current marketplace listing. Do not say this URL was updated; only the ledger/current APIHub listing was updated.'),
+        readbackAt: '2026-07-03T19:15:00+08:00',
         staleFields: ['old GPT-5.5 Text Tools and Chat Gateway title', '14 endpoint low-price route catalog', 'from $0.0010 / up to $0.0040 pricing band'],
-        nextAction: 'Do not promote this URL as current. Update owned metadata and monitor APIHub recrawl; domain-verification issue blocks separate GPT-5.6 Soul dashboard draft publication.',
+        updateAttempt: {
+          attemptedAt: '2026-07-03T19:15:00+08:00',
+          result: 'GET https://api.apihub.io/v1/external/x402_55877d4aef1a still returns old fields; PATCH/PUT/POST on that API returns 401 without an APIHub API key; same-origin /api/... update paths return 404; dashboard Services does not list this external record as editable.',
+        },
+        nextAction: 'Do not promote this URL as current. Use https://apihub.io/marketplace/gpt55-x402-agent-tools as the current APIHub page. To change this exact external URL, regain/generate APIHub API key or contact APIHub/trigger their external recrawler; current evidence does not show a public edit route for external listings.',
       },
       pulsemcp: channel('PulseMCP', 'https://www.pulsemcp.com/servers/go165-token-gateway', 'monitor', 'Registry records public page. Monitor after MCP/server.json changes.'),
       mcpservers: channel('mcpservers.org / Awesome MCP Servers', 'https://mcpservers.org/es/servers/go165/gpt55-x402-gateway', 'monitor', 'Registry records public page. Search/index language may vary; keep server.json canonical.'),

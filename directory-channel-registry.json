@@ -2004,7 +2004,8 @@
         "Observed on 2026-06-26: https://apihub.io/marketplace/gpt55-x402-agent-tools is publicly visible, appears on the APIHub marketplace homepage, and advertises GPT-5.5 x402 High-Value Agent Tools with 170 endpoints, 100% uptime, and the current high-value agent copy.",
         "Observed on 2026-06-26: Dashboard Services only lists the owned APIHub proxy service 400860-agent-security-policy; gpt55-x402-agent-tools is a marketplace/external x402 discovery listing and has no Dashboard Services edit page. Do not wrap GPT55 x402 routes through a second APIHub proxy unless intentionally building a separate proxy product.",
         "Observed on 2026-07-03: GPT-5.6 Soul production metadata is live on gpt55.558686.xyz, but https://apihub.io/marketplace/external/x402_55877d4aef1a still renders the old GPT-5.5 title, 14 endpoints, and low-price route copy. A separate Dashboard Services draft was created as gpt55-gpt56-soul-model-gateway with POST /v1/chat/completions/gpt-5.6-sol at $0.091, but activation is blocked because APIHub says gpt55.558686.xyz must be verified while also reporting the domain is already registered.",
-        "Observed on 2026-07-03 18:03 +08:00: https://apihub.io/marketplace/gpt55-x402-agent-tools still renders the current public APIHub listing with GPT-5.5 x402 High-Value Agent Tools, wallet payment activation, and 170 endpoint copy. The stale external page https://apihub.io/marketplace/external/x402_55877d4aef1a still renders GPT-5.5 x402 Text Tools and Chat Gateway, old low-price route copy, and pricing up to $0.0040; treat it as stale cache evidence."
+        "Observed on 2026-07-03 18:03 +08:00: https://apihub.io/marketplace/gpt55-x402-agent-tools still renders the current public APIHub listing with GPT-5.5 x402 High-Value Agent Tools, wallet payment activation, and 170 endpoint copy. The stale external page https://apihub.io/marketplace/external/x402_55877d4aef1a still renders GPT-5.5 x402 Text Tools and Chat Gateway, old low-price route copy, and pricing up to $0.0040; treat it as stale cache evidence.",
+        "Observed on 2026-07-03 19:15 +08:00: https://api.apihub.io/v1/external/x402_55877d4aef1a still returns old external listing fields. PATCH/PUT/POST on that API returns 401 without an APIHub API key; same-origin /api/marketplace/external, /api/external, and /api/services update paths return 404 in an authenticated browser session; dashboard Services does not list this external record as editable. Do not say this external URL was updated."
       ],
       "nextAction": "Treat https://apihub.io/marketplace/gpt55-x402-agent-tools as the current public APIHub listing. Keep the stale external/x402_55877d4aef1a URL only as historical auto-index evidence. After new tools, prices, or model copy change, update owned machine surfaces first and let APIHub recrawl. Do not claim the gpt55-gpt56-soul-model-gateway Dashboard Services draft is published until APIHub domain verification for gpt55.558686.xyz is resolved or a verified owned subdomain is added from the correct DNS account.",
       "healthChecks": [
@@ -3357,14 +3358,18 @@
         },
         "apiHubStaleExternal": {
           "url": "https://apihub.io/marketplace/external/x402_55877d4aef1a",
-          "maintenanceStatus": "stale_public_cache",
-          "readbackAt": "2026-07-03T18:03:00+08:00",
+          "maintenanceStatus": "stale_public_cache_not_updated",
+          "readbackAt": "2026-07-03T19:15:00+08:00",
           "staleFields": [
             "old GPT-5.5 Text Tools and Chat Gateway title",
             "14 endpoint low-price route catalog",
             "from $0.0010 / up to $0.0040 pricing band"
           ],
-          "nextAction": "Do not promote this URL as current. Update owned metadata and monitor APIHub recrawl; domain-verification issue blocks separate GPT-5.6 Soul dashboard draft publication."
+          "updateAttempt": {
+            "attemptedAt": "2026-07-03T19:15:00+08:00",
+            "result": "GET https://api.apihub.io/v1/external/x402_55877d4aef1a still returns old fields; PATCH/PUT/POST on that API returns 401 without an APIHub API key; same-origin /api/... update paths return 404; dashboard Services does not list this external record as editable."
+          },
+          "nextAction": "Do not promote this URL as current. Use https://apihub.io/marketplace/gpt55-x402-agent-tools as the current APIHub page. To change this exact external URL, regain/generate APIHub API key or contact APIHub/trigger their external recrawler; current evidence does not show a public edit route for external listings."
         },
         "awesomeX402ForkMirrors": {
           "maintenanceStatus": "fork_mirror_indexed",

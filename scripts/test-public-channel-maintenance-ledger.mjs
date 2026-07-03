@@ -41,7 +41,7 @@ assert.equal(ledger.mainModelProject.canonicalPublicUrl, 'https://gpt55.558686.x
 for (const id of ['github-repository', 'agenstry', 'a2a-registry-agent', 'claude-marketplaces', 'lobehub', 'x402gle', '402index-main', 'awesome-x402-pr', 'awesome-agentic-commerce-pr', 'gold-402-pr', 'xpaysh-awesome-x402', 'namixai-awesome-x402', 'dario933-awesome-x402', 'apihub-current', 'apihub-stale-external']) {
   assert.ok(ledger.mainModelProject.publicChannels[id], `missing main model public channel ${id}`);
   assert.ok(ledger.mainModelProject.publicChannels[id].url, `${id} missing url`);
-  assert.match(ledger.mainModelProject.publicChannels[id].maintenanceStatus, /current|needs_refresh|source_fixed_registry_cache_pending|monitor|open_pr|closed_public_record|indexed_public|fork_mirror_indexed|stale_public_cache/);
+  assert.match(ledger.mainModelProject.publicChannels[id].maintenanceStatus, /current|needs_refresh|source_fixed_registry_cache_pending|monitor|open_pr|closed_public_record|indexed_public|fork_mirror_indexed|stale_public_cache|stale_public_cache_not_updated/);
 }
 assert.equal(ledger.mainModelProject.publicChannels['a2a-registry-agent'].url, 'https://a2aregistry.org/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb');
 assert.equal(ledger.mainModelProject.publicChannels['a2a-registry-agent'].apiUrl, 'https://a2aregistry.org/api/agents/5acf7371-c956-40d3-ae37-ea7e0f7d42bb');
@@ -72,7 +72,9 @@ assert.ok(ledger.mainModelProject.publicChannels.lobehub.readbackEvidence.includ
 assert.equal(ledger.mainModelProject.publicChannels['apihub-current'].url, 'https://apihub.io/marketplace/gpt55-x402-agent-tools');
 assert.equal(ledger.mainModelProject.publicChannels['apihub-current'].maintenanceStatus, 'indexed_public');
 assert.equal(ledger.mainModelProject.publicChannels['apihub-stale-external'].url, 'https://apihub.io/marketplace/external/x402_55877d4aef1a');
-assert.equal(ledger.mainModelProject.publicChannels['apihub-stale-external'].maintenanceStatus, 'stale_public_cache');
+assert.equal(ledger.mainModelProject.publicChannels['apihub-stale-external'].maintenanceStatus, 'stale_public_cache_not_updated');
+assert.match(ledger.mainModelProject.publicChannels['apihub-stale-external'].note, /still old/);
+assert.match(ledger.mainModelProject.publicChannels['apihub-stale-external'].updateAttempt.result, /dashboard Services does not list this external record as editable/);
 assert.ok(ledger.mainModelProject.publicChannels['apihub-stale-external'].staleFields.some((field) => field.includes('14 endpoint')));
 assert.equal(ledger.mainModelProject.publicChannels['namixai-awesome-x402'].maintenanceStatus, 'fork_mirror_indexed');
 assert.equal(ledger.mainModelProject.publicChannels['dario933-awesome-x402'].maintenanceStatus, 'fork_mirror_indexed');
@@ -153,7 +155,7 @@ assert.ok(registry.recentUpdates.some((item) => (
   && item.channelReadbacks?.a2aRegistry?.sourceAgentCardStatus === 'current'
   && item.channelReadbacks?.lobehub?.maintenanceStatus === 'indexed_public'
   && item.channelReadbacks?.apiHubCurrent?.maintenanceStatus === 'indexed_public'
-  && item.channelReadbacks?.apiHubStaleExternal?.maintenanceStatus === 'stale_public_cache'
+  && item.channelReadbacks?.apiHubStaleExternal?.maintenanceStatus === 'stale_public_cache_not_updated'
   && item.externalChannelRefreshes?.some((entry) => entry.url === 'https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3' && entry.refreshedAt === '2026-07-03T09:05:59Z')
   && item.externalChannelRefreshes?.some((entry) => entry.url === 'https://github.com/Haustorium12/gold-402/pull/12' && entry.state === 'CLOSED')
   && item.staleInformationCorrections?.some((entry) => entry.includes('64 tools'))

@@ -30,7 +30,7 @@ This ledger records public external channel links for the five Beijing x402 proj
 | namixai-awesome-x402 | namixai awesome-x402 fork | fork_mirror_indexed | https://github.com/namixai/awesome-x402 |
 | dario933-awesome-x402 | dario933 awesome-x402 fork | fork_mirror_indexed | https://github.com/dario933/awesome-x402 |
 | apihub-current | APIHub current marketplace listing | indexed_public | https://apihub.io/marketplace/gpt55-x402-agent-tools |
-| apihub-stale-external | APIHub stale auto-indexed external page | stale_public_cache | https://apihub.io/marketplace/external/x402_55877d4aef1a |
+| apihub-stale-external | APIHub stale auto-indexed external page | stale_public_cache_not_updated | https://apihub.io/marketplace/external/x402_55877d4aef1a |
 | pulsemcp | PulseMCP | monitor | https://www.pulsemcp.com/servers/go165-token-gateway |
 | mcpservers | mcpservers.org / Awesome MCP Servers | monitor | https://mcpservers.org/es/servers/go165/gpt55-x402-gateway |
 | github-pages | GitHub Pages | current | https://go165.github.io/gpt55-x402-gateway |
