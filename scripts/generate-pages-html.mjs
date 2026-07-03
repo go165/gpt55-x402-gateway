@@ -15,6 +15,8 @@ for (const file of entries.filter((file) => file.endsWith('.md'))) {
     .replace(/\.md$/, '.html')}`;
 
   const { scriptBlocks, bodyWithoutScripts } = extractScriptBlocks(body);
+  const leadLine = description ? `    <p class="lead">${escapeHtml(description)}</p>\n` : '';
+  const scriptSection = scriptBlocks ? `    ${scriptBlocks}\n` : '';
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -36,8 +38,7 @@ for (const file of entries.filter((file) => file.endsWith('.md'))) {
 <body>
   <main>
     <h1>${escapeHtml(title)}</h1>
-    ${description ? `<p class="lead">${escapeHtml(description)}</p>` : ''}
-    ${scriptBlocks}
+${leadLine}${scriptSection}
     <article><pre>${escapeHtml(bodyWithoutScripts)}</pre></article>
   </main>
 </body>
@@ -63,11 +64,10 @@ async function walk(dir) {
 }
 
 function splitFrontMatter(source) {
-  if (!source.startsWith('---\n')) return { frontMatter: {}, body: source };
-  const end = source.indexOf('\n---\n', 4);
-  if (end === -1) return { frontMatter: {}, body: source };
-  const raw = source.slice(4, end);
-  const body = source.slice(end + 5);
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  if (!match) return { frontMatter: {}, body: source };
+  const raw = match[1];
+  const body = source.slice(match[0].length);
   const frontMatter = {};
   for (const line of raw.split(/\r?\n/)) {
     const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);

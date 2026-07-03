@@ -1,16 +1,16 @@
 ---
-title: x402 Wallet Signing Safety Router
-description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools, and Flowise builders.
+title: GPT55 x402 Agent Tools and Five Project Hub
+description: Public hub for GPT55 x402 model gateway, deterministic utilities, wallet safety tools, seller growth tools, and API key plus URL packs.
 ---
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "x402 Wallet Signing Safety Router",
+  "name": "GPT55 x402 Agent Tools and Five Project Hub",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "Copy-paste wallet safety router for x402 agents, wallets, MCP tools, and Flowise builders that need quote-first payment checks, EVM calldata risk decoding, EIP-712 typed-data risk decoding, and approval risk review.",
+  "description": "Public hub for five Beijing x402 projects: GPT55 model gateway, deterministic utilities, wallet signing safety, seller growth tools, and paid API key plus URL packs.",
   "url": "https://go165.github.io/gpt55-x402-gateway/",
   "codeRepository": "https://github.com/go165/gpt55-x402-gateway",
   "downloadUrl": "https://github.com/go165/gpt55-x402-gateway/tree/main/examples/wallet-signing-risk-kit",
@@ -24,13 +24,13 @@ description: Copy-paste wallet safety router for x402 agents, wallets, MCP tools
 }
 </script>
 
-# x402 Buyer Conversion and Wallet Safety Router
+# GPT55 x402 Agent Tools and Five Project Hub
 
-Copy-paste routing pack for agents, wallets, MCP tools, Flowise builders, and x402 sellers that need to turn a live HTTP 402 quote into a safe first purchase, receipt evidence, and a useful paid JSON result.
+Public x402 hub for the GPT55 model/MCP gateway plus four standalone split projects: deterministic utility tools, wallet signing safety controls, seller growth tools, and API key plus URL packs. Shared public-channel records are maintained in [public-channel-maintenance-ledger.md](channel-submission-pack/public-channel-maintenance-ledger.md).
 
 ## Start Here
 
-- Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: use the required buyer jump page at [https://sub2api.558686.xyz](https://sub2api.558686.xyz) as the start/apply/buy entry. The unified GPT55 x402 service hub stays at [https://gpt55.558686.xyz/x402/service](https://gpt55.558686.xyz/x402/service). Machine-readable discovery lives at [service.json](https://gpt55.558686.xyz/x402/service.json), [tools.json](https://gpt55.558686.xyz/tools.json), [apis.json](https://gpt55.558686.xyz/apis.json), [server.json](https://gpt55.558686.xyz/server.json), and the [channel submission pack](channel-submission-pack/).
+- Human buyer, search engine, AI agent, x402 directory, MCP directory, or API marketplace: use the required buyer jump page at [https://sub2api.558686.xyz](https://sub2api.558686.xyz) as the start/apply/buy entry. The unified GPT55 x402 service hub stays at [https://gpt55.558686.xyz/x402/service](https://gpt55.558686.xyz/x402/service). Machine-readable discovery lives at [service.json](https://gpt55.558686.xyz/x402/service.json), [tools.json](https://gpt55.558686.xyz/tools.json), [apis.json](https://gpt55.558686.xyz/apis.json), [server.json](https://gpt55.558686.xyz/server.json), and the [channel submission pack](channel-submission-pack/). Public channel state for `gpt55.558686.xyz`, `x402-utils.558686.xyz`, `x402-wallet.558686.xyz`, `x402-seller.558686.xyz`, and `x402-key.558686.xyz` is tracked in [public-channel-maintenance-ledger.md](channel-submission-pack/public-channel-maintenance-ledger.md).
 - Buyer agent, MCP client, wallet UI, or x402 seller moving from quote probes to a real first purchase: open Translate First Purchase first, then use the Payment Failure Doctor or MCP First Purchase Kit depending on whether the next job is recovery or setup, and use the Buyer Client Adapter Pack for buyer-owned `X-PAYMENT` wiring. The GitHub examples check wallet safety, MCP integration, and seller mini-check routes in one quote-only pass.
 - Buyer agent looking for the lowest-friction first paid proof: open Translate First Purchase, then run the GitHub example to quote `/v1/tools/translate` without signing or paying.
 - Buyer agent or MCP client with a live 402 quote but no final payment policy: open the Agent Payment Risk Gate, then run the GitHub risk-gate example to check amount, network, payTo, spend cap, and receipt evidence before wallet-owned payment.

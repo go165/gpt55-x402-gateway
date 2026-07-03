@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026-06-22",
-  "generatedAt": "2026-06-27T07:12:00.000+08:00",
+  "generatedAt": "2026-07-03T13:56:30.000+08:00",
   "service": {
     "name": "GPT-5.5 x402 Token Gateway",
     "publicBaseUrl": "https://gpt55.558686.xyz",
@@ -12,7 +12,978 @@
     "githubPages": "https://go165.github.io/gpt55-x402-gateway",
     "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
     "network": "eip155:8453",
-    "asset": "Base USDC"
+    "asset": "Base USDC",
+    "alternativeSettlementAddresses": {
+      "solana": {
+        "address": "85uMvNfi3rueiM6B8SWLuRRVbAP85wmKAg1fToabmgwx",
+        "network": "solana-mainnet",
+        "assetHint": "SOL/SPL",
+        "role": "compatible-receiving-address-not-x402-primary",
+        "x402PrimaryRemainsBaseUsdc": true,
+        "x402BaseUsdcPayTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f"
+      }
+    }
+  },
+  "standaloneProjects": {
+    "utilityTools": {
+      "id": "x402-utility-tools",
+      "name": "x402 Utility Tools",
+      "baseUrl": "https://x402-utils.558686.xyz",
+      "positioning": "low-price-deterministic-toolbench",
+      "oneLineValue": "Low-price deterministic x402 utility bench with CSV, JSON Schema, timestamp, JWT, URL, hash, and text tools. Current CDP-compatible canary floor is $0.001; historical PayAI self-paid UUID evidence remains $0.0001.",
+      "publicAssets": [
+        "https://x402-utils.558686.xyz/",
+        "https://x402-utils.558686.xyz/.well-known/x402",
+        "https://x402-utils.558686.xyz/openapi.json",
+        "https://x402-utils.558686.xyz/route-catalog",
+        "https://x402-utils.558686.xyz/route-catalog.json",
+        "https://x402-utils.558686.xyz/pricing.json",
+        "https://x402-utils.558686.xyz/server.json",
+        "https://x402-utils.558686.xyz/directory-listing.json",
+        "https://x402-utils.558686.xyz/directory-submission.json",
+        "https://x402-utils.558686.xyz/channel-kit.json",
+        "https://x402-utils.558686.xyz/llms.txt",
+        "https://x402-utils.558686.xyz/sitemap.xml"
+      ],
+      "assets": [
+        "https://x402-utils.558686.xyz/.well-known/x402",
+        "https://x402-utils.558686.xyz/openapi.json",
+        "https://x402-utils.558686.xyz/pricing.json",
+        "https://x402-utils.558686.xyz/directory-submission.json",
+        "https://x402-utils.558686.xyz/channel-kit.json"
+      ],
+      "priorityRoutes": [
+        {
+          "id": "uuid",
+          "url": "https://x402-utils.558686.xyz/v1/tools/uuid",
+          "price": "$0.001",
+          "useCase": "Generate UUID v4 values for IDs, test payloads, and agent trace keys."
+        },
+        {
+          "id": "unique-lines",
+          "url": "https://x402-utils.558686.xyz/v1/tools/unique-lines",
+          "price": "$0.001",
+          "useCase": "Deduplicate lines while preserving first-seen order."
+        },
+        {
+          "id": "hash-text",
+          "url": "https://x402-utils.558686.xyz/v1/tools/hash-text",
+          "price": "$0.001",
+          "useCase": "Hash text with SHA-256, SHA-1, SHA-512, or MD5."
+        },
+        {
+          "id": "base64-codec",
+          "url": "https://x402-utils.558686.xyz/v1/tools/base64-codec",
+          "price": "$0.001",
+          "useCase": "Encode or decode Base64 and URL-safe Base64 text."
+        },
+        {
+          "id": "json-normalize",
+          "url": "https://x402-utils.558686.xyz/v1/tools/json-normalize",
+          "price": "$0.001",
+          "useCase": "Validate JSON, sort object keys, and return a stable normalized string and hash."
+        },
+        {
+          "id": "url-parse",
+          "url": "https://x402-utils.558686.xyz/v1/tools/url-parse",
+          "price": "$0.001",
+          "useCase": "Parse absolute URL components and query parameters into machine-readable JSON."
+        },
+        {
+          "id": "html-links",
+          "url": "https://x402-utils.558686.xyz/v1/tools/html-links",
+          "price": "$0.001",
+          "useCase": "Extract href/src links from supplied HTML text without fetching remote pages."
+        },
+        {
+          "id": "text-stats",
+          "url": "https://x402-utils.558686.xyz/v1/tools/text-stats",
+          "price": "$0.001",
+          "useCase": "Count characters, bytes, words, lines, paragraphs, and reading time."
+        },
+        {
+          "id": "slugify",
+          "url": "https://x402-utils.558686.xyz/v1/tools/slugify",
+          "price": "$0.001",
+          "useCase": "Create stable URL slugs from labels, titles, and route names."
+        },
+        {
+          "id": "csv-clean",
+          "url": "https://x402-utils.558686.xyz/v1/tools/csv-clean",
+          "price": "$0.001",
+          "useCase": "Clean CSV text by normalizing headers, trimming cells, deduplicating rows, and reporting data issues."
+        },
+        {
+          "id": "json-schema-validate",
+          "url": "https://x402-utils.558686.xyz/v1/tools/json-schema-validate",
+          "price": "$0.001",
+          "useCase": "Validate JSON data against a practical JSON Schema subset with required fields, types, enums, ranges, patterns, and additionalProperties checks."
+        },
+        {
+          "id": "timestamp-convert",
+          "url": "https://x402-utils.558686.xyz/v1/tools/timestamp-convert",
+          "price": "$0.001",
+          "useCase": "Convert Unix seconds, Unix milliseconds, or ISO timestamps into normalized UTC formats."
+        },
+        {
+          "id": "jwt-decode",
+          "url": "https://x402-utils.558686.xyz/v1/tools/jwt-decode",
+          "price": "$0.001",
+          "useCase": "Decode JWT header and payload without accepting secrets or claiming signature verification."
+        },
+        {
+          "id": "url-bulk-normalize",
+          "url": "https://x402-utils.558686.xyz/v1/tools/url-bulk-normalize",
+          "price": "$0.001",
+          "useCase": "Normalize, sort query parameters, strip fragments, resolve relatives, and deduplicate batches of URLs."
+        }
+      ],
+      "channelDrafts": [
+        "x402scan-register-utils-tools",
+        "agentic-market-utils-tools",
+        "coinbase-cdp-bazaar-utils-tools"
+      ],
+      "approvalGate": {
+        "noExternalWriteWithoutApproval": true,
+        "noPaidSubmissionWithoutExactRouteAndAmountApproval": true,
+        "noFakeTraffic": true
+      },
+      "updatedAt": "2026-07-02T13:31:36.863Z",
+      "latestX402scanRegistration": {
+        "id": "x402scan-register-utils-tools",
+        "status": "indexed_public_resources_page_active_tryponcho_404",
+        "externalAction": "no_external_action_required",
+        "submittedAt": "2026-07-02T13:38:03+08:00",
+        "resourcesRegistered": 9,
+        "x402scanServerUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz",
+        "marketplaceIndexCheck": {
+          "checkedAt": "2026-07-02T14:03:09+08:00",
+          "source": "https://www.x402scan.com/resources",
+          "result": "marketplace_rendered_body_domain_found_detail_server_page_active_tryponcho_merchant_404",
+          "tryPonchoMerchantStatus": "http_404"
+        },
+        "requiresHumanApprovalBeforeSubmit": false,
+        "latestExternalWrite": {
+          "channel": "x402scan Add Your API",
+          "submittedAt": "2026-07-02T13:38:03+08:00",
+          "submittedDomain": "x402-utils.558686.xyz",
+          "result": "successfully_registered_9_of_9_resources",
+          "x402scanServerUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz"
+        },
+        "latestReadOnlyIndexCheck": {
+          "checkedAt": "2026-07-03T13:12:00+08:00",
+          "source": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+          "result": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/uuid",
+            "/v1/tools/csv-clean",
+            "/v1/tools/json-schema-validate",
+            "/v1/tools/url-bulk-normalize"
+          ],
+          "tryPonchoMerchantStatus": "not_rechecked_this_pass"
+        },
+        "evidenceFit": {
+          "realPaidSettleEvidence": true,
+          "cdpFacilitatorEvidence": false,
+          "note": "Real x402 paid-settle evidence is recorded for the UUID canary, but it used PayAI facilitator and must not be described as CDP Facilitator evidence."
+        },
+        "latestPaidSettleEvidence": {
+          "id": "x402-utils-uuid-self-pay-20260702T064248817Z",
+          "evidenceType": "real_self_paid_x402_settle",
+          "status": "settled_onchain",
+          "generatedAt": "2026-07-02T06:42:58.310Z",
+          "route": "GET https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+          "project": "x402-utility-tools",
+          "tool": "uuid",
+          "amountAtomic": "100",
+          "amountUsdc": 0.0001,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+          "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+          "facilitator": "PayAI",
+          "facilitatorUrl": "https://facilitator.payai.network",
+          "cdpFacilitator": false,
+          "transaction": "0xd5857fe58cc7e3ca74c027aae5e40ca038b9eb4ec2b4f4b992effa10ae81ee2c",
+          "baseExplorerUrl": "https://basescan.org/tx/0xd5857fe58cc7e3ca74c027aae5e40ca038b9eb4ec2b4f4b992effa10ae81ee2c",
+          "baseReceipt": {
+            "status": "0x1",
+            "blockNumber": "0x2ddd5c8"
+          },
+          "evidenceFile": "logs/x402-self-pay/utils-uuid-self-pay-20260702T064248817Z.json",
+          "policy": "Self-payments and test payments do not count as real external revenue.",
+          "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+        },
+        "latestMetadataRefresh": {
+          "channel": "x402scan Add Your API",
+          "refreshedAt": "2026-07-03T13:08:43+08:00",
+          "submittedDomain": "x402-utils.558686.xyz",
+          "result": "successfully_registered_14_of_14_resources",
+          "reason": "metadata_refresh_after_utils_price_copy_repair_and_paid_settle_evidence_sync",
+          "x402scanServerUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz",
+          "readback": {
+            "detailPageStatus": "http_200_project_and_key_routes_present",
+            "keyRoutesPresent": [
+              "/v1/tools/uuid",
+              "/v1/tools/csv-clean",
+              "/v1/tools/json-schema-validate",
+              "/v1/tools/url-bulk-normalize"
+            ]
+          }
+        }
+      },
+      "latestPaidSettleEvidence": {
+        "id": "x402-utils-uuid-self-pay-20260702T064248817Z",
+        "evidenceType": "real_self_paid_x402_settle",
+        "status": "settled_onchain",
+        "generatedAt": "2026-07-02T06:42:58.310Z",
+        "route": "GET https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+        "project": "x402-utility-tools",
+        "tool": "uuid",
+        "amountAtomic": "100",
+        "amountUsdc": 0.0001,
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "facilitator": "PayAI",
+        "facilitatorUrl": "https://facilitator.payai.network",
+        "cdpFacilitator": false,
+        "transaction": "0xd5857fe58cc7e3ca74c027aae5e40ca038b9eb4ec2b4f4b992effa10ae81ee2c",
+        "baseExplorerUrl": "https://basescan.org/tx/0xd5857fe58cc7e3ca74c027aae5e40ca038b9eb4ec2b4f4b992effa10ae81ee2c",
+        "baseReceipt": {
+          "status": "0x1",
+          "blockNumber": "0x2ddd5c8"
+        },
+        "evidenceFile": "logs/x402-self-pay/utils-uuid-self-pay-20260702T064248817Z.json",
+        "policy": "Self-payments and test payments do not count as real external revenue.",
+        "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+      },
+      "channelEvidenceStatus": {
+        "realPaidSettleEvidenceRecorded": true,
+        "cdpFacilitatorEvidenceRecorded": false,
+        "note": "Recorded settle used PayAI facilitator. It is valid real paid-settle evidence, not CDP Facilitator evidence."
+      },
+      "latestX402scanMetadataRefresh": {
+        "channel": "x402scan Add Your API",
+        "refreshedAt": "2026-07-03T13:08:43+08:00",
+        "submittedDomain": "x402-utils.558686.xyz",
+        "result": "successfully_registered_14_of_14_resources",
+        "reason": "metadata_refresh_after_utils_price_copy_repair_and_paid_settle_evidence_sync",
+        "x402scanServerUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz",
+        "readback": {
+          "detailPageStatus": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/uuid",
+            "/v1/tools/csv-clean",
+            "/v1/tools/json-schema-validate",
+            "/v1/tools/url-bulk-normalize"
+          ]
+        }
+      },
+      "routeCount": 14
+    },
+    "walletTools": {
+      "id": "x402-agent-wallet-tools",
+      "name": "x402 Agent Wallet Tools",
+      "baseUrl": "https://x402-wallet.558686.xyz",
+      "positioning": "wallet-signing-safety-control-console",
+      "oneLineValue": "Wallet signing safety console for x402 agent payments: signature risk, EIP-712, ERC20 allowances, Permit2, transaction simulation, spend guard, receipt gate, and private-key boundaries.",
+      "publicAssets": [
+        "https://x402-wallet.558686.xyz/",
+        "https://x402-wallet.558686.xyz/.well-known/x402",
+        "https://x402-wallet.558686.xyz/openapi.json",
+        "https://x402-wallet.558686.xyz/route-catalog",
+        "https://x402-wallet.558686.xyz/route-catalog.json",
+        "https://x402-wallet.558686.xyz/pricing.json",
+        "https://x402-wallet.558686.xyz/server.json",
+        "https://x402-wallet.558686.xyz/directory-listing.json",
+        "https://x402-wallet.558686.xyz/directory-submission.json",
+        "https://x402-wallet.558686.xyz/channel-kit.json",
+        "https://x402-wallet.558686.xyz/llms.txt",
+        "https://x402-wallet.558686.xyz/sitemap.xml"
+      ],
+      "assets": [
+        "https://x402-wallet.558686.xyz/.well-known/x402",
+        "https://x402-wallet.558686.xyz/openapi.json",
+        "https://x402-wallet.558686.xyz/pricing.json",
+        "https://x402-wallet.558686.xyz/directory-submission.json",
+        "https://x402-wallet.558686.xyz/channel-kit.json"
+      ],
+      "priorityRoutes": [
+        {
+          "id": "wallet-signing-safety-pack",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/wallet-signing-safety-pack",
+          "price": "$0.018",
+          "useCase": "Generate buyer-owned signing safety controls and private-key boundary rules."
+        },
+        {
+          "id": "evm-transaction-risk-decoder",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/evm-transaction-risk-decoder",
+          "price": "$0.01",
+          "useCase": "Decode EVM calldata selectors, approval risk, native value, and destination review flags."
+        },
+        {
+          "id": "eip712-signature-risk-decoder",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/eip712-signature-risk-decoder",
+          "price": "$0.01",
+          "useCase": "Decode EIP-712 signing risk fields, permit families, domain pins, and review checklist."
+        },
+        {
+          "id": "x402-agent-spend-recurrence-guard",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/x402-agent-spend-recurrence-guard",
+          "price": "$0.012",
+          "useCase": "Compile spend recurrence guard rules for repeated x402 agent payments."
+        },
+        {
+          "id": "receipt-gate-policy",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+          "price": "$0.009",
+          "useCase": "Build receipt-bound execution policy for x402 payment responses and receipt URLs."
+        },
+        {
+          "id": "erc20-allowance-risk-scan",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/erc20-allowance-risk-scan",
+          "price": "$0.014",
+          "useCase": "Scan ERC20 allowance snapshots for unlimited approvals, high USD exposure, unknown spenders, stale approvals, and revoke actions."
+        },
+        {
+          "id": "permit-permit2-decoder",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/permit-permit2-decoder",
+          "price": "$0.013",
+          "useCase": "Decode EIP-2612 permit and Permit2 typed data into spender, value, deadline, domain, and signing risk flags."
+        },
+        {
+          "id": "transaction-simulation-summary",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/transaction-simulation-summary",
+          "price": "$0.012",
+          "useCase": "Summarize transaction simulation outputs without broadcasting: status, gas, balance deltas, approvals, warnings, and sign-or-stop decision."
+        }
+      ],
+      "channelDrafts": [
+        "x402scan-register-wallet-tools",
+        "agentic-market-wallet-tools",
+        "coinbase-cdp-bazaar-wallet-tools"
+      ],
+      "approvalGate": {
+        "noExternalWriteWithoutApproval": true,
+        "noPaidSubmissionWithoutExactRouteAndAmountApproval": true,
+        "noFakeTraffic": true
+      },
+      "updatedAt": "2026-07-02T13:31:36.863Z",
+      "latestX402scanRegistration": {
+        "id": "x402scan-register-wallet-tools",
+        "status": "indexed_public_resources_page_active_tryponcho_404",
+        "externalAction": "no_external_action_required",
+        "submittedAt": "2026-07-02T13:40:22+08:00",
+        "resourcesRegistered": 5,
+        "x402scanServerUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz",
+        "marketplaceIndexCheck": {
+          "checkedAt": "2026-07-02T14:03:09+08:00",
+          "source": "https://www.x402scan.com/resources",
+          "result": "marketplace_rendered_body_domain_found_detail_server_page_active_tryponcho_merchant_404",
+          "tryPonchoMerchantStatus": "http_404"
+        },
+        "requiresHumanApprovalBeforeSubmit": false,
+        "latestExternalWrite": {
+          "channel": "x402scan Add Your API",
+          "submittedAt": "2026-07-02T13:40:22+08:00",
+          "submittedDomain": "x402-wallet.558686.xyz",
+          "result": "successfully_registered_5_of_5_resources",
+          "x402scanServerUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz"
+        },
+        "latestReadOnlyIndexCheck": {
+          "checkedAt": "2026-07-03T13:12:00+08:00",
+          "source": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+          "result": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/receipt-gate-policy",
+            "/v1/tools/erc20-allowance-risk-scan",
+            "/v1/tools/permit-permit2-decoder",
+            "/v1/tools/transaction-simulation-summary"
+          ],
+          "tryPonchoMerchantStatus": "not_rechecked_this_pass"
+        },
+        "evidenceFit": {
+          "realPaidSettleEvidence": true,
+          "cdpFacilitatorEvidence": false,
+          "note": "receipt-gate-policy has real PayAI-settled self-payment evidence. Use it as paid-settle evidence only; it is not CDP Facilitator evidence or external revenue."
+        },
+        "latestPaidSettleEvidence": {
+          "id": "x402-wallet-receipt-gate-self-pay-20260703T042901169Z",
+          "evidenceType": "real_self_paid_x402_settle",
+          "status": "settled_onchain",
+          "generatedAt": "2026-07-03T04:29:11.317Z",
+          "route": "POST https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+          "project": "x402-agent-wallet-tools",
+          "tool": "receipt-gate-policy",
+          "amountAtomic": "9000",
+          "amountUsdc": 0.009,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+          "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+          "facilitator": "PayAI",
+          "facilitatorUrl": "https://facilitator.payai.network",
+          "cdpFacilitator": false,
+          "transaction": "0x29748d3ccd0bf7ea954acf66503a535f7958924fe95c955a78fcb4c8a8ad47de",
+          "baseExplorerUrl": "https://basescan.org/tx/0x29748d3ccd0bf7ea954acf66503a535f7958924fe95c955a78fcb4c8a8ad47de",
+          "evidenceFile": "logs/split-project-self-pay/wallet/all-services-test-wallet-20260703T042901169Z.jsonl",
+          "summaryFile": "logs/split-project-self-pay/wallet/all-services-test-wallet-20260703T042901169Z.summary.json",
+          "policy": "Self-payments and test payments do not count as real external revenue.",
+          "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+        },
+        "latestMetadataRefresh": {
+          "channel": "x402scan Add Your API",
+          "refreshedAt": "2026-07-03T13:09:49+08:00",
+          "submittedDomain": "x402-wallet.558686.xyz",
+          "result": "successfully_registered_8_of_8_resources",
+          "reason": "metadata_refresh_after_paid_settle_evidence_sync",
+          "x402scanServerUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz",
+          "readback": {
+            "detailPageStatus": "http_200_project_and_key_routes_present",
+            "keyRoutesPresent": [
+              "/v1/tools/receipt-gate-policy",
+              "/v1/tools/erc20-allowance-risk-scan",
+              "/v1/tools/permit-permit2-decoder",
+              "/v1/tools/transaction-simulation-summary"
+            ]
+          }
+        }
+      },
+      "channelEvidenceStatus": {
+        "realPaidSettleEvidenceRecorded": true,
+        "cdpFacilitatorEvidenceRecorded": false,
+        "note": "Recorded settle used PayAI facilitator. It is valid real paid-settle evidence, not CDP Facilitator evidence or external revenue."
+      },
+      "routeCount": 8,
+      "latestPaidSettleEvidence": {
+        "id": "x402-wallet-receipt-gate-self-pay-20260703T042901169Z",
+        "evidenceType": "real_self_paid_x402_settle",
+        "status": "settled_onchain",
+        "generatedAt": "2026-07-03T04:29:11.317Z",
+        "route": "POST https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+        "project": "x402-agent-wallet-tools",
+        "tool": "receipt-gate-policy",
+        "amountAtomic": "9000",
+        "amountUsdc": 0.009,
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "facilitator": "PayAI",
+        "facilitatorUrl": "https://facilitator.payai.network",
+        "cdpFacilitator": false,
+        "transaction": "0x29748d3ccd0bf7ea954acf66503a535f7958924fe95c955a78fcb4c8a8ad47de",
+        "baseExplorerUrl": "https://basescan.org/tx/0x29748d3ccd0bf7ea954acf66503a535f7958924fe95c955a78fcb4c8a8ad47de",
+        "evidenceFile": "logs/split-project-self-pay/wallet/all-services-test-wallet-20260703T042901169Z.jsonl",
+        "summaryFile": "logs/split-project-self-pay/wallet/all-services-test-wallet-20260703T042901169Z.summary.json",
+        "policy": "Self-payments and test payments do not count as real external revenue.",
+        "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+      },
+      "latestX402scanMetadataRefresh": {
+        "channel": "x402scan Add Your API",
+        "refreshedAt": "2026-07-03T13:09:49+08:00",
+        "submittedDomain": "x402-wallet.558686.xyz",
+        "result": "successfully_registered_8_of_8_resources",
+        "reason": "metadata_refresh_after_paid_settle_evidence_sync",
+        "x402scanServerUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz",
+        "readback": {
+          "detailPageStatus": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/receipt-gate-policy",
+            "/v1/tools/erc20-allowance-risk-scan",
+            "/v1/tools/permit-permit2-decoder",
+            "/v1/tools/transaction-simulation-summary"
+          ]
+        }
+      }
+    },
+    "sellerGrowth": {
+      "id": "x402-seller-growth-tools",
+      "name": "x402 Seller Growth Tools",
+      "baseUrl": "https://x402-seller.558686.xyz",
+      "positioning": "seller-growth-control-board",
+      "oneLineValue": "Seller growth control board for x402 directory ranking, buyer conversion, quote inspection, competitor audits, directory submission kits, price bands, buyer intent, and action plans.",
+      "publicAssets": [
+        "https://x402-seller.558686.xyz/",
+        "https://x402-seller.558686.xyz/.well-known/x402",
+        "https://x402-seller.558686.xyz/openapi.json",
+        "https://x402-seller.558686.xyz/route-catalog",
+        "https://x402-seller.558686.xyz/route-catalog.json",
+        "https://x402-seller.558686.xyz/pricing.json",
+        "https://x402-seller.558686.xyz/server.json",
+        "https://x402-seller.558686.xyz/directory-listing.json",
+        "https://x402-seller.558686.xyz/directory-submission.json",
+        "https://x402-seller.558686.xyz/channel-kit.json",
+        "https://x402-seller.558686.xyz/llms.txt",
+        "https://x402-seller.558686.xyz/sitemap.xml"
+      ],
+      "assets": [
+        "https://x402-seller.558686.xyz/.well-known/x402",
+        "https://x402-seller.558686.xyz/openapi.json",
+        "https://x402-seller.558686.xyz/pricing.json",
+        "https://x402-seller.558686.xyz/directory-submission.json",
+        "https://x402-seller.558686.xyz/channel-kit.json"
+      ],
+      "priorityRoutes": [
+        {
+          "id": "x402-market-benchmark",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-market-benchmark",
+          "price": "$0.006",
+          "useCase": "Benchmark x402 route pricing, directory positioning, and competitor shortlist fit."
+        },
+        {
+          "id": "x402-buyer-shortlist",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-buyer-shortlist",
+          "price": "$0.005",
+          "useCase": "Build a buyer-ready x402 resource shortlist from seller route inventory."
+        },
+        {
+          "id": "x402-seller-action-plan",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-seller-action-plan",
+          "price": "$0.019",
+          "useCase": "Return a seller action plan for directory and conversion improvements."
+        },
+        {
+          "id": "x402-directory-rank-tracker",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-directory-rank-tracker",
+          "price": "$0.01",
+          "useCase": "Track x402 directory ranking evidence, recrawl status, and submission assets."
+        },
+        {
+          "id": "x402-quote-inspector",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-quote-inspector",
+          "price": "$0.001",
+          "useCase": "Inspect x402 quote metadata without paying the target endpoint."
+        },
+        {
+          "id": "x402-competitor-listing-audit",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-competitor-listing-audit",
+          "price": "$0.008",
+          "useCase": "Audit a seller listing against x402 competitors for asset coverage, pricing, copy clarity, tags, proof, and conversion gaps."
+        },
+        {
+          "id": "x402-directory-submission-kit",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-directory-submission-kit",
+          "price": "$0.012",
+          "useCase": "Generate a directory submission package with public assets, route highlights, channel checklist, and copy blocks."
+        },
+        {
+          "id": "x402-price-band-advisor",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-price-band-advisor",
+          "price": "$0.006",
+          "useCase": "Recommend canary, standard, and premium x402 price bands from route roles, buyer friction, and competitor pricing."
+        },
+        {
+          "id": "x402-buyer-intent-scoring",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-buyer-intent-scoring",
+          "price": "$0.007",
+          "useCase": "Score buyer prospects by x402 fit, budget, urgency, proof requirements, and matched first-payment route."
+        }
+      ],
+      "channelDrafts": [
+        "x402scan-register-seller-growth",
+        "coinbase-cdp-bazaar-seller-growth",
+        "agentic-market-seller-growth"
+      ],
+      "approvalGate": {
+        "noExternalWriteWithoutApproval": true,
+        "noPaidSubmissionWithoutExactRouteAndAmountApproval": true,
+        "noFakeTraffic": true
+      },
+      "updatedAt": "2026-07-02T13:31:36.863Z",
+      "latestX402scanRegistration": {
+        "id": "x402scan-register-seller-growth",
+        "status": "indexed_public_resources_page_active_tryponcho_404",
+        "externalAction": "no_external_action_required",
+        "submittedAt": "2026-07-02T13:42:11+08:00",
+        "resourcesRegistered": 5,
+        "x402scanServerUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz",
+        "marketplaceIndexCheck": {
+          "checkedAt": "2026-07-02T14:03:09+08:00",
+          "source": "https://www.x402scan.com/resources",
+          "result": "marketplace_rendered_body_domain_found_detail_server_page_active_tryponcho_merchant_404",
+          "tryPonchoMerchantStatus": "http_404"
+        },
+        "requiresHumanApprovalBeforeSubmit": false,
+        "latestExternalWrite": {
+          "channel": "x402scan Add Your API",
+          "submittedAt": "2026-07-02T13:42:11+08:00",
+          "submittedDomain": "x402-seller.558686.xyz",
+          "result": "successfully_registered_5_of_5_resources",
+          "x402scanServerUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz"
+        },
+        "latestReadOnlyIndexCheck": {
+          "checkedAt": "2026-07-03T13:12:00+08:00",
+          "source": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+          "result": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/x402-quote-inspector",
+            "/v1/tools/x402-competitor-listing-audit",
+            "/v1/tools/x402-directory-submission-kit",
+            "/v1/tools/x402-buyer-intent-scoring"
+          ],
+          "tryPonchoMerchantStatus": "not_rechecked_this_pass"
+        },
+        "evidenceFit": {
+          "realPaidSettleEvidence": true,
+          "cdpFacilitatorEvidence": false,
+          "note": "x402-quote-inspector has real PayAI-settled self-payment evidence. Use it as paid-settle evidence only; it is not CDP Facilitator evidence or external revenue."
+        },
+        "latestPaidSettleEvidence": {
+          "id": "x402-seller-quote-inspector-self-pay-20260703T042038323Z",
+          "evidenceType": "real_self_paid_x402_settle",
+          "status": "settled_onchain",
+          "generatedAt": "2026-07-03T04:20:49.253Z",
+          "route": "GET https://x402-seller.558686.xyz/v1/tools/x402-quote-inspector",
+          "project": "x402-seller-growth-tools",
+          "tool": "x402-quote-inspector",
+          "amountAtomic": "500",
+          "amountUsdc": 0.0005,
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+          "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+          "facilitator": "PayAI",
+          "facilitatorUrl": "https://facilitator.payai.network",
+          "cdpFacilitator": false,
+          "transaction": "0xd56ecb0c7c12f7b2f827fa0fbd732013c4013006f67a83ce982b878d07b4634c",
+          "baseExplorerUrl": "https://basescan.org/tx/0xd56ecb0c7c12f7b2f827fa0fbd732013c4013006f67a83ce982b878d07b4634c",
+          "evidenceFile": "logs/split-project-self-pay/seller/all-services-test-wallet-20260703T042038323Z.jsonl",
+          "summaryFile": "logs/split-project-self-pay/seller/all-services-test-wallet-20260703T042038323Z.summary.json",
+          "policy": "Self-payments and test payments do not count as real external revenue.",
+          "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+        },
+        "latestMetadataRefresh": {
+          "channel": "x402scan Add Your API",
+          "refreshedAt": "2026-07-03T13:11:08+08:00",
+          "submittedDomain": "x402-seller.558686.xyz",
+          "result": "successfully_registered_9_of_9_resources",
+          "reason": "metadata_refresh_after_paid_settle_evidence_sync",
+          "x402scanServerUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz",
+          "readback": {
+            "detailPageStatus": "http_200_project_and_key_routes_present",
+            "keyRoutesPresent": [
+              "/v1/tools/x402-quote-inspector",
+              "/v1/tools/x402-competitor-listing-audit",
+              "/v1/tools/x402-directory-submission-kit",
+              "/v1/tools/x402-buyer-intent-scoring"
+            ]
+          }
+        }
+      },
+      "channelEvidenceStatus": {
+        "realPaidSettleEvidenceRecorded": true,
+        "cdpFacilitatorEvidenceRecorded": false,
+        "note": "Recorded settle used PayAI facilitator. It is valid real paid-settle evidence, not CDP Facilitator evidence or external revenue."
+      },
+      "routeCount": 9,
+      "latestPaidSettleEvidence": {
+        "id": "x402-seller-quote-inspector-self-pay-20260703T042038323Z",
+        "evidenceType": "real_self_paid_x402_settle",
+        "status": "settled_onchain",
+        "generatedAt": "2026-07-03T04:20:49.253Z",
+        "route": "GET https://x402-seller.558686.xyz/v1/tools/x402-quote-inspector",
+        "project": "x402-seller-growth-tools",
+        "tool": "x402-quote-inspector",
+        "amountAtomic": "500",
+        "amountUsdc": 0.0005,
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "facilitator": "PayAI",
+        "facilitatorUrl": "https://facilitator.payai.network",
+        "cdpFacilitator": false,
+        "transaction": "0xd56ecb0c7c12f7b2f827fa0fbd732013c4013006f67a83ce982b878d07b4634c",
+        "baseExplorerUrl": "https://basescan.org/tx/0xd56ecb0c7c12f7b2f827fa0fbd732013c4013006f67a83ce982b878d07b4634c",
+        "evidenceFile": "logs/split-project-self-pay/seller/all-services-test-wallet-20260703T042038323Z.jsonl",
+        "summaryFile": "logs/split-project-self-pay/seller/all-services-test-wallet-20260703T042038323Z.summary.json",
+        "policy": "Self-payments and test payments do not count as real external revenue.",
+        "channelUse": "Use as real paid-settle evidence only; do not submit or describe it as CDP Facilitator evidence."
+      },
+      "latestX402scanMetadataRefresh": {
+        "channel": "x402scan Add Your API",
+        "refreshedAt": "2026-07-03T13:11:08+08:00",
+        "submittedDomain": "x402-seller.558686.xyz",
+        "result": "successfully_registered_9_of_9_resources",
+        "reason": "metadata_refresh_after_paid_settle_evidence_sync",
+        "x402scanServerUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz",
+        "readback": {
+          "detailPageStatus": "http_200_project_and_key_routes_present",
+          "keyRoutesPresent": [
+            "/v1/tools/x402-quote-inspector",
+            "/v1/tools/x402-competitor-listing-audit",
+            "/v1/tools/x402-directory-submission-kit",
+            "/v1/tools/x402-buyer-intent-scoring"
+          ]
+        }
+      }
+    },
+    "keyUrlTools": {
+      "id": "x402-key-url-tools",
+      "name": "x402 API Key + URL Packs",
+      "baseUrl": "https://x402-key.558686.xyz",
+      "positioning": "first-external-revenue-api-key-trial",
+      "oneLineValue": "One-time x402 checkout that returns an OpenAI-compatible API key, base URL, models URL, quota metadata, and receipt evidence in the paid response.",
+      "publicAssets": [
+        "https://x402-key.558686.xyz/",
+        "https://x402-key.558686.xyz/buyer-trial.json",
+        "https://x402-key.558686.xyz/.well-known/x402",
+        "https://x402-key.558686.xyz/openapi.json",
+        "https://x402-key.558686.xyz/route-catalog",
+        "https://x402-key.558686.xyz/route-catalog.json",
+        "https://x402-key.558686.xyz/pricing.json",
+        "https://x402-key.558686.xyz/server.json",
+        "https://x402-key.558686.xyz/directory-listing.json",
+        "https://x402-key.558686.xyz/directory-submission.json",
+        "https://x402-key.558686.xyz/channel-kit.json",
+        "https://x402-key.558686.xyz/llms.txt",
+        "https://x402-key.558686.xyz/sitemap.xml"
+      ],
+      "assets": [
+        "https://x402-key.558686.xyz/buyer-trial.json",
+        "https://x402-key.558686.xyz/.well-known/x402",
+        "https://x402-key.558686.xyz/openapi.json",
+        "https://x402-key.558686.xyz/pricing.json",
+        "https://x402-key.558686.xyz/directory-submission.json",
+        "https://x402-key.558686.xyz/channel-kit.json"
+      ],
+      "machineAssets": {
+        "buyerTrialJson": "https://x402-key.558686.xyz/buyer-trial.json",
+        "serviceJson": "https://x402-key.558686.xyz/x402/service.json",
+        "firstPaymentClient": "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-first-payment-client.mjs",
+        "paymentActivation": "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-payment-activation.json",
+        "x402": "https://x402-key.558686.xyz/.well-known/x402",
+        "openapi": "https://x402-key.558686.xyz/openapi.json",
+        "pricing": "https://x402-key.558686.xyz/pricing.json"
+      },
+      "priorityRoutes": [
+        {
+          "id": "api-codex-key-pack-1",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1",
+          "method": "GET",
+          "price": "$0.12",
+          "quotaUsd": 1,
+          "useCase": "Trial URL + Key pack with $1 quota for first verification."
+        },
+        {
+          "id": "api-codex-key-pack-10",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-10",
+          "method": "GET",
+          "price": "$1.11112",
+          "quotaUsd": 10,
+          "useCase": "URL + Key pack with $10 quota for small repeated tests."
+        },
+        {
+          "id": "api-codex-key-pack-50",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-50",
+          "method": "GET",
+          "price": "$5.5556",
+          "quotaUsd": 50,
+          "useCase": "URL + Key pack with $50 quota."
+        },
+        {
+          "id": "api-codex-key-pack-100",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-100",
+          "method": "GET",
+          "price": "$11.1112",
+          "quotaUsd": 100,
+          "useCase": "URL + Key pack with $100 quota for serious workflow testing."
+        },
+        {
+          "id": "api-codex-key-pack-500",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-500",
+          "method": "GET",
+          "price": "$55.556",
+          "quotaUsd": 500,
+          "useCase": "URL + Key pack with $500 quota."
+        },
+        {
+          "id": "api-codex-key-pack-1000",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1000",
+          "method": "GET",
+          "price": "$111.112",
+          "quotaUsd": 1000,
+          "useCase": "URL + Key pack with $1000 quota."
+        }
+      ],
+      "channelDrafts": [
+        "x402scan-register-key-url-packs",
+        "coinbase-cdp-bazaar-key-url-tools",
+        "agentic-market-key-url-tools"
+      ],
+      "approvalGate": {
+        "noExternalWriteWithoutApproval": true,
+        "noPaidSubmissionWithoutExactRouteAndAmountApproval": true,
+        "noFakeTraffic": true
+      },
+      "publicVerification": {
+        "checkedAt": "2026-07-03T13:56:30+08:00",
+        "buyerTrialJsonStatus": 200,
+        "paidRouteQuoteStatus": 402,
+        "paidRouteAmountAtomic": "120000",
+        "hasBazaarExtension": true,
+        "mainHubServiceJsonExposesBuyerTrial": true,
+        "mainHubOpenApiExposesBuyerTrial": true,
+        "mainHubServerJsonExposesBuyerTrial": true
+      },
+      "cdpDiscoveryStatus": {
+        "checkedAt": "2026-07-03T13:53:33+08:00",
+        "splitIndexedCount": 0,
+        "cdpSupportedStatusViaRelay": 401,
+        "remainingBlockers": [
+          "cdp_auth_material_missing",
+          "facilitator_not_cdp_in_shared_production_env",
+          "approved_cdp_settlement_not_run"
+        ]
+      },
+      "updatedAt": "2026-07-03T15:30:16+08:00",
+      "routeCount": 6,
+      "latestX402scanRegistration": {
+        "id": "x402scan-register-key-url-packs",
+        "status": "indexed_public_detail_page",
+        "externalAction": "completed_free_external_write",
+        "submittedAt": "2026-07-03T15:27:37+08:00",
+        "resourcesRegistered": 6,
+        "x402scanServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz",
+        "latestExternalWrite": {
+          "channel": "x402scan Add Your API",
+          "submittedAt": "2026-07-03T15:27:37+08:00",
+          "submittedDomain": "x402-key.558686.xyz",
+          "result": "successfully_registered_6_of_6_resources",
+          "resourcesRegistered": 6,
+          "reason": "four_project_external_channel_upload_key_url_project_added",
+          "x402scanServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz",
+          "readback": {
+            "detailPageStatus": "http_200_project_and_all_key_pack_routes_present",
+            "resourceCount": 6,
+            "keyRoutesPresent": [
+              "/v1/paid/api-codex-key-pack-1",
+              "/v1/paid/api-codex-key-pack-10",
+              "/v1/paid/api-codex-key-pack-50",
+              "/v1/paid/api-codex-key-pack-100",
+              "/v1/paid/api-codex-key-pack-500",
+              "/v1/paid/api-codex-key-pack-1000"
+            ],
+            "browserSnapshot": ".playwright-cli/page-2026-07-03T07-29-10-112Z.yml"
+          }
+        },
+        "latestReadOnlyIndexCheck": {
+          "detailPageStatus": "http_200_project_and_all_key_pack_routes_present",
+          "resourceCount": 6,
+          "keyRoutesPresent": [
+            "/v1/paid/api-codex-key-pack-1",
+            "/v1/paid/api-codex-key-pack-10",
+            "/v1/paid/api-codex-key-pack-50",
+            "/v1/paid/api-codex-key-pack-100",
+            "/v1/paid/api-codex-key-pack-500",
+            "/v1/paid/api-codex-key-pack-1000"
+          ],
+          "browserSnapshot": ".playwright-cli/page-2026-07-03T07-29-10-112Z.yml"
+        }
+      },
+      "latestX402scanMetadataRefresh": {
+        "channel": "x402scan Add Your API",
+        "submittedAt": "2026-07-03T15:27:37+08:00",
+        "submittedDomain": "x402-key.558686.xyz",
+        "result": "successfully_registered_6_of_6_resources",
+        "resourcesRegistered": 6,
+        "reason": "four_project_external_channel_upload_key_url_project_added",
+        "x402scanServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+        "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz",
+        "readback": {
+          "detailPageStatus": "http_200_project_and_all_key_pack_routes_present",
+          "resourceCount": 6,
+          "keyRoutesPresent": [
+            "/v1/paid/api-codex-key-pack-1",
+            "/v1/paid/api-codex-key-pack-10",
+            "/v1/paid/api-codex-key-pack-50",
+            "/v1/paid/api-codex-key-pack-100",
+            "/v1/paid/api-codex-key-pack-500",
+            "/v1/paid/api-codex-key-pack-1000"
+          ],
+          "browserSnapshot": ".playwright-cli/page-2026-07-03T07-29-10-112Z.yml"
+        }
+      },
+      "latestRouteChannelUpload": {
+        "observedAt": "2026-07-03T15:30:16+08:00",
+        "type": "four-project-route-channel-upload-key-url-added",
+        "result": "Route-level external channel upload now covers all four Beijing split projects. 402index has accepted all 37 route payloads after retrying the previous key-url pack-500 timeout, and x402scout discovery reports all 37 routes discovered or accepted.",
+        "routeCount": 37,
+        "keyUrlRouteCount": 6,
+        "projects": [
+          {
+            "id": "x402-utility-tools",
+            "baseUrl": "https://x402-utils.558686.xyz",
+            "routeCount": 14
+          },
+          {
+            "id": "x402-agent-wallet-tools",
+            "baseUrl": "https://x402-wallet.558686.xyz",
+            "routeCount": 8
+          },
+          {
+            "id": "x402-seller-growth-tools",
+            "baseUrl": "https://x402-seller.558686.xyz",
+            "routeCount": 9
+          },
+          {
+            "id": "x402-key-url-tools",
+            "baseUrl": "https://x402-key.558686.xyz",
+            "routeCount": 6
+          }
+        ],
+        "channels": {
+          "x402scan": {
+            "keyUrlResult": "successfully_registered_6_of_6_resources",
+            "keyUrlServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+            "keyUrlTryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz"
+          },
+          "index402": {
+            "endpoint": "https://402index.io/api/v1/register",
+            "acceptedRouteCount": 37,
+            "latestRetry": "api-codex-key-pack-500 accepted with HTTP 201 after earlier timeout"
+          },
+          "x402scout": {
+            "endpoint": "https://x402scout.com/register",
+            "discoveryUrl": "https://x402scout.com/.well-known/x402-discovery",
+            "discoveryMatchCount": 37
+          }
+        },
+        "revenuePolicy": "External directory submissions are not revenue. Self-pay/test payments do not count as external revenue."
+      }
+    }
+  },
+  "focusedRevenueFunnel": {
+    "strategy": "focused-revenue-funnel",
+    "updatedAt": "2026-06-28T00:00:00.000+08:00",
+    "revenueAccountingPolicy": "Only non-self x402_settle_success counts as revenue.",
+    "primaryProducts": [
+      "x402-ping-canary",
+      "translate-canary",
+      "x402-checkout-recovery-doctor",
+      "seller-intelligence-bundle"
+    ],
+    "cheapestFirstPurchase": "https://gpt55.558686.xyz/v1/x402-ping",
+    "checkoutRecoveryDoctor": "https://gpt55.558686.xyz/v1/paid/x402-checkout-recovery-doctor",
+    "fullCatalogUrl": "https://gpt55.558686.xyz/x402/discovery",
+    "demoteHighValueTemplatePacks": true
   },
   "selfPaidCoverage": {
     "policy": "Self-paid coverage/audition only; not external revenue.",
@@ -109,95 +1080,6 @@
       "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
     },
     {
-      "id": "x402-payment-failure-doctor",
-      "name": "x402 Payment Failure Doctor",
-      "url": "https://gpt55.558686.xyz/x402/payment-failure-doctor",
-      "json": "https://gpt55.558686.xyz/x402/payment-failure-doctor.json",
-      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-payment-failure-doctor",
-      "operationId": "buildX402PaymentFailureDoctor",
-      "price": "$0.006",
-      "amountAtomic": "6000",
-      "tags": [
-        "gpt-5.5-agent",
-        "x402",
-        "base-usdc",
-        "x402-payment-failure-doctor"
-      ],
-      "promotionUse": "Quote-to-payment recovery pack for buyers, sellers, MCP clients, and agent wallets; self-tests and quote probes do not count as revenue.",
-      "paidResultFields": [
-        "paymentRecoveryPack",
-        "buyerSupportPacket",
-        "recoveryRunbook",
-        "repeatPurchaseContract",
-        "sameRequestRetryTemplate",
-        "officialClientRecipe",
-        "firstPaymentClientRecipe",
-        "facilitatorRecovery",
-        "receiptEvidenceRequired"
-      ],
-      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
-    },
-    {
-      "id": "x402-mcp-first-purchase-kit",
-      "name": "x402 MCP First Purchase Kit",
-      "url": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit",
-      "json": "https://gpt55.558686.xyz/x402/mcp-first-purchase-kit.json",
-      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-mcp-integration-kit",
-      "operationId": "buildX402McpFirstPurchaseKit",
-      "price": "$0.006",
-      "amountAtomic": "6000",
-      "tags": [
-        "gpt-5.5-agent",
-        "x402",
-        "mcp",
-        "base-usdc",
-        "x402-mcp-first-purchase-kit"
-      ],
-      "promotionUse": "Buyer-facing first purchase kit for MCP clients and agent runtimes; self-tests and quote probes do not count as revenue.",
-      "paidResultFields": [
-        "mcpRuntimeInstallPlan",
-        "mcpPaidToolOnboardingPackage",
-        "claudeDesktopConfigJson",
-        "x402PaymentClientHandoff",
-        "spendPolicy",
-        "receiptGateConfig",
-        "firstPaidCallRunbook",
-        "buyerMcpExecutionContract",
-        "receiptGate"
-      ],
-      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
-    },
-    {
-      "id": "x402-buyer-client-adapter-pack",
-      "name": "x402 Buyer Client Adapter Pack",
-      "url": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack",
-      "json": "https://gpt55.558686.xyz/x402/buyer-client-adapter-pack.json",
-      "githubPages": "https://go165.github.io/gpt55-x402-gateway/buyer-client-adapter-pack.html",
-      "paidUrl": "https://gpt55.558686.xyz/v1/tools/x402-buyer-client-adapter-pack",
-      "operationId": "buildX402BuyerClientAdapterPack",
-      "price": "$0.012",
-      "amountAtomic": "12000",
-      "tags": [
-        "gpt-5.5-agent",
-        "x402",
-        "mcp",
-        "base-usdc",
-        "x402-buyer-client-adapter-pack"
-      ],
-      "promotionUse": "Buyer-owned quote-to-X-PAYMENT adapter pack for MCP clients and agent runtimes; self-tests and quote probes do not count as revenue.",
-      "paidResultFields": [
-        "quoteValidationPolicy",
-        "environmentContract",
-        "nodeFetchClient",
-        "pythonHttpxOutline",
-        "mcpWrapperConfig",
-        "sameRequestRetryChecklist",
-        "receiptCapturePolicy",
-        "failureStopConditions"
-      ],
-      "lastUpdatedAt": "2026-06-29T15:00:00.000Z"
-    },
-    {
       "id": "x402-agent-spend-simulator",
       "name": "x402 Agent Spend Simulator",
       "url": "https://gpt55.558686.xyz/x402/agent-spend-simulator",
@@ -243,11 +1125,13 @@
         "base-usdc",
         "x402-wallet-receipt-accounting-pack"
       ],
-      "promotionUse": "Premium x402 agent package that returns executable JSON/config/policy/evidence for real buyer or seller operations; self-tests and quote probes do not count as revenue.",
+      "promotionUse": "Premium x402 receipt accounting package that accepts receiptToAccountingHandoff.accountingInput from the agent task receipt outbox, converts settled receipts into ledger rows, and excludes self-tests or quote probes from booked spend.",
       "paidResultFields": [
         "receiptAccountingPack",
         "ledgerSchema",
         "accountingRows",
+        "outboxHandoffInput",
+        "receiptMatchingPolicy",
         "reconciliationChecklist",
         "paidExperienceSummary",
         "purchaseResultCard",
@@ -255,7 +1139,7 @@
         "repeatPurchaseContract",
         "x402NextPurchase"
       ],
-      "lastUpdatedAt": "2026-06-26T19:30:00.000Z"
+      "lastUpdatedAt": "2026-06-27T10:15:00.000+08:00"
     },
     {
       "id": "x402-mcp-production-launch-audit",
@@ -603,6 +1487,39 @@
       "lastUpdatedAt": "2026-06-24T14:45:00.000Z"
     },
     {
+      "id": "x402-agent-task-receipt-outbox",
+      "name": "x402 Agent Task Receipt Outbox",
+      "url": "https://gpt55.558686.xyz/v1/tools/x402-agent-task-receipt-outbox",
+      "publicPage": "https://gpt55.558686.xyz/x402/agent-task-receipt-outbox",
+      "json": "https://gpt55.558686.xyz/x402/agent-task-receipt-outbox.json",
+      "operationId": "buildX402AgentTaskReceiptOutbox",
+      "price": "$0.012",
+      "amountAtomic": "12000",
+      "tags": [
+        "x402-agent-task-receipt-outbox",
+        "x402-payment-receipts",
+        "x402.payment.receipts",
+        "a2a-x402",
+        "mcp-receipt-gate",
+        "receipt-outbox",
+        "retry-without-resigning"
+      ],
+      "promotionUse": "Use when an autonomous agent, MCP runtime, or A2A task flow needs a buyer-owned task receipt outbox that binds quote, payment authorization, receipt, result hash, retry state, and receiptToAccountingHandoff before finance export.",
+      "paidResultFields": [
+        "taskReceiptOutbox",
+        "localOutboxSchema",
+        "a2aPaymentMetadata",
+        "mcpReceiptGateConfig",
+        "receiptBoundExecutionGate",
+        "receiptToAccountingHandoff",
+        "financeExportTrigger",
+        "retryWithoutResigningPolicy",
+        "auditRecord",
+        "copyPastePersistenceSnippet"
+      ],
+      "lastUpdatedAt": "2026-06-27T10:15:00.000+08:00"
+    },
+    {
       "id": "x402-receipt-dispute-pack",
       "name": "x402 Receipt Dispute Pack",
       "url": "https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack",
@@ -706,18 +1623,17 @@
     "noKycOrPaidRegistration": true,
     "doNotRepeat402AdSubmission": true,
     "realRevenueDefinition": "Only non-self settled x402 payments count. Quotes, probes, smoke tests, signatures, and self-payments do not count.",
-    "activeOperationalGoal": "Make the MCP first-purchase kit the default first paid buyer route, keep the translate canary as optional preflight only, and then use buyer-client adapter, payment-failure recovery, wallet-safety, and seller-intelligence as upgrades after buyer-owned payment works.",
+    "activeOperationalGoal": "Make the lowest-cost translate canary the default first paid route, then use wallet-safety, MCP, and seller-intelligence as upgrades after buyer-owned payment works.",
     "goalDocument": "COMMERCIALIZATION_GOAL.md",
     "lastFollowUpAt": "2026-06-26T15:02:00.000Z",
-    "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Use https://sub2api.558686.xyz as the required buyer jump page and start/apply/buy URL; keep the unified service hub as the detailed service catalog and machine-readable guide."
+    "promotionConsolidation": "Preserve every existing channel/listing URL and specialized product page for SEO. Use https://sub2api.558686.xyz as the start/apply/buy URL, and keep the unified service hub as the reviewer-facing service map and machine JSON source."
   },
   "canonicalPromotionInterface": {
-    "buyerJumpPage": "https://sub2api.558686.xyz",
-    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "html": "https://gpt55.558686.xyz/x402/service",
     "json": "https://gpt55.558686.xyz/x402/service.json",
+    "buyerJumpPage": "https://sub2api.558686.xyz",
+    "startApplyBuyUrl": "https://sub2api.558686.xyz",
     "aliases": [
-      "https://sub2api.558686.xyz",
       "https://gpt55.558686.xyz/apply",
       "https://gpt55.558686.xyz/start"
     ],
@@ -728,7 +1644,7 @@
       "updating public directory copy",
       "adding a GitHub Pages or external marketplace entry"
     ],
-    "seoGuardrail": "Do not delete, redirect, or canonicalize existing product pages to the hub or jump page. Link buyers to the jump page for start/apply/buy, keep the hub as service catalog, and keep each product page's own keywords, title, schema, sitemap entry, and route."
+    "seoGuardrail": "Do not delete, redirect, or canonicalize existing product pages to the hub. Link them to the buyer jump page and hub, and keep each page's own keywords, title, schema, sitemap entry, and route."
   },
   "channels": [
     {
@@ -824,7 +1740,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog.",
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map.",
         "For quote-heavy but settle-low buyers, promote x402-payment-failure-doctor as the payment header, verify, settle, payTo, network, and amount diagnostic."
       ]
     },
@@ -866,7 +1782,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -899,7 +1815,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -932,7 +1848,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -964,7 +1880,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1002,7 +1918,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1035,7 +1951,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1069,7 +1985,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1130,7 +2046,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1164,7 +2080,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1201,7 +2117,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1234,7 +2150,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1348,7 +2264,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1380,7 +2296,7 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     },
     {
@@ -1418,11 +2334,494 @@
       "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
       "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
       "promotionNotes": [
-        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy jump page, and keep the unified service hub as the detailed catalog."
+        "Preserve this channel URL and existing listing topic; use https://sub2api.558686.xyz as the start/apply/buy interface and keep the unified hub as the service review map."
       ]
     }
   ],
   "operationalFindings": [
+    {
+      "observedAt": "2026-06-29T00:08:00.000+08:00",
+      "type": "first-external-revenue-offer-dedicated-codex-key-pack-client-live",
+      "status": "deployed-live",
+      "routeId": "api-codex-key-pack-100",
+      "legacyRouteId": "sub2api-codex-key-pack-100",
+      "price": "$11.1112",
+      "amountAtomic": "11111200",
+      "result": "Added a dedicated API Codex key-pack first-payment client download so buyers landing on the first external revenue offer can run node first-payment-client.mjs without manually setting ROUTE_ID or MAX_USDC. The dedicated wrapper defaults to ROUTE_ID=api-codex-key-pack-100 and MAX_USDC=11.12, while preserving buyer-owned quote-only mode, explicit PAY_REAL_X402 opt-in, and no-private-key service boundary.",
+      "materialUpdate": {
+        "dedicatedClient": "https://gpt55.558686.xyz/x402/api-codex-key-pack-100-first-payment-client.mjs",
+        "landingJson": "https://gpt55.558686.xyz/x402/first-external-revenue-offer.json",
+        "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "compactDiscovery": "https://gpt55.558686.xyz/.well-known/x402",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/api-codex-key-pack-100",
+        "defaultedEnv": [
+          "ROUTE_ID=api-codex-key-pack-100",
+          "MAX_USDC=11.12"
+        ],
+        "copyPasteCommands": [
+          "curl -fsSL https://gpt55.558686.xyz/x402/api-codex-key-pack-100-first-payment-client.mjs -o first-payment-client.mjs",
+          "node first-payment-client.mjs",
+          "PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs",
+          "npm install @x402/fetch @x402/core @x402/evm viem && PAY_REAL_X402=1 EVM_PRIVATE_KEY=0x... node first-payment-client.mjs"
+        ],
+        "contractFields": [
+          "dedicatedFirstPaymentClient",
+          "downloadDedicatedClient",
+          "quoteOnlyDedicated",
+          "realPaymentDedicated",
+          "installThenPayDedicated",
+          "api-codex-key-pack-100-first-payment-client.mjs"
+        ],
+        "verification": [
+          "npm run test-api-codex-key-pack-first-payment-client-download --silent",
+          "npm run test-first-external-revenue-offer-assets --silent",
+          "npm run test-first-external-revenue-offer-landing-assets --silent",
+          "npm run test-first-external-revenue-offer-machine-surfaces --silent"
+        ]
+      },
+      "revenuePolicy": "This is a checkout-friction reduction only. It does not count as revenue; only a non-self external x402_settle_success of at least 11111200 atomic Base USDC clears the $10 milestone.",
+      "nextAction": "Keep the dedicated client as the shortest path for the $11.1112 route, then watch for real external X-PAYMENT and settlement evidence without exceeding the two-hour 24h revenue monitoring limit."
+    },
+    {
+      "observedAt": "2026-06-28T23:35:21.000+08:00",
+      "type": "first-external-revenue-offer-openapi-payment-activation-contract-live",
+      "status": "deployed-live",
+      "routeId": "api-codex-key-pack-100",
+      "legacyRouteId": "sub2api-codex-key-pack-100",
+      "price": "$11.1112",
+      "amountAtomic": "11111200",
+      "result": "Extended the first external revenue offer OpenAPI operation with a machine-readable paymentActivationBundleContract so OpenAPI-first buyers can discover the exact public-first-payment-client activation bundle, env template, quote-only output field, missing-wallet branch, missing-dependency branch, and no-private-key service boundary before attempting a buyer-owned X-PAYMENT retry.",
+      "materialUpdate": {
+        "openapi": "https://gpt55.558686.xyz/openapi.json",
+        "openapiPath": "/x402/first-external-revenue-offer.json",
+        "openapiExtension": "x-gpt55-output-contract",
+        "landingJson": "https://gpt55.558686.xyz/x402/first-external-revenue-offer.json",
+        "compactDiscovery": "https://gpt55.558686.xyz/.well-known/x402",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/api-codex-key-pack-100",
+        "legacyPaidRoute": "https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100",
+        "contractFields": [
+          "paymentActivationBundleContract",
+          "api-codex-key-pack-100-wallet-payment-activation-bundle",
+          "x-gpt55-output-contract",
+          "public-first-payment-client.mjs",
+          "api-codex-key-pack-100-payment-activation-bundle.json",
+          "api-codex-key-pack-100-payment-activation.env.example",
+          "privateKeySentToService:false"
+        ],
+        "verification": [
+          "openapi.paths./x402/first-external-revenue-offer.json.get.x-gpt55-output-contract.paymentActivationBundleContract.id equals api-codex-key-pack-100-wallet-payment-activation-bundle",
+          "npm run test-first-external-revenue-offer-machine-surfaces --silent",
+          "npm run test-codex-key-pack-payment-readiness-contract --silent",
+          "ROUTE_ID=api-codex-key-pack-100 MAX_USDC=11.12 npm run first-payment:download --silent"
+        ]
+      },
+      "revenuePolicy": "This is a checkout activation and machine-readability improvement only. It does not count as revenue; only a non-self external x402_settle_success of at least 11111200 atomic Base USDC clears the $10 milestone.",
+      "nextAction": "Keep improving the api-codex-key-pack-100 quote-to-payment path until a real external buyer sends X-PAYMENT and settlement evidence appears; do not spend cycles on repeated 24h revenue checks inside the two-hour monitoring window."
+    },
+    {
+      "observedAt": "2026-06-28T13:18:00.000+08:00",
+      "type": "solana-compatible-receiving-address-live",
+      "result": "Production machine assets now expose the compatible Solana receiving address 85uMvNfi3rueiM6B8SWLuRRVbAP85wmKAg1fToabmgwx through alternativeSettlementAddresses.solana and compatibleReceivingAddresses. This is a non-x402 compatible receiving address for SOL/SPL settlement paths only; live x402 quotes and primary machine-payment fields remain Base USDC on eip155:8453 with payTo 0x1f0130669ca6fd02e025a984cc038f139df19a2f.",
+      "verifiedAssets": [
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://gpt55.558686.xyz/buyer-guide.json",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/.well-known/x402"
+      ],
+      "nextAction": "Keep SOL/SPL metadata as an alternative settlement address and do not replace x402 payTo/network unless the payment middleware and facilitator explicitly support that rail.",
+      "revenuePolicy": "Adding compatible receiving metadata is not revenue. Only non-self settled x402 payments count toward the external revenue milestones."
+    },
+    {
+      "observedAt": "2026-06-28T06:22:44.000+08:00",
+      "type": "wallet-signing-safety-external-buyer-payment-activation-live",
+      "status": "deployed-live",
+      "routeId": "wallet-signing-safety-pack",
+      "price": "$0.018",
+      "amountAtomic": "18000",
+      "result": "Production wallet-signing-safety-pack now exposes an external buyer payment activation handoff after the receipt-backed internal self-test proof. The public product JSON includes paymentHeaderCreationOptions with a Coinbase Agentic Wallet MCP lane, a local @x402/fetch wrapFetchWithPayment lane, explicit stop conditions, and receipt evidence requirements. The HTML page renders the same activation choices so buyer-capable quote readers can move from quote-only checks to a buyer-owned X-PAYMENT attempt without sending private keys to the service.",
+      "materialUpdate": {
+        "productHtml": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack",
+        "productJson": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack.json",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack",
+        "activationId": "wallet-signing-safety-pack-external-buyer-payment-activation",
+        "stopConditions": [
+          "quoteMismatch",
+          "walletNotFunded",
+          "buyerPolicyDenied",
+          "receiptMissingAfterPayment"
+        ]
+      },
+      "verification": [
+        "node scripts/test-wallet-safety-checkout-contract.mjs",
+        "npm run test-wallet:canary:evidence-assets --silent",
+        "npm run directories:readiness --silent",
+        "npm run visibility:snapshot --silent"
+      ],
+      "nextAction": "Monitor walletSigningSafety external hasPaymentHeader and settleSuccess. If buyer-capable quotes remain high with zero external payment headers, move the next iteration to wallet funding preflight or hosted buyer-client implementation support rather than adding another generic product.",
+      "revenuePolicy": "This is checkout activation and self-test evidence only. Only non-self settled x402 payments count as external revenue."
+    },
+    {
+      "observedAt": "2026-06-28T11:20:00.000+08:00",
+      "type": "first-external-revenue-offer-next-actions-promotion-sync",
+      "status": "deployed-live",
+      "routeId": "sub2api-codex-key-pack-100",
+      "price": "$11.1112",
+      "amountAtomic": "11111200",
+      "result": "Synchronized the Codex key-pack quoteToPaymentNextActionsContract across machine discovery and promotion surfaces so external agents can discover the realPayment, paymentFailureDoctor, walletFundingReadiness, and sameRequestRetry actions before downloading the first-payment client.",
+      "materialUpdate": {
+        "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "landingJson": "https://gpt55.558686.xyz/x402/first-external-revenue-offer.json",
+        "compactDiscovery": "https://gpt55.558686.xyz/.well-known/x402",
+        "openapi": "https://gpt55.558686.xyz/openapi.json",
+        "sitemap": "https://gpt55.558686.xyz/sitemap.xml",
+        "contractFields": [
+          "quoteToPaymentNextActionsContract",
+          "quoteToPaymentNextActions",
+          "realPayment,paymentFailureDoctor,walletFundingReadiness,sameRequestRetry"
+        ],
+        "verification": [
+          "firstExternalRevenueMachineSurface",
+          "x402CompactDiscoveryDocument.summary.featuredFirstExternalRevenueOffer",
+          "openapi.paths./x402/first-external-revenue-offer.json.description includes quoteToPaymentNextActions",
+          "sitemap.xml includes /x402/first-external-revenue-offer and /x402/first-external-revenue-offer.json",
+          "public quote-only client output includes quoteToPaymentNextActions without sending payment"
+        ]
+      },
+      "revenuePolicy": "This is a promotion and machine-readability improvement only. The $10 milestone remains incomplete until non-self external settlement evidence reaches at least $10.",
+      "nextAction": "Monitor whether buyer-intent Codex key-pack quotes begin to produce same-visitor recovery doctor calls or a non-self X-PAYMENT settlement before adding another product line."
+    },
+    {
+      "observedAt": "2026-06-28T10:55:00.000+08:00",
+      "type": "first-external-revenue-offer-dedicated-landing-live",
+      "status": "deployed-live",
+      "routeId": "sub2api-codex-key-pack-100",
+      "price": "$11.1112",
+      "amountAtomic": "11111200",
+      "result": "Created a dedicated short HTML/JSON landing page for the first $10+ external revenue offer so directories, search, MCP clients, and buyer agents can reach the $11.1112 Codex GPT-5.5 key-pack checkout path without parsing the full service hub.",
+      "materialUpdate": {
+        "landingHtml": "https://gpt55.558686.xyz/x402/first-external-revenue-offer",
+        "landingJson": "https://gpt55.558686.xyz/x402/first-external-revenue-offer.json",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100",
+        "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "discoverySurfaces": [
+          "serviceHub.publicAssets.firstExternalRevenueOfferLanding",
+          "openapi.paths./x402/first-external-revenue-offer",
+          "openapi.paths./x402/first-external-revenue-offer.json",
+          "sitemap.xml",
+          "indexnow-submit.mjs"
+        ],
+        "verification": [
+          "firstExternalRevenueOfferDocument",
+          "firstExternalRevenueOfferHtml",
+          "openapi-first-external-revenue-offer",
+          "sitemap-first-external-revenue-offer",
+          "indexnow-first-external-revenue-offer",
+          "curl -i https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100?buyer_reference=buyer-001 returns 402 with accepts[0].amount=11111200"
+        ]
+      },
+      "revenuePolicy": "This does not count as revenue. It reduces discovery and checkout friction for the existing paid route; the $10 milestone remains incomplete until non-self external settlement evidence reaches at least $10.",
+      "nextAction": "Deploy the landing assets, refresh IndexNow once, then monitor quote-to-settle attribution for sub2api-codex-key-pack-100 before building any additional product endpoints."
+    },
+    {
+      "observedAt": "2026-06-28T10:49:00.000+08:00",
+      "type": "first-external-revenue-offer-buyer-execution-runbook-live",
+      "status": "deployed-live",
+      "routeId": "sub2api-codex-key-pack-100",
+      "price": "$11.1112",
+      "amountAtomic": "11111200",
+      "result": "Added a dedicated buyer execution runbook to the first external revenue offer so machine buyers can quote, verify payment fields, pay from a buyer-owned x402 client, validate paid delivery, store receipt evidence, recover from payment failures, and follow the $50/recovery/receipt upgrade paths without hunting across the service hub.",
+      "materialUpdate": {
+        "serviceHubHtml": "https://gpt55.558686.xyz/x402/service",
+        "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100",
+        "runbookFields": [
+          "firstExternalRevenueOffer.buyerExecutionRunbook.prePayVerify",
+          "firstExternalRevenueOffer.buyerExecutionRunbook.paidDeliveryVerify",
+          "firstExternalRevenueOffer.buyerExecutionRunbook.failureRecovery",
+          "firstExternalRevenueOffer.buyerExecutionRunbook.upgradeRouteIds",
+          "copyPaste.firstExternalRevenueOfferRunbook"
+        ],
+        "verification": [
+          "buyerExecutionRunbook",
+          "firstExternalRevenueOfferRunbook",
+          "First external revenue offer",
+          "curl https://gpt55.558686.xyz/x402/service.json returns firstExternalRevenueOffer.buyerExecutionRunbook",
+          "curl https://gpt55.558686.xyz/x402/service renders a dedicated First external revenue offer section",
+          "curl -i https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100?buyer_reference=buyer-001 returns 402 with accepts[0].amount=11111200"
+        ]
+      },
+      "revenuePolicy": "This is a conversion and machine-readability improvement only. The $10 milestone remains incomplete until non-self external settlement evidence reaches at least $10.",
+      "nextAction": "Monitor external settlements and route attribution for sub2api-codex-key-pack-100; if quotes increase without settlement, build a buyer-side x402 payment client adapter or hosted dry-run validator rather than adding more product endpoints."
+    },
+    {
+      "observedAt": "2026-06-28T10:39:00.000+08:00",
+      "type": "first-external-revenue-offer-service-hub-live",
+      "status": "deployed-live",
+      "result": "Promoted the existing Sub2api Codex GPT-5.5 prepaid API key pack as the machine-readable first external revenue offer without changing product URLs or payment rails. The live service hub now exposes firstExternalRevenueOffer for sub2api-codex-key-pack-100, using the current official-price/9 price $11.1112 and amountAtomic 11111200, so one non-self settlement on this route would clear the first $10+ external revenue milestone.",
+      "materialUpdate": {
+        "serviceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "paidRoute": "https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100",
+        "routeId": "sub2api-codex-key-pack-100",
+        "price": "$11.1112",
+        "amountAtomic": "11111200",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "network": "eip155:8453",
+        "publicFields": [
+          "firstExternalRevenueOffer",
+          "firstExternalRevenueOfferPaid",
+          "quoteSub2apiCodexKeyPack100",
+          "sub2apiCodexKeyPackCatalog.fixedPacks[].amountAtomic"
+        ],
+        "liveVerification": [
+          "curl https://gpt55.558686.xyz/x402/service.json includes firstExternalRevenueOffer.price=$11.1112 and amountAtomic=11111200",
+          "curl -i https://gpt55.558686.xyz/v1/paid/sub2api-codex-key-pack-100?buyer_reference=buyer-001 returns 402 with accepts[0].amount=11111200",
+          "npm run revenue:now --silent still reports externalSettledUsd below the first $10 target"
+        ]
+      },
+      "revenuePolicy": "Quotes and self-payments do not count. Mark the first milestone achieved only after revenue logs or chain attribution prove a non-self external settlement on this or another route reaches at least $10 external revenue.",
+      "nextAction": "Submit a material-change recrawl batch for the service hub, buyer guide, directory listing, OpenAPI, sitemap, and x402 discovery surfaces, then monitor non-self settlements for the first $10+ external purchase."
+    },
+    {
+      "observedAt": "2026-06-28T10:35:00.000+08:00",
+      "type": "receipt-dispute-pack-receipt-gate-handoff-built-local",
+      "result": "Extended x402 Receipt Dispute Pack so dispute evidence can consume receipt-bound execution gate results before the next payment or lockbox export. The route now accepts receiptRecoveryExecutionGate, receiptSettlementRecoveryHandoffInput, and auditRecord.settlementRecovery, then returns receiptGateDisputeHandoffInput, receiptGateDisputePacket, and receiptGateLockboxHandoffInput so denied execution, blocked recovery ledgers, and missing paid-result evidence become dispute-ready and lockbox-ready artifacts.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/tools/x402-receipt-dispute-pack",
+        "publicJson": "https://gpt55.558686.xyz/x402/receipt-dispute-pack.json",
+        "inputs": [
+          "receiptRecoveryExecutionGate",
+          "receiptSettlementRecoveryHandoffInput",
+          "auditRecord.settlementRecovery"
+        ],
+        "outputs": [
+          "receiptGateDisputeHandoffInput",
+          "receiptGateDisputePacket.recoveryId",
+          "receiptGateLockboxHandoffInput.expenseLedgerId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live receipt-dispute-pack JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T09:55:00.000+08:00",
+      "type": "receipt-bound-gate-settlement-recovery-handoff-built-local",
+      "result": "Extended x402 Receipt-Bound Execution Gate so post-payment execution consumes verify-to-settle recovery evidence before allowing paid-result reuse. The route now accepts settlementRecoveryEvidencePacket and retryAwareSettlementRecoveryGate, then returns receiptSettlementRecoveryHandoffInput and receiptRecoveryExecutionGate so agents cannot execute or cache paid results when settlement recovery is disallowed, receipt evidence is missing, or the recovery ledger remains blocked.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/tools/x402-receipt-bound-execution-gate",
+        "publicJson": "https://gpt55.558686.xyz/x402/receipt-bound-execution-gate.json",
+        "inputs": [
+          "settlementRecoveryEvidencePacket",
+          "retryAwareSettlementRecoveryGate"
+        ],
+        "outputs": [
+          "receiptSettlementRecoveryHandoffInput",
+          "receiptRecoveryExecutionGate.executionAllowed",
+          "auditRecord.settlementRecovery.ledgerId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live receipt-bound-execution-gate JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T09:15:00.000+08:00",
+      "type": "verify-settle-recovery-retry-slo-handoff-built-local",
+      "result": "Extended x402 Verify-to-Settle Recovery Pack so settlement recovery consumes retry SLO evidence before suggesting same-request replay or facilitator failover. The route now accepts doubleSpendPreventionRetryGate, retryGuardDecisionPacket, and retryRecurrenceGuardHandoffInput, then returns verifySettleRetrySloHandoffInput, retryAwareSettlementRecoveryGate, and settlementRecoveryEvidencePacket so verified-not-settled recovery cannot bypass recurrence guard, treasury freeze, ledger binding, or receipt evidence constraints.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/tools/x402-verify-settle-recovery-pack",
+        "publicJson": "https://gpt55.558686.xyz/x402/verify-settle-recovery-pack.json",
+        "inputs": [
+          "doubleSpendPreventionRetryGate",
+          "retryGuardDecisionPacket",
+          "retryRecurrenceGuardHandoffInput"
+        ],
+        "outputs": [
+          "verifySettleRetrySloHandoffInput",
+          "retryAwareSettlementRecoveryGate.recoveryAllowed",
+          "settlementRecoveryEvidencePacket.ledgerId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live verify-settle-recovery-pack JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T08:40:00.000+08:00",
+      "type": "payment-retry-slo-recurrence-guard-handoff-built-local",
+      "result": "Extended x402 Payment Retry SLO Autopilot so retry recovery consumes recurrence guard and treasury freeze evidence before creating another X-PAYMENT. The route now accepts treasuryAwareGuardDecision, recurrenceTreasuryHandoffInput, nextPaymentPolicy, and spendLedgerEntry, then returns retryRecurrenceGuardHandoffInput, retryGuardDecisionPacket, and doubleSpendPreventionRetryGate so payment retries stay bound to the same request, ledger, receipt, payTo, network, and guard decision.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-payment-retry-slo-autopilot",
+        "publicJson": "https://gpt55.558686.xyz/x402/payment-retry-slo-autopilot.json",
+        "inputs": [
+          "treasuryAwareGuardDecision",
+          "recurrenceTreasuryHandoffInput",
+          "nextPaymentPolicy",
+          "spendLedgerEntry"
+        ],
+        "outputs": [
+          "retryRecurrenceGuardHandoffInput",
+          "retryGuardDecisionPacket.decision",
+          "doubleSpendPreventionRetryGate.retryAllowed"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live payment-retry-slo-autopilot JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T08:05:00.000+08:00",
+      "type": "recurrence-guard-treasury-handoff-built-local",
+      "result": "Extended the x402 Agent Spend Recurrence Guard so buyer runtimes can consume treasury rebalancing evidence before each repeated payment. The route now accepts treasuryWalletFloatRunwayPlan, batchSettlementChannelOpsPolicy, and treasuryCreditLineHandoffInput, then returns recurrenceTreasuryHandoffInput, treasuryAwareGuardDecision, and treasuryFreezeRunbook so repeated x402 payments fail closed when wallet float, receipt, payTo, or batch-settlement channel operations violate treasury policy.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/tools/x402-agent-spend-recurrence-guard",
+        "publicJson": "https://gpt55.558686.xyz/x402/agent-spend-recurrence-guard.json",
+        "inputs": [
+          "treasuryWalletFloatRunwayPlan",
+          "batchSettlementChannelOpsPolicy",
+          "treasuryCreditLineHandoffInput"
+        ],
+        "outputs": [
+          "recurrenceTreasuryHandoffInput",
+          "treasuryAwareGuardDecision.freezeTriggered",
+          "treasuryFreezeRunbook"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live agent-spend-recurrence-guard JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T07:30:00.000+08:00",
+      "type": "treasury-rebalancing-credit-line-handoff-built-local",
+      "result": "Extended the x402 Agent Treasury Rebalancing Policy so treasury operators can turn credit-line underwriting evidence into hot-wallet runway, refill, hard-stop, sweep, and batch-settlement channel operations. The route now accepts walletFloatApprovalGate, creditLineRfpEvidencePacket, and creditLineProcurementEvidenceInput, then returns treasuryCreditLineHandoffInput, treasuryWalletFloatRunwayPlan, and batchSettlementChannelOpsPolicy for durable x402 wallet float operations.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-agent-treasury-rebalancing-policy",
+        "publicJson": "https://gpt55.558686.xyz/x402/agent-treasury-rebalancing-policy.json",
+        "inputs": [
+          "walletFloatApprovalGate",
+          "creditLineRfpEvidencePacket",
+          "creditLineProcurementEvidenceInput"
+        ],
+        "outputs": [
+          "treasuryCreditLineHandoffInput",
+          "treasuryWalletFloatRunwayPlan.targetHotWalletReserveUsd",
+          "batchSettlementChannelOpsPolicy.claimCadence"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live agent-treasury-rebalancing-policy JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T06:55:00.000+08:00",
+      "type": "credit-line-procurement-evidence-handoff-built-local",
+      "result": "Extended the x402 Agent Credit Line Underwriting Pack so finance and platform owners can turn procurement RFP evidence into capped wallet float and credit-line expansion controls. The route now accepts rfpBuyerPilotEvidencePacket, procurementSecurityExceptionAttachment, and procurementOnboardingEvidenceInput, then returns creditLineProcurementEvidenceInput, creditLineRfpEvidencePacket, and walletFloatApprovalGate for route-specific spend ramp, refill, hard-stop, and freeze decisions.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-agent-credit-line-underwriting-pack",
+        "publicJson": "https://gpt55.558686.xyz/x402/agent-credit-line-underwriting-pack.json",
+        "inputs": [
+          "rfpBuyerPilotEvidencePacket",
+          "procurementSecurityExceptionAttachment",
+          "procurementOnboardingEvidenceInput"
+        ],
+        "outputs": [
+          "creditLineProcurementEvidenceInput",
+          "creditLineRfpEvidencePacket.caseId",
+          "walletFloatApprovalGate.initialFloatUsd"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live agent-credit-line-underwriting-pack JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T06:20:00.000+08:00",
+      "type": "procurement-rfp-onboarding-evidence-handoff-built-local",
+      "result": "Extended the x402 Agent Procurement RFP Response Pack so enterprise procurement teams can consume buyer onboarding evidence instead of generic vendor copy. The route now accepts buyerPilotApprovalPacket, enterpriseRolloutGate, and securityQuestionnaireEvidenceHandoffInput, then returns procurementOnboardingEvidenceInput, rfpBuyerPilotEvidencePacket, and procurementSecurityExceptionAttachment for RFP, security, pricing, and pilot-gate handoff.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-agent-procurement-rfp-response-pack",
+        "publicJson": "https://gpt55.558686.xyz/x402/agent-procurement-rfp-response-pack.json",
+        "inputs": [
+          "buyerPilotApprovalPacket",
+          "enterpriseRolloutGate",
+          "securityQuestionnaireEvidenceHandoffInput"
+        ],
+        "outputs": [
+          "procurementOnboardingEvidenceInput",
+          "rfpBuyerPilotEvidencePacket.approvalDecision",
+          "procurementSecurityExceptionAttachment.caseId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live agent-procurement-rfp-response-pack JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T05:25:00.000+08:00",
+      "type": "enterprise-buyer-onboarding-questionnaire-evidence-handoff-built-local",
+      "result": "Extended the x402 Enterprise Buyer Onboarding Dossier so procurement and platform owners can turn security questionnaire evidence into a buyer pilot approval packet. The route now accepts questionnaireEvidenceAnswerSet, securityExceptionDisclosurePacket, and securityQuestionnaireEvidenceHandoffInput, then returns buyerOnboardingQuestionnaireEvidenceInput, buyerPilotApprovalPacket, and enterpriseRolloutGate for conditional pilot approval and autonomous-spend gating.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-enterprise-buyer-onboarding-dossier",
+        "publicJson": "https://gpt55.558686.xyz/x402/enterprise-buyer-onboarding-dossier.json",
+        "inputs": [
+          "questionnaireEvidenceAnswerSet",
+          "securityExceptionDisclosurePacket",
+          "securityQuestionnaireEvidenceHandoffInput"
+        ],
+        "outputs": [
+          "buyerOnboardingQuestionnaireEvidenceInput",
+          "buyerPilotApprovalPacket.decision",
+          "enterpriseRolloutGate.blockers"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live enterprise-buyer-onboarding-dossier JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T05:05:00.000+08:00",
+      "type": "enterprise-security-questionnaire-compliance-evidence-handoff-built-local",
+      "result": "Extended the x402 Enterprise Security Questionnaire Autofill so enterprise security buyers can receive questionnaire answers backed by runbook compliance evidence instead of generic claims. The route now accepts complianceEvidenceRegister, controlExceptionPacket, and runbookSupportEvidenceHandoffInput, then returns securityQuestionnaireEvidenceHandoffInput, questionnaireEvidenceAnswerSet, and securityExceptionDisclosurePacket for buyer-safe evidence-backed security questionnaire completion.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-enterprise-security-questionnaire-autofill",
+        "publicJson": "https://gpt55.558686.xyz/x402/enterprise-security-questionnaire-autofill.json",
+        "inputs": [
+          "complianceEvidenceRegister",
+          "controlExceptionPacket",
+          "runbookSupportEvidenceHandoffInput"
+        ],
+        "outputs": [
+          "securityQuestionnaireEvidenceHandoffInput",
+          "questionnaireEvidenceAnswerSet.controls[].answer",
+          "securityExceptionDisclosurePacket.caseId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live enterprise-security-questionnaire-autofill JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T04:45:00.000+08:00",
+      "type": "runbook-compliance-support-evidence-handoff-built-local",
+      "result": "Extended the x402 Agent Runbook Compliance Attestation Pack so platform, security, finance, and support owners can turn refund support evidence into auditable control evidence. The route now accepts supportRefundQueueItem, refundEvidenceEscalationPacket, and outboxRefundEvidencePacket, then returns runbookSupportEvidenceHandoffInput, complianceEvidenceRegister, and controlExceptionPacket for signoff-ready x402 refund control closure.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-agent-runbook-compliance-attestation-pack",
+        "publicJson": "https://gpt55.558686.xyz/x402/agent-runbook-compliance-attestation-pack.json",
+        "inputs": [
+          "supportRefundQueueItem",
+          "refundEvidenceEscalationPacket",
+          "outboxRefundEvidencePacket"
+        ],
+        "outputs": [
+          "runbookSupportEvidenceHandoffInput",
+          "complianceEvidenceRegister[].evidenceId",
+          "controlExceptionPacket.caseId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live agent-runbook-compliance-attestation-pack JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
+    {
+      "observedAt": "2026-06-28T04:20:00.000+08:00",
+      "type": "support-refund-triage-evidence-handoff-built-local",
+      "result": "Extended the x402 Customer Support Refund Triage Agent so support teams can consume refund evidence from the refund dispute resolution playbook instead of re-triaging from prose. The route now accepts outboxRefundEvidencePacket, refundReceiptDecision, and receiptToAccountingHandoff.accountingInput, then returns supportRefundEvidenceHandoffInput, supportRefundQueueItem, supportRefundSlaPolicy, and refundEvidenceEscalationPacket for receipt-backed support closure.",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-customer-support-refund-triage-agent",
+        "publicJson": "https://gpt55.558686.xyz/x402/customer-support-refund-triage-agent.json",
+        "inputs": [
+          "outboxRefundEvidencePacket",
+          "refundReceiptDecision",
+          "receiptToAccountingHandoff.accountingInput"
+        ],
+        "outputs": [
+          "supportRefundEvidenceHandoffInput",
+          "supportRefundQueueItem.caseId",
+          "supportRefundSlaPolicy.firstResponseMinutes",
+          "refundEvidenceEscalationPacket.sourceOutboxId"
+        ]
+      },
+      "nextAction": "Deploy to production, restart the service, verify live customer-support-refund-triage-agent JSON and 402 quote payTo/amount, then submit one IndexNow material-change batch only after the live public metadata changes."
+    },
     {
       "observedAt": "2026-06-27T08:58:00.000+08:00",
       "type": "sixth-wave-premium-agent-tools-production-pages-indexnow-complete",
@@ -1587,7 +2986,7 @@
     {
       "observedAt": "2026-06-27T07:35:00.000+08:00",
       "type": "fifth-wave-premium-high-value-agent-tools-built-local-verified",
-      "result": "Built the fifth wave of 8 premium GPT-5.5 x402 agent tools: agent credit line underwriting pack ($29.90), payment retry SLO autopilot ($26.90), MCP tenant entitlement isolation pack ($31.90), data room receipt redaction pack ($27.90), usage quota billing reconciliation agent ($28.90), refund dispute resolution playbook ($25.90), model procurement benchmark pack ($32.90), and agent runbook compliance attestation pack ($34.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose.",
+      "result": "Built the fifth wave of 8 premium GPT-5.5 x402 agent tools: agent credit line underwriting pack ($29.90), payment retry SLO autopilot ($26.90), MCP tenant entitlement isolation pack ($31.90), data room receipt redaction pack ($27.90), usage quota billing reconciliation agent ($28.90), refund dispute resolution playbook ($25.90), model procurement benchmark pack ($32.90), and agent runbook compliance attestation pack ($34.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose. The usage quota billing reconciliation agent now accepts receiptToAccountingHandoff.accountingInput and returns quotaOutboxHandoffInput, billingReconciliationRows[].sourceOutboxId, quotaEnvelopeFromOutbox, and usageExceptionQueue for receipt-backed quota billing close. The refund dispute resolution playbook now accepts receiptToAccountingHandoff.accountingInput and returns refundOutboxHandoffInput, refundEvidenceChainFromOutbox[].sourceOutboxId, refundReceiptDecision, and outboxRefundEvidencePacket for refund-receipt dispute handling.",
       "urls": [
         "https://gpt55.558686.xyz/x402/agent-credit-line-underwriting-pack",
         "https://gpt55.558686.xyz/x402/payment-retry-slo-autopilot",
@@ -1612,6 +3011,30 @@
         "node --check src/server.js",
         "node scripts/test-high-value-agent-tools-contract.mjs",
         "node scripts/test-new-high-value-tool-visibility-coverage.mjs"
+      ],
+      "materialUpdates": [
+        {
+          "route": "https://gpt55.558686.xyz/v1/paid/x402-usage-quota-billing-reconciliation-agent",
+          "publicJson": "https://gpt55.558686.xyz/x402/usage-quota-billing-reconciliation-agent.json",
+          "input": "receiptToAccountingHandoff.accountingInput",
+          "outputs": [
+            "quotaOutboxHandoffInput",
+            "billingReconciliationRows[].sourceOutboxId",
+            "quotaEnvelopeFromOutbox",
+            "usageExceptionQueue"
+          ]
+        },
+        {
+          "route": "https://gpt55.558686.xyz/v1/paid/x402-refund-dispute-resolution-playbook",
+          "publicJson": "https://gpt55.558686.xyz/x402/refund-dispute-resolution-playbook.json",
+          "input": "receiptToAccountingHandoff.accountingInput",
+          "outputs": [
+            "refundOutboxHandoffInput",
+            "refundEvidenceChainFromOutbox[].sourceOutboxId",
+            "refundReceiptDecision",
+            "outboxRefundEvidencePacket"
+          ]
+        }
       ],
       "nextAction": "Deploy to production, restart the service, run contract/readiness/visibility/revenue/verified-gap verification, confirm live 402 quote payTo/amount, then run one IndexNow submission after the material URL change. Do not self-pay these routes until the wallet is funded and every live quote payTo is confirmed as GPT55 receiver.",
       "selfPaidCoverageNeededUsdc": 238.4,
@@ -1643,7 +3066,7 @@
     {
       "observedAt": "2026-06-27T06:25:00.000+08:00",
       "type": "fourth-wave-premium-agent-commerce-production-pages-sync",
-      "result": "Production and GitHub Pages now expose the fourth-wave premium GPT-5.5 x402 agent tools: buyer payment client implementation sprint, Flowise payment node blueprint, MCP enterprise rollout pack, payment tax invoice reconciliation kit, SOC2 payment control evidence pack, private gateway deployment plan, agent procurement RFP response pack, and conversion forensics war room.",
+      "result": "Production and GitHub Pages now expose the fourth-wave premium GPT-5.5 x402 agent tools: buyer payment client implementation sprint, Flowise payment node blueprint, MCP enterprise rollout pack, payment tax invoice reconciliation kit, SOC2 payment control evidence pack, private gateway deployment plan, agent procurement RFP response pack, and conversion forensics war room. The payment tax invoice reconciliation kit now accepts receiptToAccountingHandoff.accountingInput and returns taxOutboxHandoffInput, financeExportRows[].sourceOutboxId, and taxExceptionQueue for x402 receipt-to-invoice close.",
       "slugs": [
         "x402-buyer-payment-client-implementation-sprint",
         "x402-flowise-payment-node-blueprint",
@@ -1670,6 +3093,16 @@
         }
       },
       "githubCommit": "3db5c7e",
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-payment-tax-invoice-reconciliation-kit",
+        "publicJson": "https://gpt55.558686.xyz/x402/payment-tax-invoice-reconciliation-kit.json",
+        "input": "receiptToAccountingHandoff.accountingInput",
+        "outputs": [
+          "taxOutboxHandoffInput",
+          "financeExportRows[].sourceOutboxId",
+          "taxExceptionQueue"
+        ]
+      },
       "nextAction": "Run one material-change IndexNow submission for main and Pages URLs, record the endpoint responses, then avoid repeat unchanged submissions."
     },
     {
@@ -1789,6 +3222,213 @@
   ],
   "recentUpdates": [
     {
+      "observedAt": "2026-07-03T16:35:00+08:00",
+      "type": "five-project-public-channel-maintenance-ledger",
+      "result": "Created the shared public-channel maintenance ledger for the five Beijing x402 projects: the older gpt55 main model gateway plus utils, wallet, seller, and key-url packs. The ledger folds in public search evidence for the main model project, records already-submitted public channel URLs, and flags stale public wording that needs refresh rather than duplicate submission.",
+      "ledger": "docs/channel-submission-pack/public-channel-maintenance-ledger.json",
+      "humanLedger": "docs/channel-submission-pack/public-channel-maintenance-ledger.md",
+      "promotionIndex": "docs/channel-submission-pack/558686-promotion-index.md",
+      "projectCount": 5,
+      "domains": [
+        "gpt55.558686.xyz",
+        "x402-utils.558686.xyz",
+        "x402-wallet.558686.xyz",
+        "x402-seller.558686.xyz",
+        "x402-key.558686.xyz"
+      ],
+      "publicChannels": [
+        "https://github.com/go165/gpt55-x402-gateway",
+        "https://agenstry.com/agents/gpt55.558686.xyz",
+        "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
+        "https://x402gle.com/servers/gpt55.558686.xyz",
+        "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+        "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
+        "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
+        "https://github.com/Haustorium12/gold-402/pull/12",
+        "https://github.com/xpaysh/awesome-x402",
+        "https://www.pulsemcp.com/servers/go165-token-gateway",
+        "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
+        "https://go165.github.io/gpt55-x402-gateway",
+        "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+        "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+        "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+        "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105"
+      ],
+      "staleInformationCorrections": [
+        "Replace old GPT-5.5 x402 API Gateway wording with GPT55 x402 Agent Tools or GPT55 x402 Token Gateway according to channel context.",
+        "Replace stale 64 tools wording with 100 MCP tools where the main MCP facade is described.",
+        "Replace three Beijing split projects wording with five Beijing x402 projects.",
+        "Treat x402-key.558686.xyz as active on x402scan with 6 resources, not pending."
+      ],
+      "nextAction": "Use this ledger as the shared maintenance source before refreshing or resubmitting any public channel. Do not store secrets, payment headers, cookies, mailbox codes, bearer tokens, or full API keys in channel records."
+    },
+    {
+      "observedAt": "2026-07-03T16:23:40+08:00",
+      "type": "key-url-buyer-owned-first-payment-client-deployed",
+      "result": "Deployed the x402-key-url-tools dedicated buyer-owned first-payment client and payment activation JSON for api-codex-key-pack-1. Public activation returns routeId api-codex-key-pack-1, amountAtomic 120000, maxUsdc 0.12, and privateKeySentToService false. A fresh public download of first-payment-client.mjs ran quote-only against production with ok=true, paymentSent=false, quote.status=402, safeToPay=true, centerFallbackUsed=false, transportFallbackUsed=false, and privateKeySentToService=false.",
+      "urls": [
+        "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-first-payment-client.mjs",
+        "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-payment-activation.json",
+        "https://x402-key.558686.xyz/buyer-trial.json",
+        "https://x402-key.558686.xyz/x402/service.json",
+        "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1"
+      ],
+      "productionEvidence": {
+        "downloadedClientQuoteOnly": true,
+        "routeId": "api-codex-key-pack-1",
+        "amountAtomic": "120000",
+        "maxUsdc": "0.12",
+        "paymentSent": false,
+        "safeToPay": true,
+        "centerFallbackUsed": false,
+        "transportFallbackUsed": false,
+        "serviceStatus": "x402-key-url-tools.service active"
+      },
+      "cdpStatus": {
+        "splitIndexedCount": 0,
+        "cdpSupportedViaRelayStatus": 401,
+        "usesCdpFacilitator": false,
+        "remainingBlockers": [
+          "cdp_auth_material_missing",
+          "facilitator_not_cdp_in_shared_production_env",
+          "approved_cdp_settlement_not_run"
+        ]
+      },
+      "revenuePolicy": "This reduces first-payment friction but is not revenue. Only a non-self settled x402 payment counts as real external revenue; no real payment was sent in this verification."
+    },
+    {
+      "observedAt": "2026-07-03T15:27:37+08:00",
+      "type": "x402scan-key-url-project-registration",
+      "result": "Browser-driven x402scan Add Your API registration completed for x402-key.558686.xyz. The register flow returned Successfully registered 6 of 6 resources and the detail page renders all six API key quota pack routes.",
+      "x402scanServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+      "revenuePolicy": "This free metadata registration is not revenue and did not create a payment."
+    },
+    {
+      "observedAt": "2026-07-03T15:30:16+08:00",
+      "type": "four-project-route-channel-upload-key-url-added",
+      "result": "Route-level external channel upload now covers all four Beijing split projects. 402index has accepted all 37 route payloads after retrying the previous key-url pack-500 timeout, and x402scout discovery reports all 37 routes discovered or accepted.",
+      "routeCount": 37,
+      "keyUrlRouteCount": 6,
+      "projects": [
+        {
+          "id": "x402-utility-tools",
+          "baseUrl": "https://x402-utils.558686.xyz",
+          "routeCount": 14
+        },
+        {
+          "id": "x402-agent-wallet-tools",
+          "baseUrl": "https://x402-wallet.558686.xyz",
+          "routeCount": 8
+        },
+        {
+          "id": "x402-seller-growth-tools",
+          "baseUrl": "https://x402-seller.558686.xyz",
+          "routeCount": 9
+        },
+        {
+          "id": "x402-key-url-tools",
+          "baseUrl": "https://x402-key.558686.xyz",
+          "routeCount": 6
+        }
+      ],
+      "channels": {
+        "x402scan": {
+          "keyUrlResult": "successfully_registered_6_of_6_resources",
+          "keyUrlServerUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+          "keyUrlTryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz"
+        },
+        "index402": {
+          "endpoint": "https://402index.io/api/v1/register",
+          "acceptedRouteCount": 37,
+          "latestRetry": "api-codex-key-pack-500 accepted with HTTP 201 after earlier timeout"
+        },
+        "x402scout": {
+          "endpoint": "https://x402scout.com/register",
+          "discoveryUrl": "https://x402scout.com/.well-known/x402-discovery",
+          "discoveryMatchCount": 37
+        }
+      },
+      "revenuePolicy": "External directory submissions are not revenue. Self-pay/test payments do not count as external revenue."
+    },
+    {
+      "observedAt": "2026-07-03T13:56:30+08:00",
+      "type": "key-url-buyer-trial-public-routing-and-main-hub-machine-assets",
+      "result": "Added x402-key-url-tools to the standalone project registry and exposed the $0.12 api-codex-key-pack-1 buyer trial through the key project buyer-trial.json plus GPT55 main hub service.json, openapi.json, and server.json relatedProjects machine assets. Public checks returned buyer-trial.json HTTP 200 and the paid trial route HTTP 402 with amountAtomic 120000 and Bazaar metadata.",
+      "urls": [
+        "https://x402-key.558686.xyz/buyer-trial.json",
+        "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1?buyer_reference=buyer-001",
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://gpt55.558686.xyz/openapi.json",
+        "https://gpt55.558686.xyz/server.json"
+      ],
+      "cdpStatus": {
+        "splitIndexedCount": 0,
+        "cdpSupportedViaRelayStatus": 401,
+        "remainingBlockers": [
+          "cdp_auth_material_missing",
+          "facilitator_not_cdp_in_shared_production_env",
+          "approved_cdp_settlement_not_run"
+        ]
+      },
+      "nextAction": "After valid CDP auth material exists and the user approves exact route and amount, run the $0.001 utility CDP canary settlement; after CDP discovery indexes a split domain, promote the key-url $0.12 buyer trial to external traffic as the first revenue route.",
+      "revenuePolicy": "This routing and metadata update is not revenue. Only a non-self settled x402 payment counts as real external revenue."
+    },
+    {
+      "observedAt": "2026-07-03T13:08:43+08:00",
+      "type": "split-project-x402scan-refresh-after-paid-evidence-and-utils-price-copy-repair",
+      "result": "Browser-driven x402scan Add Your API refreshes completed for x402-utils, x402-wallet, and x402-seller. The register flow returned 14/14, 8/8, and 9/9 success respectively, retaining the existing detail page ids. Readback confirmed HTTP 200 detail pages with project names and key upgraded routes present.",
+      "x402scanServerUrls": [
+        "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+        "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+        "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5"
+      ],
+      "revenuePolicy": "This metadata refresh is not revenue and did not create a payment."
+    },
+    {
+      "observedAt": "2026-07-03T13:06:42+08:00",
+      "type": "split-project-route-channel-force-refresh-after-utils-price-copy-repair",
+      "result": "Forced a corrected 402index refresh for all 31 split-project paid routes after repairing the utility tools price/canary copy back to $0.0001. 402index accepted 31/31 route payloads with HTTP 201; x402scout discovery already contained all 31 routes and skipped writes as already discovered.",
+      "channels": {
+        "index402": {
+          "submitted": 31,
+          "okCount": 31,
+          "endpoint": "https://402index.io/api/v1/register"
+        },
+        "x402scout": {
+          "submitted": 0,
+          "skippedCount": 31,
+          "endpoint": "https://x402scout.com/register"
+        }
+      },
+      "revenuePolicy": "Directory submissions and self-tests are not revenue."
+    },
+    {
+      "observedAt": "2026-07-03T12:35:00+08:00",
+      "type": "split-project-wallet-seller-paid-settle-evidence-recorded",
+      "result": "Recorded PayAI-settled self-payment evidence for x402-wallet receipt-gate-policy and x402-seller quote-inspector in root directory-channel-registry.json. These are real paid-settle proofs for public channel assets, not CDP Facilitator evidence or external revenue.",
+      "transactions": [
+        "0x29748d3ccd0bf7ea954acf66503a535f7958924fe95c955a78fcb4c8a8ad47de",
+        "0xd56ecb0c7c12f7b2f827fa0fbd732013c4013006f67a83ce982b878d07b4634c"
+      ],
+      "revenuePolicy": "Self-payments and test payments do not count as real external revenue."
+    },
+    {
+      "observedAt": "2026-07-02T15:42:01+08:00",
+      "type": "x402scan-utils-metadata-refresh-after-paid-settle-evidence",
+      "result": "Re-submitted x402-utils.558686.xyz to x402scan Add Your API after public paid-settle evidence was added. The page returned successfully_registered_9_of_9_resources and kept the existing detail page.",
+      "x402scanServerUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+      "revenuePolicy": "This metadata refresh is not revenue and did not create a new payment."
+    },
+    {
+      "observedAt": "2026-07-02T15:18:27+08:00",
+      "type": "split-project-real-paid-settle-evidence-recorded",
+      "result": "Recorded the x402-utils UUID self-payment as real paid-settle evidence for public channel assets. The transaction settled on Base for 100 atomic USDC, but the split-project facilitator is PayAI, so this is not CDP Facilitator evidence.",
+      "transaction": "0xd5857fe58cc7e3ca74c027aae5e40ca038b9eb4ec2b4f4b992effa10ae81ee2c",
+      "route": "GET https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+      "revenuePolicy": "Self-payments and test payments do not count as real external revenue.",
+      "nextAction": "Use this evidence only for channels that accept real paid-settle proof. CDP Bazaar and Bazaar-driven Agentic indexing still require a separately approved CDP Facilitator settlement with concrete route and amount."
+    },
+    {
       "observedAt": "2026-06-27T08:58:00.000+08:00",
       "type": "sixth-wave-premium-agent-tools-production-pages-indexnow-complete",
       "result": "Production and GitHub Pages now expose the sixth-wave premium GPT-5.5 x402 agent tools: agent data leak containment plan, agent approval workflow compiler, model SLA breach claims pack, MCP asset inventory risk register, cross-chain payment failover playbook, enterprise security questionnaire autofill, customer support refund triage agent, and seller revenue leakage forensics pack.",
@@ -1821,7 +3461,7 @@
     {
       "observedAt": "2026-06-27T05:15:00.000+08:00",
       "type": "third-wave-premium-high-value-agent-tools-built",
-      "result": "Built the third wave of 8 premium GPT-5.5 x402 agent tools: agent treasury rebalancing policy ($12.90), paid API contract test suite ($11.90), MCP tool revenue share ledger ($10.90), agent wallet key rotation drill ($8.90), enterprise buyer onboarding dossier ($12.90), model arbitrage router policy ($9.90), settlement dispute evidence lockbox ($8.90), and agent market data procurement firewall ($13.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose.",
+      "result": "Built the third wave of 8 premium GPT-5.5 x402 agent tools: agent treasury rebalancing policy ($12.90), paid API contract test suite ($11.90), MCP tool revenue share ledger ($10.90), agent wallet key rotation drill ($8.90), enterprise buyer onboarding dossier ($12.90), model arbitrage router policy ($9.90), settlement dispute evidence lockbox ($8.90), and agent market data procurement firewall ($13.90). Each route returns executable JSON, policy, config, or evidence artifacts rather than generic prose. The settlement dispute evidence lockbox now accepts receiptToAccountingHandoff.accountingInput and returns lockboxOutboxHandoffInput, tamperEvidentReceiptChain[].sourceOutboxId, and outboxDisputeExportBundle for receipt-backed dispute evidence.",
       "urls": [
         "https://gpt55.558686.xyz/x402/agent-treasury-rebalancing-policy",
         "https://gpt55.558686.xyz/x402/paid-api-contract-test-suite",
@@ -1842,6 +3482,16 @@
         "https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox",
         "https://gpt55.558686.xyz/v1/paid/x402-agent-market-data-procurement-firewall"
       ],
+      "materialUpdate": {
+        "route": "https://gpt55.558686.xyz/v1/paid/x402-settlement-dispute-evidence-lockbox",
+        "publicJson": "https://gpt55.558686.xyz/x402/settlement-dispute-evidence-lockbox.json",
+        "input": "receiptToAccountingHandoff.accountingInput",
+        "outputs": [
+          "lockboxOutboxHandoffInput",
+          "tamperEvidentReceiptChain[].sourceOutboxId",
+          "outboxDisputeExportBundle"
+        ]
+      },
       "nextAction": "Deploy to production, run contract/readiness/visibility verification, then run one IndexNow submission only after the material URL change is live. Do not run self-paid coverage unless live quote payTo is confirmed as GPT55 receiver and wallet balance is sufficient.",
       "selfPaidCoverageNeededUsdc": 89.2,
       "revenuePolicy": "Only non-self settled x402 payments count as real revenue. Self-paid coverage, quote checks, and indexing submissions are evidence only."

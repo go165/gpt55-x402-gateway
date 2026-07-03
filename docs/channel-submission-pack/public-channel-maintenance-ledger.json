@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "2026-07-03.public-channel-maintenance-ledger.v1",
+  "generatedAt": "2026-07-03T15:55:00+08:00",
+  "purpose": "Maintenance ledger for public external channel submissions covering the five Beijing x402 projects: the older main GPT55 model gateway plus four split projects.",
+  "sourceOfTruth": {
+    "registry": "directory-channel-registry.json",
+    "routeSubmissionLog": "logs/directory-submissions.jsonl",
+    "submissionPack": "docs/channel-submission-pack/submission-pack.json",
+    "executionPack": "docs/channel-submission-pack/x402-split-projects-execution-pack.md",
+    "promotionIndex": "docs/channel-submission-pack/558686-promotion-index.md"
+  },
+  "scope": {
+    "projectCount": 5,
+    "splitRouteCount": 37,
+    "domains": [
+      "gpt55.558686.xyz",
+      "x402-utils.558686.xyz",
+      "x402-wallet.558686.xyz",
+      "x402-seller.558686.xyz",
+      "x402-key.558686.xyz"
+    ],
+    "projects": [
+      {
+        "id": "gpt55-main-model-gateway",
+        "title": "GPT55 x402 Agent Tools",
+        "baseUrl": "https://gpt55.558686.xyz",
+        "role": "older-main-model-project"
+      },
+      {
+        "id": "x402-utility-tools",
+        "title": "x402 Utility Tools",
+        "baseUrl": "https://x402-utils.558686.xyz",
+        "routeCount": 14
+      },
+      {
+        "id": "x402-agent-wallet-tools",
+        "title": "x402 Agent Wallet Tools",
+        "baseUrl": "https://x402-wallet.558686.xyz",
+        "routeCount": 8
+      },
+      {
+        "id": "x402-seller-growth-tools",
+        "title": "x402 Seller Growth Tools",
+        "baseUrl": "https://x402-seller.558686.xyz",
+        "routeCount": 9
+      },
+      {
+        "id": "x402-key-url-tools",
+        "title": "x402 API Key + URL Packs",
+        "baseUrl": "https://x402-key.558686.xyz",
+        "routeCount": 6
+      }
+    ]
+  },
+  "mainModelProject": {
+    "id": "gpt55-main-model-gateway",
+    "domain": "gpt55.558686.xyz",
+    "canonicalPublicUrl": "https://gpt55.558686.xyz/x402/service",
+    "canonicalMachineUrl": "https://gpt55.558686.xyz/x402/service.json",
+    "publicAssets": {
+      "homepage": "https://gpt55.558686.xyz",
+      "serviceHub": "https://gpt55.558686.xyz/x402/service",
+      "serviceJson": "https://gpt55.558686.xyz/x402/service.json",
+      "x402": "https://gpt55.558686.xyz/.well-known/x402",
+      "openapi": "https://gpt55.558686.xyz/openapi.json",
+      "serverJson": "https://gpt55.558686.xyz/server.json",
+      "llms": "https://gpt55.558686.xyz/llms.txt",
+      "pricing": "https://gpt55.558686.xyz/pricing.json",
+      "directoryListing": "https://gpt55.558686.xyz/directory-listing.json"
+    },
+    "publicChannels": {
+      "github-repository": {
+        "name": "GitHub repository",
+        "url": "https://github.com/go165/gpt55-x402-gateway",
+        "maintenanceStatus": "current",
+        "note": "Search result and registry source. Keep README in sync with canonical service hub and five-project public-channel ledger."
+      },
+      "agenstry": {
+        "name": "Agenstry",
+        "url": "https://agenstry.com/agents/gpt55.558686.xyz",
+        "maintenanceStatus": "current",
+        "note": "Search result shows live agent card data. Recheck after major agent-card, pricing, or skills changes."
+      },
+      "claude-marketplaces": {
+        "name": "Claude Marketplaces / MCP Servers",
+        "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
+        "maintenanceStatus": "needs_refresh",
+        "note": "Search result still says 64 MCP tools in places; update/request refresh to 100 MCP tools and current service hub copy."
+      },
+      "x402gle": {
+        "name": "x402gle",
+        "url": "https://x402gle.com/servers/gpt55.558686.xyz",
+        "maintenanceStatus": "monitor",
+        "note": "Registry records reachable server page but platform-controlled recrawl state. Monitor after material x402 discovery updates."
+      },
+      "402index-main": {
+        "name": "402index main listing",
+        "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+        "maintenanceStatus": "indexed_public",
+        "note": "Registry records public service page for the main model gateway. Refresh after route/pricing changes."
+      },
+      "awesome-x402-pr": {
+        "name": "Rug-Munch awesome-x402 PR #3",
+        "url": "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
+        "maintenanceStatus": "open_pr",
+        "note": "Search result shows renamed GPT55 x402 Agent Tools copy. If still open, update PR body/comments only with current canonical assets."
+      },
+      "awesome-agentic-commerce-pr": {
+        "name": "awesome-agentic-commerce PR #22",
+        "url": "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
+        "maintenanceStatus": "open_pr",
+        "note": "Search result shows renamed GPT55 x402 Agent Tools copy. Keep current canonical discovery/listing links in any follow-up."
+      },
+      "gold-402-pr": {
+        "name": "gold-402 PR #12",
+        "url": "https://github.com/Haustorium12/gold-402/pull/12",
+        "maintenanceStatus": "open_pr",
+        "note": "Search result still uses older GPT-5.5 x402 Low Cost Agent Tools wording. Needs refresh if maintained."
+      },
+      "xpaysh-awesome-x402": {
+        "name": "xpaysh awesome-x402",
+        "url": "https://github.com/xpaysh/awesome-x402",
+        "maintenanceStatus": "current",
+        "note": "Search result shows public listing for GPT55 x402 Wallet Safety and Merchant Readiness. Recheck before changing positioning."
+      },
+      "pulsemcp": {
+        "name": "PulseMCP",
+        "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
+        "maintenanceStatus": "monitor",
+        "note": "Registry records public page. Monitor after MCP/server.json changes."
+      },
+      "mcpservers": {
+        "name": "mcpservers.org / Awesome MCP Servers",
+        "url": "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
+        "maintenanceStatus": "monitor",
+        "note": "Registry records public page. Search/index language may vary; keep server.json canonical."
+      },
+      "github-pages": {
+        "name": "GitHub Pages",
+        "url": "https://go165.github.io/gpt55-x402-gateway",
+        "maintenanceStatus": "current",
+        "note": "Owned public page. Update together with repository assets."
+      }
+    },
+    "searchEvidence": {
+      "query": "gpt55 558686 x402 and gpt55.558686.xyz x402 MCP agent",
+      "collectedAt": "2026-07-03T16:05:00+08:00",
+      "source": "agent-reach Exa web search"
+    }
+  },
+  "staleInformationCorrections": [
+    {
+      "from": "GPT-5.5 x402 API Gateway",
+      "to": "GPT55 x402 Agent Tools or GPT55 x402 Token Gateway, depending on channel context",
+      "action": "Use current canonical service hub and avoid old-only gateway wording in future updates."
+    },
+    {
+      "from": "64 tools",
+      "to": "100 MCP tools where the main gateway MCP facade is described",
+      "action": "Claude Marketplaces style listings should be refreshed or annotated if the channel permits updates."
+    },
+    {
+      "from": "three Beijing split projects only",
+      "to": "five Beijing x402 projects: main model gateway plus utils, wallet, seller, and key-url packs",
+      "action": "Use this ledger as the shared public-channel maintenance source."
+    },
+    {
+      "from": "key-url project pending x402scan listing",
+      "to": "x402-key.558686.xyz x402scan detail page active with 6 resources",
+      "action": "Use https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105 for public channel references."
+    }
+  ],
+  "channels": {
+    "x402scan": {
+      "publicChannel": true,
+      "channelName": "x402scan Add Your API",
+      "submissionUrl": "https://www.x402scan.com/resources/register",
+      "latestSubmissionAt": "2026-07-03T15:27:37+08:00",
+      "status": "indexed_public_detail_pages_active",
+      "projects": {
+        "utilityTools": {
+          "domain": "x402-utils.558686.xyz",
+          "serverUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+          "result": "successfully_registered_14_of_14_resources",
+          "resourceCount": 14,
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz"
+        },
+        "walletTools": {
+          "domain": "x402-wallet.558686.xyz",
+          "serverUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+          "result": "successfully_registered_8_of_8_resources",
+          "resourceCount": 8,
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz"
+        },
+        "sellerGrowth": {
+          "domain": "x402-seller.558686.xyz",
+          "serverUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+          "result": "successfully_registered_9_of_9_resources",
+          "resourceCount": 9,
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz"
+        },
+        "keyUrlTools": {
+          "domain": "x402-key.558686.xyz",
+          "serverUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+          "result": "successfully_registered_6_of_6_resources",
+          "resourceCount": 6,
+          "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz"
+        }
+      },
+      "maintenance": {
+        "updateWhen": [
+          "Re-run Add Your API for a domain after route count, OpenAPI, pricing, homepage positioning, payment address, or contact metadata changes.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    },
+    "402index": {
+      "publicChannel": true,
+      "channelName": "402index",
+      "submissionUrl": "https://402index.io/api/v1/register",
+      "latestSubmissionAt": "2026-07-03T07:30:16.761Z",
+      "status": "submitted_or_already_accepted",
+      "acceptedRouteCount": 37,
+      "latestRetry": "api-codex-key-pack-500 accepted with HTTP 201 after earlier timeout",
+      "maintenance": {
+        "updateWhen": [
+          "Re-run scripts/submit-split-projects-channels.mjs after adding, removing, repricing, or renaming any paid route.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    },
+    "x402scout": {
+      "publicChannel": true,
+      "channelName": "x402scout",
+      "submissionUrl": "https://x402scout.com/register",
+      "discoveryUrl": "https://x402scout.com/.well-known/x402-discovery",
+      "latestSubmissionAt": "2026-07-03T07:30:16.761Z",
+      "status": "discovered_or_already_accepted",
+      "discoveryMatchCount": 37,
+      "maintenance": {
+        "updateWhen": [
+          "Re-run scripts/submit-split-projects-channels.mjs and verify discoveryMatchCount after route or domain changes.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "noSecretsStored": true,
+    "noPaymentHeadersStored": true,
+    "noPaidExternalSubmissionThisPass": true,
+    "selfPaymentsAreEvidenceOnly": true,
+    "note": "This ledger stores public URLs, channel status, route counts, and maintenance instructions only."
+  }
+}
