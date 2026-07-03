@@ -117,6 +117,17 @@
         "maintenanceStatus": "open_pr",
         "note": "Search result still uses older GPT-5.5 x402 Low Cost Agent Tools wording. Needs refresh if maintained."
       },
+      "quillhash-web3-security-tools-pr": {
+        "name": "Quillhash Web3 Security Tools PR #11",
+        "url": "https://github.com/Quillhash/Web3-Security-Tools/pull/11",
+        "maintenanceStatus": "open_pr",
+        "note": "Exact-domain search result and GitHub readback show an open PR for the EVM Transaction Risk Decoder. Keep title/body aligned with current wallet-safety positioning and canonical service hub.",
+        "state": "OPEN",
+        "title": "Add EVM Transaction Risk Decoder",
+        "resource": "https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder",
+        "createdAt": "2026-06-16T05:38:38Z",
+        "updatedAt": "2026-06-16T05:38:38Z"
+      },
       "xpaysh-awesome-x402": {
         "name": "xpaysh awesome-x402",
         "url": "https://github.com/xpaysh/awesome-x402",
@@ -143,9 +154,60 @@
       }
     },
     "searchEvidence": {
-      "query": "gpt55 558686 x402 and gpt55.558686.xyz x402 MCP agent",
-      "collectedAt": "2026-07-03T16:05:00+08:00",
-      "source": "agent-reach Exa web search"
+      "collectedAt": "2026-07-03T17:10:00+08:00",
+      "googleAttempt": {
+        "query": "gpt55 558686",
+        "numRequested": 100,
+        "url": "https://www.google.com/search?q=gpt55+558686&num=100&hl=en",
+        "status": "blocked_by_google_js_challenge",
+        "resultCardParseable": false,
+        "capturedPath": "%TEMP%/gpt55-558686-google-num100.html"
+      },
+      "fallbackSearch": {
+        "source": "agent-reach Exa web_search_exa",
+        "queries": [
+          "gpt55 558686",
+          "\"gpt55.558686.xyz\""
+        ],
+        "numRequestedPerQuery": 100,
+        "capturedPaths": [
+          "%TEMP%/gpt55-558686-exa-100.txt",
+          "%TEMP%/gpt55-domain-exa-100.txt"
+        ]
+      },
+      "screenedInPublicChannels": [
+        "github-repository",
+        "github-readme",
+        "agenstry",
+        "claude-marketplaces",
+        "github-release-wallet-safety-router",
+        "gold-402-pr",
+        "awesome-x402-pr",
+        "awesome-agentic-commerce-pr",
+        "quillhash-web3-security-tools-pr"
+      ],
+      "screenedOutExamples": [
+        {
+          "title": "GPT-5.5 Model | OpenAI API",
+          "reason": "official_model_doc_not_our_public_channel"
+        },
+        {
+          "title": "Introducing GPT-5.5 | OpenAI",
+          "reason": "official_model_news_not_our_public_channel"
+        },
+        {
+          "title": "#558686 - color-site.com",
+          "reason": "unrelated_hex_color_558686"
+        },
+        {
+          "title": "German Heytraction GPT55 product pages",
+          "reason": "unrelated_gpt55_mechanical_product"
+        },
+        {
+          "title": "GPT55X profile spam pages",
+          "reason": "unrelated_gpt55x_brand"
+        }
+      ]
     }
   },
   "staleInformationCorrections": [

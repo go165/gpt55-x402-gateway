@@ -43,6 +43,20 @@ for (const id of ['github-repository', 'agenstry', 'claude-marketplaces', 'x402g
   assert.ok(ledger.mainModelProject.publicChannels[id].url, `${id} missing url`);
   assert.match(ledger.mainModelProject.publicChannels[id].maintenanceStatus, /current|needs_refresh|monitor|open_pr|indexed_public/);
 }
+assert.ok(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'], 'missing Quillhash Web3 Security Tools PR public channel');
+assert.equal(
+  ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].url,
+  'https://github.com/Quillhash/Web3-Security-Tools/pull/11',
+);
+assert.equal(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].maintenanceStatus, 'open_pr');
+assert.equal(ledger.mainModelProject.publicChannels['quillhash-web3-security-tools-pr'].state, 'OPEN');
+assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.query, 'gpt55 558686');
+assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.numRequested, 100);
+assert.equal(ledger.mainModelProject.searchEvidence.googleAttempt.status, 'blocked_by_google_js_challenge');
+assert.equal(ledger.mainModelProject.searchEvidence.fallbackSearch.source, 'agent-reach Exa web_search_exa');
+assert.equal(ledger.mainModelProject.searchEvidence.fallbackSearch.numRequestedPerQuery, 100);
+assert.ok(ledger.mainModelProject.searchEvidence.screenedInPublicChannels.includes('quillhash-web3-security-tools-pr'));
+assert.ok(ledger.mainModelProject.searchEvidence.screenedOutExamples.some((item) => item.reason === 'unrelated_hex_color_558686'));
 assert.ok(ledger.staleInformationCorrections.some((item) => item.from.includes('GPT-5.5 x402 API Gateway') && item.to.includes('GPT55 x402 Agent Tools')));
 assert.ok(ledger.staleInformationCorrections.some((item) => item.from.includes('64 tools') && item.to.includes('100 MCP tools')));
 assert.equal(ledger.evidence.noSecretsStored, true);
@@ -92,6 +106,9 @@ assert.ok(registry.recentUpdates.some((item) => (
   && item.ledger === 'docs/channel-submission-pack/public-channel-maintenance-ledger.json'
   && item.projectCount === 5
   && item.publicChannels?.includes('https://agenstry.com/agents/gpt55.558686.xyz')
+  && item.publicChannels?.includes('https://github.com/Quillhash/Web3-Security-Tools/pull/11')
+  && item.searchEvidence?.googleAttempt?.status === 'blocked_by_google_js_challenge'
+  && item.searchEvidence?.fallbackSearch?.source === 'agent-reach Exa web_search_exa'
   && item.staleInformationCorrections?.some((entry) => entry.includes('64 tools'))
 )), 'registry recentUpdates missing five-project public channel maintenance ledger entry');
 

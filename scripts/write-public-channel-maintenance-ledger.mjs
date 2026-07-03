@@ -117,15 +117,53 @@ function mainModelProject() {
       'awesome-x402-pr': channel('Rug-Munch awesome-x402 PR #3', 'https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3', 'open_pr', 'Search result shows renamed GPT55 x402 Agent Tools copy. If still open, update PR body/comments only with current canonical assets.'),
       'awesome-agentic-commerce-pr': channel('awesome-agentic-commerce PR #22', 'https://github.com/damoahdominic/awesome-agentic-commerce/pull/22', 'open_pr', 'Search result shows renamed GPT55 x402 Agent Tools copy. Keep current canonical discovery/listing links in any follow-up.'),
       'gold-402-pr': channel('gold-402 PR #12', 'https://github.com/Haustorium12/gold-402/pull/12', 'open_pr', 'Search result still uses older GPT-5.5 x402 Low Cost Agent Tools wording. Needs refresh if maintained.'),
+      'quillhash-web3-security-tools-pr': {
+        ...channel('Quillhash Web3 Security Tools PR #11', 'https://github.com/Quillhash/Web3-Security-Tools/pull/11', 'open_pr', 'Exact-domain search result and GitHub readback show an open PR for the EVM Transaction Risk Decoder. Keep title/body aligned with current wallet-safety positioning and canonical service hub.'),
+        state: 'OPEN',
+        title: 'Add EVM Transaction Risk Decoder',
+        resource: 'https://gpt55.558686.xyz/x402/evm-transaction-risk-decoder',
+        createdAt: '2026-06-16T05:38:38Z',
+        updatedAt: '2026-06-16T05:38:38Z',
+      },
       'xpaysh-awesome-x402': channel('xpaysh awesome-x402', 'https://github.com/xpaysh/awesome-x402', 'current', 'Search result shows public listing for GPT55 x402 Wallet Safety and Merchant Readiness. Recheck before changing positioning.'),
       pulsemcp: channel('PulseMCP', 'https://www.pulsemcp.com/servers/go165-token-gateway', 'monitor', 'Registry records public page. Monitor after MCP/server.json changes.'),
       mcpservers: channel('mcpservers.org / Awesome MCP Servers', 'https://mcpservers.org/es/servers/go165/gpt55-x402-gateway', 'monitor', 'Registry records public page. Search/index language may vary; keep server.json canonical.'),
       'github-pages': channel('GitHub Pages', registry.service.githubPages, 'current', 'Owned public page. Update together with repository assets.'),
     },
     searchEvidence: {
-      query: 'gpt55 558686 x402 and gpt55.558686.xyz x402 MCP agent',
-      collectedAt: '2026-07-03T16:05:00+08:00',
-      source: 'agent-reach Exa web search',
+      collectedAt: '2026-07-03T17:10:00+08:00',
+      googleAttempt: {
+        query: 'gpt55 558686',
+        numRequested: 100,
+        url: 'https://www.google.com/search?q=gpt55+558686&num=100&hl=en',
+        status: 'blocked_by_google_js_challenge',
+        resultCardParseable: false,
+        capturedPath: '%TEMP%/gpt55-558686-google-num100.html',
+      },
+      fallbackSearch: {
+        source: 'agent-reach Exa web_search_exa',
+        queries: ['gpt55 558686', '"gpt55.558686.xyz"'],
+        numRequestedPerQuery: 100,
+        capturedPaths: ['%TEMP%/gpt55-558686-exa-100.txt', '%TEMP%/gpt55-domain-exa-100.txt'],
+      },
+      screenedInPublicChannels: [
+        'github-repository',
+        'github-readme',
+        'agenstry',
+        'claude-marketplaces',
+        'github-release-wallet-safety-router',
+        'gold-402-pr',
+        'awesome-x402-pr',
+        'awesome-agentic-commerce-pr',
+        'quillhash-web3-security-tools-pr',
+      ],
+      screenedOutExamples: [
+        { title: 'GPT-5.5 Model | OpenAI API', reason: 'official_model_doc_not_our_public_channel' },
+        { title: 'Introducing GPT-5.5 | OpenAI', reason: 'official_model_news_not_our_public_channel' },
+        { title: '#558686 - color-site.com', reason: 'unrelated_hex_color_558686' },
+        { title: 'German Heytraction GPT55 product pages', reason: 'unrelated_gpt55_mechanical_product' },
+        { title: 'GPT55X profile spam pages', reason: 'unrelated_gpt55x_brand' },
+      ],
     },
   };
 }
@@ -168,5 +206,70 @@ function renderMarkdown(value) {
   const correctionRows = value.staleInformationCorrections
     .map((item) => `| ${item.from} | ${item.to} | ${item.action} |`)
     .join('\n');
-  return `# Public Channel Maintenance Ledger\n\nLast updated: ${value.generatedAt}\n\nThis ledger records public external channel links for the five Beijing x402 projects: the older main model project \`gpt55.558686.xyz\` plus the four split projects. No secrets, payment headers, private keys, cookies, mailbox codes, or bearer tokens are stored here.\n\n## Scope\n\n- Projects: ${value.scope.projectCount}\n- Split routes: ${value.scope.splitRouteCount} routes\n- Domains: ${value.scope.domains.join(', ')}\n- Canonical main model public URL: ${value.mainModelProject.canonicalPublicUrl}\n\n## Main Model Project Public Channels\n\n| ID | Channel | Status | URL |\n| --- | --- | --- | --- |\n${mainRows}\n\n## Split Project x402scan\n\nSubmission URL: ${value.channels.x402scan.submissionUrl}\n\n| Project | Domain | Resources | Result | Detail page |\n| --- | --- | ---: | --- | --- |\n${x402scanRows}\n\n## Split Project 402index\n\n- Submission URL: ${value.channels['402index'].submissionUrl}\n- Latest submission row: ${value.channels['402index'].latestSubmissionAt}\n- Accepted or unchanged route count: ${value.channels['402index'].acceptedRouteCount}\n- Note: ${value.channels['402index'].latestRetry}\n\n## Split Project x402scout\n\n- Submission URL: ${value.channels.x402scout.submissionUrl}\n- Discovery URL: ${value.channels.x402scout.discoveryUrl}\n- Latest discovery match count: ${value.channels.x402scout.discoveryMatchCount}\n\n## Stale Information Corrections\n\n| Old / stale information | Current information | Maintenance action |\n| --- | --- | --- |\n${correctionRows}\n\n## Maintenance Rules\n\n- Re-run external channel refresh after route count, OpenAPI, pricing, homepage positioning, payment address, support contact, or public asset changes.\n- Update this ledger together with \`directory-channel-registry.json\`, \`submission-pack.json\`, \`priority-execution-queue.json\`, and \`x402-split-projects-execution-pack.md\`.\n- No secrets or payment headers in channel records. Store only public URLs, channel states, route counts, and public evidence links.\n- Verification commands: \`node scripts/test-public-channel-maintenance-ledger.mjs\`, \`node scripts/test-key-url-channel-records.mjs\`, and public readback of changed channel pages.\n`;
+  const searchRows = [
+    `| Google direct request | ${value.mainModelProject.searchEvidence.googleAttempt.query} | ${value.mainModelProject.searchEvidence.googleAttempt.status} | ${value.mainModelProject.searchEvidence.googleAttempt.url} |`,
+    `| Exa fallback | ${value.mainModelProject.searchEvidence.fallbackSearch.queries.join(' / ')} | screened ${value.mainModelProject.searchEvidence.fallbackSearch.numRequestedPerQuery} results per query | ${value.mainModelProject.searchEvidence.fallbackSearch.source} |`,
+    `| Newly added screened-in channel | Quillhash Web3 Security Tools PR #11 | open_pr | https://github.com/Quillhash/Web3-Security-Tools/pull/11 |`,
+  ].join('\n');
+  return `# Public Channel Maintenance Ledger
+
+Last updated: ${value.generatedAt}
+
+This ledger records public external channel links for the five Beijing x402 projects: the older main model project \`gpt55.558686.xyz\` plus the four split projects. No secrets, payment headers, private keys, cookies, mailbox codes, or bearer tokens are stored here.
+
+## Scope
+
+- Projects: ${value.scope.projectCount}
+- Split routes: ${value.scope.splitRouteCount} routes
+- Domains: ${value.scope.domains.join(', ')}
+- Canonical main model public URL: ${value.mainModelProject.canonicalPublicUrl}
+
+## Main Model Project Public Channels
+
+| ID | Channel | Status | URL |
+| --- | --- | --- | --- |
+${mainRows}
+
+## Search Evidence
+
+| Source | Query / item | Result | Evidence |
+| --- | --- | --- | --- |
+${searchRows}
+
+Screened-out examples include official GPT-5.5 model pages, unrelated #558686 color pages, unrelated Heytraction GPT55 product pages, and unrelated GPT55X profile spam pages.
+
+## Split Project x402scan
+
+Submission URL: ${value.channels.x402scan.submissionUrl}
+
+| Project | Domain | Resources | Result | Detail page |
+| --- | --- | ---: | --- | --- |
+${x402scanRows}
+
+## Split Project 402index
+
+- Submission URL: ${value.channels['402index'].submissionUrl}
+- Latest submission row: ${value.channels['402index'].latestSubmissionAt}
+- Accepted or unchanged route count: ${value.channels['402index'].acceptedRouteCount}
+- Note: ${value.channels['402index'].latestRetry}
+
+## Split Project x402scout
+
+- Submission URL: ${value.channels.x402scout.submissionUrl}
+- Discovery URL: ${value.channels.x402scout.discoveryUrl}
+- Latest discovery match count: ${value.channels.x402scout.discoveryMatchCount}
+
+## Stale Information Corrections
+
+| Old / stale information | Current information | Maintenance action |
+| --- | --- | --- |
+${correctionRows}
+
+## Maintenance Rules
+
+- Re-run external channel refresh after route count, OpenAPI, pricing, homepage positioning, payment address, support contact, or public asset changes.
+- Update this ledger together with \`directory-channel-registry.json\`, \`submission-pack.json\`, \`priority-execution-queue.json\`, and \`x402-split-projects-execution-pack.md\`.
+- No secrets or payment headers in channel records. Store only public URLs, channel states, route counts, and public evidence links.
+- Verification commands: \`node scripts/test-public-channel-maintenance-ledger.mjs\`, \`node scripts/test-key-url-channel-records.mjs\`, and public readback of changed channel pages.
+`;
 }

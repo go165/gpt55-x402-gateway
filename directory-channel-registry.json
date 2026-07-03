@@ -3245,6 +3245,7 @@
         "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
         "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
         "https://github.com/Haustorium12/gold-402/pull/12",
+        "https://github.com/Quillhash/Web3-Security-Tools/pull/11",
         "https://github.com/xpaysh/awesome-x402",
         "https://www.pulsemcp.com/servers/go165-token-gateway",
         "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
@@ -3254,6 +3255,29 @@
         "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
         "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105"
       ],
+      "searchEvidence": {
+        "googleAttempt": {
+          "query": "gpt55 558686",
+          "numRequested": 100,
+          "status": "blocked_by_google_js_challenge",
+          "resultCardParseable": false
+        },
+        "fallbackSearch": {
+          "source": "agent-reach Exa web_search_exa",
+          "queries": [
+            "gpt55 558686",
+            "\"gpt55.558686.xyz\""
+          ],
+          "numRequestedPerQuery": 100
+        },
+        "newlyAddedChannel": "https://github.com/Quillhash/Web3-Security-Tools/pull/11",
+        "screenedOutExamples": [
+          "official GPT-5.5 model/docs pages",
+          "unrelated #558686 color pages",
+          "unrelated Heytraction GPT55 mechanical product pages",
+          "unrelated GPT55X profile pages"
+        ]
+      },
       "staleInformationCorrections": [
         "Replace old GPT-5.5 x402 API Gateway wording with GPT55 x402 Agent Tools or GPT55 x402 Token Gateway according to channel context.",
         "Replace stale 64 tools wording with 100 MCP tools where the main MCP facade is described.",
