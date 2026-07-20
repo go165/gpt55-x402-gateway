@@ -363,9 +363,9 @@
       },
       "github-pages": {
         "url": "https://go165.github.io/gpt55-x402-gateway/",
-        "readbackAt": "2026-07-20T15:02:00+08:00",
+        "readbackAt": "2026-07-20T15:25:58+08:00",
         "status": "blocked_platform_build_stale_404",
-        "evidence": "Public URL returns HTTP 404. PUT preserved main/docs and two POST build requests returned queued, but the latest Pages build remains commit 6e72c38 from 2026-06-28 instead of e7f8566."
+        "evidence": "Public URL returns HTTP 404. The stale Pages configuration was deleted and recreated with the same main/docs legacy settings and no custom domain. POST /pages/builds returns queued, but the latest-build endpoint returns HTTP 404 and no new build record is created."
       },
       "402index-main": {
         "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
