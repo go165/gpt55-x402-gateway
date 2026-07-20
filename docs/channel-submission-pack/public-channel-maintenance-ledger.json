@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026-07-03.public-channel-maintenance-ledger.v1",
-  "generatedAt": "2026-07-03T15:55:00+08:00",
+  "generatedAt": "2026-07-20T15:10:00+08:00",
   "purpose": "Maintenance ledger for public external channel submissions covering the five Beijing x402 projects: the older main GPT55 model gateway plus four split projects.",
   "sourceOfTruth": {
     "registry": "directory-channel-registry.json",
@@ -11,7 +11,7 @@
   },
   "scope": {
     "projectCount": 5,
-    "splitRouteCount": 37,
+    "splitRouteCount": 44,
     "domains": [
       "gpt55.558686.xyz",
       "x402-utils.558686.xyz",
@@ -30,25 +30,25 @@
         "id": "x402-utility-tools",
         "title": "x402 Utility Tools",
         "baseUrl": "https://x402-utils.558686.xyz",
-        "routeCount": 14
+        "routeCount": 15
       },
       {
         "id": "x402-agent-wallet-tools",
         "title": "x402 Agent Wallet Tools",
         "baseUrl": "https://x402-wallet.558686.xyz",
-        "routeCount": 8
+        "routeCount": 9
       },
       {
         "id": "x402-seller-growth-tools",
         "title": "x402 Seller Growth Tools",
         "baseUrl": "https://x402-seller.558686.xyz",
-        "routeCount": 9
+        "routeCount": 12
       },
       {
         "id": "x402-key-url-tools",
         "title": "x402 API Key + URL Packs",
         "baseUrl": "https://x402-key.558686.xyz",
-        "routeCount": 6
+        "routeCount": 8
       }
     ]
   },
@@ -125,7 +125,7 @@
         "name": "Claude Marketplaces / MCP Servers",
         "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
         "maintenanceStatus": "needs_refresh",
-        "note": "Search result still says 64 MCP tools in places; update/request refresh to 100 MCP tools and current service hub copy."
+        "note": "Public readback still uses the GPT-5.5 title. Refresh to GPT55 Model Gateway, GPT-5.6 Luna Standard default positioning, 32 MCP tools, and the canonical service hub."
       },
       "lobehub": {
         "name": "LobeHub MCP Servers",
@@ -158,7 +158,7 @@
         "name": "Rug-Munch awesome-x402 PR #3",
         "url": "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
         "maintenanceStatus": "open_pr",
-        "note": "External PR body refreshed with current service hub, 100 MCP tools wording, and five-project ledger link.",
+        "note": "External PR body refreshed with current service hub, 32 MCP tools wording, GPT-5.6 Luna default positioning, and five-project ledger link.",
         "state": "OPEN",
         "lastExternalRefreshAt": "2026-07-03T09:05:59Z"
       },
@@ -166,7 +166,7 @@
         "name": "awesome-agentic-commerce PR #22",
         "url": "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
         "maintenanceStatus": "open_pr",
-        "note": "External PR body refreshed with current service hub, 100 MCP tools wording, and five-project ledger link.",
+        "note": "External PR body refreshed with current service hub, 32 MCP tools wording, GPT-5.6 Luna default positioning, and five-project ledger link.",
         "state": "OPEN",
         "lastExternalRefreshAt": "2026-07-03T09:06:01Z"
       },
@@ -335,6 +335,506 @@
       ]
     }
   },
+  "latestChannelAudit": {
+    "observedAt": "2026-07-20T15:10:00+08:00",
+    "type": "public-channel-current-metadata-audit",
+    "result": "Audited current production metadata against the main public promotion channels. Updated the owned GitHub source and repository metadata, refreshed two open promotion PRs, registered current main offers with 402index and x402Scout, and recorded platform-controlled stale caches or failed refresh paths without claiming they were updated.",
+    "currentProjectMetadata": {
+      "name": "GPT55 Model Gateway",
+      "defaultModel": "GPT-5.6 Luna Standard",
+      "additionalModels": [
+        "GPT-5.6 Soul",
+        "GPT-5.6 Terra"
+      ],
+      "mcpToolCount": 32,
+      "canonicalBuyerUrl": "https://gpt55.558686.xyz/x402/service",
+      "primaryCommercialOffer": {
+        "routeId": "api-codex-key-pack-100",
+        "price": "$11.1112",
+        "quotaUsd": 100
+      }
+    },
+    "channels": {
+      "github-repository": {
+        "url": "https://github.com/go165/gpt55-x402-gateway",
+        "readbackAt": "2026-07-20T15:00:00+08:00",
+        "status": "updated_and_current",
+        "evidence": "Commit e7f8566 updates README, docs home, server.json, and 402index submission copy; repository description and topics now use GPT-5.6 and Key Pack 100."
+      },
+      "github-pages": {
+        "url": "https://go165.github.io/gpt55-x402-gateway/",
+        "readbackAt": "2026-07-20T15:02:00+08:00",
+        "status": "blocked_platform_build_stale_404",
+        "evidence": "Public URL returns HTTP 404. PUT preserved main/docs and two POST build requests returned queued, but the latest Pages build remains commit 6e72c38 from 2026-06-28 instead of e7f8566."
+      },
+      "402index-main": {
+        "url": "https://402index.io/service/7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+        "readbackAt": "2026-07-20T14:49:31+08:00",
+        "status": "updated_and_current",
+        "serviceId": "7cfa7b78-c02e-46a6-b1ea-74b8a448cda4",
+        "evidence": "POST refresh returned HTTP 201; public service retains the existing ID and now uses GPT55 x402 MCP Integration Kit, POST, live HTTP 402 verification, assetKnown=true, and x402 v2."
+      },
+      "x402scout-main": {
+        "url": "https://x402scout.com/.well-known/x402-discovery",
+        "readbackAt": "2026-07-20T14:57:53+08:00",
+        "status": "updated_and_current",
+        "serviceId": "a8434707-8bfd-45af-acde-769e70f36c93",
+        "evidence": "POST /register returned HTTP 201. Discovery readback shows GPT55 API Key + URL Key Pack 100 at $11.1112 with current tags; x402Scout normalizes the submitted ai-api category to other."
+      },
+      "awesome-x402-pr": {
+        "url": "https://github.com/Rug-Munch-Media-LLC/awesome-x402/pull/3",
+        "readbackAt": "2026-07-20T15:00:38+08:00",
+        "status": "updated_and_current",
+        "evidence": "Open PR title and body now use GPT55 Model Gateway, 32 MCP tools, GPT-5.6 Luna/Soul/Terra, Key Pack 100, $11.1112, and the canonical service hub."
+      },
+      "awesome-agentic-commerce-pr": {
+        "url": "https://github.com/damoahdominic/awesome-agentic-commerce/pull/22",
+        "readbackAt": "2026-07-20T15:00:42+08:00",
+        "status": "updated_and_current",
+        "evidence": "Open PR title and body now use GPT55 Model Gateway, 32 MCP tools, GPT-5.6 Luna/Soul/Terra, Key Pack 100, $11.1112, and the canonical service hub."
+      },
+      "quillhash-web3-security-tools-pr": {
+        "url": "https://github.com/Quillhash/Web3-Security-Tools/pull/11",
+        "readbackAt": "2026-07-20T15:00:45+08:00",
+        "status": "current_open_pr",
+        "evidence": "Open PR remains correctly scoped to EVM Transaction Risk Decoder and already links the canonical service hub without stale model or tool-count claims."
+      },
+      "pulsemcp": {
+        "url": "https://www.pulsemcp.com/servers/go165-token-gateway",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "stale_platform_cache",
+        "evidence": "Public page still describes GPT-5.5 and incorrectly labels API Key and Free Tier. Owned README and server.json are current; no public listing edit path was available."
+      },
+      "claude-marketplaces": {
+        "url": "https://claudemarketplaces.com/mcp/xyz.558686.gpt55/token-gateway",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "stale_platform_cache",
+        "evidence": "Public page still uses the GPT-5.5-era title while the linked owned GitHub metadata is current; no public refresh endpoint was exposed."
+      },
+      "lobehub": {
+        "url": "https://lobehub.com/mcp/go165-gpt55-x402-gateway",
+        "readbackAt": "2026-07-20T15:07:19+08:00",
+        "status": "stale_platform_cache_refresh_attempted",
+        "evidence": "Public page still renders GPT-5.5. Refresh Metadata was attempted in a real browser, but no refresh request or updated readback appeared; the page also emitted its own React hydration error."
+      },
+      "mcpservers": {
+        "url": "https://mcpservers.org/es/servers/go165/gpt55-x402-gateway",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "stale_platform_cache",
+        "evidence": "Public page still says GPT-5.5 and 92 tools. Owned server.json now contains GPT55 Model Gateway and exactly 32 MCP tools."
+      },
+      "apihub-current": {
+        "url": "https://apihub.io/marketplace/gpt55-x402-agent-tools",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "stale_platform_cache",
+        "evidence": "Public page remains on the GPT-5.5 / 170 endpoint positioning. It is externally indexed and is not present as an editable Dashboard Services record."
+      },
+      "apihub-stale-external": {
+        "url": "https://apihub.io/marketplace/external/x402_55877d4aef1a",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "historical_stale_platform_cache",
+        "evidence": "External auto-index page still has the old GPT-5.5 title, 14 routes, and low-price band. Keep it as historical evidence and promote the canonical hub instead."
+      },
+      "chiark-mcp-index": {
+        "url": "https://chiark.ai/agents/26b7de0e-349a-494b-ba59-81816b6bedd3",
+        "readbackAt": "2026-07-20T15:11:00+08:00",
+        "status": "stale_platform_cache",
+        "evidence": "Public directory retains GPT-5.5 / v1.0.0-style metadata. Owned server.json is current; no public update endpoint was available."
+      },
+      "x402scan": {
+        "url": "https://www.x402scan.com/resources/register",
+        "readbackAt": "2026-07-20T15:15:53+08:00",
+        "status": "blocked_platform_input_too_big",
+        "evidence": "Four split-project detail pages remain public. Main-domain refresh was attempted with gpt55.558686.xyz, but x402scan public.resources.checkRegistered failed with Input is too big for a single dispatch and kept Add disabled."
+      }
+    },
+    "submittedChanges": [
+      "GitHub source and repository metadata",
+      "402index main listing",
+      "x402Scout Key Pack 100 listing",
+      "Rug-Munch awesome-x402 PR #3",
+      "awesome-agentic-commerce PR #22"
+    ],
+    "platformBlockedChannels": [
+      "GitHub Pages",
+      "PulseMCP",
+      "Claude Marketplaces",
+      "LobeHub",
+      "mcpservers.org",
+      "APIHub",
+      "Chiark Agent Quality Index",
+      "x402scan main-domain refresh"
+    ],
+    "revenuePolicy": "Directory submissions, metadata refreshes, and self-tests are not external revenue."
+  },
+  "splitTrafficSnapshot": {
+    "source": "docs/channel-submission-pack/latest-split-traffic-24h.json",
+    "status": "current",
+    "generatedAt": "2026-07-14T01:58:20.350Z",
+    "windowHours": 24,
+    "sourceHost": "unknown",
+    "command": "/usr/bin/node /home/ubuntu/gpt55-token-gateway/scripts/summarize-split-project-traffic-24h.mjs",
+    "totals": {
+      "rows": 31066,
+      "quoteEvents": 13595,
+      "requestCompleteEvents": 17465,
+      "purchaseIntentEvents": 13595,
+      "funnelEvents": 10073,
+      "manifestViewEvents": 5034,
+      "paymentHeaderEvents": 6,
+      "externalPaymentHeaderEvents": 0,
+      "diagnosticPaymentHeaderEvents": 6,
+      "unclassifiedPaymentHeaderEvents": 0,
+      "verifySuccessEvents": 0,
+      "settleSuccessEvents": 6,
+      "revenueEvents": 6,
+      "externalSettleSuccessEvents": 0,
+      "selfTestSettleSuccessEvents": 6,
+      "externalAmountUsd": 0,
+      "selfTestAmountUsd": 0.011,
+      "settlementGapEvents": 0,
+      "settlementGapPaymentHeaderEvents": 0,
+      "buyerCandidateEvents": 29,
+      "commercialBuyerCandidateEvents": 0,
+      "browserBuyerInterestEvents": 46,
+      "monitorTrafficEvents": 0,
+      "directoryCrawlerEvents": 0,
+      "searchCrawlerEvents": 0,
+      "genericClientQuoteEvents": 0,
+      "diagnosticTrafficEvents": 1,
+      "scannerTrafficEvents": 31009
+    },
+    "projects": [
+      {
+        "host": "gpt55.558686.xyz",
+        "projectId": "gpt55-main-model-gateway",
+        "title": "GPT55 x402 Agent Tools",
+        "rows": 0,
+        "quoteEvents": 0,
+        "requestCompleteEvents": 0,
+        "purchaseIntentEvents": 0,
+        "funnelEvents": 0,
+        "manifestViewEvents": 0,
+        "paymentHeaderEvents": 0,
+        "externalPaymentHeaderEvents": 0,
+        "diagnosticPaymentHeaderEvents": 0,
+        "unclassifiedPaymentHeaderEvents": 0,
+        "verifySuccessEvents": 0,
+        "settleSuccessEvents": 0,
+        "revenueEvents": 0,
+        "externalSettleSuccessEvents": 0,
+        "selfTestSettleSuccessEvents": 0,
+        "externalAmountUsd": 0,
+        "selfTestAmountUsd": 0,
+        "settlementGapEvents": 0,
+        "settlementGapPaymentHeaderEvents": 0,
+        "buyerCandidateEvents": 0,
+        "commercialBuyerCandidateEvents": 0,
+        "browserBuyerInterestEvents": 0,
+        "monitorTrafficEvents": 0,
+        "directoryCrawlerEvents": 0,
+        "searchCrawlerEvents": 0,
+        "genericClientQuoteEvents": 0,
+        "diagnosticTrafficEvents": 0,
+        "scannerTrafficEvents": 0,
+        "byEvent": {},
+        "byType": {},
+        "bySourceClass": {},
+        "byActorClass": {},
+        "byPayerClass": {},
+        "byProductId": {},
+        "byGapKind": {}
+      },
+      {
+        "host": "x402-utils.558686.xyz",
+        "projectId": "x402-utility-tools",
+        "title": "x402 Utility Tools",
+        "rows": 8773,
+        "quoteEvents": 3867,
+        "requestCompleteEvents": 4905,
+        "purchaseIntentEvents": 3867,
+        "funnelEvents": 2955,
+        "manifestViewEvents": 1517,
+        "paymentHeaderEvents": 1,
+        "externalPaymentHeaderEvents": 0,
+        "diagnosticPaymentHeaderEvents": 1,
+        "unclassifiedPaymentHeaderEvents": 0,
+        "verifySuccessEvents": 0,
+        "settleSuccessEvents": 1,
+        "revenueEvents": 1,
+        "externalSettleSuccessEvents": 0,
+        "selfTestSettleSuccessEvents": 1,
+        "externalAmountUsd": 0,
+        "selfTestAmountUsd": 0.001,
+        "settlementGapEvents": 0,
+        "settlementGapPaymentHeaderEvents": 0,
+        "buyerCandidateEvents": 4,
+        "commercialBuyerCandidateEvents": 0,
+        "browserBuyerInterestEvents": 7,
+        "monitorTrafficEvents": 0,
+        "directoryCrawlerEvents": 0,
+        "searchCrawlerEvents": 0,
+        "genericClientQuoteEvents": 0,
+        "diagnosticTrafficEvents": 0,
+        "scannerTrafficEvents": 8764,
+        "byEvent": {
+          "request_complete": 4905,
+          "x402_quote": 3867,
+          "x402_settle_success": 1
+        },
+        "byType": {
+          "checkout_view": 2,
+          "landing_view": 115,
+          "manifest_view": 1517,
+          "preview_view": 1,
+          "quote_view": 1320
+        },
+        "bySourceClass": {
+          "external": 8773
+        },
+        "byActorClass": {
+          "agent_buyer_candidate": 4,
+          "browser_buyer_interest": 5,
+          "monitor": 436,
+          "scanner_probe": 8328
+        },
+        "byPayerClass": {
+          "self_test_wallet": 2
+        },
+        "byProductId": {
+          "base64-codec": 34,
+          "csv-clean": 37,
+          "hash-text": 39,
+          "html-links": 35,
+          "json-normalize": 36,
+          "json-schema-validate": 36,
+          "jwt-decode": 37,
+          "openapi-route-diff": 8,
+          "slugify": 278,
+          "text-stats": 265,
+          "timestamp-convert": 35,
+          "unique-lines": 271,
+          "url-bulk-normalize": 34,
+          "url-parse": 292,
+          "uuid": 2969
+        },
+        "byGapKind": {}
+      },
+      {
+        "host": "x402-wallet.558686.xyz",
+        "projectId": "x402-agent-wallet-tools",
+        "title": "x402 Agent Wallet Tools",
+        "rows": 7114,
+        "quoteEvents": 3137,
+        "requestCompleteEvents": 3975,
+        "purchaseIntentEvents": 3137,
+        "funnelEvents": 2224,
+        "manifestViewEvents": 1124,
+        "paymentHeaderEvents": 2,
+        "externalPaymentHeaderEvents": 0,
+        "diagnosticPaymentHeaderEvents": 2,
+        "unclassifiedPaymentHeaderEvents": 0,
+        "verifySuccessEvents": 0,
+        "settleSuccessEvents": 2,
+        "revenueEvents": 2,
+        "externalSettleSuccessEvents": 0,
+        "selfTestSettleSuccessEvents": 2,
+        "externalAmountUsd": 0,
+        "selfTestAmountUsd": 0.002,
+        "settlementGapEvents": 0,
+        "settlementGapPaymentHeaderEvents": 0,
+        "buyerCandidateEvents": 6,
+        "commercialBuyerCandidateEvents": 0,
+        "browserBuyerInterestEvents": 13,
+        "monitorTrafficEvents": 0,
+        "directoryCrawlerEvents": 0,
+        "searchCrawlerEvents": 0,
+        "genericClientQuoteEvents": 0,
+        "diagnosticTrafficEvents": 0,
+        "scannerTrafficEvents": 7098,
+        "byEvent": {
+          "request_complete": 3975,
+          "x402_quote": 3137,
+          "x402_settle_success": 2
+        },
+        "byType": {
+          "checkout_view": 7,
+          "landing_view": 18,
+          "manifest_view": 1124,
+          "preview_view": 2,
+          "quote_view": 1072,
+          "x402_settle_success": 1
+        },
+        "bySourceClass": {
+          "external": 7114
+        },
+        "byActorClass": {
+          "agent_buyer_candidate": 6,
+          "browser_buyer_interest": 10,
+          "monitor": 87,
+          "scanner_probe": 7011
+        },
+        "byPayerClass": {
+          "self_test_wallet": 4
+        },
+        "byProductId": {
+          "eip712-signature-risk-decoder": 37,
+          "erc20-allowance-risk-scan": 39,
+          "evm-transaction-risk-decoder": 36,
+          "permit-permit2-decoder": 39,
+          "receipt-gate-policy": 2910,
+          "transaction-simulation-summary": 40,
+          "wallet-signing-safety-pack": 86,
+          "x402-agent-spend-recurrence-guard": 35,
+          "x402-duplicate-charge-guard": 10
+        },
+        "byGapKind": {}
+      },
+      {
+        "host": "x402-seller.558686.xyz",
+        "projectId": "x402-seller-growth-tools",
+        "title": "x402 Seller Growth Tools",
+        "rows": 8515,
+        "quoteEvents": 3481,
+        "requestCompleteEvents": 5032,
+        "purchaseIntentEvents": 3481,
+        "funnelEvents": 3057,
+        "manifestViewEvents": 1743,
+        "paymentHeaderEvents": 2,
+        "externalPaymentHeaderEvents": 0,
+        "diagnosticPaymentHeaderEvents": 2,
+        "unclassifiedPaymentHeaderEvents": 0,
+        "verifySuccessEvents": 0,
+        "settleSuccessEvents": 2,
+        "revenueEvents": 2,
+        "externalSettleSuccessEvents": 0,
+        "selfTestSettleSuccessEvents": 2,
+        "externalAmountUsd": 0,
+        "selfTestAmountUsd": 0.007,
+        "settlementGapEvents": 0,
+        "settlementGapPaymentHeaderEvents": 0,
+        "buyerCandidateEvents": 3,
+        "commercialBuyerCandidateEvents": 0,
+        "browserBuyerInterestEvents": 9,
+        "monitorTrafficEvents": 0,
+        "directoryCrawlerEvents": 0,
+        "searchCrawlerEvents": 0,
+        "genericClientQuoteEvents": 0,
+        "diagnosticTrafficEvents": 1,
+        "scannerTrafficEvents": 8502,
+        "byEvent": {
+          "request_complete": 5032,
+          "x402_quote": 3481,
+          "x402_settle_success": 2
+        },
+        "byType": {
+          "buyer_use_case_view": 3,
+          "checkout_view": 9,
+          "landing_view": 116,
+          "manifest_view": 1743,
+          "preview_view": 3,
+          "quote_view": 1183
+        },
+        "bySourceClass": {
+          "external": 8515
+        },
+        "byActorClass": {
+          "agent_buyer_candidate": 3,
+          "browser_buyer_interest": 9,
+          "diagnostic_self": 1,
+          "monitor": 171,
+          "scanner_probe": 8331
+        },
+        "byPayerClass": {
+          "self_test_wallet": 4
+        },
+        "byProductId": {
+          "x402-buyer-intent-scoring": 35,
+          "x402-buyer-shortlist": 349,
+          "x402-competitor-listing-audit": 36,
+          "x402-directory-rank-tracker": 37,
+          "x402-directory-submission-kit": 38,
+          "x402-endpoint-readiness-audit": 6,
+          "x402-market-benchmark": 320,
+          "x402-mcp-integration-kit": 13,
+          "x402-price-band-advisor": 39,
+          "x402-quote-inspector": 2844,
+          "x402-release-readiness-audit": 6,
+          "x402-seller-action-plan": 35
+        },
+        "byGapKind": {}
+      },
+      {
+        "host": "x402-key.558686.xyz",
+        "projectId": "x402-key-url-tools",
+        "title": "x402 API Key + URL Packs",
+        "rows": 6363,
+        "quoteEvents": 3109,
+        "requestCompleteEvents": 3253,
+        "purchaseIntentEvents": 3109,
+        "funnelEvents": 1560,
+        "manifestViewEvents": 378,
+        "paymentHeaderEvents": 1,
+        "externalPaymentHeaderEvents": 0,
+        "diagnosticPaymentHeaderEvents": 1,
+        "unclassifiedPaymentHeaderEvents": 0,
+        "verifySuccessEvents": 0,
+        "settleSuccessEvents": 1,
+        "revenueEvents": 1,
+        "externalSettleSuccessEvents": 0,
+        "selfTestSettleSuccessEvents": 1,
+        "externalAmountUsd": 0,
+        "selfTestAmountUsd": 0.001,
+        "settlementGapEvents": 0,
+        "settlementGapPaymentHeaderEvents": 0,
+        "buyerCandidateEvents": 16,
+        "commercialBuyerCandidateEvents": 0,
+        "browserBuyerInterestEvents": 17,
+        "monitorTrafficEvents": 0,
+        "directoryCrawlerEvents": 0,
+        "searchCrawlerEvents": 0,
+        "genericClientQuoteEvents": 0,
+        "diagnosticTrafficEvents": 0,
+        "scannerTrafficEvents": 6344,
+        "byEvent": {
+          "request_complete": 3253,
+          "x402_quote": 3109,
+          "x402_settle_success": 1
+        },
+        "byType": {
+          "checkout_view": 2,
+          "landing_view": 106,
+          "manifest_view": 378,
+          "preview_view": 1,
+          "quote_view": 1073
+        },
+        "bySourceClass": {
+          "external": 6363
+        },
+        "byActorClass": {
+          "agent_buyer_candidate": 16,
+          "browser_buyer_interest": 3,
+          "monitor": 4,
+          "scanner_probe": 6340
+        },
+        "byPayerClass": {
+          "self_test_wallet": 2
+        },
+        "byProductId": {
+          "api-codex-key-pack-1": 59,
+          "api-codex-key-pack-10": 77,
+          "api-codex-key-pack-100": 67,
+          "api-codex-key-pack-1000": 69,
+          "api-codex-key-pack-50": 68,
+          "api-codex-key-pack-500": 65,
+          "api-url-contract-linter": 5,
+          "api-url-readiness-check": 2708
+        },
+        "byGapKind": {}
+      }
+    ],
+    "interpretation": "Request-level counts use access events only; external payment headers and settlements exclude self-tests, diagnostic payments, and related-party simulations. Browser reads of payment assets are tracked as buyer interest, not commercial buyers."
+  },
   "staleInformationCorrections": [
     {
       "from": "GPT-5.5 x402 API Gateway",
@@ -342,9 +842,9 @@
       "action": "Use current canonical service hub and avoid old-only gateway wording in future updates."
     },
     {
-      "from": "64 tools",
-      "to": "100 MCP tools where the main gateway MCP facade is described",
-      "action": "Claude Marketplaces style listings should be refreshed or annotated if the channel permits updates."
+      "from": "64, 92, or 100 MCP tools",
+      "to": "32 MCP tools for the current split main gateway",
+      "action": "Refresh GitHub-derived MCP directories from the current production server.json and README."
     },
     {
       "from": "three Beijing split projects only",
@@ -353,7 +853,7 @@
     },
     {
       "from": "key-url project pending x402scan listing",
-      "to": "x402-key.558686.xyz x402scan detail page active with 6 resources",
+      "to": "x402-key.558686.xyz x402scan detail page active with 12 resources",
       "action": "Use https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105 for public channel references."
     },
     {
@@ -372,12 +872,2309 @@
       "action": "Record them for search coverage, but update the upstream source listing/PR rather than editing forks."
     }
   ],
+  "recentInfrastructureUpdates": [
+    {
+      "observedAt": "2026-07-13T19:13:30.427Z",
+      "type": "split-runtime-handoff-focused-indexnow-refresh",
+      "result": "Submitted one strictly scoped IndexNow refresh for the browser-to-terminal runtime handoff assets on all four split-project hosts. Each host submitted only checkout HTML, checkout JSON, the shared first-payment client, and its primary-route client.",
+      "projectCount": 4,
+      "projects": [
+        {
+          "host": "x402-utils.558686.xyz",
+          "primaryRouteId": "url-parse"
+        },
+        {
+          "host": "x402-wallet.558686.xyz",
+          "primaryRouteId": "receipt-gate-policy"
+        },
+        {
+          "host": "x402-seller.558686.xyz",
+          "primaryRouteId": "x402-buyer-shortlist"
+        },
+        {
+          "host": "x402-key.558686.xyz",
+          "primaryRouteId": "api-url-readiness-check"
+        }
+      ],
+      "indexNowSubmission": {
+        "scope": "split-runtime-handoff-four-urls-per-host",
+        "totalUrlCount": 16,
+        "hosts": [
+          {
+            "host": "x402-utils.558686.xyz",
+            "urlCount": 4,
+            "materialUrls": [
+              "https://x402-utils.558686.xyz/x402/checkout",
+              "https://x402-utils.558686.xyz/x402/checkout.json",
+              "https://x402-utils.558686.xyz/x402/first-payment-client.mjs",
+              "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs"
+            ],
+            "keyCheck": {
+              "ok": true,
+              "status": 200,
+              "contentLength": 64,
+              "matchesKey": true
+            },
+            "submissions": [
+              {
+                "endpoint": "https://api.indexnow.org/IndexNow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://www.bing.com/indexnow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://yandex.com/indexnow",
+                "status": 202,
+                "ok": true
+              }
+            ]
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "urlCount": 4,
+            "materialUrls": [
+              "https://x402-wallet.558686.xyz/x402/checkout",
+              "https://x402-wallet.558686.xyz/x402/checkout.json",
+              "https://x402-wallet.558686.xyz/x402/first-payment-client.mjs",
+              "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/first-payment-client.mjs"
+            ],
+            "keyCheck": {
+              "ok": true,
+              "status": 200,
+              "contentLength": 64,
+              "matchesKey": true
+            },
+            "submissions": [
+              {
+                "endpoint": "https://api.indexnow.org/IndexNow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://www.bing.com/indexnow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://yandex.com/indexnow",
+                "status": 202,
+                "ok": true
+              }
+            ]
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "urlCount": 4,
+            "materialUrls": [
+              "https://x402-seller.558686.xyz/x402/checkout",
+              "https://x402-seller.558686.xyz/x402/checkout.json",
+              "https://x402-seller.558686.xyz/x402/first-payment-client.mjs",
+              "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/first-payment-client.mjs"
+            ],
+            "keyCheck": {
+              "ok": true,
+              "status": 200,
+              "contentLength": 64,
+              "matchesKey": true
+            },
+            "submissions": [
+              {
+                "endpoint": "https://api.indexnow.org/IndexNow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://www.bing.com/indexnow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://yandex.com/indexnow",
+                "status": 202,
+                "ok": true
+              }
+            ]
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "urlCount": 4,
+            "materialUrls": [
+              "https://x402-key.558686.xyz/x402/checkout",
+              "https://x402-key.558686.xyz/x402/checkout.json",
+              "https://x402-key.558686.xyz/x402/first-payment-client.mjs",
+              "https://x402-key.558686.xyz/x402/route/api-url-readiness-check/first-payment-client.mjs"
+            ],
+            "keyCheck": {
+              "ok": true,
+              "status": 200,
+              "contentLength": 64,
+              "matchesKey": true
+            },
+            "submissions": [
+              {
+                "endpoint": "https://api.indexnow.org/IndexNow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://www.bing.com/indexnow",
+                "status": 200,
+                "ok": true
+              },
+              {
+                "endpoint": "https://yandex.com/indexnow",
+                "status": 202,
+                "ok": true
+              }
+            ]
+          }
+        ],
+        "endpointStatuses": [
+          {
+            "host": "x402-utils.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          }
+        ]
+      },
+      "externalRevenue": false,
+      "revenuePolicy": "IndexNow submission, crawler discovery, and public asset readback are not revenue.",
+      "nextAction": "Do not resubmit these unchanged URLs. Continue conversion work and monitor external payment headers, delivered purchases, and non-self settlements."
+    },
+    {
+      "observedAt": "2026-07-13T18:50:02.632Z",
+      "type": "wallet-browser-to-runtime-terminal-handoff",
+      "result": "Replaced the ambiguous mobile-browser payment quickstart with an explicit desktop/server terminal handoff for the Wallet first-purchase path. The default Base client now installs and loads only EVM dependencies; Solana dependencies load only when the buyer explicitly selects Solana.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-agent-wallet-tools",
+      "primaryAffectedRoute": "receipt-gate-policy",
+      "rootCause": {
+        "browserCannotSignPayment": true,
+        "defaultBaseClientLoadedSolanaDependencies": true,
+        "observedBuyerBehavior": "Mobile Safari reached Wallet checkout and client assets but no external payment header followed."
+      },
+      "browserToRuntimeBridge": {
+        "requiredRuntime": "desktop-or-server-terminal",
+        "mobileBrowserRole": "review-and-transfer-only",
+        "baseInstallCommand": "npm install @x402/fetch @x402/core @x402/evm viem",
+        "solanaInstallCommand": "npm install @x402/fetch @x402/core @x402/svm @solana/kit @scure/base",
+        "continuationStepIds": [
+          "download-client",
+          "install-base-dependencies",
+          "quote-only",
+          "explicit-payment"
+        ],
+        "chainSpecificDynamicImports": true
+      },
+      "payment": {
+        "paymentCoreChanged": false,
+        "paymentSent": true,
+        "privateKeySentToService": false,
+        "payerCategory": "test_wallet",
+        "externalRevenue": false
+      },
+      "paymentEvidence": {
+        "evidenceType": "real_test_wallet_x402_settle",
+        "status": "chain_reconciled_delivered",
+        "routeId": "receipt-gate-policy",
+        "route": "POST https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+        "amountAtomic": "1000",
+        "amountUsdc": 0.001,
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "payerCategory": "test_wallet",
+        "transaction": "0xe959f638d1027b7dfe1ac17cd24afc78d0d3522e32c289c818bfa86ffad14e83",
+        "logIndex": 510,
+        "baseExplorerUrl": "https://basescan.org/tx/0xe959f638d1027b7dfe1ac17cd24afc78d0d3522e32c289c818bfa86ffad14e83",
+        "chainReconciled": true,
+        "deliverySuccess": true,
+        "deliveryStatusCode": 200,
+        "deliveryFields": [
+          "ok",
+          "project",
+          "tool",
+          "route",
+          "deterministic",
+          "input",
+          "result",
+          "paidExperienceSummary"
+        ],
+        "initialBalanceAtomic": "7966722",
+        "finalBalanceAtomic": "7965722",
+        "balanceDeltaAtomic": "1000",
+        "matchingChainTransferCount": 1,
+        "duplicateChainTransferSignals": 0,
+        "privateKeySentToService": false,
+        "externalRevenue": false,
+        "policy": "Test-wallet self-payment verifies checkout, settlement, delivery, and duplicate-charge behavior only. It is excluded from external revenue and hourly volume gates."
+      },
+      "verification": [
+        "node scripts/test-wallet-browser-runtime-handoff.mjs",
+        "node scripts/test-first-payment-client-chain-dependencies.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-first-payment-client-codex-key-pack-center-fallback.mjs",
+        "One explicit 0.001 USDC test-wallet payment returned HTTP 200 deterministic delivery.",
+        "Base transaction receipt contains exactly one matching 1000-atomic USDC Transfer at logIndex 510.",
+        "Test-wallet balance delta was exactly 1000 atomic USDC; duplicate chain transfer signals=0."
+      ],
+      "externalRevenue": false,
+      "revenuePolicy": "Browser handoff assets, quote-only checks, and dependency changes are not external revenue. Count only eligible non-self settled purchases with delivered output.",
+      "nextAction": "Deploy and publicly read back Wallet checkout and route-specific client assets, then monitor external payment headers and non-self settlements without waiting for the rolling eight-hour SLO window to finish."
+    },
+    {
+      "observedAt": "2026-07-13T18:32:30.950Z",
+      "type": "main-hub-material-six-url-indexnow-refresh",
+      "result": "Submitted one strictly scoped IndexNow refresh for six materially changed canonical main-hub discovery and buyer assets. No split-project URLs or unchanged catalog URLs were resubmitted.",
+      "urlCount": 6,
+      "materialUrls": [
+        "https://gpt55.558686.xyz/.well-known/x402",
+        "https://gpt55.558686.xyz/server.json",
+        "https://gpt55.558686.xyz/x402/service",
+        "https://gpt55.558686.xyz/x402/service.json",
+        "https://gpt55.558686.xyz/buyer-guide.json",
+        "https://gpt55.558686.xyz/directory-listing.json"
+      ],
+      "keyCheck": {
+        "ok": true,
+        "status": 200,
+        "contentLength": 64,
+        "matchesKey": true
+      },
+      "endpointStatuses": [
+        403,
+        403,
+        202
+      ],
+      "acceptedEndpointCount": 1,
+      "externalRevenue": false,
+      "revenuePolicy": "IndexNow submission and public asset readback are not revenue.",
+      "nextAction": "Do not resubmit these unchanged URLs. Continue conversion work and monitor external payment headers and non-self settlements separately."
+    },
+    {
+      "observedAt": "2026-07-14T01:09:17+08:00",
+      "type": "split-first-purchase-json-discovery-refresh",
+      "result": "Published the compact /x402/first-purchase.json URL as an explicit machine-readable discovery asset on all four standalone projects and in the GPT55 unified service hub related-project cards. Existing paid routes, prices, settlement behavior, and specialized URLs were preserved.",
+      "projectCount": 4,
+      "projects": [
+        {
+          "projectId": "x402-utility-tools",
+          "host": "x402-utils.558686.xyz",
+          "firstPurchaseJson": "https://x402-utils.558686.xyz/x402/first-purchase.json",
+          "routeId": "url-parse",
+          "price": "$0.001",
+          "method": "POST"
+        },
+        {
+          "projectId": "x402-agent-wallet-tools",
+          "host": "x402-wallet.558686.xyz",
+          "firstPurchaseJson": "https://x402-wallet.558686.xyz/x402/first-purchase.json",
+          "routeId": "receipt-gate-policy",
+          "price": "$0.001",
+          "method": "POST"
+        },
+        {
+          "projectId": "x402-seller-growth-tools",
+          "host": "x402-seller.558686.xyz",
+          "firstPurchaseJson": "https://x402-seller.558686.xyz/x402/first-purchase.json",
+          "routeId": "x402-buyer-shortlist",
+          "price": "$0.001",
+          "method": "POST"
+        },
+        {
+          "projectId": "x402-key-url-tools",
+          "host": "x402-key.558686.xyz",
+          "firstPurchaseJson": "https://x402-key.558686.xyz/x402/first-purchase.json",
+          "routeId": "api-url-readiness-check",
+          "price": "$0.001",
+          "method": "GET"
+        }
+      ],
+      "publicReadback": {
+        "standaloneFirstPurchaseJsonStatus": 200,
+        "standalonePromotionAssetsExposeFirstPurchase": true,
+        "mainHubSourceUpdated": true,
+        "paymentCoreChanged": false
+      },
+      "indexNowSubmission": {
+        "submittedAt": "2026-07-13T17:14:22.973Z",
+        "firstPurchaseOnly": true,
+        "submittedHostCount": 4,
+        "submittedUrlCount": 4,
+        "submittedUrlsPerHost": 1,
+        "urls": [
+          "https://x402-utils.558686.xyz/x402/first-purchase.json",
+          "https://x402-wallet.558686.xyz/x402/first-purchase.json",
+          "https://x402-seller.558686.xyz/x402/first-purchase.json",
+          "https://x402-key.558686.xyz/x402/first-purchase.json"
+        ],
+        "endpointStatuses": [
+          {
+            "host": "x402-utils.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "apiIndexNow": 200,
+            "bing": 200,
+            "yandex": 202
+          }
+        ],
+        "policy": "Do not resubmit these unchanged first-purchase URLs. IndexNow acceptance is recrawl evidence, not traffic, payment, or revenue."
+      },
+      "verification": [
+        "node scripts/test-split-project-checkout-conversion-assets.mjs",
+        "node scripts/test-gpt55-project-split-overlay.mjs",
+        "node scripts/test-split-project-indexnow-assets.mjs",
+        "production readback of /x402/first-purchase.json and directory promotion assets"
+      ],
+      "revenuePolicy": "Only non-self external x402 payment headers followed by chain-reconciled delivery count as external revenue; no payment was sent in this change.",
+      "nextAction": "Submit only the four newly added first-purchase JSON URLs for recrawl after the main hub deploy, then monitor first-purchase asset reads, payment headers, and non-self settlements without waiting for the SLO window to finish."
+    },
+    {
+      "observedAt": "2026-07-13T15:24:24.849Z",
+      "type": "seller-mcp-test-wallet-paid-delivery-reconciled",
+      "result": "Completed one exact seller MCP integration-kit test-wallet payment after quote checks. The same request returned HTTP 200 with deterministic MCP and Claude Desktop integration fields; the Base receipt contains one exact 6000-atomic USDC Transfer at logIndex 104, and the shared ledger is chain-reconciled with no duplicate payment fingerprint or chain-transfer signals.",
+      "production": {
+        "host": "x402-seller.558686.xyz",
+        "service": "x402-seller-growth-tools.service",
+        "healthStatus": 200,
+        "restartCount": 0,
+        "serviceActive": true
+      },
+      "payment": {
+        "routeId": "x402-mcp-integration-kit",
+        "route": "POST https://x402-seller.558686.xyz/v1/tools/x402-mcp-integration-kit",
+        "amountAtomic": "6000",
+        "amountUsdc": 0.006,
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x1f0130669ca6fd02e025a984cc038f139df19a2f",
+        "payer": "0x2f71C92945cA36cFC10c4c1d19A8d0389dC20e8F",
+        "payerCategory": "test_wallet",
+        "transaction": "0xd7f01ca2a7c5df2374216d1eb84e38b25e18d2beb03249ee246cfd7d65ea3c6a",
+        "logIndex": 104,
+        "baseExplorerUrl": "https://basescan.org/tx/0xd7f01ca2a7c5df2374216d1eb84e38b25e18d2beb03249ee246cfd7d65ea3c6a",
+        "chainReconciled": true,
+        "reconciliationSource": "base_rpc_receipt",
+        "deliverySuccess": true,
+        "deliveryStatusCode": 200,
+        "deliveryFields": [
+          "mcpServer",
+          "discovery",
+          "paymentPolicy",
+          "sameRequestRetry",
+          "commands",
+          "verification"
+        ],
+        "duplicatePaymentFingerprintSignals": 0,
+        "duplicateChainTransferSignals": 0,
+        "externalRevenue": false,
+        "evidenceType": "real_test_wallet_x402_settle",
+        "status": "chain_reconciled_delivered",
+        "policy": "Test-wallet self-payments are evidence only and do not count as real external revenue or放量门槛.",
+        "evidenceUrl": "https://x402-seller.558686.xyz/x402/route/x402-mcp-integration-kit/settlement-evidence.json"
+      },
+      "accounting": {
+        "countsAsExternalRevenue": false,
+        "excludedReason": "test_wallet",
+        "sharedLedgerOrderCountAfter": 69,
+        "sharedLedgerDeliveredCountAfter": 64,
+        "sharedLedgerDuplicatePaymentFingerprintCount": 0,
+        "sharedLedgerDuplicateChainTransferCount": 0
+      },
+      "verification": [
+        "Quote-only decision safeToPay=true: Base, payTo, 6000 atomic, and maxUsdc=0.006 matched.",
+        "Paid response HTTP 200 and payment response success=true.",
+        "Base receipt status success with exact Transfer payer -> payTo, value 6000, logIndex 104.",
+        "Shared ledger order chain_reconciled=1 and delivery_success=1 with status 200.",
+        "Payer classification category=test_wallet from X402_TEST_PAYER_ADDRESS.",
+        "No duplicate payment fingerprint or chain transfer signals."
+      ],
+      "nextAction": "Use the paid response shape as the deterministic MCP conversion proof, but continue excluding this self-payment from external revenue and hourly放量 counts. Keep monitoring external buyer-owned payment headers separately."
+    },
+    {
+      "observedAt": "2026-07-13T14:45:31.900Z",
+      "type": "seller-mcp-nonmodel-launch-and-promotion-refresh",
+      "result": "Launched the deterministic x402 MCP integration kit on the standalone seller project, promoted only the materially changed seller URLs, recorded one accidental four-project Tally resubmission caused by the initial red test, and retained the transient seller quote timeout in the active SLO window. The fixed-time 24-hour traffic replay still shows zero external payment headers and zero external settlements across the four standalone projects, so buyer conversion remains the bottleneck.",
+      "primaryAffectedProject": "x402-seller-growth-tools",
+      "primaryAffectedRoute": "x402-mcp-integration-kit",
+      "production": {
+        "host": "x402-seller.558686.xyz",
+        "service": "x402-seller-growth-tools.service",
+        "active": true,
+        "startedAt": "2026-07-13T14:12:25Z",
+        "restartCount": 0,
+        "healthStatus": 200,
+        "route": "POST /v1/tools/x402-mcp-integration-kit",
+        "publicUrl": "https://x402-seller.558686.xyz/v1/tools/x402-mcp-integration-kit",
+        "priceUsd": 0.006,
+        "amountAtomicUsdc": "6000",
+        "usesLlm": false,
+        "requiresUpstream": false,
+        "serverToolCount": 12,
+        "mcpInitializeStatus": 200,
+        "mcpToolsListStatus": 200,
+        "mcpToolsListIncludesRoute": true,
+        "unpaidQuoteStatus": 402,
+        "backups": [
+          "/home/ubuntu/x402-split-projects/.codex-backups/mcp-integration-kit-20260713T140746Z",
+          "/home/ubuntu/gpt55-token-gateway/.codex-backups/mcp-integration-kit-20260713T140746Z"
+        ]
+      },
+      "promotion": {
+        "indexNow": {
+          "submittedAt": "2026-07-13T14:39:59.957Z",
+          "submittedHost": "x402-seller.558686.xyz",
+          "submittedUrlCount": 32,
+          "endpointStatuses": [
+            200,
+            200,
+            202
+          ],
+          "keyReadbackStatus": 200,
+          "policy": "Do not resubmit these unchanged URLs."
+        },
+        "x402Index": {
+          "targetedSellerSubmission": {
+            "submittedAt": "2026-07-13T14:43:31.743Z",
+            "status": 200,
+            "responseSummary": "Thanks for completing this form!"
+          },
+          "unintendedRedTestSubmissions": {
+            "count": 4,
+            "observedAt": "2026-07-13T14:41:59Z/2026-07-13T14:42:11Z",
+            "cause": "The pre-fix script ignored X402INDEX_DRY_RUN and submitted all four split projects during the expected-red test.",
+            "disposition": "Recorded as an operational side effect; these directory submissions are not revenue."
+          }
+        },
+        "routeLevel402Index": {
+          "submittedAt": "2026-07-13T14:44:00Z",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-mcp-integration-kit",
+          "status": 201,
+          "serviceId": "6d5dc2d6-68de-4565-86fc-3fb69d7c1bf9",
+          "listingStatus": "active",
+          "healthStatus": "healthy",
+          "probeStatus": "probeable",
+          "verificationStatus": 402,
+          "x402ScoutSkipped": true
+        }
+      },
+      "traffic24h": {
+        "source": "docs/channel-submission-pack/latest-split-traffic-24h.json",
+        "generatedAt": "2026-07-13T14:38:52.633Z",
+        "totals": {
+          "quoteEvents": 14003,
+          "externalPaymentHeaderEvents": 0,
+          "externalSettleSuccessEvents": 0,
+          "buyerCandidateEvents": 61,
+          "scannerTrafficEvents": 32537
+        },
+        "projects": {
+          "utility": {
+            "quoteEvents": 4002,
+            "externalPaymentHeaderEvents": 0,
+            "externalSettleSuccessEvents": 0,
+            "buyerCandidateEvents": 12,
+            "scannerTrafficEvents": 8632
+          },
+          "wallet": {
+            "quoteEvents": 3107,
+            "externalPaymentHeaderEvents": 0,
+            "externalSettleSuccessEvents": 0,
+            "buyerCandidateEvents": 13,
+            "scannerTrafficEvents": 6832
+          },
+          "seller": {
+            "quoteEvents": 3515,
+            "externalPaymentHeaderEvents": 0,
+            "externalSettleSuccessEvents": 0,
+            "buyerCandidateEvents": 4,
+            "scannerTrafficEvents": 8220,
+            "mcpIntegrationKitQuotes": 1
+          },
+          "key": {
+            "quoteEvents": 3092,
+            "externalPaymentHeaderEvents": 0,
+            "externalSettleSuccessEvents": 0,
+            "buyerCandidateEvents": 32,
+            "scannerTrafficEvents": 6335
+          }
+        },
+        "conclusion": "Traffic volume is already high, but no standalone project received an external payment header or external settlement. Prioritize buyer-capable conversion rather than service capacity or more scanner traffic."
+      },
+      "business24h": {
+        "qualifiedExternalDelivered": 8,
+        "externalSettledUsd": 0.0353,
+        "mainModel": {
+          "delivered": 7,
+          "settledUsd": 0.0293
+        },
+        "retainedMainGatewayNonModelMcp": {
+          "delivered": 1,
+          "settledUsd": 0.006
+        },
+        "standaloneNonModelExternalSettlements": 0,
+        "duplicateTransactionSignals": 0,
+        "reconciliation": {
+          "settledRecords": 19,
+          "excludedRelatedParty": 2,
+          "excludedTestWallet": 9,
+          "missingLedgerOrders": 0,
+          "duplicateSignalsClean": true
+        },
+        "revenuePolicy": "Self-payments, test-wallet payments, refunds, compensation orders, and related-party simulations are evidence only and are excluded from real external revenue."
+      },
+      "slo": {
+        "status": "observing_not_yet_8h",
+        "window": {
+          "firstAt": "2026-07-13T14:12:42.132Z",
+          "lastAt": "2026-07-13T14:45:31.900Z",
+          "durationMs": 1969768,
+          "cycles": 33,
+          "successfulCycles": 32,
+          "failedCycles": 1,
+          "cycleAvailabilityPct": 96.9697,
+          "endpointAvailabilityPct": 99.697
+        },
+        "latestProbe": {
+          "successful": true,
+          "sellerQuoteTransientFailure": true,
+          "failureCode": "ETIMEDOUT",
+          "failedCheck": "seller-quote",
+          "immediateRetryStatuses": [
+            402,
+            402,
+            402,
+            402,
+            402
+          ]
+        },
+        "evidencePolicy": "Keep the failed sample. Continue useful project work while the eight-hour observation window accumulates."
+      },
+      "verification": [
+        "node scripts/test-record-seller-mcp-launch-refresh.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs",
+        "production /health, unpaid 402 quote, server.json, service.json, pricing.json, OpenAPI, and MCP JSON-RPC readback"
+      ],
+      "nextAction": "Run the smallest seller MCP test-wallet payment and reconcile delivery, chain transaction, payer classification, and duplicate guards; then use the key project buyer candidates to drive the next conversion improvement while SLO observation continues."
+    },
+    {
+      "observedAt": "2026-07-08T18:25:44+08:00",
+      "type": "split-project-indexnow-recrawl-support",
+      "result": "Published the shared IndexNow key file on all four split-project hosts and ran one material-change IndexNow submission after route runtime assets, sitemap, and buyer activation surfaces were made public. All split hosts returned the exact key file, and api.indexnow.org, Bing, and Yandex accepted the submitted URL batches with HTTP 200 or 202.",
+      "projectCount": 4,
+      "projects": [
+        {
+          "host": "x402-utils.558686.xyz",
+          "indexNowKeyUrl": "https://x402-utils.558686.xyz/2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753.txt",
+          "submittedUrlCount": 26
+        },
+        {
+          "host": "x402-wallet.558686.xyz",
+          "indexNowKeyUrl": "https://x402-wallet.558686.xyz/2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753.txt",
+          "submittedUrlCount": 26
+        },
+        {
+          "host": "x402-seller.558686.xyz",
+          "indexNowKeyUrl": "https://x402-seller.558686.xyz/2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753.txt",
+          "submittedUrlCount": 26
+        },
+        {
+          "host": "x402-key.558686.xyz",
+          "indexNowKeyUrl": "https://x402-key.558686.xyz/2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753.txt",
+          "submittedUrlCount": 26
+        }
+      ],
+      "rootCause": "Split-project traffic was still scanner/monitor/quote-only with zero external payment headers. The public route runtime assets were live, but the split hosts did not expose the IndexNow key file, so search recrawl submission could not be completed for the four standalone hosts.",
+      "publicReadback": {
+        "keyFileLive": true,
+        "key": "2a90689e3e6f351286f9d32ed4fe8f1dea4c62904411609685959e7d995a4753",
+        "hosts": [
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "result": "Live HTTPS readback returned the exact IndexNow key text on every split host."
+      },
+      "indexNowSubmission": {
+        "submittedAt": "2026-07-08T10:25:44Z",
+        "submittedUrlsPerHost": 26,
+        "endpoints": [
+          "https://api.indexnow.org/IndexNow",
+          "https://www.bing.com/indexnow",
+          "https://yandex.com/indexnow"
+        ],
+        "endpointStatuses": [
+          {
+            "host": "x402-utils.558686.xyz",
+            "endpoint": "api.indexnow.org",
+            "status": 202
+          },
+          {
+            "host": "x402-utils.558686.xyz",
+            "endpoint": "bing",
+            "status": 202
+          },
+          {
+            "host": "x402-utils.558686.xyz",
+            "endpoint": "yandex",
+            "status": 202
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "endpoint": "api.indexnow.org",
+            "status": 202
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "endpoint": "bing",
+            "status": 202
+          },
+          {
+            "host": "x402-wallet.558686.xyz",
+            "endpoint": "yandex",
+            "status": 202
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "endpoint": "api.indexnow.org",
+            "status": 202
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "endpoint": "bing",
+            "status": 200
+          },
+          {
+            "host": "x402-seller.558686.xyz",
+            "endpoint": "yandex",
+            "status": 202
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "endpoint": "api.indexnow.org",
+            "status": 202
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "endpoint": "bing",
+            "status": 202
+          },
+          {
+            "host": "x402-key.558686.xyz",
+            "endpoint": "yandex",
+            "status": 202
+          }
+        ],
+        "policy": "Do not resubmit unchanged URLs. This is recrawl support only and is not revenue."
+      },
+      "verification": [
+        "node scripts/test-split-project-indexnow-assets.mjs",
+        "node --check scripts/submit-split-projects-indexnow.mjs",
+        "production dry-run confirmed keyCheck ok=true for all four split hosts",
+        "production one-time IndexNow submission returned ok=true with HTTP 200/202 endpoint responses"
+      ],
+      "revenuePolicy": "IndexNow submission, key-file readback, scanner traffic, and quote checks are not revenue. Only non-self external x402 settle success on target projects counts as external revenue.",
+      "nextAction": "Do not rerun unchanged IndexNow. Monitor fresh buyer-runtime views, externalPaymentHeaderEvents, and externalSettleSuccessEvents before changing payment middleware."
+    },
+    {
+      "observedAt": "2026-07-08T17:56:30+08:00",
+      "type": "split-project-route-runtime-assets-publication",
+      "result": "Published route-specific buyer runtime assets as first-class machine-readable discovery targets for all four split x402 projects. Sitemap now lists every /x402/route/<routeId>/payment-activation.json next to the dedicated first-payment client, robots.txt allows /x402/route/, and directory-submission.json plus channel-kit.json include route runtime assets so directories and agent crawlers do not have to discover them through the HTML homepage only.",
+      "projectCount": 4,
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "rootCause": "Post-deploy traffic still showed scanner/manifest/quote-only behavior with zero buyerRuntimeViews and zero external payment headers. Homepage quick-try cards had route-specific buyer runtime links, but machine-readable public assets did not consistently expose the matching route payment-activation JSON and route runtime allow rule.",
+      "publicReadback": {
+        "domains": [
+          "https://x402-utils.558686.xyz",
+          "https://x402-wallet.558686.xyz",
+          "https://x402-seller.558686.xyz",
+          "https://x402-key.558686.xyz"
+        ],
+        "verifiedFields": [
+          "sitemap.routeFirstPaymentClient",
+          "sitemap.routePaymentActivation",
+          "robots.routeRuntimeAllow",
+          "directorySubmission.routeRuntimeAssets",
+          "channelKit.routeRuntimeAssets"
+        ],
+        "result": "Public readback returned true for sitemap client, sitemap activation, robots route allow, directory client, directory activation, channel client, and channel activation on all four representative domains/routes."
+      },
+      "verification": [
+        "node scripts/test-split-project-route-dedicated-first-payment-clients.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "node scripts/test-split-low-friction-channel-assets.mjs",
+        "production readback confirmed route client and activation links in sitemap.xml, robots.txt, directory-submission.json, and channel-kit.json for all four split domains"
+      ],
+      "revenuePolicy": "This is public discovery and conversion metadata only, not revenue. The goal remains active until non-self external x402 payment headers and settlements appear on target projects.",
+      "nextAction": "Use the refreshed machine-readable assets as evidence for low-noise channel/index refreshes, then monitor buyerRuntimeViews, externalPaymentHeaderEvents, and externalSettleSuccessEvents before touching payment middleware."
+    },
+    {
+      "observedAt": "2026-07-08T17:19:04+08:00",
+      "type": "main-wallet-safety-402index-payment-required-pointer-refresh",
+      "result": "Added the main wallet-signing-safety paid route to the 402index submitter and refreshed it as a standalone 402index route listing. 402index accepted https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack with HTTP 201, category security/wallet, active health, probeable status, and x402 verification HTTP 402. The submitted copy explicitly exposes the wallet-signing-safety payment activation JSON, dedicated first-payment client, and standard Payment-Required header pointers firstPaymentClient, paymentClientUrl, paymentActivationUrl, and sameRequestRetryRequired.",
+      "projects": [
+        "gpt55-main-model-gateway"
+      ],
+      "primaryAffectedRoute": "/v1/paid/wallet-signing-safety-pack",
+      "rootCause": "Main-host settlement works on other paid routes, but walletSigningSafety still had buyer-capable quote traffic with 0 payment headers. The main 402index submitter did not include the target wallet-signing-safety paid route as its own route-level listing, so external directory buyers could land on broader main-service entries without the dedicated buyer-runtime handoff copy.",
+      "verification": [
+        "node --check submit-402index.js",
+        "node scripts/test-main-402index-wallet-safety-pointer-copy.mjs",
+        "production: node --check submit-402index.js",
+        "production: node scripts/test-main-402index-wallet-safety-pointer-copy.mjs",
+        "production: INDEX402_MAX_ITEMS=1 node submit-402index.js"
+      ],
+      "revenuePolicy": "This 402index route refresh is not revenue. It updates public directory metadata only; walletSigningSafety still needs a non-self external X-PAYMENT and x402_settle_success before it counts for this goal.",
+      "nextAction": "Monitor walletSigningSafety for non-self firstPaymentClient fetches, hasPaymentHeader > 0, and settleSuccess > 0. If it remains quote-only after recrawl, refresh only other channels that have a confirmed update path; do not change settlement code until a fresh non-self payment header appears and fails."
+    },
+    {
+      "observedAt": "2026-07-08T17:11:43+08:00",
+      "type": "split-project-priority-route-402index-payment-required-pointer-refresh",
+      "result": "Refreshed the current priority route for each Beijing split project on 402index after the standard Payment-Required header began exposing compact buyer-runtime pointers. 402index accepted all 4 targeted route updates with HTTP 201 and live domain verification: x402-utils url-parse, x402-wallet receipt-gate-policy, x402-seller x402-buyer-shortlist, and x402-key api-codex-key-pack-1. The submitted descriptions now explicitly state that Payment-Required includes firstPaymentClient, paymentClientUrl, and sameRequestRetryRequired, while custom X-* headers and Link rel=payment-client mirror the same handoff.",
+      "projects": [
+        {
+          "id": "x402-utility-tools",
+          "domain": "x402-utils.558686.xyz",
+          "routeId": "url-parse",
+          "url": "https://x402-utils.558686.xyz/v1/tools/url-parse",
+          "category": "developer-tool",
+          "status": 201
+        },
+        {
+          "id": "x402-agent-wallet-tools",
+          "domain": "x402-wallet.558686.xyz",
+          "routeId": "receipt-gate-policy",
+          "url": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+          "category": "security/wallet",
+          "status": 201
+        },
+        {
+          "id": "x402-seller-growth-tools",
+          "domain": "x402-seller.558686.xyz",
+          "routeId": "x402-buyer-shortlist",
+          "url": "https://x402-seller.558686.xyz/v1/tools/x402-buyer-shortlist",
+          "category": "market-intelligence",
+          "status": 201
+        },
+        {
+          "id": "x402-key-url-tools",
+          "domain": "x402-key.558686.xyz",
+          "routeId": "api-codex-key-pack-1",
+          "url": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1",
+          "category": "ai-api",
+          "status": 201
+        }
+      ],
+      "rootCause": "After owned service fixes, the remaining zero-revenue pattern was 0 external payment headers rather than settlement failure. Public channel copy still emphasized response bodies, custom X-* headers, and Link headers, so route-directory readers could miss the newly added standard Payment-Required shallow pointers unless the directory payload was refreshed.",
+      "verification": [
+        "node scripts/test-split-project-channel-submit-refresh-policy.mjs",
+        "node scripts/test-split-project-channel-submit-project-list.mjs",
+        "node scripts/test-split-project-per-tool-purchase-handoff-channel-record.mjs",
+        "production: node scripts/test-split-project-channel-submit-refresh-policy.mjs",
+        "production: SPLIT_PROJECT_MAX_PER_DIRECTORY=1 SPLIT_PROJECT_START_FROM_URL=<priority-route> node scripts/submit-split-projects-channels.mjs for 4 priority routes"
+      ],
+      "revenuePolicy": "This 402index refresh is not revenue. It updates public route metadata only; revenue still requires non-self external X-PAYMENT and x402_settle_success.",
+      "nextAction": "Monitor split traffic for non-scanner firstPaymentClient fetches, paymentHeaderEvents, and externalSettleSuccessEvents. If still zero after recrawl, refresh only channels with known update support or prepare a support packet for x402Scout; do not change settlement code until a fresh non-self payment header appears and fails."
+    },
+    {
+      "observedAt": "2026-07-08T16:55:30+08:00",
+      "type": "five-project-payment-required-short-client-pointer-live",
+      "result": "Added compact buyer-runtime pointers directly to the standard Payment-Required header JSON for the main wallet-signing-safety route and split-project unpaid quotes. Header-only clients can now discover firstPaymentClient, paymentClientUrl, paymentActivationUrl, sameRequestRetryRequired=true, and privateKeySentToService=false without decoding the response body or custom X-* headers. Full payCommand strings remain outside Payment-Required to avoid header bloat and secret-handling ambiguity.",
+      "projects": [
+        "gpt55-main-model-gateway",
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "primaryAffectedRoute": "/v1/paid/wallet-signing-safety-pack",
+      "rootCause": "Production logs showed buyer-capable quote traffic, including a non-self Go client directly POSTing and GETting /v1/paid/wallet-signing-safety-pack, but still 0 paymentHeaderEvents. The body and custom X-* headers exposed payment commands, but the standard Payment-Required header still lacked shallow runtime pointers, so simple x402 clients that use only the quote header had no compact pointer to a buyer-owned first-payment client.",
+      "publicReadback": {
+        "observedAt": "2026-07-08T16:55:30+08:00",
+        "verifiedFields": [
+          "Payment-Required.firstPaymentClient",
+          "Payment-Required.paymentClientUrl",
+          "Payment-Required.paymentActivationUrl",
+          "Payment-Required.sameRequestRetryRequired",
+          "Payment-Required.privateKeySentToService"
+        ],
+        "mainWalletSafety": {
+          "status": 402,
+          "firstPaymentClient": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack-first-payment-client.mjs",
+          "paymentActivationUrl": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack.json",
+          "hasPayCommandInPaymentRequired": false
+        },
+        "splitRepresentativeRoutes": [
+          {
+            "project": "x402-utility-tools",
+            "routeId": "url-parse",
+            "status": 402,
+            "firstPaymentClient": "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs",
+            "paymentActivationUrl": "https://x402-utils.558686.xyz/x402/route/url-parse/payment-activation.json",
+            "hasPayCommandInPaymentRequired": false
+          },
+          {
+            "project": "x402-agent-wallet-tools",
+            "routeId": "receipt-gate-policy",
+            "status": 402,
+            "firstPaymentClient": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/first-payment-client.mjs",
+            "paymentActivationUrl": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/payment-activation.json",
+            "hasPayCommandInPaymentRequired": false
+          },
+          {
+            "project": "x402-seller-growth-tools",
+            "routeId": "x402-buyer-shortlist",
+            "status": 402,
+            "firstPaymentClient": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/first-payment-client.mjs",
+            "paymentActivationUrl": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/payment-activation.json",
+            "hasPayCommandInPaymentRequired": false
+          }
+        ]
+      },
+      "latestTrafficSnapshot": {
+        "observedAt": "2026-07-08T16:55:14+08:00",
+        "mainWalletSafetyQuotesSince20260708": 176,
+        "mainWalletSafetyBuyerCapableQuotesSince20260708": 89,
+        "mainWalletSafetyPaymentHeadersSince20260708": 0,
+        "splitProjectsLast1hPaymentHeaderEvents": 0,
+        "diagnosis": "quote-only-dropoff-after-owned-header-pointer-repair-awaiting-buyer-runtime-execution"
+      },
+      "verification": [
+        "node --check src/server.js",
+        "node --check split-projects/lib/x402-project-server.js",
+        "production: node scripts/test-wallet-safety-quote-real-payment-handoff.mjs",
+        "production: node scripts/test-wallet-safety-checkout-contract.mjs",
+        "production: node scripts/test-split-project-quote-response-body.mjs",
+        "production: node scripts/test-focused-well-known-x402-discovery.mjs",
+        "production: node scripts/test-gpt55-project-split-overlay.mjs"
+      ],
+      "revenuePolicy": "This Payment-Required header repair is not revenue. It only removes an owned machine-readability blocker for header-only x402 clients. Revenue still requires non-self external payment headers and settled x402 payments.",
+      "nextAction": "Monitor for new non-self firstPaymentClient fetches and the first X-PAYMENT on each target route. If no buyer runtime execution appears after recrawl, refresh public channel copy where update paths exist; do not touch settlement until a fresh non-self payment header appears and fails."
+    },
+    {
+      "observedAt": "2026-07-08T16:37:55+08:00",
+      "type": "main-well-known-top-level-wallet-safety-payment-command-refresh-live",
+      "result": "Repaired the real main-host /.well-known/x402 overlay document so shallow machine readers can find the wallet-signing-safety first-purchase path at top level. Public readback now shows firstPaymentClient, firstPaymentClientUrl, dedicatedFirstPaymentClient, paymentActivation, paymentActivationUrl, checkoutJson, checkoutJsonUrl, primaryPaidUrl, primaryRouteId, sameRequestRetryRequired=true, privateKeySentToService=false, payCommand, and commands.downloadInstallThenPayDedicated with EVM_PRIVATE_KEY=$EVM_PRIVATE_KEY.",
+      "projects": [
+        "gpt55-main-model-gateway"
+      ],
+      "primaryAffectedRoute": "/v1/paid/wallet-signing-safety-pack",
+      "rootCause": "The main host overall settlement core is healthy, but walletSigningSafety remained quote-only with 162 hits, 162 quotes, 84 buyer-capable quotes, and 0 payment headers since 2026-07-08T00:00:00Z. The public /.well-known/x402 endpoint was served by the project-split overlay, not the focused discovery helper, so the wallet safety first-payment fields were nested in buyerPaths[0] and absent from the document top level.",
+      "publicReadback": {
+        "observedAt": "2026-07-08T16:37:55+08:00",
+        "url": "https://gpt55.558686.xyz/.well-known/x402",
+        "verifiedFields": [
+          "firstPaymentClient",
+          "firstPaymentClientUrl",
+          "dedicatedFirstPaymentClient",
+          "paymentActivation",
+          "paymentActivationUrl",
+          "checkoutJson",
+          "checkoutJsonUrl",
+          "primaryPaidUrl",
+          "primaryRouteId",
+          "sameRequestRetryRequired",
+          "privateKeySentToService",
+          "payCommand",
+          "commands.downloadInstallThenPayDedicated"
+        ],
+        "primaryRouteId": "wallet-signing-safety-pack",
+        "firstPaymentClient": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack-first-payment-client.mjs",
+        "paymentActivation": "https://gpt55.558686.xyz/x402/wallet-signing-safety-pack.json",
+        "primaryPaidUrl": "https://gpt55.558686.xyz/v1/paid/wallet-signing-safety-pack"
+      },
+      "latestTrafficSnapshot": {
+        "observedAt": "2026-07-08T16:37:52+08:00",
+        "walletSigningSafetyQuotesSince20260708": 162,
+        "walletSigningSafetyBuyerCapableQuotesSince20260708": 84,
+        "walletSigningSafetyPaymentHeadersSince20260708": 0,
+        "diagnosis": "quote-only-dropoff-after-owned-entrypoint-repair-awaiting-buyer-runtime-execution"
+      },
+      "verification": [
+        "node --check src/project-split-policy.js",
+        "node --check src/server.js",
+        "node scripts/test-gpt55-project-split-overlay.mjs",
+        "node scripts/test-focused-well-known-x402-discovery.mjs",
+        "node scripts/test-focused-well-known-x402-discovery-assets.mjs",
+        "production: node scripts/test-wallet-safety-quote-real-payment-handoff.mjs",
+        "production: node scripts/test-wallet-safety-checkout-contract.mjs",
+        "public readback for https://gpt55.558686.xyz/.well-known/x402 returned the top-level wallet safety fields"
+      ],
+      "revenuePolicy": "This discovery/runtime entry repair is not revenue. Main-host external revenue exists on other routes, but walletSigningSafety still needs a non-self external payment header and settlement before it counts for this goal.",
+      "nextAction": "Monitor for non-self requests to the dedicated wallet safety first-payment client and the first walletSigningSafety paymentHeaderEvents before changing verify or settle code. Refresh main public channel copy only where the channel supports metadata update without repeated duplicate spam."
+    },
+    {
+      "observedAt": "2026-07-08T16:19:39+08:00",
+      "type": "split-project-well-known-top-level-payment-command-refresh-live",
+      "result": "Repaired all four split project /.well-known/x402 documents so shallow machine readers can find the buyer-owned payment path without traversing nested resources. Public readback now shows top-level firstPaymentClient, dedicatedFirstPaymentClient, paymentActivation, checkoutJson, primaryPaidUrl, primaryRouteId, sameRequestRetryRequired, privateKeySentToService=false, and commands.downloadInstallThenPayDedicated with EVM_PRIVATE_KEY=$EVM_PRIVATE_KEY for each split project.",
+      "projects": [
+        {
+          "id": "x402-utility-tools",
+          "domain": "x402-utils.558686.xyz",
+          "primaryRouteId": "url-parse",
+          "primaryPaidUrl": "https://x402-utils.558686.xyz/v1/tools/url-parse",
+          "firstPaymentClient": "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs",
+          "paymentActivation": "https://x402-utils.558686.xyz/x402/route/url-parse/payment-activation.json"
+        },
+        {
+          "id": "x402-agent-wallet-tools",
+          "domain": "x402-wallet.558686.xyz",
+          "primaryRouteId": "receipt-gate-policy",
+          "primaryPaidUrl": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+          "firstPaymentClient": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/first-payment-client.mjs",
+          "paymentActivation": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/payment-activation.json"
+        },
+        {
+          "id": "x402-seller-growth-tools",
+          "domain": "x402-seller.558686.xyz",
+          "primaryRouteId": "x402-buyer-shortlist",
+          "primaryPaidUrl": "https://x402-seller.558686.xyz/v1/tools/x402-buyer-shortlist",
+          "firstPaymentClient": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/first-payment-client.mjs",
+          "paymentActivation": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/payment-activation.json"
+        },
+        {
+          "id": "x402-key-url-tools",
+          "domain": "x402-key.558686.xyz",
+          "primaryRouteId": "api-url-readiness-check",
+          "primaryPaidUrl": "https://x402-key.558686.xyz/v1/tools/api-url-readiness-check",
+          "firstPaymentClient": "https://x402-key.558686.xyz/x402/route/api-url-readiness-check/first-payment-client.mjs",
+          "paymentActivation": "https://x402-key.558686.xyz/x402/route/api-url-readiness-check/payment-activation.json"
+        }
+      ],
+      "rootCause": "The latest 8h split-project window had 5342 scanner/monitor rows, 1477 quote events, and 0 paymentHeaderEvents. Existing service/checkout/buyer-use-cases assets exposed the dedicated client, but /.well-known/x402 did not expose shallow top-level client/command fields, so directories and simple agent readers could stop after quote discovery.",
+      "publicReadback": {
+        "observedAt": "2026-07-08T16:19:39+08:00",
+        "domains": [
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "verifiedFields": [
+          "firstPaymentClient",
+          "firstPaymentClientUrl",
+          "dedicatedFirstPaymentClient",
+          "paymentActivation",
+          "paymentActivationUrl",
+          "checkoutJson",
+          "checkoutJsonUrl",
+          "primaryPaidUrl",
+          "primaryRouteId",
+          "sameRequestRetryRequired",
+          "privateKeySentToService",
+          "commands.downloadInstallThenPayDedicated"
+        ]
+      },
+      "revenuePolicy": "This runtime/discovery repair is not revenue. Only non-self external settled x402 payments count as external revenue.",
+      "nextAction": "Refresh channel payloads that ingest /.well-known/x402, then monitor for non-self external first-payment-client hits and paymentHeaderEvents before touching settlement middleware."
+    },
+    {
+      "observedAt": "2026-07-08T08:01:00+08:00",
+      "type": "split-project-buyer-use-cases-channel-payload-refresh-live",
+      "result": "Updated split-project public channel route payloads so directory submissions now carry buyer-use-cases, buyer-use-cases.json, checkout.json, route-specific first-payment-client, and a copy-ready download/install/pay command in one description. 402index accepted refreshed live/domain-verified payloads for the four project first-purchase focus routes plus utility follow-up routes. x402Scout returned HTTP 409 existing URL on the same stale metadata refresh attempts and discovery remained unchanged, isolating that blocker to platform update behavior.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "verification": [
+        "node scripts/test-split-project-channel-submit-refresh-policy.mjs",
+        "node --check scripts/lib/split-project-channel-submit.mjs",
+        "node --check scripts/submit-split-projects-channels.mjs",
+        "SPLIT_PROJECT_FORCE_RESUBMIT=1 SPLIT_PROJECT_MAX_PER_DIRECTORY=4 node scripts/submit-split-projects-channels.mjs",
+        "SPLIT_PROJECT_FORCE_RESUBMIT=1 SPLIT_PROJECT_MAX_PER_DIRECTORY=1 SPLIT_PROJECT_START_FROM_URL=<project focus route> node scripts/submit-split-projects-channels.mjs"
+      ],
+      "revenuePolicy": "Directory refreshes and platform discovery status are not revenue. Only non-self settled x402 payments count.",
+      "nextAction": "Monitor split traffic for non-scanner buyer-use-cases, checkout.json, first-payment-client, paymentHeaderEvents, and externalSettleSuccessEvents. If x402Scout remains stale, use the existing support packet evidence rather than repeatedly POSTing unchanged existing URLs."
+    },
+    {
+      "type": "main-wallet-safety-direct-402-payment-activation-link-live",
+      "result": "Added a direct paid-route 402 payment activation handoff for main walletSigningSafety. External buyer-capable traffic was hitting /v1/paid/wallet-signing-safety-pack directly while /x402/wallet-prepay-first-purchase and the dedicated first-payment client had no external fetches. The 402 response now exposes paymentActivationJson in the JSON body, X-Payment-Activation-Json in headers, and a Link rel=payment-activation entry pointing to /x402/wallet-signing-safety-pack.json, alongside the existing payment-client and one-command pay headers.",
+      "projects": [
+        "gpt55-main-model-gateway"
+      ],
+      "primaryAffectedRoute": "/v1/paid/wallet-signing-safety-pack",
+      "rootCause": "Direct quote clients parsed the paid route 402 response without visiting the wallet first-purchase center. The response already exposed a dedicated client and one-command pay headers, but not a short activation JSON header/link for clients that prefer machine activation contracts over JavaScript client discovery.",
+      "revenuePolicy": "This is a direct 402 conversion repair. It does not count as external revenue until a non-self buyer sends a payment header and the route settles successfully.",
+      "nextAction": "Monitor walletSigningSafety for the first non-self payment header after this direct-402 activation link deployment; only debug verify/settle if a fresh non-self payment header appears and fails."
+    },
+    {
+      "type": "split-project-one-command-buyer-payment-entry-live",
+      "result": "Added first-screen one-command buyer-owned payment handoff to the four split x402 projects. /x402/buyer-use-cases and /x402/checkout now render a dedicated route first-payment-client command that downloads the route-specific client, installs the full x402 dependency set, and runs PAY_REAL_X402=1 with EVM_PRIVATE_KEY=$EVM_PRIVATE_KEY from the buyer-owned runtime. The matching buyer-use-cases JSON firstPurchase.commands now exposes downloadInstallThenPayDedicated and payCommand so shallow agent buyers can move from quote to payment header without hunting through nested docs.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "revenuePolicy": "This is a buyer-execution conversion repair. It does not count as external revenue until a non-self buyer fetches the dedicated client, sends an X-PAYMENT/PAYMENT-SIGNATURE header, and receives a settled paid response.",
+      "nextAction": "Deploy to Beijing split projects, restart the four split services, verify public HTML/JSON readback, then monitor for non-scanner first-payment-client fetches and the first non-self payment header."
+    },
+    {
+      "observedAt": "2026-07-07T17:25:47+08:00",
+      "type": "split-project-buyer-use-cases-html-recovery",
+      "result": "Fixed the split-project /x402/buyer-use-cases HTML buyer-entry endpoint that returned HTTP 500 while /x402/buyer-use-cases.json remained healthy. The HTML builder was reading firstPaymentClient from a non-existent nested checkout path, and buyer-use-cases JSON had narrowed firstPurchase enough that the HTML route could not derive the dedicated route client URL. The JSON firstPurchase now preserves the checkout firstPurchase handoff fields, and the HTML route derives the dedicated first-payment-client link from firstPurchase.firstPaymentClient.",
+      "projectCount": 4,
+      "endpointCount": 4,
+      "primaryAffectedProject": "four-beijing-split-x402-projects",
+      "rootCause": "buildBuyerUseCasesHtml called new URL(doc.checkout.firstPurchase.firstPaymentClient) even though buildBuyerUseCasesJson exposes firstPurchase at the top level. After correcting the path, firstPurchase still lacked firstPaymentClient because the JSON builder rebuilt a reduced object instead of preserving the checkout firstPurchase handoff.",
+      "publicReadback": {
+        "utilityTools": "https://x402-utils.558686.xyz/x402/buyer-use-cases returned HTTP 200 text/html after restart",
+        "walletTools": "https://x402-wallet.558686.xyz/x402/buyer-use-cases returned HTTP 200 text/html after restart",
+        "sellerGrowth": "https://x402-seller.558686.xyz/x402/buyer-use-cases returned HTTP 200 text/html after restart",
+        "keyUrlTools": "https://x402-key.558686.xyz/x402/buyer-use-cases returned HTTP 200 text/html after restart"
+      },
+      "latestTrafficSnapshot": {
+        "observedAt": "2026-07-07T17:16:06+08:00",
+        "splitProjects24h": {
+          "quotes": 4715,
+          "paymentHeaders": 0,
+          "externalSettles": 0,
+          "scannerTrafficEvents": 16204,
+          "commercialBuyerCandidateEvents": 10
+        },
+        "mainWalletSigningSafetySinceContractFix": {
+          "quotes": 9,
+          "buyerCapableQuotes": 5,
+          "paymentHeaders": 0,
+          "settleSuccess": 0
+        }
+      },
+      "verification": [
+        "local: node --check split-projects/lib/x402-project-server.js",
+        "local: node --check scripts/test-split-project-buyer-activation-assets.mjs",
+        "local: node scripts/test-split-project-buyer-activation-assets.mjs",
+        "production: node --check lib/x402-project-server.js",
+        "production: node --check scripts/test-split-project-buyer-activation-assets.mjs",
+        "production: node scripts/test-split-project-buyer-activation-assets.mjs",
+        "production: sudo systemctl restart x402-utility-tools.service x402-agent-wallet-tools.service x402-seller-growth-tools.service x402-key-url-tools.service",
+        "public readback: all four /x402/buyer-use-cases endpoints returned HTTP 200 text/html"
+      ],
+      "revenuePolicy": "This repair removes a buyer-entry 500 and is not revenue. External revenue still requires a non-self payment header and non-self settled x402 payment.",
+      "nextAction": "Monitor each split project for new non-scanner buyer-use-cases/checkout/first-payment-client traffic, then for the first non-self payment header. Keep settlement core unchanged until a fresh non-self payment header appears and fails."
+    },
+    {
+      "observedAt": "2026-07-06T01:14:00Z",
+      "type": "split-shallow-dedicated-handoff-default-repair",
+      "result": "Promoted route-dedicated first-payment-client and payment-activation defaults across the four split projects for service.json.machineAssets, server.json.discoveryAssets, buyer-trial assets, MCP handoff metadata, and free previews, while retaining generic /x402/first-payment-client.mjs and /x402/payment-activation.json as compatibility aliases only.",
+      "projectCount": 4,
+      "projects": [
+        {
+          "id": "x402-utility-tools",
+          "primaryRouteId": "url-parse",
+          "firstPaymentClient": "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs",
+          "paymentActivation": "https://x402-utils.558686.xyz/x402/route/url-parse/payment-activation.json",
+          "genericFirstPaymentClient": "https://x402-utils.558686.xyz/x402/first-payment-client.mjs",
+          "genericPaymentActivation": "https://x402-utils.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-agent-wallet-tools",
+          "primaryRouteId": "receipt-gate-policy",
+          "firstPaymentClient": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/first-payment-client.mjs",
+          "paymentActivation": "https://x402-wallet.558686.xyz/x402/route/receipt-gate-policy/payment-activation.json",
+          "genericFirstPaymentClient": "https://x402-wallet.558686.xyz/x402/first-payment-client.mjs",
+          "genericPaymentActivation": "https://x402-wallet.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-seller-growth-tools",
+          "primaryRouteId": "x402-buyer-shortlist",
+          "firstPaymentClient": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/first-payment-client.mjs",
+          "paymentActivation": "https://x402-seller.558686.xyz/x402/route/x402-buyer-shortlist/payment-activation.json",
+          "genericFirstPaymentClient": "https://x402-seller.558686.xyz/x402/first-payment-client.mjs",
+          "genericPaymentActivation": "https://x402-seller.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-key-url-tools",
+          "primaryRouteId": "api-url-readiness-check",
+          "firstPaymentClient": "https://x402-key.558686.xyz/x402/route/api-url-readiness-check/first-payment-client.mjs",
+          "paymentActivation": "https://x402-key.558686.xyz/x402/route/api-url-readiness-check/payment-activation.json",
+          "genericFirstPaymentClient": "https://x402-key.558686.xyz/x402/first-payment-client.mjs",
+          "genericPaymentActivation": "https://x402-key.558686.xyz/x402/payment-activation.json",
+          "legacyFirstPaymentClient": "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-first-payment-client.mjs",
+          "legacyPaymentActivation": "https://x402-key.558686.xyz/x402/api-codex-key-pack-1-payment-activation.json"
+        }
+      ],
+      "publicReadback": {
+        "utility": {
+          "routeId": "url-parse",
+          "serviceJson": "https://x402-utils.558686.xyz/x402/service.json",
+          "preview": "https://x402-utils.558686.xyz/preview/url-parse"
+        },
+        "wallet": {
+          "routeId": "receipt-gate-policy",
+          "serviceJson": "https://x402-wallet.558686.xyz/x402/service.json",
+          "preview": "https://x402-wallet.558686.xyz/preview/receipt-gate-policy"
+        },
+        "seller": {
+          "routeId": "x402-buyer-shortlist",
+          "serviceJson": "https://x402-seller.558686.xyz/x402/service.json",
+          "preview": "https://x402-seller.558686.xyz/preview/x402-buyer-shortlist"
+        },
+        "key": {
+          "routeId": "api-url-readiness-check",
+          "serviceJson": "https://x402-key.558686.xyz/x402/service.json",
+          "preview": "https://x402-key.558686.xyz/preview/api-url-readiness-check"
+        }
+      },
+      "verification": [
+        "node scripts/test-split-browser-to-runtime-bridge.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-key-url-buyer-trial-asset.mjs",
+        "node scripts/test-split-project-free-previews.mjs",
+        "node scripts/test-split-project-quote-response-body.mjs",
+        "remote split systemd restart and public readback on Beijing"
+      ],
+      "revenuePolicy": "This is a conversion-funnel execution repair, not revenue. Only non-self settled x402 payments count as external revenue.",
+      "nextAction": "Refresh local/public channel maintenance assets so future directory submissions and human operators promote the route-dedicated defaults first, then monitor for the first fresh non-self external payment header."
+    },
+    {
+      "observedAt": "2026-07-05T04:09:32+08:00",
+      "type": "split-project-route-dedicated-client-channel-refresh",
+      "result": "Refreshed public route-level channels after adding route-specific first-payment clients. 402index accepted all 38 split-project route payloads with descriptions that include /x402/route/<routeId>/first-payment-client.mjs and buyer-owned PAY_REAL_X402 guidance. x402Scout still returned HTTP 429 before accepting stale-metadata refreshes, so its discovery remains at 37 matched routes.",
+      "projectCount": 4,
+      "endpointCount": 38,
+      "publicReadback": {
+        "exampleAcceptedPayloadRoute": "https://x402-utils.558686.xyz/v1/tools/url-parse",
+        "exampleDedicatedClient": "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs",
+        "index402AcceptedAllRoutes": true,
+        "x402scoutStillRateLimited": true
+      },
+      "verification": [
+        "node scripts/test-split-project-channel-submit-refresh-policy.mjs",
+        "node scripts/test-split-project-channel-submit-project-list.mjs",
+        "node scripts/test-split-project-route-dedicated-first-payment-clients.mjs",
+        "node scripts/submit-split-projects-channels.mjs",
+        "SPLIT_PROJECT_MAX_PER_DIRECTORY=100 node scripts/submit-split-projects-channels.mjs"
+      ],
+      "revenuePolicy": "Directory submissions and route-client metadata refreshes are not revenue. Count only non-self external x402 settlement events.",
+      "nextAction": "Do not repeat unchanged 402index submissions. Retry x402Scout only after cooldown or after a platform update endpoint/support path is available; monitor split post-deploy external payment headers."
+    },
+    {
+      "observedAt": "2026-07-05T03:47:00+08:00",
+      "type": "split-project-route-dedicated-first-payment-clients",
+      "result": "Added route-specific first-payment client downloads for every split-project route. Buyers and agent runtimes can now fetch /x402/route/<routeId>/first-payment-client.mjs, run `node first-payment-client.mjs` for quote-only checks, then opt into payment with only PAY_REAL_X402=1 and EVM_PRIVATE_KEY. This targets the observed x402-utils external payment-header attempts on non-primary routes such as url-parse, unique-lines, and text-stats without changing settlement middleware.",
+      "projectCount": 4,
+      "endpointCount": 38,
+      "primaryAffectedProject": "x402-utility-tools",
+      "publicReadback": {
+        "urlParseDedicatedClient": "https://x402-utils.558686.xyz/x402/route/url-parse/first-payment-client.mjs",
+        "uniqueLinesDedicatedClient": "https://x402-utils.558686.xyz/x402/route/unique-lines/first-payment-client.mjs",
+        "textStatsDedicatedClient": "https://x402-utils.558686.xyz/x402/route/text-stats/first-payment-client.mjs",
+        "quoteBodyFields": [
+          "routeDedicatedFirstPaymentClient",
+          "commands.downloadDedicatedClient",
+          "commands.quoteOnlyDedicated",
+          "commands.realPaymentDedicated",
+          "firstPaymentReadiness.routeDedicatedFirstPaymentClient",
+          "buyerExecutionPack.routeDedicatedFirstPaymentClient"
+        ],
+        "routeCatalogContainsDedicatedClients": true,
+        "sitemapContainsDedicatedClients": true
+      },
+      "verification": [
+        "node --check split-projects/lib/x402-project-server.js",
+        "node scripts/test-split-project-route-dedicated-first-payment-clients.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-quote-response-body.mjs",
+        "node scripts/test-split-project-route-catalog.mjs",
+        "node scripts/test-split-project-get-empty-query-sample-input.mjs",
+        "node scripts/test-split-project-all-tool-samples.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs"
+      ],
+      "revenuePolicy": "This is a conversion and payment-client activation improvement only. It is not revenue until a non-self external buyer sends a payment header and settlement succeeds.",
+      "nextAction": "Monitor x402-utils for fresh post-deploy external payment headers on url-parse, unique-lines, and text-stats. If a new header fails, inspect settlement-gap inputSource, statusCode, paymentRequiredError, paymentRequiredResourceUrl, and responseError before changing settlement code."
+    },
+    {
+      "observedAt": "2026-07-05T01:50:00+08:00",
+      "type": "seller-buyer-shortlist-copy-sharpening",
+      "result": "Sharpened x402-seller-growth-tools public copy so x402-buyer-shortlist is named as the first paid route in homepage, directory submission, x402scan draft, and channel-facing summaries. Generic seller growth framing is now the follow-up suite, not the first click.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-seller-growth-tools",
+      "primaryAffectedRoute": "x402-buyer-shortlist",
+      "publicReadback": {
+        "observedAt": "2026-07-05T01:50:00+08:00",
+        "domain": "x402-seller.558686.xyz",
+        "verified": [
+          "homepage contains x402-buyer-shortlist first",
+          "homepage contains buyer-facing shortlist",
+          "/directory-submission.json contains x402-buyer-shortlist first",
+          "/directory-submission.json buyerPaymentActivation.primaryRouteId=x402-buyer-shortlist",
+          "/channel-kit.json contains x402-buyer-shortlist first",
+          "/channel-kit.json buyerPaymentActivation.primaryRouteId=x402-buyer-shortlist"
+        ]
+      },
+      "verification": [
+        "node scripts/test-seller-growth-upgrade.mjs",
+        "node scripts/test-split-project-high-intent-primary-routes.mjs",
+        "node scripts/test-split-project-buyer-use-cases-assets.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/write-public-channel-maintenance-ledger.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs",
+        "public readback of https://x402-seller.558686.xyz/, /directory-submission.json, and /channel-kit.json"
+      ],
+      "revenuePolicy": "This is first-purchase copy and activation-path maintenance only. It does not count as external revenue while seller payment-header rows remain diagnostic/self-test.",
+      "nextAction": "Monitor whether seller quote readers now fetch first-payment-client/payment-activation and produce non-diagnostic payment headers for x402-buyer-shortlist."
+    },
+    {
+      "observedAt": "2026-07-05T01:35:00+08:00",
+      "type": "wallet-receipt-gate-copy-sharpening",
+      "result": "Sharpened x402-agent-wallet-tools public copy so receipt-gate-policy is named as the first paid route in homepage, directory submission, x402scan draft, and channel-facing summaries. Generic wallet-safety framing is now the follow-up suite, not the first click.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-agent-wallet-tools",
+      "primaryAffectedRoute": "receipt-gate-policy",
+      "publicReadback": {
+        "observedAt": "2026-07-05T01:35:00+08:00",
+        "domain": "x402-wallet.558686.xyz",
+        "verified": [
+          "homepage contains receipt-gate-policy first",
+          "homepage contains receipt gate for x402 payment responses",
+          "/directory-submission.json contains receipt-gate-policy first",
+          "/directory-submission.json buyerPaymentActivation.primaryRouteId=receipt-gate-policy",
+          "/channel-kit.json contains receipt-gate-policy first",
+          "/channel-kit.json buyerPaymentActivation.primaryRouteId=receipt-gate-policy"
+        ]
+      },
+      "verification": [
+        "node scripts/test-wallet-receipt-gate-first-purchase-record.mjs",
+        "node scripts/test-wallet-payment-activation-agent-contract.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-checkout-conversion-assets.mjs",
+        "node scripts/write-public-channel-maintenance-ledger.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs",
+        "public readback of https://x402-wallet.558686.xyz/, /directory-submission.json, and /channel-kit.json"
+      ],
+      "revenuePolicy": "This is first-purchase copy and activation-path maintenance only. It does not count as external revenue while x402-wallet externalPaymentHeaderEvents remains zero.",
+      "nextAction": "Monitor whether wallet quote readers now fetch first-payment-client/payment-activation and produce non-diagnostic payment headers for receipt-gate-policy."
+    },
+    {
+      "observedAt": "2026-07-05T01:20:00+08:00",
+      "type": "utils-price-parity-support-packet-refresh",
+      "result": "Refreshed utility-project public-channel maintenance copy and x402scout support packet so the current live utility floor remains $0.001 while the historical $0.0001 UUID self-pay is kept only as evidence. Removed wording that implied the live offer was repaired back to $0.0001.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-utility-tools",
+      "primaryAffectedRoute": "uuid",
+      "liveQuoteReadback": {
+        "observedAt": "2026-07-05T01:19:00+08:00",
+        "url": "https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+        "status": 402,
+        "amountAtomic": "1000",
+        "priceUsd": 0.001
+      },
+      "historicalEvidenceBoundary": {
+        "evidenceRoute": "GET https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+        "historicalAmountAtomic": "100",
+        "historicalAmountUsd": 0.0001,
+        "payerClass": "self_test_wallet",
+        "facilitator": "PayAI",
+        "cdpFacilitatorEvidence": false,
+        "externalRevenue": false
+      },
+      "x402scoutSupportPacket": {
+        "json": "docs/channel-submission-pack/x402scout-split-refresh-support-packet.json",
+        "markdown": "docs/channel-submission-pack/x402scout-split-refresh-support-packet.md",
+        "latestDiscoveryUpdatedAt": "2026-07-04T16:56:12.878453+00:00",
+        "utilityStaleRoutes": 14,
+        "utilityMissingRoutes": 0,
+        "currentPriceNote": "Current source price: $0.001; historical self-paid UUID evidence: $0.0001."
+      },
+      "verification": [
+        "node scripts/test-split-project-cdp-minimum-prices.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/write-x402scout-split-refresh-support-packet.mjs",
+        "node scripts/test-x402scout-refresh-support-packet.mjs",
+        "node scripts/write-public-channel-maintenance-ledger.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs",
+        "public 402 quote readback for https://x402-utils.558686.xyz/v1/tools/uuid?count=1 returned amountAtomic=1000"
+      ],
+      "revenuePolicy": "This is price-parity and channel-support maintenance only. It does not count as recovered external revenue because x402-utils externalPaymentHeaderEvents remains zero.",
+      "nextAction": "Monitor whether corrected directory-facing copy plus payment activation links move x402-utils from quotes to external payment headers."
+    },
+    {
+      "observedAt": "2026-07-05T00:48:00+08:00",
+      "type": "split-project-directory-assets-payment-activation",
+      "result": "Moved buyer-owned payment activation shortcuts into the first level of service-card.json, directory-listing.json, directory-submission.json, and channel-kit.json for all four split projects. Directory crawlers and mobile buyers that only read these assets can now find firstPaymentClient, paymentActivation, checkoutJson, primaryPaidUrl, primaryRouteId, same-request retry, and private-key boundary fields without traversing nested service documents.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "directoryRationale": "Production access logs showed external-ish readers fetching service-card, directory-listing, directory-submission, channel-kit, server.json, openapi.json, and x402/service.json assets while externalPaymentHeaderEvents stayed at zero. This repair puts the buyer-owned first-purchase handoff in the directory-facing assets that are already being read.",
+      "publicReadback": {
+        "observedAt": "2026-07-05T00:48:00+08:00",
+        "domains": [
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "paths": [
+          "/service-card.json",
+          "/directory-listing.json",
+          "/directory-submission.json",
+          "/channel-kit.json"
+        ],
+        "fieldsVerified": [
+          "firstPaymentClient",
+          "paymentActivation",
+          "checkoutJson",
+          "primaryPaidUrl",
+          "primaryRouteId",
+          "buyerPaymentActivation.firstPaymentClient",
+          "buyerPaymentActivation.paymentActivation",
+          "buyerPaymentActivation.checkoutJson",
+          "buyerPaymentActivation.sameRequestRetryRequired=true",
+          "buyerPaymentActivation.privateKeySentToService=false"
+        ]
+      },
+      "latestTrafficSnapshot": {
+        "observedAt": "2026-07-05T00:50:00+08:00",
+        "source": "docs/channel-submission-pack/latest-split-traffic-24h.json",
+        "totals": {
+          "quoteEvents": 4805,
+          "paymentHeaderEvents": 90,
+          "externalPaymentHeaderEvents": 0,
+          "diagnosticPaymentHeaderEvents": 90,
+          "externalSettleSuccessEvents": 0,
+          "selfTestSettleSuccessEvents": 35,
+          "externalAmountUsd": 0
+        }
+      },
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-agent-readable-aliases.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-checkout-conversion-assets.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "public readback of /service-card.json, /directory-listing.json, /directory-submission.json, and /channel-kit.json on all four split domains",
+        "SPLIT_DATA_DIR=data node scripts/summarize-split-project-traffic-24h.mjs on Beijing split-project data"
+      ],
+      "revenuePolicy": "This is a conversion-surface repair. It does not count as recovered external revenue because externalPaymentHeaderEvents and externalSettleSuccessEvents are still zero.",
+      "nextAction": "Monitor whether readers of directory-facing assets begin fetching /x402/first-payment-client.mjs or /x402/payment-activation.json, then whether externalPaymentHeaderEvents moves above zero."
+    },
+    {
+      "observedAt": "2026-07-05T00:36:00+08:00",
+      "type": "split-project-well-known-payment-activation-shortcuts",
+      "result": "Moved buyer-owned payment activation shortcuts into the top level of both /.well-known/x402 and /.well-known/x402.json for all four split projects. Crawlers and buyer runtimes no longer need to traverse every resource to find firstPaymentClient, paymentActivation, checkoutJson, same-request retry, and private-key boundary fields.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "publicReadback": {
+        "observedAt": "2026-07-05T00:36:00+08:00",
+        "domains": [
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "paths": [
+          "/.well-known/x402",
+          "/.well-known/x402.json"
+        ],
+        "fieldsVerified": [
+          "buyerPaymentActivation.firstPaymentClient",
+          "buyerPaymentActivation.paymentActivation",
+          "buyerPaymentActivation.checkoutJson",
+          "buyerPaymentActivation.sameRequestRetryRequired=true",
+          "buyerPaymentActivation.privateKeySentToService=false",
+          "discovery.firstPaymentClient on /.well-known/x402.json",
+          "discovery.paymentActivation on /.well-known/x402.json"
+        ]
+      },
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "public readback of /.well-known/x402 and /.well-known/x402.json on all four split domains"
+      ],
+      "revenuePolicy": "This is a conversion-surface repair. It does not count as revenue until externalPaymentHeaderEvents and non-self settle events appear in production logs.",
+      "nextAction": "Monitor whether .well-known readers begin fetching /x402/first-payment-client.mjs or /x402/payment-activation.json, then whether externalPaymentHeaderEvents moves above 0."
+    },
+    {
+      "observedAt": "2026-07-05T00:10:00+08:00",
+      "type": "split-project-openapi-payment-info-and-header-observability",
+      "result": "Added OpenAPI-first x402 payment metadata and payment activation links for all four split projects. OpenAPI operations now expose x-payment-info with fixed USD price, x402 protocol marker, Base network, USDC asset, payTo, security requirement, compatible payment headers, firstPaymentClient, paymentActivation, checkoutJson, same-request retry, and private-key boundary fields.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "directoryRationale": "OpenAPI is the highest-read split-project machine asset in production. Publishing firstPaymentClient, paymentActivation, and checkoutJson directly in OpenAPI moves buyer-owned payment execution instructions into the asset crawlers already fetch instead of hiding them behind lower-traffic service.json or checkout pages.",
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/test-split-project-checkout-conversion-assets.mjs",
+        "beijing localhost /openapi.json readback on ports 8810, 8811, 8812, 8813"
+      ],
+      "revenuePolicy": "This is discovery and observability infrastructure only. Stable external revenue still requires non-self x402 settlement events.",
+      "nextAction": "Monitor whether OpenAPI readers begin fetching /x402/first-payment-client.mjs or /x402/payment-activation.json, then whether externalPaymentHeaderEvents moves above 0."
+    },
+    {
+      "observedAt": "2026-07-04T06:58:00+08:00",
+      "type": "split-actor-classified-gap-logging",
+      "result": "Added actorClass, buyerCandidate, and diagnosticTraffic fields to split-project structured logs. The utility project settlement-gap rows that looked like external payment-header failures were generated by Codex diagnostic user agents, not real external buyers; future gap analysis can separate diagnostic_self, monitor, internal, and unknown_external_or_buyer_candidate traffic.",
+      "projectCount": 4,
+      "primaryAffectedProject": "x402-utility-tools",
+      "primaryAffectedRoute": "uuid",
+      "rootCause": "The previous sourceClass only distinguished internal versus external by host/IP. Diagnostic requests sent through the public domain had sourceClass=external, so settlement-gap dashboards could treat Codex/self diagnostic payment-header probes as external buyer settlement failures.",
+      "publicReadback": {
+        "observedAt": "2026-07-04T07:03:00+08:00",
+        "probeUrl": "https://x402-utils.558686.xyz/v1/tools/uuid",
+        "probeUserAgent": "codex-actor-class-readback/20260704",
+        "status": 402,
+        "hasPaymentHeader": false,
+        "sourceClass": "external",
+        "actorClass": "diagnostic_self",
+        "buyerCandidate": false,
+        "diagnosticTraffic": true
+      },
+      "verification": [
+        "node scripts/test-split-project-actor-classification-logs.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs",
+        "node scripts/test-split-projects.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-actor-classification-logs.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-buyer-activation-assets.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-method-quote-coverage.mjs",
+        "public readback confirmed codex actor-class probe on x402-utils has sourceClass=external but actorClass=diagnostic_self, buyerCandidate=false, diagnosticTraffic=true"
+      ],
+      "revenuePolicy": "This is observability repair only. It does not convert diagnostic probes into revenue and does not count self/test payments as external revenue.",
+      "nextAction": "Deploy, run the actor-classification test against remote runtime, restart split services, and monitor future settlement-gap rows by actorClass. Treat current utility gaps with Codex diagnostic user agents as diagnostic_self, not buyer settlement failures."
+    },
+    {
+      "observedAt": "2026-07-04T06:42:00+08:00",
+      "type": "key-url-readiness-first-purchase-route",
+      "result": "Added api-url-readiness-check as the x402-key-url-tools first-purchase route at $0.009. It returns OpenAI-compatible URL, model, request-shape, secret-boundary, and next key-pack contract details without returning an API key. The $0.12 api-codex-key-pack-1 route remains the first route that delivers a $1 quota API key pack.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-key-url-tools",
+      "primaryAffectedRoute": "api-url-readiness-check",
+      "rootCause": "The key project had quote intent but zero payment headers. Its first visible route required $0.12 even though the first buyer task is often checking URL/model/client compatibility before buying a key. The key-pack executor requires quotaUsd >= 1, so adding a sub-$1 key pack would violate the delivery contract. A low-cost non-secret readiness route lowers first-payment friction while preserving the $1 quota key-pack boundary.",
+      "publicReadback": {
+        "observedAt": "2026-07-04T06:48:00+08:00",
+        "serviceJsonStatus": 200,
+        "serviceJsonBuyerPath0RouteId": "api-url-readiness-check",
+        "serviceJsonBuyerPath0PaidUrl": "https://x402-key.558686.xyz/v1/tools/api-url-readiness-check",
+        "serviceJsonBuyerPath0AmountAtomic": "9000",
+        "serviceJsonRankedTop3": [
+          "api-url-readiness-check",
+          "api-codex-key-pack-1",
+          "api-codex-key-pack-10"
+        ],
+        "paymentActivationStatus": 200,
+        "paymentActivationRouteId": "api-url-readiness-check",
+        "paymentActivationPaidUrl": "https://x402-key.558686.xyz/v1/tools/api-url-readiness-check",
+        "paymentActivationAmountAtomic": "9000",
+        "firstPaymentClientStatus": 200,
+        "firstPaymentClientDefaultRouteId": "api-url-readiness-check",
+        "firstPaymentClientDefaultTargetUrl": "https://x402-key.558686.xyz/v1/tools/api-url-readiness-check",
+        "discoveryReadinessRank": 1,
+        "discoveryReadinessRecommendedAsFirstPurchase": true,
+        "discoveryKeyPackRank": 2,
+        "routeCatalogReadinessRank": 1,
+        "routeCatalogReadinessRecommendedAsFirstPurchase": true,
+        "routeCatalogKeyPackRank": 2,
+        "noApiKeyMaterial": true
+      },
+      "verification": [
+        "node scripts/test-key-url-readiness-first-purchase-route.mjs",
+        "node scripts/test-split-project-high-intent-primary-routes.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-agent-readable-aliases.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs",
+        "node scripts/test-split-projects.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-key-url-readiness-first-purchase-route.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-buyer-activation-assets.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-projects.mjs",
+        "public readback confirmed key service.json buyerPaths[0], rankedBuyerPaths[0], payment-activation.json, first-payment-client.mjs, discovery buyerPriority, and route-catalog conversionHints all point to api-url-readiness-check"
+      ],
+      "revenuePolicy": "This is conversion-path optimization only. No paid x402 test was performed; the readiness route does not count as revenue until a non-self buyer settles it.",
+      "nextAction": "Deploy, publicly read back key service.json, payment-activation.json, first-payment-client.mjs, .well-known/x402, and route-catalog.json, then monitor key paymentHeaders and externalRevenue. If paymentHeaders remain zero, refresh external directory cards after approval."
+    },
+    {
+      "observedAt": "2026-07-04T07:18:00+08:00",
+      "type": "wallet-receipt-gate-first-purchase-route",
+      "result": "Changed x402-agent-wallet-tools first-purchase path from wallet-signing-safety-pack ($0.018) to receipt-gate-policy ($0.009). The homepage primary route, quick-try first slot, directory priority first slot, payment-activation route, service.json buyerPaths[0], and first-payment client default route now all point at the lower-friction receipt gate policy route.",
+      "projectCount": 1,
+      "primaryAffectedProject": "x402-agent-wallet-tools",
+      "primaryAffectedRoute": "receipt-gate-policy",
+      "rootCause": "Wallet and key projects had quote intent but zero payment headers. For wallet, the default buyer path was a higher-priced route than the project lowest route, while receipt-gate-policy already had route-level settle evidence and a simple policy payload. Lowering the first-purchase threshold should reduce buyer activation friction without changing the wallet executor or requiring private-key handling.",
+      "publicReadback": {
+        "observedAt": "2026-07-04T06:21:30+08:00",
+        "serviceJsonStatus": 200,
+        "serviceJsonBuyerPath0PaidUrl": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+        "serviceJsonRankedTop3": [
+          "receipt-gate-policy",
+          "wallet-signing-safety-pack",
+          "evm-transaction-risk-decoder"
+        ],
+        "paymentActivationStatus": 200,
+        "paymentActivationRouteId": "receipt-gate-policy",
+        "paymentActivationPaidUrl": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+        "firstPaymentClientStatus": 200,
+        "firstPaymentClientDefaultRouteId": "receipt-gate-policy",
+        "firstPaymentClientDefaultTargetUrl": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+        "discoveryReceiptGateRank": 1,
+        "discoveryReceiptGateRecommendedAsFirstPurchase": true,
+        "discoveryWalletSigningSafetyRank": 2,
+        "routeCatalogReceiptGateRank": 1,
+        "routeCatalogReceiptGateRecommendedAsFirstPurchase": true,
+        "routeCatalogWalletSigningSafetyRank": 2,
+        "noActualSecretValueLeak": true,
+        "publicSecretFieldNamesAreInstructionalOnly": true
+      },
+      "verification": [
+        "node scripts/test-split-project-high-intent-primary-routes.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-agent-readable-aliases.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs",
+        "node scripts/test-split-projects.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-machine-first-purchase-paths.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-buyer-activation-assets.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-x402-json-discovery.mjs",
+        "public readback confirmed service.json buyerPaths[0], rankedBuyerPaths[0], payment-activation.json, first-payment-client.mjs, discovery buyerPriority, and route-catalog conversionHints all point to receipt-gate-policy"
+      ],
+      "revenuePolicy": "This is conversion-path optimization only. No paid x402 test was performed; self-payments and quote checks do not count as external revenue.",
+      "nextAction": "Deploy, publicly read back wallet service.json, payment-activation.json, and first-payment-client.mjs, then monitor wallet paymentHeaders and externalRevenue for at least the next 24 hours. If wallet still has quote intent but no headers, refresh external directory cards after approval."
+    },
+    {
+      "observedAt": "2026-07-04T06:04:04+08:00",
+      "type": "split-service-json-buyer-path-command-activation",
+      "result": "Promoted buyer-owned quote and payment commands directly into service.json buyerPaths[0] for all four split projects. Directories and agent buyers no longer have to jump from buyerPaths to endpoints to find executable quote/pay commands; the first-purchase path now carries TARGET_URL, install, real payment, firstPaymentReadiness, buyerExecutionPack, and Bash/PowerShell/CMD cross-shell commands.",
+      "projectCount": 4,
+      "publicReadback": {
+        "utils": {
+          "status": 200,
+          "routeId": "uuid",
+          "paidUrl": "https://x402-utils.558686.xyz/v1/tools/uuid",
+          "hasQuoteCommand": true,
+          "hasRealPaymentCommand": true,
+          "hasCrossShellCommands": true,
+          "noSecretLeak": true
+        },
+        "wallet": {
+          "status": 200,
+          "routeId": "wallet-signing-safety-pack",
+          "paidUrl": "https://x402-wallet.558686.xyz/v1/tools/wallet-signing-safety-pack",
+          "hasQuoteCommand": true,
+          "hasRealPaymentCommand": true,
+          "hasCrossShellCommands": true,
+          "noSecretLeak": true
+        },
+        "seller": {
+          "status": 200,
+          "routeId": "x402-buyer-shortlist",
+          "paidUrl": "https://x402-seller.558686.xyz/v1/tools/x402-buyer-shortlist",
+          "hasQuoteCommand": true,
+          "hasRealPaymentCommand": true,
+          "hasCrossShellCommands": true,
+          "noSecretLeak": true
+        },
+        "key": {
+          "status": 200,
+          "routeId": "api-codex-key-pack-1",
+          "paidUrl": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1",
+          "hasQuoteCommand": true,
+          "hasRealPaymentCommand": true,
+          "hasCrossShellCommands": true,
+          "noSecretLeak": true
+        }
+      },
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-agent-readable-aliases.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs",
+        "node scripts/test-split-projects.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-buyer-activation-assets.mjs",
+        "public readback confirmed service.json buyerPaths[0] commands and crossShellCommands for utils, wallet, seller, and key"
+      ],
+      "revenuePolicy": "This is buyer activation and conversion-path repair only. Quote checks and public readbacks are not revenue; only non-self settled x402 payments count as external revenue.",
+      "nextAction": "Monitor wallet and key project paymentHeaders after buyerPaths expose direct commands. If paymentHeaders remain zero, refresh exact service-card listings on agent-tools.cloud after approval and compare route-level intent from buyerPaths versus endpoints."
+    },
+    {
+      "observedAt": "2026-07-04T05:56:27+08:00",
+      "type": "split-project-get-query-same-request-handoff",
+      "result": "Fixed split-project 402 quote bodies and buyer-owned payment commands so GET requests with query parameters preserve the exact same-request paid URL in paidUrl, TARGET_URL commands, and cross-shell handoffs. This removes the uuid?count=1 quote-to-payment drift observed in utility settlement-gap diagnostics.",
+      "projectCount": 4,
+      "primaryAffectedProject": "x402-utility-tools",
+      "primaryAffectedRoute": "uuid",
+      "rootCause": "@x402/express passes context.path without the query string to unpaidResponseBody, while the payment-required header resource uses adapter.getUrl(). The custom JSON handoff was using context.path, so GET query quotes advertised /uuid while the payment requirement was /uuid?count=1.",
+      "publicReadback": {
+        "url": "https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+        "status": 402,
+        "paidUrl": "https://x402-utils.558686.xyz/v1/tools/uuid?count=1",
+        "canonicalPaidUrl": "https://x402-utils.558686.xyz/v1/tools/uuid",
+        "paidUrlPreservesQuery": true,
+        "commandsPreserveQuery": true,
+        "crossShellCommandsPreserveQuery": true
+      },
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-project-agent-readable-aliases.mjs",
+        "node scripts/test-split-project-x402-json-discovery.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-method-quote-coverage.mjs",
+        "node scripts/test-split-projects.mjs",
+        "remote SPLIT_PROJECTS_ROOT=/home/ubuntu/x402-split-projects node scripts/test-split-project-buyer-activation-assets.mjs",
+        "public readback confirmed uuid?count=1 status=402, paidUrlPreservesQuery=true, commandsPreserveQuery=true"
+      ],
+      "revenuePolicy": "This is conversion-path repair only; quote checks, public readbacks, and self-tests are not revenue. Only non-self settled x402 payments count as external revenue.",
+      "nextAction": "Monitor x402-utility-tools paymentHeaders, settlement-gap events, and externalRevenue after the fix; if new gaps persist, inspect facilitator rejection class and buyer header resource binding before changing pricing or tools."
+    },
+    {
+      "observedAt": "2026-07-03T19:25:33.732Z",
+      "type": "split-project-per-tool-purchase-handoff-channel-refresh",
+      "result": "Public readback confirmed every paid endpoint in service.json and every x402 discovery resource across the four standalone split projects now carries a buyer-owned purchase handoff. This makes each tool independently machine-buyable from directory crawlers and agent clients, including first-payment client, activation document, service JSON, route catalog, same-request retry rule, compatible payment headers, and response-header expectations.",
+      "projectCount": 4,
+      "endpointCount": 37,
+      "resourceCount": 42,
+      "projects": [
+        {
+          "id": "x402-utility-tools",
+          "baseUrl": "https://x402-utils.558686.xyz",
+          "serviceJson": "https://x402-utils.558686.xyz/x402/service.json",
+          "wellKnownX402": "https://x402-utils.558686.xyz/.well-known/x402",
+          "endpointsWithPurchaseHandoff": 14,
+          "resourcesWithPurchaseHandoff": 14,
+          "endpointsMissingPurchaseHandoff": 0,
+          "resourcesMissingPurchaseHandoff": 0,
+          "firstPaymentClient": "https://x402-utils.558686.xyz/x402/first-payment-client.mjs",
+          "paymentActivation": "https://x402-utils.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-agent-wallet-tools",
+          "baseUrl": "https://x402-wallet.558686.xyz",
+          "serviceJson": "https://x402-wallet.558686.xyz/x402/service.json",
+          "wellKnownX402": "https://x402-wallet.558686.xyz/.well-known/x402",
+          "endpointsWithPurchaseHandoff": 8,
+          "resourcesWithPurchaseHandoff": 8,
+          "endpointsMissingPurchaseHandoff": 0,
+          "resourcesMissingPurchaseHandoff": 0,
+          "firstPaymentClient": "https://x402-wallet.558686.xyz/x402/first-payment-client.mjs",
+          "paymentActivation": "https://x402-wallet.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-seller-growth-tools",
+          "baseUrl": "https://x402-seller.558686.xyz",
+          "serviceJson": "https://x402-seller.558686.xyz/x402/service.json",
+          "wellKnownX402": "https://x402-seller.558686.xyz/.well-known/x402",
+          "endpointsWithPurchaseHandoff": 9,
+          "resourcesWithPurchaseHandoff": 9,
+          "endpointsMissingPurchaseHandoff": 0,
+          "resourcesMissingPurchaseHandoff": 0,
+          "firstPaymentClient": "https://x402-seller.558686.xyz/x402/first-payment-client.mjs",
+          "paymentActivation": "https://x402-seller.558686.xyz/x402/payment-activation.json"
+        },
+        {
+          "id": "x402-key-url-tools",
+          "baseUrl": "https://x402-key.558686.xyz",
+          "serviceJson": "https://x402-key.558686.xyz/x402/service.json",
+          "wellKnownX402": "https://x402-key.558686.xyz/.well-known/x402",
+          "endpointsWithPurchaseHandoff": 6,
+          "resourcesWithPurchaseHandoff": 11,
+          "endpointsMissingPurchaseHandoff": 0,
+          "resourcesMissingPurchaseHandoff": 0,
+          "firstPaymentClient": "https://x402-key.558686.xyz/x402/first-payment-client.mjs",
+          "paymentActivation": "https://x402-key.558686.xyz/x402/payment-activation.json"
+        }
+      ],
+      "verification": [
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-quote-response-body.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-split-projects.mjs",
+        "node scripts/test-split-project-per-tool-purchase-handoff-channel-record.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs"
+      ],
+      "revenuePolicy": "This is a discovery and conversion improvement, not revenue. Only non-self x402 settlements written to revenue-events.jsonl count as external revenue.",
+      "nextAction": "Re-fetch or recrawl public directories that cache endpoint metadata, then monitor PAYMENT-SIGNATURE retries, PAYMENT-RESPONSE settlement headers, and non-self revenue events by project."
+    },
+    {
+      "observedAt": "2026-07-04T03:20:00+08:00",
+      "type": "split-key-url-legacy-sub2api-alias-recovery",
+      "result": "Recovered legacy sub2api-codex-key-pack paid URLs on the standalone key-url project after production logs showed 404 probes for /v1/paid/sub2api-codex-key-pack-100 and /v1/paid/sub2api-codex-key-pack-1000. The canonical API-branded routes remain api-codex-key-pack-*, while legacy sub2api-codex-key-pack-* aliases now return x402 402 quotes and are published in pricing, OpenAPI, sitemap, and x402 discovery.",
+      "verification": [
+        "node scripts/test-split-key-url-legacy-aliases.mjs",
+        "node scripts/test-split-projects.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-project-route-catalog.mjs",
+        "node scripts/test-split-project-tool-system-upgrade.mjs",
+        "node split-projects/scripts/check-structured-logging.mjs"
+      ],
+      "revenuePolicy": "This removes a proven 404 leak in the buyer/directory funnel. It is not revenue until non-self x402 settlements appear in revenue-events.jsonl.",
+      "nextAction": "Deploy and verify legacy alias URLs return HTTP 402 with Payment-Required on x402-key.558686.xyz, then monitor whether key-url 404 count drops to zero."
+    },
+    {
+      "observedAt": "2026-07-04T03:05:00+08:00",
+      "type": "split-project-high-intent-primary-route-alignment",
+      "result": "Aligned split-project first-purchase defaults with production funnel evidence. Utility, wallet, and key-url already matched their strongest observed first-purchase route. Seller Growth now uses x402-buyer-shortlist as the homepage CTA, service.json buyer path, buyer-trial route, payment-activation route, and first-payment-client default, with x402-market-benchmark kept as the second priority route.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "verification": [
+        "node scripts/test-split-project-high-intent-primary-routes.mjs",
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-projects.mjs",
+        "node scripts/test-split-project-route-catalog.mjs",
+        "node scripts/test-split-project-tool-system-upgrade.mjs",
+        "node split-projects/scripts/check-structured-logging.mjs"
+      ],
+      "revenuePolicy": "This is a conversion-funnel adjustment, not revenue. Stable external revenue still requires non-self settled x402 payments on the split projects.",
+      "nextAction": "Deploy and compare seller Growth buyer-shortlist payment-activation fetches, paymentHeaders, and non-self revenue against the previous quote-inspector default."
+    },
+    {
+      "observedAt": "2026-07-04T02:18:00+08:00",
+      "type": "split-project-buyer-payment-activation-assets",
+      "result": "Exposed common buyer-owned payment activation assets across all four split x402 projects. Each project now advertises /x402/first-payment-client.mjs and /x402/payment-activation.json from service.json, buyer paths, server.json discoveryAssets, robots.txt, llms.txt, and sitemap.xml. The key-url project keeps its legacy api-codex-key-pack-1 asset URLs as compatibility aliases.",
+      "projects": [
+        "x402-utility-tools",
+        "x402-agent-wallet-tools",
+        "x402-seller-growth-tools",
+        "x402-key-url-tools"
+      ],
+      "verification": [
+        "node scripts/test-split-project-buyer-activation-assets.mjs",
+        "node scripts/test-key-url-buyer-trial-asset.mjs",
+        "node scripts/test-standalone-project-service-surfaces.mjs",
+        "node scripts/test-split-projects.mjs",
+        "node split-projects/scripts/check-structured-logging.mjs",
+        "node scripts/test-split-project-cdp-minimum-prices.mjs",
+        "node scripts/test-split-project-route-catalog.mjs",
+        "node scripts/test-split-project-tool-system-upgrade.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs",
+        "node scripts/test-key-url-channel-records.mjs",
+        "node scripts/test-split-project-channel-submit-refresh-policy.mjs",
+        "node scripts/test-split-project-channel-submit-project-list.mjs"
+      ],
+      "revenuePolicy": "This is buyer activation infrastructure, not revenue. It is intended to convert quote-only discovery traffic into buyer-owned payment headers; only non-self settled x402 payments count as external revenue.",
+      "nextAction": "Deploy to Beijing split services, verify live asset readback for all four domains, then monitor access-events.jsonl for paymentHeaders and revenue-events.jsonl for non-self revenue."
+    },
+    {
+      "observedAt": "2026-07-14T22:17:14.281+08:00",
+      "type": "split-project-high-intent-primary-route-alignment",
+      "result": "Aligned the local promotion source of truth with the current commercial paths for all four split projects and made Key Pack 100 the unified hub's primary offer. Existing listing URLs, topics, statuses, submission history, and payment evidence were preserved unchanged.",
+      "projectCount": 4,
+      "projects": [
+        {
+          "projectId": "x402-utility-tools",
+          "description": "OpenAPI release diff at $0.006 after a free URL parser preview.",
+          "primaryRouteId": "openapi-route-diff",
+          "representativePurchaseUrl": "https://x402-utils.558686.xyz/v1/tools/openapi-route-diff",
+          "representativeStartUrl": "https://x402-utils.558686.xyz/preview/url-parse",
+          "price": "$0.006",
+          "amountAtomic": "6000",
+          "freePreviewRouteId": "url-parse",
+          "freePreviewUrl": "https://x402-utils.558686.xyz/preview/url-parse",
+          "freePreviewPrice": "$0",
+          "freePreviewAmountAtomic": "0",
+          "previewPaymentRequired": false
+        },
+        {
+          "projectId": "x402-agent-wallet-tools",
+          "description": "Wallet signing safety pack at $0.018 after a free receipt-gate preview.",
+          "primaryRouteId": "wallet-signing-safety-pack",
+          "representativePurchaseUrl": "https://x402-wallet.558686.xyz/v1/tools/wallet-signing-safety-pack",
+          "representativeStartUrl": "https://x402-wallet.558686.xyz/preview/receipt-gate-policy",
+          "price": "$0.018",
+          "amountAtomic": "18000",
+          "freePreviewRouteId": "receipt-gate-policy",
+          "freePreviewUrl": "https://x402-wallet.558686.xyz/preview/receipt-gate-policy",
+          "freePreviewPrice": "$0",
+          "freePreviewAmountAtomic": "0",
+          "previewPaymentRequired": false
+        },
+        {
+          "projectId": "x402-seller-growth-tools",
+          "description": "Seller action plan at $0.019 after a free buyer-shortlist preview.",
+          "primaryRouteId": "x402-seller-action-plan",
+          "representativePurchaseUrl": "https://x402-seller.558686.xyz/v1/tools/x402-seller-action-plan",
+          "representativeStartUrl": "https://x402-seller.558686.xyz/preview/x402-buyer-shortlist",
+          "price": "$0.019",
+          "amountAtomic": "19000",
+          "freePreviewRouteId": "x402-buyer-shortlist",
+          "freePreviewUrl": "https://x402-seller.558686.xyz/preview/x402-buyer-shortlist",
+          "freePreviewPrice": "$0",
+          "freePreviewAmountAtomic": "0",
+          "previewPaymentRequired": false
+        },
+        {
+          "projectId": "x402-key-url-tools",
+          "description": "API Key + URL Pack 100 at $11.1112 for $100 quota after a free URL readiness preview.",
+          "primaryRouteId": "api-codex-key-pack-100",
+          "representativePurchaseUrl": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-100",
+          "representativeStartUrl": "https://x402-key.558686.xyz/preview/api-url-readiness-check",
+          "price": "$11.1112",
+          "amountAtomic": "11111200",
+          "quotaUsd": 100,
+          "freePreviewRouteId": "api-url-readiness-check",
+          "freePreviewUrl": "https://x402-key.558686.xyz/preview/api-url-readiness-check",
+          "freePreviewPrice": "$0",
+          "freePreviewAmountAtomic": "0",
+          "previewPaymentRequired": false
+        }
+      ],
+      "primaryAffectedProject": "x402-key-url-tools",
+      "primaryAffectedRoute": "api-codex-key-pack-100",
+      "historicalEvidenceBoundary": "This entry records current promotion fields only. It does not alter or supersede historical directory submissions, listing status, readback evidence, settlement proof, or revenue classification.",
+      "promotion": {
+        "unifiedServiceHub": "https://gpt55.558686.xyz/x402/service",
+        "unifiedServiceHubJson": "https://gpt55.558686.xyz/x402/service.json",
+        "primaryRouteId": "api-codex-key-pack-100",
+        "representativePurchaseUrl": "https://gpt55.558686.xyz/v1/paid/api-codex-key-pack-100",
+        "representativeStartUrl": "https://gpt55.558686.xyz/x402/service",
+        "price": "$11.1112",
+        "amountAtomic": "11111200",
+        "quotaUsd": 100,
+        "freePreviewUrl": "https://x402-key.558686.xyz/preview/api-url-readiness-check",
+        "freePreviewPrice": "$0",
+        "freePreviewAmountAtomic": "0",
+        "previewPaymentRequired": false
+      },
+      "verification": [
+        "node scripts/test-split-primary-commercial-offers.mjs",
+        "node scripts/test-key-pack-primary-commercial-offer.mjs",
+        "node scripts/test-non-model-revenue-promotion-assets.mjs",
+        "node scripts/test-public-channel-maintenance-ledger.mjs"
+      ],
+      "externalRevenue": false,
+      "revenuePolicy": "This local promotion registry sync is not an external write, payment, or revenue event.",
+      "nextAction": "Use the unified hub as the representative start/apply/buy URL and lead with Key Pack 100. On the next separately approved channel refresh, update only current copy and representative routes while preserving every existing listing URL, topic, status, and historical evidence."
+    }
+  ],
+  "nonGithubFiveProjectCoverage": {
+    "projectCount": 5,
+    "requiredDomains": [
+      "gpt55.558686.xyz",
+      "x402-utils.558686.xyz",
+      "x402-wallet.558686.xyz",
+      "x402-seller.558686.xyz",
+      "x402-key.558686.xyz"
+    ],
+    "githubExcluded": true,
+    "rule": "For each non-GitHub public channel with fewer than five Beijing x402 project submissions, submit the missing projects when the channel has a working public write path. If a channel is main-project-only, account-gated, platform-controlled, or its API fails, record the exact reason instead of claiming completion.",
+    "channels": {
+      "x402scan": {
+        "channelName": "x402scan Add Your API",
+        "submissionUrl": "https://www.x402scan.com/resources/register",
+        "evidence": [
+          "Main project already indexed on x402scan resources search as gpt55.558686.xyz / Low-Price GPT-5.5 x402 API Gateway.",
+          "Four split projects have active x402scan detail pages with 14/8/9/12 resources."
+        ],
+        "projectEvidence": {
+          "gpt55.558686.xyz": {
+            "status": "indexed_public_resources_search",
+            "url": "https://www.x402scan.com/resources?search=gpt55"
+          },
+          "x402-utils.558686.xyz": {
+            "domain": "x402-utils.558686.xyz",
+            "serverUrl": "https://www.x402scan.com/server/2a06cf8f-dfdc-4ae6-b16e-5bbcfe0d5588",
+            "result": "successfully_registered_14_of_14_resources",
+            "resourceCount": 14,
+            "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-utils.558686.xyz"
+          },
+          "x402-wallet.558686.xyz": {
+            "domain": "x402-wallet.558686.xyz",
+            "serverUrl": "https://www.x402scan.com/server/96136b25-3ca6-4e90-9519-4f472c2aa001",
+            "result": "successfully_registered_8_of_8_resources",
+            "resourceCount": 8,
+            "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-wallet.558686.xyz"
+          },
+          "x402-seller.558686.xyz": {
+            "domain": "x402-seller.558686.xyz",
+            "serverUrl": "https://www.x402scan.com/server/536d0b31-f984-45e1-be06-bca49024c3a5",
+            "result": "successfully_registered_9_of_9_resources",
+            "resourceCount": 9,
+            "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-seller.558686.xyz"
+          },
+          "x402-key.558686.xyz": {
+            "domain": "x402-key.558686.xyz",
+            "serverUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
+            "result": "successfully_registered_12_of_12_resources",
+            "resourceCount": 12,
+            "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz"
+          }
+        },
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "402index": {
+        "channelName": "402index",
+        "submissionUrl": "https://402index.io/api/v1/register",
+        "evidence": [
+          "Main project has public 402index service page.",
+          "Current recorded split-project route coverage remains 38 accepted or already accepted unchanged routes. The latest material-copy refresh was partial and should be resumed after rate-limit cooldown."
+        ],
+        "acceptedRouteCount": 38,
+        "latestRefreshAttempt": {
+          "submitted": 1,
+          "acceptedOrUnchangedCount": 1,
+          "accepted201Count": 1,
+          "skippedCount": 0,
+          "rateLimitedCount": 0,
+          "pendingRouteCount": 43,
+          "statusCounts": {
+            "201": 1
+          },
+          "nextAction": "No 402index rate limit observed in the latest refresh attempt."
+        },
+        "projectEvidence": {
+          "gpt55.558686.xyz": {
+            "status": "indexed_public_main_service_page"
+          },
+          "x402-utils.558686.xyz": {
+            "status": "accepted_or_unchanged",
+            "routeCount": 15
+          },
+          "x402-wallet.558686.xyz": {
+            "status": "accepted_or_unchanged",
+            "routeCount": 9
+          },
+          "x402-seller.558686.xyz": {
+            "status": "accepted_or_unchanged",
+            "routeCount": 12
+          },
+          "x402-key.558686.xyz": {
+            "status": "accepted_or_unchanged",
+            "routeCount": 8
+          }
+        },
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "x402scout": {
+        "channelName": "x402scout",
+        "submissionUrl": "https://x402scout.com/register",
+        "evidence": [
+          "Main project products were submitted/discovered in prior x402scout product rows.",
+          "x402scout discovery currently matches 38 split-project routes; the support packet tracks stale metadata on those discovered routes plus the missing readiness route."
+        ],
+        "discoveryMatchCount": 38,
+        "projectEvidence": {
+          "gpt55.558686.xyz": {
+            "status": "prior_main_products_submitted_or_discovered"
+          },
+          "x402-utils.558686.xyz": {
+            "status": "discovered_or_accepted",
+            "routeCount": 15
+          },
+          "x402-wallet.558686.xyz": {
+            "status": "discovered_or_accepted",
+            "routeCount": 9
+          },
+          "x402-seller.558686.xyz": {
+            "status": "discovered_or_accepted",
+            "routeCount": 12
+          },
+          "x402-key.558686.xyz": {
+            "status": "discovered_or_accepted",
+            "routeCount": 8
+          }
+        },
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "x402index": {
+        "channelName": "x402 Index Tally intake",
+        "submissionUrl": "https://tally.so/r/3xozxv",
+        "evidence": [
+          "Main project was submitted via Tally on 2026-07-02.",
+          "The four split projects were submitted via Tally; the key-url submission returned the public success text."
+        ],
+        "submittedDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "latestKeyUrlSubmission": {
+          "ts": "2026-07-13T14:42:11.840Z",
+          "status": 200,
+          "requestUrl": "https://api.tally.so/forms/3xozxv/respond",
+          "responseSummary": "Thanks for completing this form!"
+        },
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "cinderwright-discovery": {
+        "channelName": "Cinderwright Discovery Hub",
+        "submissionUrl": "https://api.ideafactorylab.org/submit",
+        "evidence": [
+          "Main project and all four split project host submissions are queued/accepted by the public submit API.",
+          "The missing key-url project was submitted on 2026-07-03 and returned submission_id sub_1783078390240."
+        ],
+        "submittedDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "latestKeyUrlSubmission": {
+          "ts": "2026-07-03T11:33:10.240Z",
+          "status": 200,
+          "submissionId": "sub_1783078390240",
+          "message": "Submitted. Verified within 24 hours. Crawler checks /.well-known/mcp.json and x402 402 responses."
+        },
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "payapi-market": {
+        "channelName": "PayAPI Market",
+        "submissionUrl": "https://payapi.market/api/submit-listing",
+        "status": "blocked_platform_error",
+        "coveredProjectCount": 4,
+        "missingDomains": [
+          "x402-key.558686.xyz"
+        ],
+        "submittedDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz"
+        ],
+        "evidence": [
+          "Main project plus utils, wallet, and seller listings returned HTTP 200/pending_review.",
+          "The key-url project submission was attempted with ops@400860.xyz and returned HTTP 500 from the platform API."
+        ],
+        "latestKeyUrlAttempt": {
+          "ts": "2026-07-03T11:32:48.000Z",
+          "status": 500,
+          "requestUrl": "https://payapi.market/api/submit-listing",
+          "error": "Unable to process submission. Please try again or contact chet@payapi.market"
+        },
+        "nextAction": "Retry only after PayAPI Market fixes the submit-listing platform error or support confirms the accepted payload shape."
+      },
+      "agents-net": {
+        "channelName": "Agents.NET agent registry",
+        "submissionUrl": "https://agents.net/api/agents/submit",
+        "evidence": [
+          "Open POST endpoint accepts agent submissions without API keys and returns review submission ids.",
+          "All five Beijing x402 projects were submitted with ops@400860.xyz and project-specific positioning copy."
+        ],
+        "submittedDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "submissions": [
+          {
+            "project": "gpt55-main-model-gateway",
+            "status": 200,
+            "submissionId": 65
+          },
+          {
+            "project": "x402-utility-tools",
+            "status": 200,
+            "submissionId": 66
+          },
+          {
+            "project": "x402-agent-wallet-tools",
+            "status": 200,
+            "submissionId": 67
+          },
+          {
+            "project": "x402-seller-growth-tools",
+            "status": 200,
+            "submissionId": 68
+          },
+          {
+            "project": "x402-key-url-tools",
+            "status": 200,
+            "submissionId": 69
+          }
+        ],
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "agent-tools-cloud": {
+        "channelName": "agent-tools.cloud x402 directory",
+        "submissionUrl": "https://agent-tools.cloud/api/v1/submit",
+        "evidence": [
+          "Main gateway and utility project were already listed before this pass.",
+          "Wallet, seller, and key-url projects were auto-verified and listed immediately by the public API."
+        ],
+        "submittedDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "submissions": [
+          {
+            "project": "gpt55-main-model-gateway",
+            "status": "already_listed",
+            "slug": "gpt55-558686-xyz-scan"
+          },
+          {
+            "project": "x402-utility-tools",
+            "status": "already_listed",
+            "slug": "x402-utils-558686-xyz-pg-baeb59eb"
+          },
+          {
+            "project": "x402-agent-wallet-tools",
+            "status": "listed",
+            "slug": "x402-wallet-558686-xyz-sub47",
+            "submissionId": 47
+          },
+          {
+            "project": "x402-seller-growth-tools",
+            "status": "listed",
+            "slug": "x402-seller-558686-xyz-sub48",
+            "submissionId": 48
+          },
+          {
+            "project": "x402-key-url-tools",
+            "status": "listed",
+            "slug": "x402-key-558686-xyz-sub49",
+            "submissionId": 49
+          }
+        ],
+        "status": "five_of_five_covered",
+        "coveredProjectCount": 5,
+        "missingDomains": []
+      },
+      "x402-list": {
+        "channelName": "x402 List",
+        "submissionUrl": "https://x402-list.com/api/v1/submit",
+        "status": "blocked_email_cooldown",
+        "coveredProjectCount": 0,
+        "missingDomains": [
+          "gpt55.558686.xyz",
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "evidence": [
+          "Public OpenAPI confirms POST /api/v1/submit accepts x402 service submissions for review.",
+          "All five submissions were attempted with ops@400860.xyz and returned HTTP 429: Please wait 7 days between submissions; last submission from this email is still within the review window."
+        ],
+        "latestAttempts": [
+          {
+            "project": "gpt55-main-model-gateway",
+            "status": 429,
+            "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+          },
+          {
+            "project": "x402-utility-tools",
+            "status": 429,
+            "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+          },
+          {
+            "project": "x402-agent-wallet-tools",
+            "status": 429,
+            "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+          },
+          {
+            "project": "x402-seller-growth-tools",
+            "status": 429,
+            "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+          },
+          {
+            "project": "x402-key-url-tools",
+            "status": 429,
+            "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+          }
+        ],
+        "nextAction": "Retry after the x402 List 7-day email cooldown expires; do not bypass the platform review throttle with mailbox rotation unless the user explicitly asks for that policy change."
+      },
+      "main-project-only-public-directories": {
+        "channelName": "Agenstry, A2A Registry, LobeHub, APIHub current/stale external, PulseMCP, mcpservers.org, x402gle, Claude Marketplaces",
+        "status": "not_applicable_or_platform_controlled",
+        "coveredProjectCount": 1,
+        "missingDomains": [
+          "x402-utils.558686.xyz",
+          "x402-wallet.558686.xyz",
+          "x402-seller.558686.xyz",
+          "x402-key.558686.xyz"
+        ],
+        "evidence": [
+          "These records are public readbacks or platform-controlled listings for the older main GPT55 model/MCP project, not per-project public submit channels for the four split hosts.",
+          "Do not force duplicate submissions without a channel-specific write path; keep source assets current and monitor recrawls."
+        ]
+      }
+    }
+  },
   "channels": {
     "x402scan": {
       "publicChannel": true,
       "channelName": "x402scan Add Your API",
       "submissionUrl": "https://www.x402scan.com/resources/register",
-      "latestSubmissionAt": "2026-07-03T15:27:37+08:00",
+      "latestSubmissionAt": "2026-07-04T13:27:56+08:00",
       "status": "indexed_public_detail_pages_active",
       "projects": {
         "utilityTools": {
@@ -404,8 +3201,8 @@
         "keyUrlTools": {
           "domain": "x402-key.558686.xyz",
           "serverUrl": "https://www.x402scan.com/server/8e083977-59a3-4090-b96c-c34145233105",
-          "result": "successfully_registered_6_of_6_resources",
-          "resourceCount": 6,
+          "result": "successfully_registered_12_of_12_resources",
+          "resourceCount": 12,
           "tryPonchoMerchantUrl": "https://tryponcho.com/m/x402-key.558686.xyz"
         }
       },
@@ -426,10 +3223,22 @@
       "publicChannel": true,
       "channelName": "402index",
       "submissionUrl": "https://402index.io/api/v1/register",
-      "latestSubmissionAt": "2026-07-03T07:30:16.761Z",
+      "latestSubmissionAt": "2026-07-13T14:45:15.576Z",
       "status": "submitted_or_already_accepted",
-      "acceptedRouteCount": 37,
-      "latestRetry": "api-codex-key-pack-500 accepted with HTTP 201 after earlier timeout",
+      "acceptedRouteCount": 38,
+      "latestRefreshAttempt": {
+        "submitted": 1,
+        "acceptedOrUnchangedCount": 1,
+        "accepted201Count": 1,
+        "skippedCount": 0,
+        "rateLimitedCount": 0,
+        "pendingRouteCount": 43,
+        "statusCounts": {
+          "201": 1
+        },
+        "nextAction": "No 402index rate limit observed in the latest refresh attempt."
+      },
+      "latestRetry": "Latest browser-to-runtime directory-copy refresh was partial because 402index returned a per-IP rate limit after accepting 9 utility routes.",
       "maintenance": {
         "updateWhen": [
           "Re-run scripts/submit-split-projects-channels.mjs after adding, removing, repricing, or renaming any paid route.",
@@ -448,12 +3257,27 @@
       "channelName": "x402scout",
       "submissionUrl": "https://x402scout.com/register",
       "discoveryUrl": "https://x402scout.com/.well-known/x402-discovery",
-      "latestSubmissionAt": "2026-07-03T07:30:16.761Z",
+      "supportPacketJson": "docs/channel-submission-pack/x402scout-split-refresh-support-packet.json",
+      "supportPacketMarkdown": "docs/channel-submission-pack/x402scout-split-refresh-support-packet.md",
+      "latestSubmissionAt": "2026-07-08T10:04:21.966Z",
       "status": "discovered_or_already_accepted",
-      "discoveryMatchCount": 37,
+      "discoveryMatchCount": 38,
+      "latestRefreshAttempt": {
+        "submitted": 4,
+        "rawOkCount": 0,
+        "successfulRefreshCount": 0,
+        "existingUrlConflictCount": 4,
+        "skippedCount": 0,
+        "rateLimitedCount": 0,
+        "pendingMetadataRefreshCount": 38,
+        "statusCounts": {
+          "409": 4
+        },
+        "nextAction": "Find an x402Scout re-fetch/update endpoint or contact support; /register returns 409 for existing URLs and does not update stale discovery metadata. Rerun scripts/submit-split-projects-channels.mjs only after an update path is confirmed or the platform recrawls."
+      },
       "maintenance": {
         "updateWhen": [
-          "Re-run scripts/submit-split-projects-channels.mjs and verify discoveryMatchCount after route or domain changes.",
+          "Re-run scripts/submit-split-projects-channels.mjs after x402Scout cooldown when latestRefreshAttempt.pendingMetadataRefreshCount is greater than zero.",
           "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
           "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
         ],
@@ -463,6 +3287,226 @@
           "Read back public channel detail pages or discovery counts before reporting completion."
         ]
       }
+    },
+    "agents-net": {
+      "publicChannel": true,
+      "channelName": "Agents.NET agent registry",
+      "submissionUrl": "https://agents.net/api/agents/submit",
+      "latestSubmissionAt": "2026-07-03T12:13:47.756Z",
+      "status": "submitted_waiting_review",
+      "reviewWindow": "2-3 business days per Agents.NET API documentation",
+      "submissions": [
+        {
+          "project": "gpt55-main-model-gateway",
+          "name": "GPT55 x402 Agent Tools",
+          "status": 200,
+          "submissionId": 65
+        },
+        {
+          "project": "x402-utility-tools",
+          "name": "x402 Utility Tools",
+          "status": 200,
+          "submissionId": 66
+        },
+        {
+          "project": "x402-agent-wallet-tools",
+          "name": "x402 Agent Wallet Tools",
+          "status": 200,
+          "submissionId": 67
+        },
+        {
+          "project": "x402-seller-growth-tools",
+          "name": "x402 Seller Growth Tools",
+          "status": 200,
+          "submissionId": 68
+        },
+        {
+          "project": "x402-key-url-tools",
+          "name": "x402 API Key + URL Packs",
+          "status": 200,
+          "submissionId": 69
+        }
+      ],
+      "maintenance": {
+        "updateWhen": [
+          "Resubmit to Agents.NET only after a material project positioning, endpoint, or contact change, or if review asks for corrections.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    },
+    "agent-tools-cloud": {
+      "publicChannel": true,
+      "channelName": "agent-tools.cloud x402 directory",
+      "submissionUrl": "https://agent-tools.cloud/api/v1/submit",
+      "latestSubmissionAt": "2026-07-03T12:14:16.713Z",
+      "status": "listed_or_already_listed",
+      "submissions": [
+        {
+          "project": "gpt55-main-model-gateway",
+          "route": "https://gpt55.558686.xyz/v1/paid/x402-growth-plan",
+          "status": "already_listed",
+          "slug": "gpt55-558686-xyz-scan"
+        },
+        {
+          "project": "x402-utility-tools",
+          "route": "https://x402-utils.558686.xyz/v1/tools/uuid",
+          "status": "already_listed",
+          "slug": "x402-utils-558686-xyz-pg-baeb59eb"
+        },
+        {
+          "project": "x402-agent-wallet-tools",
+          "route": "https://x402-wallet.558686.xyz/v1/tools/receipt-gate-policy",
+          "status": "listed",
+          "slug": "x402-wallet-558686-xyz-sub47",
+          "submissionId": 47
+        },
+        {
+          "project": "x402-seller-growth-tools",
+          "route": "https://x402-seller.558686.xyz/v1/tools/x402-quote-inspector",
+          "status": "listed",
+          "slug": "x402-seller-558686-xyz-sub48",
+          "submissionId": 48
+        },
+        {
+          "project": "x402-key-url-tools",
+          "route": "https://x402-key.558686.xyz/v1/paid/api-codex-key-pack-1",
+          "status": "listed",
+          "slug": "x402-key-558686-xyz-sub49",
+          "submissionId": 49
+        }
+      ],
+      "maintenance": {
+        "updateWhen": [
+          "Resubmit to agent-tools.cloud after representative route, price, category, or project domain changes; use search/readback to confirm slugs remain live.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    },
+    "x402-list": {
+      "publicChannel": true,
+      "channelName": "x402 List",
+      "submissionUrl": "https://x402-list.com/api/v1/submit",
+      "latestSubmissionAt": "2026-07-03T12:14:18.871Z",
+      "status": "blocked_email_cooldown",
+      "cooldown": "7 days between submissions for ops@400860.xyz",
+      "attempts": [
+        {
+          "project": "gpt55-main-model-gateway",
+          "domain": "gpt55.558686.xyz",
+          "status": 429,
+          "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+        },
+        {
+          "project": "x402-utility-tools",
+          "domain": "x402-utils.558686.xyz",
+          "status": 429,
+          "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+        },
+        {
+          "project": "x402-agent-wallet-tools",
+          "domain": "x402-wallet.558686.xyz",
+          "status": 429,
+          "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+        },
+        {
+          "project": "x402-seller-growth-tools",
+          "domain": "x402-seller.558686.xyz",
+          "status": 429,
+          "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+        },
+        {
+          "project": "x402-key-url-tools",
+          "domain": "x402-key.558686.xyz",
+          "status": 429,
+          "error": "Please wait 7 days between submissions. Your last submission from this email is still within the review window."
+        }
+      ],
+      "maintenance": {
+        "updateWhen": [
+          "Retry x402 List after the 7-day email cooldown expires; do not rotate mailbox just to bypass the review-window throttle.",
+          "Update this ledger, directory-channel-registry.json, submission-pack.json, priority-execution-queue.json, and x402-split-projects-execution-pack.md after any channel refresh.",
+          "Do not store private keys, full API keys, payment-required headers, cookies, mailbox codes, or bearer tokens in public channel records."
+        ],
+        "verification": [
+          "Run node scripts/test-public-channel-maintenance-ledger.mjs.",
+          "Run node scripts/test-key-url-channel-records.mjs.",
+          "Read back public channel detail pages or discovery counts before reporting completion."
+        ]
+      }
+    }
+  },
+  "newlyFoundExternalChannels": {
+    "agents-net": {
+      "url": "https://agents.net/docs",
+      "submitUrl": "https://agents.net/api/agents/submit",
+      "status": "submitted_waiting_review",
+      "evidence": "Open POST endpoint, no API key required, 10 submissions/hour/IP, 2-3 business day review. Five projects submitted as submission ids 65-69."
+    },
+    "agent-tools-cloud": {
+      "url": "https://agent-tools.cloud/submit?type=x402",
+      "submitUrl": "https://agent-tools.cloud/api/v1/submit",
+      "status": "listed_or_already_listed",
+      "evidence": "Public submit API auto-verifies x402 support. Existing slugs for main/utils; new live slugs x402-wallet-558686-xyz-sub47, x402-seller-558686-xyz-sub48, x402-key-558686-xyz-sub49."
+    },
+    "x402-list": {
+      "url": "https://x402-list.com/submit",
+      "submitUrl": "https://x402-list.com/api/v1/submit",
+      "status": "blocked_email_cooldown",
+      "evidence": "OpenAPI confirms submit shape, but ops@400860.xyz is inside a 7-day review cooldown and returns HTTP 429 for all five projects."
+    },
+    "402ad": {
+      "url": "https://402.ad/submit",
+      "submitUrl": "https://402.ad/v1/submit",
+      "status": "available_but_paid_signature_gated",
+      "evidence": "Website submissions are free for humans; programmatic API requires an ownership wallet signature and is a paid $0.10 x402 route. Not executed in this no-paid-pass."
+    },
+    "ontario-protocol": {
+      "url": "https://ontarioprotocol.com/listings",
+      "submitUrl": "https://ontarioprotocol.com/api/x402/list-service",
+      "status": "validation_free_listing_paid",
+      "evidence": "Free validation endpoints exist, but public listing costs 0.50 USDC per service and agent listing costs 0.10 USDC. No paid listing executed without exact paid-route approval."
+    },
+    "relai": {
+      "url": "https://relai.fi/market",
+      "submitUrl": "https://api.relai.fi/v1/apis",
+      "status": "blocked_requires_service_key",
+      "evidence": "Provider registration requires X-Service-Key or wallet-signed bootstrap flow; no reusable service key is stored in the channel ledger."
+    },
+    "floe": {
+      "url": "https://floe-labs.gitbook.io/docs/developers/x402-directory/submit",
+      "submitUrl": "mailto:hello@floelabs.xyz",
+      "status": "email_or_github_pr_gate",
+      "evidence": "Submission paths are GitHub PR or email. GitHub channels remain excluded from five-project coverage; email submission can be prepared if mailbox workflow is requested."
+    },
+    "x402-direct": {
+      "url": "https://x402.direct/docs",
+      "submitUrl": null,
+      "status": "discovery_only_no_public_submit_found",
+      "evidence": "Read API exposes directory search/detail and paid search, but current docs do not show a public submit endpoint."
+    },
+    "x402layer": {
+      "url": "https://studio.x402layer.cc/docs/agentic-access/marketplace",
+      "submitUrl": null,
+      "status": "marketplace_discovery_no_public_submit_found",
+      "evidence": "Marketplace API exposes public discovery/filtering. No unauthenticated public provider submit endpoint was confirmed in this pass."
+    },
+    "proxies-sx": {
+      "url": "https://www.proxies.sx/x402-service-marketplace",
+      "submitUrl": "https://agents.proxies.sx/marketplace/submit.md",
+      "status": "niche_scraping_marketplace_contact_template",
+      "evidence": "Relevant mainly for scraping/proxy-backed services; current five projects are not proxy-infrastructure services, so this is a low-fit candidate unless a scraping-specific x402 endpoint is added."
     }
   },
   "evidence": {
