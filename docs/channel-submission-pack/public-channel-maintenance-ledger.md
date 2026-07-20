@@ -133,21 +133,21 @@ Submission URL: https://www.x402scan.com/resources/register
 ## Split Project Traffic Snapshot
 
 - Source: docs/channel-submission-pack/latest-split-traffic-24h.json
-- Generated: 2026-07-14T01:58:20.350Z
+- Generated: 2026-07-13T15:25:00.000Z
 - Window: 24h
-- Total quotes: 13595
-- Total payment headers: 6
+- Total quotes: 14009
+- Total payment headers: 9
 - Total external settle successes: 0
-- Total self-test settle successes: 6
+- Total self-test settle successes: 9
 - Interpretation: Request-level counts use access events only; external payment headers and settlements exclude self-tests, diagnostic payments, and related-party simulations. Browser reads of payment assets are tracked as buyer interest, not commercial buyers.
 
 | Project host | Quotes | Payment headers | Settles | External settles | Self-test settles | Settlement gaps | Top products |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | gpt55.558686.xyz | 0 | 0 | 0 | 0 | 0 | 0 |  |
-| x402-utils.558686.xyz | 3867 | 1 | 1 | 0 | 1 | 0 |  |
-| x402-wallet.558686.xyz | 3137 | 2 | 2 | 0 | 2 | 0 |  |
-| x402-seller.558686.xyz | 3481 | 2 | 2 | 0 | 2 | 0 |  |
-| x402-key.558686.xyz | 3109 | 1 | 1 | 0 | 1 | 0 |  |
+| x402-utils.558686.xyz | 4000 | 2 | 2 | 0 | 2 | 0 |  |
+| x402-wallet.558686.xyz | 3112 | 2 | 2 | 0 | 2 | 0 |  |
+| x402-seller.558686.xyz | 3528 | 3 | 3 | 0 | 3 | 0 |  |
+| x402-key.558686.xyz | 3094 | 2 | 2 | 0 | 2 | 0 |  |
 
 ## Stale Information Corrections
 
